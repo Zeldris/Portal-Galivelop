@@ -47,6 +47,8 @@ export const MESES = {
 
 /** El mes entero con su año, para un encabezado: «noviembre de 2026», «November 2026». `mes` es 1-12. */
 export function mesCompleto(anio: number, mes: number, idioma: 'es' | 'gl' | 'en'): string {
-  const nombre = MESES[idioma][mes - 1];
+  const minuscula = MESES[idioma][mes - 1];
+  // Solo la primera letra en mayúscula: `text-transform: capitalize` daría «Noviembre De 2026».
+  const nombre = minuscula.charAt(0).toUpperCase() + minuscula.slice(1);
   return idioma === 'en' ? `${nombre} ${anio}` : `${nombre} de ${anio}`;
 }

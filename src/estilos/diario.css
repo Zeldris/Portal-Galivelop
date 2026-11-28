@@ -480,7 +480,6 @@
   padding-top: var(--espacio-12);
   border-top: 2px solid var(--texto);
   font-size: var(--letra-titulo-3);
-  text-transform: capitalize;
 }
 
 .diario-anio {

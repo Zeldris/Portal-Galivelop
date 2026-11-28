@@ -46,6 +46,13 @@ export function leerFiltro(
   };
 }
 
+/** Clave estable de un filtro, para reiniciar el índice cuando cambia. */
+export const claveFiltro = (f: FiltroDiario): string => `${f.tipo}|${f.proyecto}`;
+
+/** Año (AAAA) de la primera entrada de una lista ya ordenada de más nueva a más vieja; ese año va abierto en el índice. */
+export const anioReciente = (entradas: { fecha: string }[]): string | undefined =>
+  entradas[0]?.fecha.slice(0, 4);
+
 export function filtrar<T extends Base>(entradas: T[], f: FiltroDiario): T[] {
   return entradas.filter(
     (e) =>

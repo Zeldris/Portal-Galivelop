@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { entradas, type EntradaDiario as Entrada } from '../data/diario';
 import { buscarPersonaPorId } from '../data/equipo';
 import { ProveedorIdioma } from '../i18n/Idioma';
+import { anioReciente } from '../data/diario-indice';
 import { BloqueDiario, Diario, IndiceDiario, siguienteTanda } from './Diario';
 import { Miembro } from './Miembro';
 
@@ -86,8 +87,13 @@ describe('Diario (índice con muchas entradas)', () => {
     expect(html).toMatch(/aria-pressed="true"[^>]*>Todos</);
   });
 
-  it('con menos de 10 entradas la dirección no filtra', () => {
-    expect(tarjetas(indice(muchas(9), '/diario?tipo=relato'))).toBe(9);
+  it('con menos de 10 entradas la dirección filtra igual, sin chips y con forma de quitar el filtro', () => {
+    const lista = muchas(9);
+    const html = indice(lista, '/diario?proyecto=tarkor');
+    expect(tarjetas(html)).toBe(lista.filter((e) => e.proyecto === 'tarkor').length);
+    expect(html).not.toContain('diario-chip');
+    expect(html).toContain('Quitar los filtros');
+    expect(indice(lista)).not.toContain('Quitar los filtros');
   });
 
   it('sin coincidencias, dice que no hay y ofrece quitar los filtros', () => {
@@ -101,10 +107,10 @@ describe('Diario (índice con muchas entradas)', () => {
   it('agrupa por mes con el nombre del mes en cada idioma', () => {
     const lista = muchas(6); // 2 de noviembre, 2 de octubre, 2 de septiembre
     const es = indice(lista);
-    expect(es).toContain('>noviembre de 2026<');
-    expect(es).toContain('>octubre de 2026<');
+    expect(es).toContain('>Noviembre de 2026<');
+    expect(es).toContain('>Octubre de 2026<');
     expect(es.match(/class="diario-mes"/g)?.length).toBe(3);
-    expect(indice(lista, '/diario', undefined, 'gl')).toContain('>novembro de 2026<');
+    expect(indice(lista, '/diario', undefined, 'gl')).toContain('>Novembro de 2026<');
     expect(indice(lista, '/diario', undefined, 'en')).toContain('>November 2026<');
   });
 
@@ -112,8 +118,8 @@ describe('Diario (índice con muchas entradas)', () => {
     const html = indice(muchas(24), '/diario', 99); // las dos últimas caen en diciembre de 2025
     expect(html).toContain('<details class="diario-anio"><summary>2025 · 2 entradas</summary>');
     expect(html).not.toContain('<details class="diario-anio" open');
-    expect(html.indexOf('diciembre de 2025')).toBeGreaterThan(html.indexOf('<details'));
-    expect(html.indexOf('noviembre de 2026')).toBeLessThan(html.indexOf('<details'));
+    expect(html.indexOf('Diciembre de 2025')).toBeGreaterThan(html.indexOf('<details'));
+    expect(html.indexOf('Noviembre de 2026')).toBeLessThan(html.indexOf('<details'));
   });
 
   it('muestra 12 y «Ver más», con el contador de lo mostrado y del total', () => {
@@ -146,16 +152,32 @@ describe('Diario (índice con muchas entradas)', () => {
     expect(siguienteTanda(12, 12)).toBe(12);
   });
 
-  it('la página con los datos reales lista todas las entradas, por meses y sin filtros mientras haya menos de 10', () => {
-    const html = envolver(<Diario />, '/diario');
-    expect(tarjetas(html)).toBe(entradas.length);
-    expect(entradas.length).toBeLessThan(10);
+  it('la lista, por meses y sin filtros mientras haya menos de 10', () => {
+    const html = indice(muchas(5));
+    expect(tarjetas(html)).toBe(5);
     expect(html).not.toContain('diario-filtros');
     expect(html).toContain('class="diario-mes"');
+  });
+
+  it('la página con los datos reales pinta la lista', () => {
+    expect(envolver(<Diario />, '/diario')).toContain('class="diario-mes"');
+  });
+
+  it('anioReciente sale de lo que coincide, no de la lista entera', () => {
+    const lista = muchas(24); // las dos últimas, de 2025
+    expect(anioReciente(lista)).toBe('2026');
+    expect(anioReciente(lista.slice(-2))).toBe('2025');
+    expect(anioReciente([])).toBeUndefined();
   });
 });
 
 describe('Bloque «Del diario»', () => {
+  it('el enlace del bloque de un proyecto lleva a un índice que filtra aunque haya pocas entradas', () => {
+    const lista = muchas(6);
+    const html = indice(lista, '/diario?proyecto=tarkor');
+    expect(tarjetas(html)).toBe(lista.filter((e) => e.proyecto === 'tarkor').length);
+  });
+
   it('en un proyecto, las entradas con ese proyecto y un enlace al índice filtrado', () => {
     const html = envolver(<BloqueDiario proyecto="tarkor" />, '/');
     const suyas = entradas.filter((e) => e.proyecto === 'tarkor');
@@ -178,7 +200,7 @@ describe('Bloque «Del diario»', () => {
   });
 
   it('sin entradas, no aparece', () => {
-    expect(envolver(<BloqueDiario proyecto="toveriai" />, '/')).toBe('');
+    expect(envolver(<BloqueDiario proyecto="proyecto-inventado" />, '/')).toBe('');
     expect(envolver(<BloqueDiario autor="nadie" />, '/')).toBe('');
   });
 

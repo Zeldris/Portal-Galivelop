@@ -7,6 +7,8 @@ import {
   ENTRADAS_POR_TANDA,
   MIN_ENTRADAS_FILTROS,
   SIN_FILTRO,
+  anioReciente as anioMasReciente,
+  claveFiltro,
   TIPOS_ENTRADA,
   agruparPorMes,
   delDiario,
@@ -72,9 +74,12 @@ export const siguienteTanda = (visibles: number, total: number): number =>
   Math.min(total, visibles + ENTRADAS_POR_TANDA);
 
 /** Bloque «Del diario» de una ficha de proyecto o un perfil de autor: sus 3 entradas más recientes. Sin ninguna, no se pinta. */
-export function BloqueDiario({ proyecto, autor }: { proyecto?: string; autor?: string }) {
+export function BloqueDiario(
+  por: { proyecto: string; autor?: undefined } | { autor: string; proyecto?: undefined },
+) {
   const { t } = useIdioma();
-  const { recientes } = delDiario(entradas, { proyecto, autor });
+  const { proyecto, autor } = por;
+  const { recientes } = delDiario(entradas, por);
   if (recientes.length === 0) return null;
   const nombre = proyecto ? buscarProyecto(proyecto)?.nombre : undefined;
   const id = `del-diario-${proyecto ?? autor}`;
@@ -100,7 +105,15 @@ export function BloqueDiario({ proyecto, autor }: { proyecto?: string; autor?: s
  * Lista del índice con sus filtros (`?tipo=&proyecto=`), encabezados por mes, años anteriores plegados y «Ver más».
  * `lista` y `visiblesIniciales` existen para probarla con más entradas de las que hay.
  */
-export function IndiceDiario({
+export function IndiceDiario(props: { lista?: EntradaDiario[]; visiblesIniciales?: number }) {
+  const [params] = useSearchParams();
+  const lista = props.lista ?? entradas;
+  // Con otro filtro en la dirección (Atrás, un enlace), la lista empieza de nuevo: `visibles` no se arrastra.
+  const clave = claveFiltro(leerFiltro(params.get('tipo'), params.get('proyecto'), lista));
+  return <IndiceInterno key={clave} {...props} lista={lista} />;
+}
+
+function IndiceInterno({
   lista = entradas,
   visiblesIniciales = ENTRADAS_POR_TANDA,
 }: {
@@ -113,17 +126,24 @@ export function IndiceDiario({
   const enfocarEn = useRef<number | null>(null);
 
   const conFiltros = lista.length >= MIN_ENTRADAS_FILTROS;
-  const filtro: FiltroDiario = conFiltros
-    ? leerFiltro(params.get('tipo'), params.get('proyecto'), lista)
-    : SIN_FILTRO;
+  // El filtro de la dirección se aplica siempre (el enlace «Todas las entradas de…» lo usa con pocas entradas);
+  // por debajo del mínimo solo se ocultan los chips.
+  const filtro: FiltroDiario = leerFiltro(params.get('tipo'), params.get('proyecto'), lista);
+  const filtrada = filtro.tipo !== SIN_FILTRO.tipo || filtro.proyecto !== SIN_FILTRO.proyecto;
   const coinciden = filtrar(lista, filtro);
   const mostradas = coinciden.slice(0, visibles);
-  const anioReciente = lista[0]?.fecha.slice(0, 4);
+  const anioReciente = anioMasReciente(coinciden);
 
   // Tras «Ver más», el foco pasa al título de la primera entrada nueva: quien navega con teclado sigue donde estaba.
   useEffect(() => {
     if (enfocarEn.current === null) return;
-    document.querySelector<HTMLElement>(`[data-posicion="${enfocarEn.current}"] h3 a`)?.focus();
+    const enlace = document.querySelector<HTMLElement>(
+      `[data-posicion="${enfocarEn.current}"] h3 a`,
+    );
+    // Si la entrada nueva cae en un año plegado, se abre su <details> antes: en uno cerrado el foco no llega.
+    const plegado = enlace?.closest('details');
+    if (plegado) plegado.open = true;
+    enlace?.focus();
     enfocarEn.current = null;
   }, [visibles]);
 
@@ -199,6 +219,21 @@ export function IndiceDiario({
             </div>
           </div>
         </div>
+      )}
+      {!conFiltros && filtrada && (
+        <p className="diario-contador diario-etiqueta" role="status">
+          {t('diario.contador', { n: coinciden.length })}{' '}
+          <button
+            type="button"
+            className="boton boton-secundario"
+            onClick={() => {
+              setParams(new URLSearchParams(), { replace: true });
+              setVisibles(ENTRADAS_POR_TANDA);
+            }}
+          >
+            {t('diario.quitarFiltros')}
+          </button>
+        </p>
       )}
       {conFiltros && (
         <p className="diario-contador diario-etiqueta" aria-live="polite" role="status">

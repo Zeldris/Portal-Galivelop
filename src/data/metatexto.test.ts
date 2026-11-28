@@ -35,6 +35,14 @@ describe('metatexto: el texto público no habla de sí mismo', () => {
     ]);
   });
 
+  it('la frontera de palabra funciona con letras acentuadas al final', () => {
+    expect(metatexto('Miñas son só as palabras.')).toEqual(['Miñas son só']);
+    expect(metatexto('Non é canon, é verdade.')).toEqual([]);
+    expect(metatexto('Eso lo inventé yo.')).toEqual(['lo inventé']);
+    expect(metatexto('A imaxe de arriba non é a do cartel.')).toEqual(['A imaxe de arriba non é']);
+    expect(metatexto('Eso lo inventéis.')).toEqual([]);
+  });
+
   it('no salta con texto normal sobre el tema', () => {
     expect(metatexto('se ponen encima al final, para que no salgan letras inventadas')).toEqual([]);
     expect(metatexto('Aún no hemos medido cuánto se calienta la consola.')).toEqual([]);

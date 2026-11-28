@@ -146,3 +146,5 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 - **Leves de la revisión del diario nuevo (aed2ae6..5eb2714, 2026-11-27)**, no se vuelven a revisar en este bloque: (a) siete direcciones publicadas del diario viejo dan 404 (lo pidió la persona; confirmarlo antes de `main`). (b) `src/pages/EntradaDiario.tsx`:~121: la `key` de la galería es `g.src`, duplicada si una imagen se repite.
   (c) `src/data/diario.ts`:~61: `miniDe` solo sabe de `.webp`; el test debería exigir `\.webp$`.
   (d) comentarios viejos en `src/pages/diario.test.tsx`:22 y `src/estatico.test.ts`:369. (e) `src/estatico.test.ts`: sin tests del HTML estático para el tipo ni el og:image de la entrada.
+- **Leves de la revisión del índice y del metatexto (2026-11-28)**, no se vuelven a revisar en este bloque: (a) `src/data/metatexto.ts`:~13: faltan versiones en gallego e inglés de algunas frases («é canon», «is canon», «inventado para o», y «no lo contamos» en inglés).
+  (b) `src/data/metatexto.test.ts`:~17: el recorrido salta `media/`, así que `media/source/*.html` (p. ej. `card-en.html`) no se comprueba.
