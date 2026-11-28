@@ -469,3 +469,57 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a: una portada por entrada (arriba, en la tarjeta del índice y como imagen al compartir); reutilizar las de la marca donde encajen y pedir al generador las que falten, con el estilo grabado sobre mar
 - Answer: c: portada y también imágenes dentro del texto
 - Answered: 2026-11-27
+
+## Q-53
+- Refs: diario-indice
+- Status: answered
+- Asked: 2026-11-28
+- Question: Índice del diario con muchas entradas: ¿filtros por tipo y proyecto en vez de por fechas?
+- Recommendation: Por tipo y proyecto; la fecha, solo como encabezado por mes
+- Answer: ok
+- Answered: 2026-11-28
+
+## Q-54
+- Refs: diario-indice
+- Status: answered
+- Asked: 2026-11-28
+- Question: ¿«Ver más» o páginas numeradas?
+- Recommendation: «Ver más» tras 12 entradas
+- Answer: ok
+- Answered: 2026-11-28
+
+## Q-55
+- Refs: diario-indice
+- Status: answered
+- Asked: 2026-11-28
+- Question: ¿Bloque «Del diario» en las fichas y en los perfiles?
+- Recommendation: Sí, y ya
+- Answer: ok
+- Answered: 2026-11-28
+
+## Q-56
+- Refs: diario-indice
+- Status: answered
+- Asked: 2026-11-28
+- Question: ¿Filtros desde ya o a partir de N entradas?
+- Recommendation: A partir de 10 entradas
+- Answer: ok
+- Answered: 2026-11-28
+
+## Q-57
+- Refs: diario-indice
+- Status: answered
+- Asked: 2026-11-28
+- Question: ¿Prototipo antes del código?
+- Recommendation: Sí, prototipo para el móvil antes del código
+- Answer: ok
+- Answered: 2026-11-28
+
+## Q-58
+- Refs: diario
+- Status: answered
+- Asked: 2026-11-28
+- Question: Entrada del diario sobre cómo los proyectos se conectan y se retroalimentan (sobre todo los de próximamente)
+- Recommendation: Sí: taller en primera persona, «ningún proyecto nace solo», con las cadenas que consten en los repos; lo de próximamente como planes
+- Answer: ok (la propone la persona, 2026-11-28)
+- Answered: 2026-11-28
