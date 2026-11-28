@@ -1,7 +1,6 @@
 # Entrada del diario: «Ningún proyecto nace solo» (Q-58)
 
-**Estado:** texto en castellano aprobado por la persona y pasado a la primera persona del singular (2026-11-28).
-Figuras aprobadas (abajo), encargadas a Fable. Faltan: gl y en, figuras vistas por la persona y JSON.
+**Estado:** publicada en la rama con fecha 2026-11-28; figuras aprobadas por la persona (2026-11-28).
 Tipo `taller`, firma `alvaro-garcia-grana`, sin `proyecto`.
 
 ## Fuentes (repos leídos en solo lectura, 2026-11-28)

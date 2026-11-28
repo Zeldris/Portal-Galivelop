@@ -1,0 +1,234 @@
+{
+  "slug": "ningun-proyecto-nace-solo",
+  "fecha": "2026-11-28",
+  "autor": "alvaro-garcia-grana",
+  "tipo": "taller",
+  "titulo": {
+    "es": "Ningún proyecto nace solo",
+    "gl": "Ningún proxecto nace só",
+    "en": "No project is born alone"
+  },
+  "bajada": {
+    "es": "Casi todo lo nuevo del taller ha salido de algo que a otro proyecto le faltaba o tenía repetido.",
+    "gl": "Case todo o novo do obradoiro saíu de algo que a outro proxecto lle faltaba ou tiña repetido.",
+    "en": "Almost everything new in the workshop came from something another project was missing or had duplicated."
+  },
+  "descripcion": {
+    "es": "Casi todo lo nuevo del taller sale de lo que a otro proyecto le faltaba o tenía repetido. Así se conectan mis proyectos y lo que me ha costado.",
+    "gl": "Case todo o novo do obradoiro sae do que a outro proxecto lle faltaba ou tiña repetido. Así se conectan os meus proxectos e o que me custou.",
+    "en": "Almost everything new in the workshop comes from what another project lacked or had duplicated. How my projects connect, and what it has cost me."
+  },
+  "portada": {
+    "src": "marca/diario-proyectos.webp",
+    "ancho": 1600,
+    "alto": 900,
+    "alt": {
+      "es": "Siete proyectos dibujados como tarjetas con un pictograma, unidos por flechas, y una franja debajo de todos. La única flecha continua une la voz con Runtime y la de Tarkor con Forge; las de puntos son planes",
+      "gl": "Sete proxectos debuxados como tarxetas cun pictograma, unidos por frechas, e unha franxa debaixo de todos. A única frecha continua une a voz con Runtime e a de Tarkor con Forge; as de puntos son plans",
+      "en": "Seven projects drawn as cards with a pictogram, joined by arrows, and a strip beneath them all. The only solid arrows join the voice with Runtime and Tarkor with Forge; the dotted ones are plans"
+    }
+  },
+  "secciones": [
+    {
+      "etiqueta": {
+        "es": "El origen",
+        "gl": "A orixe",
+        "en": "The origin"
+      },
+      "titulo": {
+        "es": "De ida y vuelta",
+        "gl": "De ida e volta",
+        "en": "Back and forth"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Cuando empecé el generador de voces, me llevé del de imágenes todo lo que no era de imágenes: la cola de pedidos, los límites, el registro. Lo copié sin más, a propósito. Unir dos proyectos a medio hacer en una pieza común me habría frenado en los dos, así que copié y apunté de dónde salía cada parte.",
+            "gl": "Cando comecei o xerador de voces, levei do de imaxes todo o que non era de imaxes: a cola de pedidos, os límites, o rexistro. Copieino sen máis, a propósito. Unir dous proxectos a medio facer nunha peza común frearíame nos dous, así que copiei e anotei de onde saía cada parte.",
+            "en": "When I started the voice generator, I took from the image one everything that was not about images: the request queue, the limits, the log. I simply copied it, on purpose. Joining two half-built projects into a shared piece would have slowed me down on both, so I copied and noted where each part came from."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Con el tiempo, las dos copias se fueron separando. Y el de voces tuvo que resolver algo que el de imágenes nunca había necesitado: en la Steam Deck no caben a la vez una imagen y una voz, así que tienen que turnarse. Ese turno lo hice primero en voces, y ahora es el generador de imágenes el que lo copiará de él.",
+            "gl": "Co tempo, as dúas copias foron separándose. E o de voces tivo que resolver algo que o de imaxes nunca precisara: na Steam Deck non caben á vez unha imaxe e unha voz, así que teñen que quendar. Esa quenda fíxena primeiro en voces, e agora é o xerador de imaxes o que a copiará del.",
+            "en": "Over time, the two copies drifted apart. And the voice one had to solve something the image one never needed: on the Steam Deck an image and a voice do not fit at the same time, so they have to take turns. I built that turn-taking in voices first, and now it is the image generator that will copy it from there."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-proyectos-ida-vuelta.webp",
+          "ancho": 1600,
+          "alto": 640,
+          "alt": {
+            "es": "Dos tarjetas, imágenes y voz, con una flecha de una a otra en cada sentido y una pieza común debajo de las dos",
+            "gl": "Dúas tarxetas, imaxes e voz, cunha frecha de unha a outra en cada sentido e unha peza común debaixo das dúas",
+            "en": "Two cards, images and voice, with an arrow between them in each direction and a shared piece beneath both"
+          },
+          "pie": {
+            "es": "Flecha continua: funciona hoy. De puntos: es un plan.",
+            "gl": "Frecha continua: funciona hoxe. De puntos: é un plan.",
+            "en": "Solid arrow: works today. Dotted: a plan."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "De ahí nace Runtime: un solo sitio para lo que comparten los generadores, turno incluido. El de voces ya funciona sobre él. El de imágenes todavía no.",
+            "gl": "De aí nace Runtime: un só sitio para o que comparten os xeradores, quenda incluída. O de voces xa funciona sobre el. O de imaxes aínda non.",
+            "en": "That is where Runtime comes from: one place for what the generators share, turn-taking included. The voice one already runs on it. The image one does not yet."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Los datos",
+        "gl": "Os datos",
+        "en": "The data"
+      },
+      "titulo": {
+        "es": "Un dato, cinco nombres",
+        "gl": "Un dato, cinco nomes",
+        "en": "One piece of data, five names"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Model Atlas nace del mismo desorden. Cada proyecto guardaba a su manera qué modelos hay y qué máquina tengo, y un mismo dato, la memoria libre que necesita un modelo, aparecía con cinco nombres distintos. La idea es que todos pregunten a un solo sitio qué modelo cabe en qué máquina. De momento es un catálogo; que los demás lo consulten es el siguiente paso.",
+            "gl": "Model Atlas nace da mesma desorde. Cada proxecto gardaba ao seu xeito que modelos hai e que máquina teño, e un mesmo dato, a memoria libre que precisa un modelo, aparecía con cinco nomes distintos. A idea é que todos pregunten a un só sitio que modelo cabe en que máquina. De momento é un catálogo; que os demais o consulten é o seguinte paso.",
+            "en": "Model Atlas comes from the same mess. Each project kept in its own way which models exist and which machine I have, and one single piece of data, the free memory a model needs, showed up under five different names. The idea is that everyone asks one place which model fits on which machine. For now it is a catalogue; having the others consult it is the next step."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-proyectos-cinco-nombres.webp",
+          "ancho": 1600,
+          "alto": 640,
+          "alt": {
+            "es": "Cinco etiquetas distintas que convergen en un único catálogo",
+            "gl": "Cinco etiquetas distintas que converxen nun único catálogo",
+            "en": "Five different labels converging on a single catalogue"
+          },
+          "pie": {
+            "es": "Todavía ninguna flecha es continua: el catálogo existe, pero nadie lo consulta aún.",
+            "gl": "Aínda ningunha frecha é continua: o catálogo existe, pero ninguén o consulta aínda.",
+            "en": "No arrow is solid yet: the catalogue exists, but nobody consults it yet."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Con la forma de comprobar los datos que se pasan los proyectos pasaba igual: había cuatro copias casi idénticas. Ya existe una pieza común que las sustituirá.",
+            "gl": "Coa forma de comprobar os datos que se pasan os proxectos pasaba o mesmo: había catro copias case idénticas. Xa existe unha peza común que as substituirá.",
+            "en": "The way projects check the data they hand each other was the same story: there were four almost identical copies. A shared piece already exists that will replace them."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "El juego",
+        "gl": "O xogo",
+        "en": "The game"
+      },
+      "titulo": {
+        "es": "Tarkor como banco de pruebas",
+        "gl": "Tarkor como banco de probas",
+        "en": "Tarkor as a testbed"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Tarkor es el banco de pruebas de dos de los proyectos nuevos. Forge ya lee lo que exporta el juego para preparar datos de entrenamiento, y su primera meta es que el narrador de Tarkor, ajustado sobre un modelo que cabe en la Steam Deck, pase mis pruebas.",
+            "gl": "Tarkor é o banco de probas de dous dos proxectos novos. Forge xa le o que exporta o xogo para preparar datos de adestramento, e a súa primeira meta é que o narrador de Tarkor, axustado sobre un modelo que cabe na Steam Deck, pase as miñas probas.",
+            "en": "Tarkor is the testbed for two of the new projects. Forge already reads what the game exports to prepare training data, and its first goal is for Tarkor's narrator, tuned on a model that fits on the Steam Deck, to pass my tests."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-proyectos-banco.webp",
+          "ancho": 1600,
+          "alto": 640,
+          "alt": {
+            "es": "Una tarjeta de Tarkor con una flecha hacia Forge y otra hacia Worlds",
+            "gl": "Unha tarxeta de Tarkor cunha frecha cara a Forge e outra cara a Worlds",
+            "en": "A Tarkor card with one arrow towards Forge and another towards Worlds"
+          },
+          "pie": {
+            "es": "La de Forge es continua: ya lee lo que exporta el juego. La de Worlds es de puntos: todavía es un plan.",
+            "gl": "A de Forge é continua: xa le o que exporta o xogo. A de Worlds é de puntos: aínda é un plan.",
+            "en": "The Forge arrow is solid: it already reads what the game exports. The Worlds one is dotted: still a plan."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Worlds quiere sacar de Tarkor lo que no es solo de Tarkor: el mundo que avanza por turnos, los mapas y el lore. Al principio pensaba extraerlo tal cual, pero dentro del juego esas piezas no están separadas. Así que lo estoy escribiendo de nuevo, con el juego como vara de medir: lo que haga el kit tiene que comportarse como ya se comporta Tarkor. Cuando esté listo, Tarkor será el primer mundo que corra sobre él.",
+            "gl": "Worlds quere sacar de Tarkor o que non é só de Tarkor: o mundo que avanza por quendas, os mapas e o lore. Ao principio pensaba extraelo tal cal, pero dentro do xogo esas pezas non están separadas. Así que o estou escribindo de novo, co xogo como vara de medir: o que faga o kit ten que comportarse como xa se comporta Tarkor. Cando estea listo, Tarkor será o primeiro mundo que corra sobre el.",
+            "en": "Worlds wants to take out of Tarkor what is not only Tarkor's: the world that moves in turns, the maps and the lore. At first I meant to extract it as it was, but inside the game those pieces are not separate. So I am writing it again, with the game as my yardstick: what the kit does has to behave the way Tarkor already behaves. When it is ready, Tarkor will be the first world to run on it."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "La vuelta",
+        "gl": "A volta",
+        "en": "The return"
+      },
+      "titulo": {
+        "es": "Lo que se aprende vuelve",
+        "gl": "O que se aprende volve",
+        "en": "What you learn comes back"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Donde más se nota la vuelta es en mi forma de trabajar. Casi todos los proyectos usan el mismo flujo con IA, y cuando algo sale mal en uno, el arreglo se propone al flujo para que no se repita en los demás. Una mejora se hace una vez y llega a todos.",
+            "gl": "Onde máis se nota a volta é no meu xeito de traballar. Case todos os proxectos usan o mesmo fluxo con IA, e cando algo sae mal nun, o arranxo propónselle ao fluxo para que non se repita nos demais. Unha mellora faise unha vez e chega a todos.",
+            "en": "Where the return shows most is in how I work. Almost every project uses the same AI workflow, and when something goes wrong in one, the fix is proposed to the workflow so it does not repeat in the others. An improvement is made once and reaches everyone."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Con la imagen pasó algo parecido. El generador de imágenes preparó las propuestas de logo y la hoja de estilo de cada proyecto, y el molde de esas hojas salió del kit visual que ya tenía toVeriAI.",
+            "gl": "Coa imaxe pasou algo parecido. O xerador de imaxes preparou as propostas de logo e a folla de estilo de cada proxecto, e o molde desas follas saíu do kit visual que xa tiña toVeriAI.",
+            "en": "Something similar happened with images. The image generator prepared the logo proposals and the style sheet for each project, and the template for those sheets came from the visual kit toVeriAI already had."
+          }
+        },
+        {
+          "tipo": "lista",
+          "titulo": {
+            "es": "Lo que me ha costado",
+            "gl": "O que me custou",
+            "en": "What it has cost me"
+          },
+          "items": [
+            {
+              "es": "Las copias se separan si se tarda en juntarlas.",
+              "gl": "As copias sepáranse se se tarda en xuntalas.",
+              "en": "Copies drift apart if it takes too long to bring them together."
+            },
+            {
+              "es": "Un proyecto nuevo a veces tiene que esperar a otro: parte del trabajo de Forge espera a la pieza común.",
+              "gl": "Un proxecto novo ás veces ten que agardar por outro: parte do traballo de Forge agarda pola peza común.",
+              "en": "A new project sometimes has to wait for another: part of Forge's work is waiting for the shared piece."
+            },
+            {
+              "es": "Hoy solo una de estas uniones funciona de verdad, la de voces con Runtime. Las demás están en camino.",
+              "gl": "Hoxe só unha destas unións funciona de verdade, a de voces con Runtime. As demais están en camiño.",
+              "en": "Today only one of these links really works, voices with Runtime. The rest are on the way."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
