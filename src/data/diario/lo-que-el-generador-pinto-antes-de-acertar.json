@@ -10,14 +10,14 @@
     "en": "What the generator painted before it got there"
   },
   "bajada": {
-    "es": "Antes de fiarnos de nuestro generador de imágenes hicimos ocho rondas de prueba. Casi nada de aquello se usa hoy, pero nos enseñó a pedir.",
-    "gl": "Antes de fiarnos do noso xerador de imaxes fixemos oito roldas de proba. Case nada daquilo se usa hoxe, pero ensinounos a pedir.",
-    "en": "Before trusting our image generator we ran eight test rounds. Almost none of it is in use today, but it taught us how to ask."
+    "es": "Antes de fiarme de mi generador de imágenes hice ocho rondas de prueba. Casi nada de aquello se usa hoy, pero me enseñó a pedir.",
+    "gl": "Antes de fiarme do meu xerador de imaxes fixen oito roldas de proba. Case nada daquilo se usa hoxe, pero ensinoume a pedir.",
+    "en": "Before trusting my image generator I ran eight test rounds. Almost none of it is in use today, but it taught me how to ask."
   },
   "descripcion": {
-    "es": "Una muestra de las imágenes de prueba de Galivelop Image Generator: lo que salió mal, lo que mejoró y lo que aprendimos al pedir.",
-    "gl": "Unha mostra das imaxes de proba de Galivelop Image Generator: o que saíu mal, o que mellorou e o que aprendemos ao pedir.",
-    "en": "A sample of the test images from Galivelop Image Generator: what went wrong, what got better and what we learned about asking."
+    "es": "Una muestra de las imágenes de prueba de Galivelop Image Generator: lo que salió mal, lo que mejoró y lo que aprendí al pedir.",
+    "gl": "Unha mostra das imaxes de proba de Galivelop Image Generator: o que saíu mal, o que mellorou e o que aprendín ao pedir.",
+    "en": "A sample of the test images from Galivelop Image Generator: what went wrong, what got better and what I learned about asking."
   },
   "portada": {
     "src": "proyectos/galivelop-image-generator/portada.webp",
@@ -45,17 +45,17 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Galivelop Image Generator es la herramienta con la que hacemos las imágenes de nuestros proyectos. Antes de usarla en serio le pedimos lo mismo una y otra vez, cambiando cada vez una sola cosa, para ver qué pasaba.",
-            "gl": "Galivelop Image Generator é a ferramenta coa que facemos as imaxes dos nosos proxectos. Antes de usala en serio pedímoslle o mesmo unha e outra vez, cambiando cada vez unha soa cousa, para ver que pasaba.",
-            "en": "Galivelop Image Generator is the tool we make our project images with. Before using it in earnest we asked it for the same thing again and again, changing one thing each time, to see what happened."
+            "es": "Galivelop Image Generator es la herramienta con la que hago las imágenes de mis proyectos. Antes de usarla en serio le pedí lo mismo una y otra vez, cambiando cada vez una sola cosa, para ver qué pasaba.",
+            "gl": "Galivelop Image Generator é a ferramenta coa que fago as imaxes dos meus proxectos. Antes de usala en serio pedinlle o mesmo unha e outra vez, cambiando cada vez unha soa cousa, para ver que pasaba.",
+            "en": "Galivelop Image Generator is the tool I make my project images with. Before using it in earnest I asked it for the same thing again and again, changing one thing each time, to see what happened."
           }
         },
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Te enseño dos casos: la imagen de este portal y la de Tarkor, nuestro juego de rol. En los dos, la primera ronda fue un no.",
-            "gl": "Ensínoche dous casos: a imaxe deste portal e a de Tarkor, o noso xogo de rol. Nos dous, a primeira rolda foi un non.",
-            "en": "Here are two cases: the image for this portal and the one for Tarkor, our role-playing game. In both, the first round was a no."
+            "es": "Te enseño dos casos: la imagen de este portal y la de Tarkor, mi juego de rol. En los dos, la primera ronda fue un no.",
+            "gl": "Ensínoche dous casos: a imaxe deste portal e a de Tarkor, o meu xogo de rol. Nos dous, a primeira rolda foi un non.",
+            "en": "Here are two cases: the image for this portal and the one for Tarkor, my role-playing game. In both, the first round was a no."
           }
         }
       ]
@@ -125,9 +125,9 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "La primera imagen no estaba mal hecha. Simplemente podía ser de cualquier cosa. Lo que cambió entre una ronda y otra no fue la máquina, sino lo que le pedíamos.",
-            "gl": "A primeira imaxe non estaba mal feita. Simplemente podía ser de calquera cousa. O que cambiou entre unha rolda e outra non foi a máquina, senón o que lle pediamos.",
-            "en": "The first image was not badly made. It could simply have been about anything. What changed from one round to the next was not the machine, but what we asked of it."
+            "es": "La primera imagen no estaba mal hecha. Simplemente podía ser de cualquier cosa. Lo que cambió entre una ronda y otra no fue la máquina, sino lo que le pedía.",
+            "gl": "A primeira imaxe non estaba mal feita. Simplemente podía ser de calquera cousa. O que cambiou entre unha rolda e outra non foi a máquina, senón o que lle pedía.",
+            "en": "The first image was not badly made. It could simply have been about anything. What changed from one round to the next was not the machine, but what I asked of it."
           }
         }
       ]
@@ -187,9 +187,9 @@
                 "en": "Pencil drawing in a sketchbook: rock spires, floating stones and a thistle"
               },
               "pie": {
-                "es": "Ronda 7: probamos el lápiz. Gustó, pero no se quedó.",
-                "gl": "Rolda 7: probamos o lapis. Gustou, pero non quedou.",
-                "en": "Round 7: we tried pencil. We liked it, but it did not stay."
+                "es": "Ronda 7: probé el lápiz. Gustó, pero no se quedó.",
+                "gl": "Rolda 7: probei o lapis. Gustou, pero non quedou.",
+                "en": "Round 7: I tried pencil. I liked it, but it did not stay."
               }
             },
             {
@@ -215,7 +215,7 @@
       "etiqueta": {
         "es": "Lo aprendido",
         "gl": "O aprendido",
-        "en": "What we learned"
+        "en": "What I learned"
       },
       "titulo": {
         "es": "Cuatro cosas sobre pedir imágenes",
@@ -226,15 +226,15 @@
         {
           "tipo": "lista",
           "titulo": {
-            "es": "Lo que nos llevamos del piloto",
-            "gl": "O que levamos do piloto",
-            "en": "What we took from the pilot"
+            "es": "Lo que me llevo del piloto",
+            "gl": "O que levo do piloto",
+            "en": "What I took from the pilot"
           },
           "items": [
             {
-              "es": "La máquina pinta lo que nombras. Pedimos una luz «como farolillos lejanos» y dibujó un farolillo. Desde entonces no usamos comparaciones.",
-              "gl": "A máquina pinta o que nomeas. Pedimos unha luz «como farois afastados» e debuxou un farol. Desde entón non usamos comparacións.",
-              "en": "The machine paints what you name. We asked for a light “like distant lanterns” and it drew a lantern. We have not used comparisons since."
+              "es": "La máquina pinta lo que nombras. Pedí una luz «como farolillos lejanos» y dibujó un farolillo. Desde entonces no uso comparaciones.",
+              "gl": "A máquina pinta o que nomeas. Pedín unha luz «como farois afastados» e debuxou un farol. Desde entón non uso comparacións.",
+              "en": "The machine paints what you name. I asked for a light “like distant lanterns” and it drew a lantern. I have not used comparisons since."
             },
             {
               "es": "Las letras, después. El logotipo y los textos no los dibuja la máquina: se ponen encima al final, para que no salgan letras inventadas.",
@@ -262,17 +262,17 @@
         "en": "Afterwards"
       },
       "titulo": {
-        "es": "Y luego cambiamos de estilo",
-        "gl": "E logo cambiamos de estilo",
-        "en": "And then we changed style"
+        "es": "Y luego cambié de estilo",
+        "gl": "E logo cambiei de estilo",
+        "en": "And then I changed style"
       },
       "bloques": [
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "El piloto no encontró el estilo de la marca. Semanas después decidimos otra cosa: un grabado a dos tintas, con el mar de fondo. Lo que ves hoy en la web sale de ahí.",
-            "gl": "O piloto non atopou o estilo da marca. Semanas despois decidimos outra cousa: un gravado a dúas tintas, co mar de fondo. O que ves hoxe na web sae de aí.",
-            "en": "The pilot did not find the brand's style. Weeks later we decided on something else: a two-ink engraving, with the sea behind it. What you see on the website today comes from there."
+            "es": "El piloto no encontró el estilo de la marca. Semanas después decidí otra cosa: un grabado a dos tintas, con el mar de fondo. Lo que ves hoy en la web sale de ahí.",
+            "gl": "O piloto non atopou o estilo da marca. Semanas despois decidín outra cousa: un gravado a dúas tintas, co mar de fondo. O que ves hoxe na web sae de aí.",
+            "en": "The pilot did not find the brand's style. Weeks later I decided on something else: a two-ink engraving, with the sea behind it. What you see on the website today comes from there."
           }
         },
         {
@@ -296,7 +296,7 @@
           "texto": {
             "es": "Las rondas no sirvieron para dar con la imagen final. Sirvieron para aprender a pedir, y eso se quedó cuando el estilo cambió.",
             "gl": "As roldas non serviron para dar coa imaxe final. Serviron para aprender a pedir, e iso quedou cando o estilo cambiou.",
-            "en": "The rounds did not give us the final image. They taught us how to ask, and that stayed when the style changed."
+            "en": "The rounds did not give me the final image. They taught me how to ask, and that stayed when the style changed."
           }
         }
       ]

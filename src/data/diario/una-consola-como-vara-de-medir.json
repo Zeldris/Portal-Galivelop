@@ -6,17 +6,17 @@
   "titulo": {
     "es": "Una consola como vara de medir",
     "gl": "Unha consola como vara de medir",
-    "en": "A games console as our yardstick"
+    "en": "A games console as my yardstick"
   },
   "bajada": {
-    "es": "Nuestra máquina de referencia para la inteligencia artificial no es un servidor: es una Steam Deck. Si algo funciona ahí, funciona en casi cualquier equipo.",
-    "gl": "A nosa máquina de referencia para a intelixencia artificial non é un servidor: é unha Steam Deck. Se algo funciona aí, funciona en case calquera equipo.",
-    "en": "Our reference machine for artificial intelligence is not a server: it is a Steam Deck. If something works there, it works on almost any computer."
+    "es": "Mi máquina de referencia para la inteligencia artificial no es un servidor: es una Steam Deck. Si algo funciona ahí, funciona en casi cualquier equipo.",
+    "gl": "A miña máquina de referencia para a intelixencia artificial non é un servidor: é unha Steam Deck. Se algo funciona aí, funciona en case calquera equipo.",
+    "en": "My reference machine for artificial intelligence is not a server: it is a Steam Deck. If something works there, it works on almost any computer."
   },
   "descripcion": {
-    "es": "Por qué probamos nuestros modelos de IA en una Steam Deck, qué hemos hecho de verdad en ella y qué nos enseña una máquina pequeña.",
-    "gl": "Por que probamos os nosos modelos de IA nunha Steam Deck, que fixemos de verdade nela e que nos ensina unha máquina pequena.",
-    "en": "Why we test our AI models on a Steam Deck, what we have actually done on it and what a small machine teaches us."
+    "es": "Por qué pruebo mis modelos de IA en una Steam Deck, qué he hecho de verdad en ella y qué me enseña una máquina pequeña.",
+    "gl": "Por que probo os meus modelos de IA nunha Steam Deck, que fixen de verdade nela e que me ensina unha máquina pequena.",
+    "en": "Why I test my AI models on a Steam Deck, what I have actually done on it and what a small machine teaches me."
   },
   "portada": {
     "src": "proyectos/galivelop-image-generator/piloto/portal-r3.webp",
@@ -44,17 +44,17 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Casi todo lo que se cuenta sobre inteligencia artificial pasa en centros de datos enormes. A nosotros nos interesa lo contrario: la que corre en tu propio equipo, sin mandar nada fuera.",
-            "gl": "Case todo o que se conta sobre intelixencia artificial pasa en centros de datos enormes. A nós interésanos o contrario: a que corre no teu propio equipo, sen mandar nada fóra.",
-            "en": "Almost everything you hear about artificial intelligence happens in huge data centres. We care about the opposite: the kind that runs on your own machine, sending nothing out."
+            "es": "Casi todo lo que se cuenta sobre inteligencia artificial pasa en centros de datos enormes. A mí me interesa lo contrario: la que corre en tu propio equipo, sin mandar nada fuera.",
+            "gl": "Case todo o que se conta sobre intelixencia artificial pasa en centros de datos enormes. A min interésame o contrario: a que corre no teu propio equipo, sen mandar nada fóra.",
+            "en": "Almost everything you hear about artificial intelligence happens in huge data centres. I care about the opposite: the kind that runs on your own machine, sending nothing out."
           }
         },
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Para saber si algo cabe en un equipo normal hace falta un equipo normal. El nuestro es una Steam Deck, una consola portátil pensada para jugar. Es el escalón más bajo de nuestra lista de «qué modelo cabe en qué máquina»: lo que funciona en ella, funciona en casi todo lo demás.",
-            "gl": "Para saber se algo cabe nun equipo normal cómpre un equipo normal. O noso é unha Steam Deck, unha consola portátil pensada para xogar. É o chanzo máis baixo da nosa lista de «que modelo cabe en que máquina»: o que funciona nela, funciona en case todo o demais.",
-            "en": "To know whether something fits on an ordinary machine you need an ordinary machine. Ours is a Steam Deck, a handheld console built for games. It is the bottom rung of our list of “which model fits on which machine”: what works on it works on almost everything else."
+            "es": "Para saber si algo cabe en un equipo normal hace falta un equipo normal. El mío es una Steam Deck, una consola portátil pensada para jugar. Es el escalón más bajo de mi lista de «qué modelo cabe en qué máquina»: lo que funciona en ella, funciona en casi todo lo demás.",
+            "gl": "Para saber se algo cabe nun equipo normal cómpre un equipo normal. O meu é unha Steam Deck, unha consola portátil pensada para xogar. É o chanzo máis baixo da miña lista de «que modelo cabe en que máquina»: o que funciona nela, funciona en case todo o demais.",
+            "en": "To know whether something fits on an ordinary machine you need an ordinary machine. Mine is a Steam Deck, a handheld console built for games. It is the bottom rung of my list of “which model fits on which machine”: what works on it works on almost everything else."
           }
         }
       ]
@@ -63,7 +63,7 @@
       "etiqueta": {
         "es": "Lo hecho",
         "gl": "O feito",
-        "en": "What we did"
+        "en": "What I did"
       },
       "titulo": {
         "es": "Lo que sí ha salido de ella",
@@ -74,9 +74,9 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "No es una idea sobre el papel. Cuando pusimos a prueba nuestro generador de imágenes, todas las rondas se hicieron en la consola: ocho en total, con imágenes para cada proyecto del taller.",
-            "gl": "Non é unha idea sobre o papel. Cando puxemos a proba o noso xerador de imaxes, todas as roldas se fixeron na consola: oito en total, con imaxes para cada proxecto do obradoiro.",
-            "en": "This is not an idea on paper. When we put our image generator to the test, every round was done on the console: eight in all, with images for each workshop project."
+            "es": "No es una idea sobre el papel. Cuando puse a prueba mi generador de imágenes, todas las rondas se hicieron en la consola: ocho en total, con imágenes para cada proyecto del taller.",
+            "gl": "Non é unha idea sobre o papel. Cando puxen a proba o meu xerador de imaxes, todas as roldas se fixeron na consola: oito en total, con imaxes para cada proxecto do obradoiro.",
+            "en": "This is not an idea on paper. When I put my image generator to the test, every round was done on the console: eight in all, with images for each workshop project."
           }
         },
         {
@@ -112,9 +112,9 @@
         {
           "tipo": "lista",
           "titulo": {
-            "es": "Cuatro cosas que no habríamos aprendido en un servidor",
-            "gl": "Catro cousas que non aprenderiamos nun servidor",
-            "en": "Four things a server would not have taught us"
+            "es": "Cuatro cosas que no habría aprendido en un servidor",
+            "gl": "Catro cousas que non aprendería nun servidor",
+            "en": "Four things a server would not have taught me"
           },
           "items": [
             {
@@ -133,9 +133,9 @@
               "en": "A small draft first. A small image costs roughly a fifth of the final one and is enough to tell whether the idea is working."
             },
             {
-              "es": "Lo más nuevo no siempre es mejor. Probamos un modelo de imagen más reciente: en la consola iba muchísimo más lento y se salía del estilo. Lo descartamos.",
-              "gl": "O máis novo non sempre é mellor. Probamos un modelo de imaxe máis recente: na consola ía moitísimo máis lento e saíase do estilo. Descartámolo.",
-              "en": "Newer is not always better. We tried a more recent image model: on the console it was far slower and drifted from the style. We dropped it."
+              "es": "Lo más nuevo no siempre es mejor. Probé un modelo de imagen más reciente: en la consola iba muchísimo más lento y se salía del estilo. Lo descarté.",
+              "gl": "O máis novo non sempre é mellor. Probei un modelo de imaxe máis recente: na consola ía moitísimo máis lento e saíase do estilo. Descarteino.",
+              "en": "Newer is not always better. I tried a more recent image model: on the console it was far slower and drifted from the style. I dropped it."
             }
           ]
         }
@@ -148,17 +148,17 @@
         "en": "What is missing"
       },
       "titulo": {
-        "es": "Lo que todavía no sabemos",
-        "gl": "O que aínda non sabemos",
-        "en": "What we do not know yet"
+        "es": "Lo que todavía no sé",
+        "gl": "O que aínda non sei",
+        "en": "What I do not know yet"
       },
       "bloques": [
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Aún no hemos medido cuánto se calienta la consola ni cuánto le dura la batería en estos trabajos. La voz está preparada para ella, pero aún no la hemos medido ahí. Y la prueba de tener imagen, voz y texto esperando turno a la vez está pendiente.",
-            "gl": "Aínda non medimos canto quenta a consola nin canto lle dura a batería nestes traballos. A voz está preparada para ela, pero aínda non a medimos aí. E a proba de ter imaxe, voz e texto agardando quenda á vez está pendente.",
-            "en": "We have not yet measured how hot the console gets or how long its battery lasts on these jobs. The voice is set up for it, but we have not measured it there yet. And the test with image, voice and text all waiting their turn at once is still pending."
+            "es": "Aún no he medido cuánto se calienta la consola ni cuánto le dura la batería en estos trabajos. La voz está preparada para ella, pero aún no la he medido ahí. Y la prueba de tener imagen, voz y texto esperando turno a la vez está pendiente.",
+            "gl": "Aínda non medín canto quenta a consola nin canto lle dura a batería nestes traballos. A voz está preparada para ela, pero aínda non a medín aí. E a proba de ter imaxe, voz e texto agardando quenda á vez está pendente.",
+            "en": "I have not yet measured how hot the console gets or how long its battery lasts on these jobs. The voice is set up for it, but I have not measured it there yet. And the test with image, voice and text all waiting their turn at once is still pending."
           }
         },
         {

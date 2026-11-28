@@ -9,14 +9,14 @@
     "en": "Writing for the ear"
   },
   "bajada": {
-    "es": "Esta web se puede escuchar con una voz hecha en el taller. Prepararla nos enseñó que un texto que se lee bien no siempre se escucha bien.",
-    "gl": "Esta web pódese escoitar cunha voz feita no obradoiro. Preparala ensinounos que un texto que se le ben non sempre se escoita ben.",
-    "en": "You can listen to this website in a voice made in our workshop. Preparing it taught us that a text that reads well does not always sound well."
+    "es": "Esta web se puede escuchar con una voz hecha en el taller. Prepararla me enseñó que un texto que se lee bien no siempre se escucha bien.",
+    "gl": "Esta web pódese escoitar cunha voz feita no obradoiro. Preparala ensinoume que un texto que se le ben non sempre se escoita ben.",
+    "en": "You can listen to this website in a voice made in the workshop. Preparing it taught me that a text that reads well does not always sound well."
   },
   "descripcion": {
-    "es": "Lo que aprendimos al poner voz sintética a esta web: frases cortas, números con letras, varias tomas y una persona que escucha antes de publicar.",
-    "gl": "O que aprendemos ao poñerlle voz sintética a esta web: frases curtas, números con letras, varias tomas e unha persoa que escoita antes de publicar.",
-    "en": "What we learned giving this website a synthetic voice: short sentences, numbers in words, several takes and a person who listens before publishing."
+    "es": "Lo que aprendí al poner voz sintética a esta web: frases cortas, números con letras, varias tomas y una persona que escucha antes de publicar.",
+    "gl": "O que aprendín ao poñerlle voz sintética a esta web: frases curtas, números con letras, varias tomas e unha persoa que escoita antes de publicar.",
+    "en": "What I learned giving this website a synthetic voice: short sentences, numbers in words, several takes and a person who listens before publishing."
   },
   "portada": {
     "src": "proyectos/galivelop-voice-generator/proxima.webp",
@@ -33,7 +33,7 @@
       "etiqueta": {
         "es": "El punto de partida",
         "gl": "O punto de partida",
-        "en": "Where we started"
+        "en": "Where I started"
       },
       "titulo": {
         "es": "Una web que también se escucha",
@@ -44,9 +44,9 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Cada página de esta web tiene una lectura en voz alta. No la grabó nadie: es una voz sintética que generamos nosotros, en nuestros propios equipos, con una herramienta del taller que todavía está en camino.",
-            "gl": "Cada páxina desta web ten unha lectura en voz alta. Non a gravou ninguén: é unha voz sintética que xeramos nós, nos nosos propios equipos, cunha ferramenta do obradoiro que aínda vai de camiño.",
-            "en": "Every page of this website has a read-aloud version. Nobody recorded it: it is a synthetic voice we generate ourselves, on our own machines, with a workshop tool that is still on its way."
+            "es": "Cada página de esta web tiene una lectura en voz alta. No la grabó nadie: es una voz sintética que genero yo, en mis propios equipos, con una herramienta del taller que todavía está en camino.",
+            "gl": "Cada páxina desta web ten unha lectura en voz alta. Non a gravou ninguén: é unha voz sintética que xero eu, nos meus propios equipos, cunha ferramenta do obradoiro que aínda vai de camiño.",
+            "en": "Every page of this website has a read-aloud version. Nobody recorded it: it is a synthetic voice I generate myself, on my own machines, with a workshop tool that is still on its way."
           }
         },
         {
@@ -74,9 +74,9 @@
         {
           "tipo": "lista",
           "titulo": {
-            "es": "Cinco costumbres que cogimos",
-            "gl": "Cinco costumes que collemos",
-            "en": "Five habits we picked up"
+            "es": "Cinco costumbres que cogí",
+            "gl": "Cinco costumes que collín",
+            "en": "Five habits I picked up"
           },
           "items": [
             {
@@ -90,19 +90,19 @@
               "en": "No brackets or symbols. An arrow or a slash sounds like nothing, or like something odd."
             },
             {
-              "es": "Los números, con letras. Escribimos «cero punto seis» para que la voz no decida por su cuenta cómo leerlo.",
-              "gl": "Os números, con letras. Escribimos «cero punto seis» para que a voz non decida pola súa conta como lelo.",
-              "en": "Numbers in words. We write “zero point six” so the voice does not decide for itself how to read it."
+              "es": "Los números, con letras. Escribo «cero punto seis» para que la voz no decida por su cuenta cómo leerlo.",
+              "gl": "Os números, con letras. Escribo «cero punto seis» para que a voz non decida pola súa conta como lelo.",
+              "en": "Numbers in words. I write “zero point six” so the voice does not decide for itself how to read it."
             },
             {
-              "es": "Las siglas, mejor enteras. Decimos «inteligencia artificial» y no dos letras sueltas.",
-              "gl": "As siglas, mellor enteiras. Dicimos «intelixencia artificial» e non dúas letras soltas.",
-              "en": "Acronyms spelled out. We say “artificial intelligence”, not two loose letters."
+              "es": "Las siglas, mejor enteras. Digo «inteligencia artificial» y no dos letras sueltas.",
+              "gl": "As siglas, mellor enteiras. Digo «intelixencia artificial» e non dúas letras soltas.",
+              "en": "Acronyms spelled out. I say “artificial intelligence”, not two loose letters."
             },
             {
-              "es": "Las palabras de otro idioma, como suenan. Para que diga bien una palabra inglesa, se la escribimos tal como la pronunciaría alguien de aquí.",
-              "gl": "As palabras doutro idioma, como soan. Para que diga ben unha palabra inglesa, escribímoslla tal como a pronunciaría alguén de aquí.",
-              "en": "Foreign words as they sound. To get an English word right in a Spanish voice, we spell it the way someone from here would pronounce it."
+              "es": "Las palabras de otro idioma, como suenan. Para que diga bien una palabra inglesa, se la escribo tal como la pronunciaría alguien de aquí.",
+              "gl": "As palabras doutro idioma, como soan. Para que diga ben unha palabra inglesa, escríbolla tal como a pronunciaría alguén de aquí.",
+              "en": "Foreign words as they sound. To get an English word right in a Spanish voice, I spell it the way someone from here would pronounce it."
             }
           ]
         },
@@ -131,17 +131,17 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Antes de elegir una voz la ponemos a prueba con palabras traicioneras, como «hace», «cinco» o «zona». En pocas sílabas se nota si habla como esperamos o si se va a otro acento.",
-            "gl": "Antes de escoller unha voz poñémola a proba con palabras traizoeiras en castelán, como «hace», «cinco» ou «zona». En poucas sílabas nótase se fala como agardamos ou se marcha a outro acento.",
-            "en": "Before choosing a voice we test it with treacherous Spanish words such as “hace”, “cinco” or “zona”. A few syllables are enough to hear whether it speaks the way we expect or drifts into another accent."
+            "es": "Antes de elegir una voz la pongo a prueba con palabras traicioneras, como «hace», «cinco» o «zona». En pocas sílabas se nota si habla como espero o si se va a otro acento.",
+            "gl": "Antes de escoller unha voz póñoa a proba con palabras traizoeiras en castelán, como «hace», «cinco» ou «zona». En poucas sílabas nótase se fala como agardo ou se marcha a outro acento.",
+            "en": "Before choosing a voice I test it with treacherous Spanish words such as “hace”, “cinco” or “zona”. A few syllables are enough to hear whether it speaks the way I expect or drifts into another accent."
           }
         },
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Tampoco nos quedamos con la primera toma. Pedimos varias de la misma frase y elegimos una, porque dos intentos con el mismo texto no suenan igual. Y hemos visto que la misma receta no siempre da la misma voz en otro equipo.",
-            "gl": "Tampouco quedamos coa primeira toma. Pedimos varias da mesma frase e escollemos unha, porque dous intentos co mesmo texto non soan igual. E temos visto que a mesma receita non sempre dá a mesma voz noutro equipo.",
-            "en": "We do not keep the first take either. We ask for several of the same sentence and pick one, because two attempts at the same text do not sound alike. And we have seen that the same recipe does not always give the same voice on another machine."
+            "es": "Tampoco me quedo con la primera toma. Pido varias de la misma frase y elijo una, porque dos intentos con el mismo texto no suenan igual. Y he visto que la misma receta no siempre da la misma voz en otro equipo.",
+            "gl": "Tampouco quedo coa primeira toma. Pido varias da mesma frase e escollo unha, porque dous intentos co mesmo texto non soan igual. E vin que a mesma receita non sempre dá a mesma voz noutro equipo.",
+            "en": "I do not keep the first take either. I ask for several of the same sentence and pick one, because two attempts at the same text do not sound alike. And I have seen that the same recipe does not always give the same voice on another machine."
           }
         },
         {
@@ -155,14 +155,14 @@
         {
           "tipo": "decision",
           "texto": {
-            "es": "Ninguna voz llega a la web sin que una persona la escuche entera y diga que sí. La máquina propone tomas; elegir es cosa nuestra.",
-            "gl": "Ningunha voz chega á web sen que unha persoa a escoite enteira e diga que si. A máquina propón tomas; escoller é cousa nosa.",
-            "en": "No voice reaches the website until a person has listened to all of it and said yes. The machine offers takes; choosing is our job."
+            "es": "Ninguna voz llega a la web sin que una persona la escuche entera y diga que sí. La máquina propone tomas; elegir es cosa mía.",
+            "gl": "Ningunha voz chega á web sen que unha persoa a escoite enteira e diga que si. A máquina propón tomas; escoller é cousa miña.",
+            "en": "No voice reaches the website until a person has listened to all of it and said yes. The machine offers takes; choosing is my job."
           },
           "cita": {
-            "es": "Lo que no delegamos",
-            "gl": "O que non delegamos",
-            "en": "What we do not delegate"
+            "es": "Lo que no delego",
+            "gl": "O que non delego",
+            "en": "What I do not delegate"
           }
         }
       ]
@@ -171,7 +171,7 @@
       "etiqueta": {
         "es": "Lo aprendido",
         "gl": "O aprendido",
-        "en": "What we learned"
+        "en": "What I learned"
       },
       "titulo": {
         "es": "El oído mejora el texto",
