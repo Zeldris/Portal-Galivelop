@@ -30,6 +30,7 @@ import { progreso, proyectos, ruta, useFicha } from '../data/proyectos';
 import type { EstadoHito, Proyecto as TipoProyecto } from '../data/tipos';
 import { useIdioma } from '../i18n/Idioma';
 import { anclaGuion } from '../utils/guion';
+import { BloqueDiario } from './Diario';
 import { NoEncontrado } from './NoEncontrado';
 
 // La ficha se lee de arriba abajo en cinco grupos, como un caso de estudio: qué es y qué lo hace distinto
@@ -700,6 +701,8 @@ export function FichaProyecto({ p }: { p: TipoProyecto }) {
             </section>
           </>
         )}
+
+        <BloqueDiario proyecto={p.slug} />
 
         <aside data-guion="participar" className={`participar participar-${p.colaboracion}`}>
           {/* Banda de la marca (recurso 29), solo con la colaboración abierta; el CSS muestra la del tema. */}
