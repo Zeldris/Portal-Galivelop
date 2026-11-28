@@ -6,6 +6,9 @@ las crea una vez; desde entonces son del proyecto. (Antes vivían en `.claude/sk
 
 ## Herramientas que ya ahorran
 
+- **Piezas de `gw-media-content-now` en un `gw-worker`** (2026-11-28, retro T2): las fichas y notas de
+  `docs/media/` leídas enteras en la principal arrastraron ~1,5M. La pieza la hace el subagente; la principal lee
+  solo los textos de canal (`grep`/`sed` de cada `.md`) y los revisa antes de darlos por buenos.
 - **Hoja claro/oscuro de una figura** (2026-11-25, retro T2): `python3 tools/qa/hoja-figura.py <figura-clara>`
   (busca la `-oscuro` al lado; deja `capturas/hoja-<nombre>.png`) da las dos versiones en una imagen; abrirlas por
   separado, tres lecturas, costó ~380k arrastrados. La grande solo si la hoja no basta.

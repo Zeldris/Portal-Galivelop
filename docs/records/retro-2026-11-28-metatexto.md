@@ -3,7 +3,8 @@
 Lo revisado: la pieza de LinkedIn «Saber parar» (`docs/media/2026-11-28/01-saber-parar/`), la limpieza del diario
 (070cc3f, en `main`) y el test contra el metatexto (`src/data/metatexto.ts`, `src/data/metatexto.test.ts`).
 
-**Estado:** pendiente: se presenta en la próxima retro, con la fase 2 del siguiente cambio grande.
+**Estado:** aprobada por la persona el 2026-11-28 («Apruebo tus recomendaciones»): sus dos propuestas van al flujo
+(`## For Galivelop-workflow`, las recoge `gw-harvest`).
 
 ## Qué pasó
 

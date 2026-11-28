@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { entradas, textosDe } from './diario';
-import { metatexto } from './metatexto';
+import { FRASES_METATEXTO, metatexto } from './metatexto';
 import { IDIOMAS } from './tipos';
 
 const MEDIA = join(__dirname, '..', '..', 'docs', 'media');
@@ -24,6 +24,14 @@ function textosDePiezas(): string[] {
 }
 
 describe('metatexto: el texto público no habla de sí mismo', () => {
+  it('ningún patrón usa \\b, que en JS no ve «ó» ni «é» como letras', () => {
+    // retro 2026-11-28 P2: los límites van con (?<![\p{L}\d]) y (?![\p{L}\d]) y la bandera u.
+    for (const patron of FRASES_METATEXTO) {
+      expect(patron.source, patron.source).not.toContain('\\b');
+      expect(patron.flags, patron.source).toContain('u');
+    }
+  });
+
   it('detecta las frases que ya se colaron', () => {
     expect(metatexto('Lo he resumido mucho. Mías son solo las palabras.')).toEqual([
       'he resumido',

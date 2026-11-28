@@ -145,6 +145,10 @@ test. (check: `config-guard.py` pregunta antes de editarlos)
 - Un test no se condiciona a que exista lo que comprueba (`if (existsSync(…))` «hasta que exista»): así se apaga sin
   avisar. Si aún falta, va como `it.todo` o como pendiente en `docs/records/pending.md`. (retro 2026-11-24 P4)
 
+- Un test de lógica usa datos sintéticos, no el contenido publicado: sobre las entradas, fichas o productos reales
+  solo pruebas de humo que no cambien al añadir uno (la tarea semanal los añade sin revisar código, y un test que
+  cuenta las entradas reales le rompería la publicación). (retro 2026-11-28 P3)
+
 ## Traído de otro repo: se adapta a los contratos de este
 
 - El código, los scripts o las reglas traídos de otro repositorio se comprueban contra **este** repo, no contra el

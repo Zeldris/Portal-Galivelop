@@ -4,7 +4,8 @@ Lo revisado: lo que va a entrar en `main` desde `ccr-b5664d58-ozb4cv` (índice d
 5995158, cuatro entradas al singular 3dcf9c4, figuras del diario, arreglos de la revisión 1ae1eb5) y la bitácora.
 Incluye la medida de `gw-opt-tokens` de la sesión (555 llamadas, 12 compactaciones, contexto medio 126k).
 
-**Estado:** pendiente: se presenta a la persona antes de subir a `main`.
+**Estado:** aprobada por la persona («Apruebo tus recomendaciones», 2026-11-28) y aplicada: P2, P3, P4, T1, T2 y T3.
+P1 aplicada de otra forma (abajo). T4 queda en manos de la persona (conector del entorno).
 
 ## Qué pasó
 
@@ -18,6 +19,11 @@ Incluye la medida de `gw-opt-tokens` de la sesión (555 llamadas, 12 compactacio
 ## Propuestas (por gravedad)
 
 ### P1. Stylelint en `npm run check` (proyecto, comprobación)
+
+Al aplicarla: no entra en `npm run check`. Stylelint no está en el `node_modules` del proyecto (`front.py` lo instala
+fuera del árbol), el paso «Check» del CI corre antes de esa instalación y `front.py run fast` añade ~24 s con
+Playwright a cada check. El CI ya lo pasa en cada push de rama (`front.py run full`); el hueco es el `pre-push` de
+rama, que es del flujo: va a `## For Galivelop-workflow`.
 
 Qué cambia: `package.json`, `check` añade `stylelint "src/**/*.css"` (o la orden que ya usa `front.py`). Coste:
 unos segundos por check. Riesgo: ninguno; hoy el fallo solo aparece en el CI o al correr `front.py` a mano.
@@ -50,6 +56,9 @@ Va a `## For Galivelop-workflow`.
   documentos (Claude Docs) no se usa en el portal, quitarlo del entorno lo baja en cada llamada. Lo decide la persona.
 
 ## For Galivelop-workflow
+
+- `.githooks/pre-push`: en un push a una rama que no es la protegida, si el diff toca algún `front.stylelintFiles`,
+  correr solo Stylelint (sin Playwright), para que un valor suelto no espere al CI (retro P1).
 
 - `review-scope.py` exige una copia del flujo en la versión instalada; sin ella, el alcance de la revisión se hizo a
   mano. Propuesta: sin copia, usar la lista `vendored` de `.claude/gw.json` y avisar.
