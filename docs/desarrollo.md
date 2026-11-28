@@ -287,7 +287,8 @@ En la ficha de un proyecto, quien figure en su `equipo` con el mismo nombre enla
 hacemos, con el tono de [«Mensaje»](#mensaje): en llano, sin prometer lo que no existe. Lo técnico vive en la ficha de
 cada proyecto, no aquí. Normas (la persona, 2026-11-27; fuentes en [`investigacion/tono-del-diario.md`](investigacion/tono-del-diario.md)):
 
-- En primera persona y firmada; una sola idea por entrada; de 2 a 5 minutos de lectura.
+- En primera persona del singular y firmada: habla quien firma («hice», no «hicimos»; la persona, 2026-11-28),
+  salvo un `relato`, que tiene su propio narrador. Una sola idea por entrada; de 2 a 5 minutos de lectura.
 - Sin jerga, sin cifras de rendimiento y sin nombres de versiones ni de archivos. La única fecha es la de publicación.
 - Cuenta el porqué y lo que salió mal, no la lista de lo hecho; no vende. El detalle, con un enlace a la ficha.
 - Solo hechos que consten en el repo o en el del proyecto (ADR, retros, bitácora, sus documentos): no se inventan

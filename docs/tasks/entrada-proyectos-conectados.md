@@ -1,6 +1,7 @@
 # Entrada del diario: «Ningún proyecto nace solo» (Q-58)
 
-**Estado:** borrador en castellano, pendiente del visto bueno de la persona (2026-11-28). Tras él: gl y en, portada y JSON.
+**Estado:** texto en castellano aprobado por la persona y pasado a la primera persona del singular (2026-11-28).
+Figuras aprobadas (abajo), encargadas a Fable. Faltan: gl y en, figuras vistas por la persona y JSON.
 Tipo `taller`, firma `alvaro-garcia-grana`, sin `proyecto`.
 
 ## Fuentes (repos leídos en solo lectura, 2026-11-28)
@@ -30,3 +31,45 @@ Tipo `taller`, firma `alvaro-garcia-grana`, sin `proyecto`.
   visual de toVeriAI (image-generator `docs/marcas/README.md:3-6`). Añadido.
 - Worlds: reescribir en vez de extraer, con escenarios sacados del comportamiento del juego (worlds `docs/adr/0001`). Confirmado.
 - «Tarkor es el que más da»: opinión sin fuente; se cambia por un hecho (banco de pruebas de dos proyectos nuevos).
+
+## Texto aprobado (es, primera persona del singular)
+
+**Ningún proyecto nace solo**
+*Bajada:* Casi todo lo nuevo del taller ha salido de algo que a otro proyecto le faltaba o tenía repetido.
+
+### De ida y vuelta
+Cuando empecé el generador de voces, me llevé del de imágenes todo lo que no era de imágenes: la cola de pedidos, los límites, el registro. Lo copié sin más, a propósito. Unir dos proyectos a medio hacer en una pieza común me habría frenado en los dos, así que copié y apunté de dónde salía cada parte.
+
+Con el tiempo, las dos copias se fueron separando. Y el de voces tuvo que resolver algo que el de imágenes nunca había necesitado: en la Steam Deck no caben a la vez una imagen y una voz, así que tienen que turnarse. Ese turno lo hice primero en voces, y ahora es el generador de imágenes el que lo copiará de él.
+
+De ahí nace Runtime: un solo sitio para lo que comparten los generadores, turno incluido. El de voces ya funciona sobre él. El de imágenes todavía no.
+
+### Un dato, cinco nombres
+Model Atlas nace del mismo desorden. Cada proyecto guardaba a su manera qué modelos hay y qué máquina tengo, y un mismo dato, la memoria libre que necesita un modelo, aparecía con cinco nombres distintos. La idea es que todos pregunten a un solo sitio qué modelo cabe en qué máquina. De momento es un catálogo; que los demás lo consulten es el siguiente paso.
+
+Con la forma de comprobar los datos que se pasan los proyectos pasaba igual: había cuatro copias casi idénticas. Ya existe una pieza común que las sustituirá.
+
+### Tarkor como banco de pruebas
+Tarkor es el banco de pruebas de dos de los proyectos nuevos. Forge ya lee lo que exporta el juego para preparar datos de entrenamiento, y su primera meta es que el narrador de Tarkor, ajustado sobre un modelo que cabe en la Steam Deck, pase mis pruebas.
+
+Worlds quiere sacar de Tarkor lo que no es solo de Tarkor: el mundo que avanza por turnos, los mapas y el lore. Al principio pensaba extraerlo tal cual, pero dentro del juego esas piezas no están separadas. Así que lo estoy escribiendo de nuevo, con el juego como vara de medir: lo que haga el kit tiene que comportarse como ya se comporta Tarkor. Cuando esté listo, Tarkor será el primer mundo que corra sobre él.
+
+### Lo que se aprende vuelve
+Donde más se nota la vuelta es en mi forma de trabajar. Casi todos los proyectos usan el mismo flujo con IA, y cuando algo sale mal en uno, el arreglo se propone al flujo para que no se repita en los demás. Una mejora se hace una vez y llega a todos.
+
+Con la imagen pasó algo parecido. El generador de imágenes preparó las propuestas de logo y la hoja de estilo de cada proyecto, y el molde de esas hojas salió del kit visual que ya tenía toVeriAI.
+
+> **Lo que me ha costado**
+> - Las copias se separan si se tarda en juntarlas.
+> - Un proyecto nuevo a veces tiene que esperar a otro: parte del trabajo de Forge espera a la pieza común.
+> - Hoy solo una de estas uniones funciona de verdad, la de voces con Runtime. Las demás están en camino.
+
+## Figuras (aprobadas por la persona, 2026-11-28)
+
+Sin palabras dentro; estilo de `public/marca/diario-turnos.webp`. Clave: flecha continua = funciona hoy; de puntos = plan.
+
+1. Portada 1600×900 (+ mini 720×405): los proyectos como nodos (imágenes, voz, Runtime, Model Atlas, Forge, Worlds,
+   Tarkor) y el flujo como franja debajo de todos. Solo voz → Runtime, continua.
+2. «De ida y vuelta»: imágenes → voz (la copia) y voz → imágenes (el turno, de puntos); Runtime debajo.
+3. «Un dato, cinco nombres»: cinco etiquetas distintas que convergen en un catálogo.
+4. «Tarkor como banco de pruebas»: Tarkor → Forge (continua hasta «datos») y Tarkor → Worlds (de puntos).
