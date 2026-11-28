@@ -8,6 +8,8 @@ import { estiloAcento } from '../src/data/tonos.ts';
 import { ANCHO_ESTADO, MARCA, MEDIA_CUADRADA, PORTADA_ESTADO, SIZES_CABECERA, SIZES_PORTADA_PRODUCTO, cuadradaDe, srcsetCabecera, srcsetPortadaProducto } from '../src/data/marca.ts';
 import { muroVisible } from '../src/data/muro-umbral.ts';
 import { textos } from '../src/i18n/textos.ts';
+import { agruparPorMes, delDiario } from '../src/data/diario-indice.ts';
+import { mesCompleto } from '../src/i18n/meses.ts';
 import { paginaDeSegmentos } from '../src/rutas.ts';
 import { INDEXNOW_CLAVE, SITIO } from './sitio.mjs';
 import { idsFeed as idsDelFeed } from './id-feed.mjs';
@@ -424,6 +426,23 @@ const H1 = {
 };
 const h1De = (pg) => esc(H1[pg.ruta]?.(pg.idioma) ?? pg.titulo);
 
+/** Una entrada del diario en HTML simple; `h` es el nivel de su título. */
+function tarjetaDiario(i, e, h) {
+  const a = equipo.find((m) => m.id === e.autor);
+  return `<li><article><p><time datetime="${e.fecha}">${e.fecha}</time> · ${esc(T(i, `diario.tipo.${e.tipo ?? 'taller'}`))}${a ? ` · ${esc(T(i, 'diario.escribe'))}: <a href="${urlDe(i, `equipo/${a.id}`)}">${esc(a.nombre)}</a>` : ''} · ${esc(T(i, 'diario.lectura'))}: ${esc(T(i, 'diario.lecturaMin').replace('{min}', minutosLectura(e, i)))}</p><${h}><a href="${urlDe(i, `diario/${e.slug}`)}">${esc(e.titulo[i])}</a></${h}><p>${esc(e.bajada[i])}</p></article></li>`;
+}
+
+/** Bloque «Del diario» de una ficha (`proyecto`) o un perfil (`autor`), como `BloqueDiario` de src/pages/Diario.tsx; vacío sin entradas. */
+function bloqueDiario(i, por) {
+  const { recientes } = delDiario(entradas, por);
+  if (!recientes.length) return '';
+  const ficha = por.proyecto ? proyectos.find((x) => x.slug === por.proyecto) : undefined;
+  const todas = ficha
+    ? { href: `${urlDe(i, 'diario')}?proyecto=${ficha.slug}`, texto: T(i, 'diario.delDiario.proyecto').replace('{nombre}', ficha.nombre) }
+    : { href: urlDe(i, 'diario'), texto: T(i, 'diario.delDiario.todas') };
+  return `<section><h2>${esc(T(i, 'diario.delDiario'))}</h2><ul>${recientes.map((e) => tarjetaDiario(i, e, 'h3')).join('')}</ul><p><a href="${todas.href}">${esc(todas.texto)}</a></p></section>`;
+}
+
 /** Texto de la página en HTML simple (lo sustituye React al cargar; lo leen buscadores sin JS). */
 function cuerpo(pg) {
   const enlaces = proyectos.map((p) => `<li><a href="${urlDe(pg.idioma, `proyectos/${p.slug}`)}">${esc(p.nombre)}</a>: ${esc(p.lema[pg.idioma])}</li>`).join('');
@@ -465,11 +484,9 @@ function cuerpo(pg) {
   }
   if (pg.ruta === 'diario') {
     const i = pg.idioma;
-    const tarjetas = entradas.map((e) => {
-      const a = equipo.find((m) => m.id === e.autor);
-      return `<li><article><p><time datetime="${e.fecha}">${e.fecha}</time> · ${esc(T(i, `diario.tipo.${e.tipo ?? 'taller'}`))}${a ? ` · ${esc(T(i, 'diario.escribe'))}: <a href="${urlDe(i, `equipo/${a.id}`)}">${esc(a.nombre)}</a>` : ''} · ${esc(T(i, 'diario.lectura'))}: ${esc(T(i, 'diario.lecturaMin').replace('{min}', minutosLectura(e, i)))}</p><h2><a href="${urlDe(i, `diario/${e.slug}`)}">${esc(e.titulo[i])}</a></h2><p>${esc(e.bajada[i])}</p></article></li>`;
-    }).join('');
-    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'diario.inicio'))}</a> / ${esc(T(i, 'diario.titulo'))}</nav><h1>${esc(T(i, 'diario.titulo'))}</h1><p>${esc(T(i, 'diario.intro'))}</p>${entradas.length ? `<ul>${tarjetas}</ul>` : `<p>${esc(T(i, 'diario.vacio'))}</p>`}</main>`;
+    // Lista completa y sin filtrar, con un encabezado por mes: los filtros y «Ver más» son solo de React.
+    const tarjetas = agruparPorMes(entradas).map((g) => `<h2>${esc(mesCompleto(g.anio, g.mes, i))}</h2><ul>${g.entradas.map((e) => tarjetaDiario(i, e, 'h3')).join('')}</ul>`).join('');
+    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'diario.inicio'))}</a> / ${esc(T(i, 'diario.titulo'))}</nav><h1>${esc(T(i, 'diario.titulo'))}</h1><p>${esc(T(i, 'diario.intro'))}</p>${entradas.length ? tarjetas : `<p>${esc(T(i, 'diario.vacio'))}</p>`}</main>`;
   }
   const entrada = pg.entrada;
   if (entrada) {
@@ -526,7 +543,7 @@ function cuerpo(pg) {
     const productosSuyos = productosDe(m.id)
       .map((x) => `<li>${x.pagina ? `<a href="${urlDe(pg.idioma, `productos/${x.slug}`)}"><strong>${esc(x.nombre)}</strong></a>` : `<strong>${esc(x.nombre)}</strong>`}${x.estado === 'proximamente' ? ` (${PROXIMAMENTE[pg.idioma]})` : ''}: ${esc(x.queOfrece[pg.idioma])}</li>`).join('');
     const colabora = m.colabora ? `<p>${esc(m.colabora.texto[pg.idioma])} <a href="mailto:${m.colabora.correo}">${esc(m.colabora.correo)}</a></p>` : '';
-    return `<main id="contenido" class="contenedor" data-estatico><h1>${esc(m.nombre)}</h1><p>${esc(m.rol[pg.idioma])}</p><p>${esc(m.bio[pg.idioma])}</p>${suyos ? `<ul>${suyos}</ul>` : ''}${productosSuyos ? `<h2>${esc(TITULO_PRODUCTOS[pg.idioma])}</h2><ul>${productosSuyos}</ul>` : ''}${colabora}<p><a href="${urlDe(pg.idioma, 'equipo')}">${esc(FIJAS.equipo[pg.idioma][0])}</a></p><ul>${enlaces}</ul></main>`;
+    return `<main id="contenido" class="contenedor" data-estatico><h1>${esc(m.nombre)}</h1><p>${esc(m.rol[pg.idioma])}</p><p>${esc(m.bio[pg.idioma])}</p>${suyos ? `<ul>${suyos}</ul>` : ''}${productosSuyos ? `<h2>${esc(TITULO_PRODUCTOS[pg.idioma])}</h2><ul>${productosSuyos}</ul>` : ''}${bloqueDiario(pg.idioma, { autor: m.id })}${colabora}<p><a href="${urlDe(pg.idioma, 'equipo')}">${esc(FIJAS.equipo[pg.idioma][0])}</a></p><ul>${enlaces}</ul></main>`;
   }
   // Portada: el bloque celeste con sus isobatas, como src/pages/Inicio.tsx, fuera de lo oculto (ver la ficha, abajo).
   if (pg.ruta === '') {
@@ -550,7 +567,7 @@ function cuerpo(pg) {
     : modo === 'ilustracion' ? `<picture>${cuadrada}${img()}</picture>` : img();
   const acento = Object.entries(estiloAcento(p.acento)).map(([k, v]) => `${k}:${v}`).join(';');
   const cab = `<header data-guion="cabecera" data-cabecera-estatica class="proyecto-cabecera cabecera-${modo}${fondo ? ' cabecera-velada' : ''}">${imgFondo}<div class="contenedor proyecto-cabecera-contenido" data-estatico><div class="proyecto-cabecera-texto"><h1>${esc(p.nombre)}</h1><p class="proyecto-lema">${esc(p.lema[pg.idioma])}</p></div></div></header>`;
-  return `<main id="contenido"><article class="proyecto" style="${acento}">${cab}<div class="contenedor proyecto-cuerpo" data-estatico><p>${esc(p.resumen[pg.idioma])}</p>${p.descripcion.map((d) => `<p>${esc(d[pg.idioma])}</p>`).join('')}<ul>${p.caracteristicas.map((c) => `<li><strong>${esc(c.titulo[pg.idioma])}</strong>: ${esc(c.texto[pg.idioma])}</li>`).join('')}</ul>${anim}${ext ? `<ul>${ext}</ul>` : ''}<p><a href="${urlDe(pg.idioma, '')}">Galivelop</a></p><ul>${enlaces}</ul></div></article></main>`;
+  return `<main id="contenido"><article class="proyecto" style="${acento}">${cab}<div class="contenedor proyecto-cuerpo" data-estatico><p>${esc(p.resumen[pg.idioma])}</p>${p.descripcion.map((d) => `<p>${esc(d[pg.idioma])}</p>`).join('')}<ul>${p.caracteristicas.map((c) => `<li><strong>${esc(c.titulo[pg.idioma])}</strong>: ${esc(c.texto[pg.idioma])}</li>`).join('')}</ul>${anim}${bloqueDiario(pg.idioma, { proyecto: p.slug })}${ext ? `<ul>${ext}</ul>` : ''}<p><a href="${urlDe(pg.idioma, '')}">Galivelop</a></p><ul>${enlaces}</ul></div></article></main>`;
 }
 
 function datos(pg, url) {

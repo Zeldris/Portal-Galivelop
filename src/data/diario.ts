@@ -16,8 +16,8 @@ export interface ImagenDiario {
   pie?: Texto;
 }
 
-export type TipoEntrada = 'taller' | 'proyecto' | 'relato';
-export const TIPOS_ENTRADA: TipoEntrada[] = ['taller', 'proyecto', 'relato'];
+import { TIPOS_ENTRADA, type TipoEntrada } from './diario-indice';
+export { TIPOS_ENTRADA, type TipoEntrada };
 
 export type Bloque =
   /** `código` entre comillas invertidas se pinta como <code>. */

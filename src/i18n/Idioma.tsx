@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
 import { IDIOMAS, type Idioma, type Texto } from '../data/tipos';
+import { MESES } from './meses';
 import { rellenar } from './rellenar';
 import { textos, type Clave } from './textos';
 
@@ -41,52 +42,6 @@ export function guardarIdioma(i: Idioma) {
     // Se mantiene solo durante la visita.
   }
 }
-
-// Meses a mano: no todos los navegadores traen los datos de Intl para el gallego.
-const MESES: Record<Idioma, string[]> = {
-  es: [
-    'enero',
-    'febrero',
-    'marzo',
-    'abril',
-    'mayo',
-    'junio',
-    'julio',
-    'agosto',
-    'septiembre',
-    'octubre',
-    'noviembre',
-    'diciembre',
-  ],
-  gl: [
-    'xaneiro',
-    'febreiro',
-    'marzo',
-    'abril',
-    'maio',
-    'xuño',
-    'xullo',
-    'agosto',
-    'setembro',
-    'outubro',
-    'novembro',
-    'decembro',
-  ],
-  en: [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ],
-};
 
 export function formatearFecha(iso: string, idioma: Idioma): string {
   const [a, m, d] = iso.split('-').map(Number);

@@ -426,3 +426,107 @@
   margin-top: 0;
   color: var(--texto-3);
 }
+
+/* Índice con muchas entradas: filtros, meses, años plegados y «Ver más» */
+.diario-filtros {
+  display: grid;
+  gap: var(--espacio-12);
+  margin-bottom: var(--espacio-16);
+}
+
+.diario-filtros .diario-etiqueta {
+  margin: 0 0 var(--espacio-4);
+  color: var(--texto-3);
+}
+
+.diario-chips {
+  display: flex;
+  gap: var(--espacio-8);
+  padding: 2px 2px var(--espacio-4);
+  overflow-x: auto;
+}
+
+.diario-chip {
+  flex: none;
+  min-height: 2.75rem;
+  padding: var(--espacio-8) var(--espacio-12);
+  font: var(--datos);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  cursor: pointer;
+}
+
+.diario-chip[aria-pressed='true'] {
+  color: var(--blanco);
+  background: var(--celeste-hondo);
+  border-color: var(--celeste-hondo);
+}
+
+.diario-chip:focus-visible {
+  outline: 2px solid var(--enlace);
+  outline-offset: 3px;
+}
+
+.diario-contador {
+  margin: var(--espacio-16) 0 var(--espacio-8);
+  color: var(--texto-3);
+}
+
+.diario-mes {
+  margin: var(--espacio-32) 0 var(--espacio-16);
+  padding-top: var(--espacio-12);
+  border-top: 2px solid var(--texto);
+  font-size: var(--letra-titulo-3);
+  text-transform: capitalize;
+}
+
+.diario-anio {
+  margin-top: var(--espacio-24);
+  border-top: 2px solid var(--texto);
+}
+
+.diario-anio > summary {
+  min-height: 2.75rem;
+  padding: var(--espacio-12) 0;
+  font: var(--datos);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.diario-mas,
+.diario-sin-resultados {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-12);
+  margin-top: var(--espacio-24);
+  text-align: center;
+}
+
+.diario-tarjeta h3 {
+  margin: var(--espacio-8) 0;
+  font-size: var(--letra-titulo-4);
+}
+
+.diario-tarjeta h3 a {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.diario-tarjeta h3 a:hover {
+  color: var(--enlace);
+}
+
+/* «Del diario» en fichas y perfiles */
+.diario-bloque {
+  margin-top: var(--espacio-48);
+}
+
+.diario-bloque > .enlace-flecha {
+  display: inline-block;
+  margin-top: var(--espacio-16);
+}

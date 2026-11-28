@@ -1,12 +1,36 @@
 import { ArrowRight } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/Enlace';
 import { entradas, minutosLectura, rutaMini, tipoDe, type EntradaDiario } from '../data/diario';
+import {
+  ENTRADAS_POR_TANDA,
+  MIN_ENTRADAS_FILTROS,
+  SIN_FILTRO,
+  TIPOS_ENTRADA,
+  agruparPorMes,
+  delDiario,
+  filtrar,
+  leerFiltro,
+  proyectosConEntradas,
+  type FiltroDiario,
+} from '../data/diario-indice';
 import { buscarPersonaPorId } from '../data/equipo';
+import { buscarProyecto } from '../data/proyectos';
 import { useIdioma } from '../i18n/Idioma';
+import { mesCompleto } from '../i18n/meses';
 
 /** Tarjeta de una entrada en el índice: miniatura de la portada (si la tiene; la de la primera tarjeta no es lazy, es la que se ve al abrir), datos, título y bajada. */
-export function TarjetaEntrada({ e, primera = false }: { e: EntradaDiario; primera?: boolean }) {
+export function TarjetaEntrada({
+  e,
+  primera = false,
+  Titulo = 'h2',
+}: {
+  e: EntradaDiario;
+  primera?: boolean;
+  /** Nivel del título según dónde se pinte: bajo un encabezado de mes o de bloque, h3. */
+  Titulo?: 'h2' | 'h3';
+}) {
   const { t, tx, idioma, fecha } = useIdioma();
   const autor = buscarPersonaPorId(e.autor);
   return (
@@ -32,9 +56,9 @@ export function TarjetaEntrada({ e, primera = false }: { e: EntradaDiario; prime
           {t('diario.lectura')}: {t('diario.lecturaMin', { min: minutosLectura(e, idioma) })}
         </span>
       </p>
-      <h2>
+      <Titulo>
         <Link to={`/diario/${e.slug}`}>{tx(e.titulo)}</Link>
-      </h2>
+      </Titulo>
       <p>{tx(e.bajada)}</p>
       <Link to={`/diario/${e.slug}`} className="enlace-flecha">
         {t('diario.leer')} <ArrowRight size={14} />
@@ -43,7 +67,196 @@ export function TarjetaEntrada({ e, primera = false }: { e: EntradaDiario; prime
   );
 }
 
-/** Índice del diario del taller, `/diario`: una tarjeta por entrada, de la más nueva a la más vieja. */
+/** Cuántas entradas se muestran tras un «Ver más»: una tanda más, sin pasar del total. */
+export const siguienteTanda = (visibles: number, total: number): number =>
+  Math.min(total, visibles + ENTRADAS_POR_TANDA);
+
+/** Bloque «Del diario» de una ficha de proyecto o un perfil de autor: sus 3 entradas más recientes. Sin ninguna, no se pinta. */
+export function BloqueDiario({ proyecto, autor }: { proyecto?: string; autor?: string }) {
+  const { t } = useIdioma();
+  const { recientes } = delDiario(entradas, { proyecto, autor });
+  if (recientes.length === 0) return null;
+  const nombre = proyecto ? buscarProyecto(proyecto)?.nombre : undefined;
+  const id = `del-diario-${proyecto ?? autor}`;
+  return (
+    <section className="diario-bloque" data-guion="del-diario" aria-labelledby={id}>
+      <h2 id={id}>{t('diario.delDiario')}</h2>
+      <ul className="diario-indice">
+        {recientes.map((e) => (
+          <li key={e.slug}>
+            <TarjetaEntrada e={e} Titulo="h3" />
+          </li>
+        ))}
+      </ul>
+      <Link to={proyecto ? `/diario?proyecto=${proyecto}` : '/diario'} className="enlace-flecha">
+        {nombre ? t('diario.delDiario.proyecto', { nombre }) : t('diario.delDiario.todas')}{' '}
+        <ArrowRight size={14} />
+      </Link>
+    </section>
+  );
+}
+
+/**
+ * Lista del índice con sus filtros (`?tipo=&proyecto=`), encabezados por mes, años anteriores plegados y «Ver más».
+ * `lista` y `visiblesIniciales` existen para probarla con más entradas de las que hay.
+ */
+export function IndiceDiario({
+  lista = entradas,
+  visiblesIniciales = ENTRADAS_POR_TANDA,
+}: {
+  lista?: EntradaDiario[];
+  visiblesIniciales?: number;
+}) {
+  const { t, idioma } = useIdioma();
+  const [params, setParams] = useSearchParams();
+  const [visibles, setVisibles] = useState(visiblesIniciales);
+  const enfocarEn = useRef<number | null>(null);
+
+  const conFiltros = lista.length >= MIN_ENTRADAS_FILTROS;
+  const filtro: FiltroDiario = conFiltros
+    ? leerFiltro(params.get('tipo'), params.get('proyecto'), lista)
+    : SIN_FILTRO;
+  const coinciden = filtrar(lista, filtro);
+  const mostradas = coinciden.slice(0, visibles);
+  const anioReciente = lista[0]?.fecha.slice(0, 4);
+
+  // Tras «Ver más», el foco pasa al título de la primera entrada nueva: quien navega con teclado sigue donde estaba.
+  useEffect(() => {
+    if (enfocarEn.current === null) return;
+    document.querySelector<HTMLElement>(`[data-posicion="${enfocarEn.current}"] h3 a`)?.focus();
+    enfocarEn.current = null;
+  }, [visibles]);
+
+  const cambiar = (clave: 'tipo' | 'proyecto', valor: string) => {
+    const siguiente = new URLSearchParams(params);
+    if (valor === 'todo' || valor === 'todos') siguiente.delete(clave);
+    else siguiente.set(clave, valor);
+    setParams(siguiente, { replace: true });
+    setVisibles(ENTRADAS_POR_TANDA);
+  };
+
+  const chip = (clave: 'tipo' | 'proyecto', valor: string, activo: boolean, texto: string) => (
+    <button
+      key={valor}
+      type="button"
+      className="diario-chip"
+      aria-pressed={activo}
+      onClick={() => cambiar(clave, valor)}
+    >
+      {texto}
+    </button>
+  );
+
+  const meses = agruparPorMes(mostradas);
+  let posicion = 0;
+  const pintarMes = (g: (typeof meses)[number]) => (
+    <div key={g.clave}>
+      <h2 className="diario-mes">{mesCompleto(g.anio, g.mes, idioma)}</h2>
+      <ul className="diario-indice">
+        {g.entradas.map((e) => {
+          const n = posicion++;
+          return (
+            <li key={e.slug} data-posicion={n}>
+              <TarjetaEntrada e={e} primera={n === 0} Titulo="h3" />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+  // Por año: el de la entrada más reciente, abierto; los anteriores, plegados.
+  const anios: { anio: string; meses: typeof meses }[] = [];
+  for (const g of meses) {
+    const anio = String(g.anio);
+    const ultimo = anios[anios.length - 1];
+    if (ultimo?.anio === anio) ultimo.meses.push(g);
+    else anios.push({ anio, meses: [g] });
+  }
+
+  return (
+    <>
+      {conFiltros && (
+        <div className="diario-filtros" role="group" aria-label={t('diario.filtros.aria')}>
+          <div>
+            <p className="diario-etiqueta">{t('diario.filtros.tipo')}</p>
+            <div className="diario-chips">
+              {chip('tipo', 'todo', filtro.tipo === 'todo', t('diario.filtros.todo'))}
+              {TIPOS_ENTRADA.map((x) => chip('tipo', x, filtro.tipo === x, t(`diario.tipo.${x}`)))}
+            </div>
+          </div>
+          <div>
+            <p className="diario-etiqueta">{t('diario.filtros.proyecto')}</p>
+            <div className="diario-chips">
+              {chip('proyecto', 'todos', filtro.proyecto === 'todos', t('diario.filtros.todos'))}
+              {proyectosConEntradas(lista).map((slug) =>
+                chip(
+                  'proyecto',
+                  slug,
+                  filtro.proyecto === slug,
+                  buscarProyecto(slug)?.nombre ?? slug,
+                ),
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+      {conFiltros && (
+        <p className="diario-contador diario-etiqueta" aria-live="polite" role="status">
+          {mostradas.length < coinciden.length
+            ? t('diario.contadorParcial', { n: mostradas.length, total: coinciden.length })
+            : t('diario.contador', { n: coinciden.length })}
+        </p>
+      )}
+      {coinciden.length === 0 ? (
+        <div className="diario-sin-resultados">
+          <p>{t('diario.sinResultados')}</p>
+          <button
+            type="button"
+            className="boton boton-secundario"
+            onClick={() => {
+              setParams(new URLSearchParams(), { replace: true });
+              setVisibles(ENTRADAS_POR_TANDA);
+            }}
+          >
+            {t('diario.quitarFiltros')}
+          </button>
+        </div>
+      ) : (
+        anios.map(({ anio, meses: delAnio }) =>
+          anio === anioReciente ? (
+            delAnio.map(pintarMes)
+          ) : (
+            <details key={anio} className="diario-anio">
+              <summary>
+                {t('diario.anio', {
+                  anio,
+                  n: delAnio.reduce((suma, g) => suma + g.entradas.length, 0),
+                })}
+              </summary>
+              {delAnio.map(pintarMes)}
+            </details>
+          ),
+        )
+      )}
+      {mostradas.length < coinciden.length && (
+        <div className="diario-mas">
+          <button
+            type="button"
+            className="boton boton-secundario"
+            onClick={() => {
+              enfocarEn.current = mostradas.length;
+              setVisibles(siguienteTanda(visibles, coinciden.length));
+            }}
+          >
+            {t('diario.verMas')}
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Índice del diario del taller, `/diario`: de la más nueva a la más vieja, por meses y con filtros desde 10 entradas. */
 export function Diario() {
   const { t } = useIdioma();
 
@@ -71,17 +284,7 @@ export function Diario() {
             <p>{t('diario.intro')}</p>
           </div>
         </header>
-        {entradas.length === 0 ? (
-          <p>{t('diario.vacio')}</p>
-        ) : (
-          <ul className="diario-indice">
-            {entradas.map((e, n) => (
-              <li key={e.slug}>
-                <TarjetaEntrada e={e} primera={n === 0} />
-              </li>
-            ))}
-          </ul>
-        )}
+        {entradas.length === 0 ? <p>{t('diario.vacio')}</p> : <IndiceDiario />}
       </div>
     </section>
   );
