@@ -37,3 +37,4 @@ The project facts are those of `docs/media/2026-11-28/01-saber-parar/sheet.md`. 
 
 | Channel | Language | Date | Link |
 |---|---|---|---|
+| x | es | 2026-11-28 | (sin enlace apuntado) |
