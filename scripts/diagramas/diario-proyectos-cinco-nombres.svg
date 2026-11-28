@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+<!-- Un dato, cinco nombres: cinco etiquetas distintas con el mismo dato convergen (plan) en un catálogo. Lo dibuja scripts/diagramas/diario-proyectos.py: no se edita a mano. -->
+<defs><pattern id="rejilla" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#eef3f6" stroke-width="2"/></pattern></defs>
+<rect width="1600" height="640" fill="#fbfcfd"/>
+<rect width="1600" height="640" fill="url(#rejilla)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M402.0 80.0L1111.1 203.1" fill="none" stroke="#1aa6df" stroke-width="8" stroke-dasharray="0 24"/>
+<path d="M1098.7 216.2L1116.0 204.0L1103.8 186.7" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M402.0 200.0L1111.0 261.6" fill="none" stroke="#1aa6df" stroke-width="8" stroke-dasharray="0 24"/>
+<path d="M1099.8 275.6L1116.0 262.0L1102.4 245.8" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M402.0 320.0L1111.0 320.0" fill="none" stroke="#1aa6df" stroke-width="8" stroke-dasharray="0 24"/>
+<path d="M1101.0 335.0L1116.0 320.0L1101.0 305.0" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M402.0 440.0L1111.0 378.4" fill="none" stroke="#1aa6df" stroke-width="8" stroke-dasharray="0 24"/>
+<path d="M1102.4 394.2L1116.0 378.0L1099.8 364.4" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M402.0 560.0L1111.1 436.9" fill="none" stroke="#1aa6df" stroke-width="8" stroke-dasharray="0 24"/>
+<path d="M1103.8 453.3L1116.0 436.0L1098.7 423.8" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M150 38.0H336L380 80L336 122.0H150Z" fill="#1aa6df" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M195 65H216L225 74V95H204L195 86Z" fill="#13212b"/>
+<rect x="150" y="158.0" width="230" height="84" rx="42" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M195 185H216L225 194V215H204L195 206Z" fill="#fff"/>
+<path d="M150 278.0H358L380 300.0V362.0H172L150 340.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M195 305H216L225 314V335H204L195 326Z" fill="#13212b"/>
+<path d="M184 398.0H346L380 440L346 482.0H184L150 440Z" fill="#5d7a6a" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M207 425H228L237 434V455H216L207 446Z" fill="#fff"/>
+<path d="M150 518.0H380V546A14 14 0 0 0 380 574V602.0H150V574A14 14 0 0 0 150 546Z" fill="#0072a8" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M195 545H216L225 554V575H204L195 566Z" fill="#fff"/>
+<path d="M1130.0 170.0H1385.0L1430.0 215.0V470.0H1175.0L1130.0 425.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<g transform="translate(1280 320) scale(1.700)"><path d="M-36 -28H18V-42H52V-28H60V48H-36Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M-48 -14H-18V-28H16V-14H48V62H-48Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M-60 0H-54V-14H-20V0H36V76H-60Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M-46 28h26v26h-26z" fill="#1aa6df"/><path d="M-8 32H22M-8 50H10" stroke="#13212b" stroke-width="6" stroke-linecap="butt"/></g>
+</g>
+</svg>

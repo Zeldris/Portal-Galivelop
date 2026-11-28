@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+<!-- Tarkor como banco de pruebas: Tarkor → Forge → datos (continua) y Tarkor → Worlds (de puntos). Lo dibuja scripts/diagramas/diario-proyectos.py: no se edita a mano. -->
+<defs><pattern id="rejilla" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#eef3f6" stroke-width="2"/></pattern></defs>
+<rect width="1600" height="640" fill="#fbfcfd"/>
+<rect width="1600" height="640" fill="url(#rejilla)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M384.0 270.0L520.0 270.0L520.0 170.0L661.0 170.0" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M644.0 192.0L666.0 170.0L644.0 148.0" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M894.0 170.0L1191.0 170.0" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M1174.0 192.0L1196.0 170.0L1174.0 148.0" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M386.0 370.0L520.0 370.0L520.0 480.0L926.0 480.0" fill="none" stroke="#1aa6df" stroke-width="8" stroke-dasharray="0 24"/>
+<path d="M909.0 502.0L931.0 480.0L909.0 458.0" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M130.0 200.0H334.0L370.0 236.0V440.0H166.0L130.0 404.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<g transform="translate(250 320) scale(1.200)"><path d="M-56 -56H36L56 -36V56H-36L-56 36Z" fill="#ffffff" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/><circle cx="-28" cy="-28" r="9" fill="#13212b"/><circle cx="28" cy="-28" r="9" fill="#13212b"/><circle cx="0" cy="0" r="9" fill="#1aa6df"/><circle cx="-28" cy="28" r="9" fill="#13212b"/><circle cx="28" cy="28" r="9" fill="#13212b"/></g>
+<path d="M680.0 70.0H850.0L880.0 100.0V270.0H710.0L680.0 240.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<g transform="translate(780 170) scale(1.000)"><path d="M-64 -22H52V2H26L16 22L40 36V52H-40V36L-16 22L-24 2H-34Z" fill="#13212b" stroke="#13212b" stroke-width="4" stroke-linejoin="miter"/><path d="M-6 -40V-58M18 -42L30 -56M-30 -42L-42 -56" stroke="#1aa6df" stroke-width="7"/></g>
+<path d="M1210.0 70.0H1380.0L1410.0 100.0V270.0H1240.0L1210.0 240.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<g transform="translate(1310 170) scale(1.000)"><path d="M-26 -62H42L58 -46V38H-10L-26 22Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M-42 -50H26L42 -34V50H-26L-42 34Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M-58 -38H10L26 -22V62H-42L-58 46Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M-44 -14H0" stroke="#13212b" stroke-width="6" stroke-linecap="butt"/><path d="M-44 6H12" stroke="#1aa6df" stroke-width="6" stroke-linecap="butt"/><path d="M-44 26H12" stroke="#13212b" stroke-width="6" stroke-linecap="butt"/><path d="M-44 46H-10" stroke="#13212b" stroke-width="6" stroke-linecap="butt"/></g>
+<path d="M945.0 380.0H1115.0L1145.0 410.0V580.0H975.0L945.0 550.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<g transform="translate(1045 480) scale(1.000)"><circle r="54" fill="#ffffff" stroke="#13212b" stroke-width="6"/><ellipse rx="23" ry="54" fill="none" stroke="#13212b" stroke-width="5"/><path d="M-54 0H54" stroke="#1aa6df" stroke-width="7" stroke-linecap="butt"/><path d="M-46 -28H46M-46 28H46" stroke="#13212b" stroke-width="5" stroke-linecap="butt"/></g>
+</g>
+</svg>
