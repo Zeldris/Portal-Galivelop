@@ -10,23 +10,23 @@
     "en": "Rails, not just instructions"
   },
   "bajada": {
-    "es": "Trabajamos con inteligencias artificiales que programan. Pedirles las cosas por favor no basta: lo importante es lo que no pueden saltarse.",
-    "gl": "Traballamos con intelixencias artificiais que programan. Pedirlles as cousas por favor non abonda: o importante é o que non poden saltar.",
-    "en": "We work with artificial intelligences that write code. Asking them nicely is not enough: what matters is what they cannot skip."
+    "es": "Trabajo con inteligencias artificiales que programan. Pedirles las cosas por favor no basta: lo importante es lo que no pueden saltarse.",
+    "gl": "Traballo con intelixencias artificiais que programan. Pedirlles as cousas por favor non abonda: o importante é o que non poden saltar.",
+    "en": "I work with artificial intelligences that write code. Asking them nicely is not enough: what matters is what they cannot skip."
   },
   "descripcion": {
-    "es": "Por qué a una IA que programa le ponemos raíles: comprobaciones que no se saltan, notas de relevo y una persona que decide qué se publica.",
-    "gl": "Por que a unha IA que programa lle poñemos raís: comprobacións que non se saltan, notas de relevo e unha persoa que decide que se publica.",
-    "en": "Why we put an AI that writes code on rails: checks it cannot skip, handover notes and a person who decides what gets published."
+    "es": "Por qué a una IA que programa le pongo raíles: comprobaciones que no se saltan, notas de relevo y una persona que decide qué se publica.",
+    "gl": "Por que a unha IA que programa lle poño raís: comprobacións que non se saltan, notas de relevo e unha persoa que decide que se publica.",
+    "en": "Why I put an AI that writes code on rails: checks it cannot skip, handover notes and a person who decides what gets published."
   },
   "portada": {
     "src": "proyectos/galivelop-workflow/portada.webp",
     "ancho": 1600,
     "alto": 900,
     "alt": {
-      "es": "Portada de Galivelop-workflow, el método con el que trabajamos",
-      "gl": "Portada de Galivelop-workflow, o método co que traballamos",
-      "en": "Cover of Galivelop-workflow, the method we work with"
+      "es": "Portada de Galivelop-workflow, el método con el que trabajo",
+      "gl": "Portada de Galivelop-workflow, o método co que traballo",
+      "en": "Cover of Galivelop-workflow, the method I work with"
     }
   },
   "secciones": [
@@ -53,9 +53,9 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Así llamamos a todo lo que rodea a la inteligencia artificial cuando trabaja con nosotros: las normas, las comprobaciones, las notas que deja y el momento en que una persona dice sí o no. Es más aburrido que la propia IA, y es lo que hace que podamos fiarnos del resultado.",
-            "gl": "Así lle chamamos a todo o que rodea a intelixencia artificial cando traballa connosco: as normas, as comprobacións, as notas que deixa e o momento en que unha persoa di si ou non. É máis aburrido ca a propia IA, e é o que fai que nos poidamos fiar do resultado.",
-            "en": "That is our name for everything around the artificial intelligence when it works with us: the rules, the checks, the notes it leaves and the moment a person says yes or no. It is duller than the AI itself, and it is what lets us trust the result."
+            "es": "Así llamo a todo lo que rodea a la inteligencia artificial cuando trabaja conmigo: las normas, las comprobaciones, las notas que deja y el momento en que una persona dice sí o no. Es más aburrido que la propia IA, y es lo que hace que pueda fiarme del resultado.",
+            "gl": "Así lle chamo a todo o que rodea a intelixencia artificial cando traballa comigo: as normas, as comprobacións, as notas que deixa e o momento en que unha persoa di si ou non. É máis aburrido ca a propia IA, e é o que fai que me poida fiar do resultado.",
+            "en": "That is my name for everything around the artificial intelligence when it works with me: the rules, the checks, the notes it leaves and the moment a person says yes or no. It is duller than the AI itself, and it is what lets me trust the result."
           }
         }
       ]
@@ -75,30 +75,30 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Al principio lo apuntábamos todo como normas: haz esto, no hagas aquello. La IA las leía, las entendía y, de vez en cuando, se las saltaba igual. No por mala fe: a mitad de un trabajo largo, una norma es una frase más entre miles.",
-            "gl": "Ao principio apuntabámolo todo como normas: fai isto, non fagas aquilo. A IA líaas, entendíaas e, de cando en vez, saltábaas igual. Non por mala fe: a metade dun traballo longo, unha norma é unha frase máis entre miles.",
-            "en": "At first we wrote everything down as rules: do this, do not do that. The AI read them, understood them and, now and then, broke them anyway. Not out of bad faith: halfway through a long job, a rule is one more sentence among thousands."
+            "es": "Al principio lo apuntaba todo como normas: haz esto, no hagas aquello. La IA las leía, las entendía y, de vez en cuando, se las saltaba igual. No por mala fe: a mitad de un trabajo largo, una norma es una frase más entre miles.",
+            "gl": "Ao principio apuntábao todo como normas: fai isto, non fagas aquilo. A IA líaas, entendíaas e, de cando en vez, saltábaas igual. Non por mala fe: a metade dun traballo longo, unha norma é unha frase máis entre miles.",
+            "en": "At first I wrote everything down as rules: do this, do not do that. The AI read them, understood them and, now and then, broke them anyway. Not out of bad faith: halfway through a long job, a rule is one more sentence among thousands."
           }
         },
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Un ejemplo pequeño. Teníamos escrito que en las pruebas solo se usan direcciones de correo de mentira, de las reservadas para ejemplos. Un día se coló una que no lo era. Lo vimos tarde, justo antes de publicar, y arreglarlo costó deshacer trabajo ya guardado.",
-            "gl": "Un exemplo pequeno. Tiñamos escrito que nas probas só se usan enderezos de correo de mentira, dos reservados para exemplos. Un día coouse un que non o era. Vímolo tarde, xusto antes de publicar, e arranxalo custou desfacer traballo xa gardado.",
-            "en": "A small example. We had written that tests may only use fake email addresses, the kind reserved for examples. One day a different one slipped in. We saw it late, just before publishing, and fixing it meant undoing work that was already saved."
+            "es": "Un ejemplo pequeño. Tenía escrito que en las pruebas solo se usan direcciones de correo de mentira, de las reservadas para ejemplos. Un día se coló una que no lo era. Lo vi tarde, justo antes de publicar, y arreglarlo costó deshacer trabajo ya guardado.",
+            "gl": "Un exemplo pequeno. Tiña escrito que nas probas só se usan enderezos de correo de mentira, dos reservados para exemplos. Un día coouse un que non o era. Vino tarde, xusto antes de publicar, e arranxalo custou desfacer traballo xa gardado.",
+            "en": "A small example. I had written that tests may only use fake email addresses, the kind reserved for examples. One day a different one slipped in. I saw it late, just before publishing, and fixing it meant undoing work that was already saved."
           }
         },
         {
           "tipo": "decision",
           "texto": {
-            "es": "Si una norma se rompe más de una vez, deja de ser una norma y pasa a ser una comprobación automática. Lo que se puede comprobar lo comprueba una máquina, siempre igual, y a la IA le dejamos lo que pide criterio.",
-            "gl": "Se unha norma rompe máis dunha vez, deixa de ser unha norma e pasa a ser unha comprobación automática. O que se pode comprobar compróbao unha máquina, sempre igual, e á IA deixámoslle o que pide criterio.",
+            "es": "Si una norma se rompe más de una vez, deja de ser una norma y pasa a ser una comprobación automática. Lo que se puede comprobar lo comprueba una máquina, siempre igual, y a la IA le dejo lo que pide criterio.",
+            "gl": "Se unha norma rompe máis dunha vez, deixa de ser unha norma e pasa a ser unha comprobación automática. O que se pode comprobar compróbao unha máquina, sempre igual, e á IA déixolle o que pide criterio.",
             "en": "If a rule is broken more than once, it stops being a rule and becomes an automatic check. Whatever can be checked is checked by a machine, the same way every time, and the AI is left with what needs judgement."
           },
           "cita": {
-            "es": "Nuestra regla sobre las reglas",
-            "gl": "A nosa regra sobre as regras",
-            "en": "Our rule about rules"
+            "es": "Mi regla sobre las reglas",
+            "gl": "A miña regra sobre as regras",
+            "en": "My rule about rules"
           }
         },
         {
@@ -139,9 +139,9 @@
               "en": "What is not saved does not exist. The AI forgets everything when the session ends, so it saves often and leaves a note for whoever comes next."
             },
             {
-              "es": "Una prueba tiene que haber fallado antes. Si nunca ha dado error, no sabemos si de verdad vigila algo.",
-              "gl": "Unha proba ten que ter fallado antes. Se nunca deu erro, non sabemos se de verdade vixía algo.",
-              "en": "A test must have failed first. If it has never gone red, we do not know whether it is really watching anything."
+              "es": "Una prueba tiene que haber fallado antes. Si nunca ha dado error, no sé si de verdad vigila algo.",
+              "gl": "Unha proba ten que ter fallado antes. Se nunca deu erro, non sei se de verdade vixía algo.",
+              "en": "A test must have failed first. If it has never gone red, I do not know whether it is really watching anything."
             },
             {
               "es": "Nada se publica con las comprobaciones en rojo. Ni con prisa, ni aunque lo pida yo.",
@@ -177,7 +177,7 @@
       "etiqueta": {
         "es": "Lo aprendido",
         "gl": "O aprendido",
-        "en": "What we learned"
+        "en": "What I learned"
       },
       "titulo": {
         "es": "El arnés no quita el mérito",
@@ -188,17 +188,17 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Nada de esto hace infalible a la IA. Sigue equivocándose, y nosotros también. La diferencia es dónde se queda el error: en una comprobación que salta a tiempo, y no en la web que tú estás leyendo.",
-            "gl": "Nada disto fai infalible a IA. Segue equivocándose, e nós tamén. A diferenza é onde queda o erro: nunha comprobación que salta a tempo, e non na web que ti estás a ler.",
-            "en": "None of this makes the AI infallible. It still gets things wrong, and so do we. The difference is where the mistake ends up: in a check that goes off in time, and not on the website you are reading."
+            "es": "Nada de esto hace infalible a la IA. Sigue equivocándose, y yo también. La diferencia es dónde se queda el error: en una comprobación que salta a tiempo, y no en la web que tú estás leyendo.",
+            "gl": "Nada disto fai infalible a IA. Segue equivocándose, e eu tamén. A diferenza é onde queda o erro: nunha comprobación que salta a tempo, e non na web que ti estás a ler.",
+            "en": "None of this makes the AI infallible. It still gets things wrong, and so do I. The difference is where the mistake ends up: in a check that goes off in time, and not on the website you are reading."
           }
         },
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Me gusta pensarlo así: cuanto mejor es el arnés, más lejos nos atrevemos a subir. El método está publicado y cualquiera puede verlo en la página de Galivelop-workflow.",
-            "gl": "Gústame pensalo así: canto mellor é o arnés, máis lonxe nos atrevemos a subir. O método está publicado e calquera pode velo na páxina de Galivelop-workflow.",
-            "en": "I like to think of it this way: the better the harness, the higher we dare to climb. The method is published and anyone can see it on the Galivelop-workflow page."
+            "es": "Me gusta pensarlo así: cuanto mejor es el arnés, más lejos me atrevo a subir. El método está publicado y cualquiera puede verlo en la página de Galivelop-workflow.",
+            "gl": "Gústame pensalo así: canto mellor é o arnés, máis lonxe me atrevo a subir. O método está publicado e calquera pode velo na páxina de Galivelop-workflow.",
+            "en": "I like to think of it this way: the better the harness, the higher I dare to climb. The method is published and anyone can see it on the Galivelop-workflow page."
           }
         }
       ]
