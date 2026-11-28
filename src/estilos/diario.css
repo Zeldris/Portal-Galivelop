@@ -442,7 +442,7 @@
 .diario-chips {
   display: flex;
   gap: var(--espacio-8);
-  padding: 2px 2px var(--espacio-4);
+  padding: var(--espacio-2) var(--espacio-2) var(--espacio-4);
   overflow-x: auto;
 }
 
@@ -467,7 +467,7 @@
 
 .diario-chip:focus-visible {
   outline: 2px solid var(--enlace);
-  outline-offset: 3px;
+  outline-offset: var(--foco-fuera-medio);
 }
 
 .diario-contador {
