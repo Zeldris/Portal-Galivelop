@@ -28,6 +28,17 @@
         "en": "Galivelop Evaluator, also known as GVE: it measures whether a change to an AI system improves it, with repeatable tests and a clear report of what goes up and what goes down. Coming soon."
       }
     },
+    "portada": {
+      "src": "productos/galivelop-evaluator/portada.webp",
+      "mini": "productos/galivelop-evaluator/portada-mini.webp",
+      "ancho": 1600,
+      "alto": 900,
+      "alt": {
+        "es": "Una regla de mareas clavada en el mar, con su escala de rayas y un banderín amarillo en lo alto, dibujada como un grabado de carta náutica.",
+        "gl": "Unha regra de mareas cravada no mar, coa súa escala de raias e unha bandeiriña amarela no alto, debuxada coma un gravado de carta náutica.",
+        "en": "A tide gauge standing in the sea, with its scale of marks and a yellow pennant at the top, drawn like a nautical chart engraving."
+      }
+    },
     "lema": [
       {
         "es": "Medir antes,",
