@@ -24,7 +24,8 @@
   {
     "slug": "galivelop-forge",
     "nombre": "Galivelop Forge",
-    "acento": "#d9532b",
+    "acento": "#dc4a2c",
+    "iconoPropio": "proyectos/galivelop-forge/icono.svg",
     "icono": "sparkles",
     "lema": {
       "es": "Fábrica de datos y ajuste fino para los modelos locales del taller.",
@@ -44,7 +45,8 @@
   {
     "slug": "galivelop-runtime",
     "nombre": "Galivelop Runtime",
-    "acento": "#5a6c80",
+    "acento": "#e3a008",
+    "iconoPropio": "proyectos/galivelop-runtime/icono.svg",
     "icono": "cpu",
     "lema": {
       "es": "El núcleo común de los generadores locales: cola, turnos y un candado de máquina compartido.",
@@ -84,7 +86,8 @@
   {
     "slug": "galivelop-models",
     "nombre": "Model Atlas",
-    "acento": "#8a6a3b",
+    "acento": "#b455c8",
+    "iconoPropio": "proyectos/galivelop-models/icono.svg",
     "icono": "chart",
     "lema": {
       "es": "Qué modelo cabe en qué máquina.",
@@ -99,6 +102,47 @@
       "es": "los esquemas y el encaje",
       "gl": "os esquemas e o encaixe",
       "en": "the schemas and the fit"
+    }
+  },
+  {
+    "slug": "galivelop-artifacts",
+    "nombre": "Galivelop Artifacts",
+    "acento": "#b0683a",
+    "icono": "code",
+    "iconoPropio": "proyectos/galivelop-artifacts/icono.svg",
+    "lema": {
+      "es": "Un formato común y un validador para los archivos que se pasan entre los proyectos del taller.",
+      "gl": "Un formato común e un validador para os ficheiros que se pasan entre os proxectos do obradoiro.",
+      "en": "A shared format and a validator for the files the workshop’s projects pass to each other."
+    },
+    "fases": {
+      "hechas": 3,
+      "total": 12
+    },
+    "siguiente": {
+      "es": "unificar las cuatro copias del validador",
+      "gl": "unificar as catro copias do validador",
+      "en": "merging the four copies of the validator"
+    }
+  },
+  {
+    "slug": "galivelop-watch",
+    "nombre": "Galivelop Watch",
+    "acento": "#3d7a86",
+    "icono": "gauge",
+    "lema": {
+      "es": "Un informe de las temperaturas, la memoria y las pausas de enfriamiento de cada trabajo local.",
+      "gl": "Un informe das temperaturas, a memoria e as pausas de arrefriamento de cada traballo local.",
+      "en": "A report on the temperatures, memory and cooling pauses of each local job."
+    },
+    "fases": {
+      "hechas": 0,
+      "total": 7
+    },
+    "siguiente": {
+      "es": "leer los registros de vigilancia",
+      "gl": "ler os rexistros de vixilancia",
+      "en": "reading the watch logs"
     }
   }
 ]
