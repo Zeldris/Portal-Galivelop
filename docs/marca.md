@@ -75,8 +75,9 @@ Acentos de producto (`src/data/productos/*.json`, la persona, 2026-11-12): workf
 proyecto; el `#1AA6DF` era el celeste del Portal) y voice pasa a `#D9467A` (también en `proximamente.json`).
 
 Acentos de los productos (la persona, 2026-11-24; hondo y variante oscura de `estiloAcento`): **Developer** `#0E9A93`
-(hondo `#16827c`; en oscuro el vivo ya cumple, `#0e9a93`) y **Evaluator** `#C27A1A`, ámbar (hondo `#a66504`; en oscuro el
-vivo ya cumple, `#c27a1a`). El ámbar puro da 3,36:1 sobre el papel: el texto de acento va en el hondo. `filter:
+(hondo `#16827c`; en oscuro el vivo ya cumple, `#0e9a93`) y **Evaluator** `#B4C424`, el amarillo verdoso de
+su propia marca (la persona, 2026-11-29: casa con el banderín de su portada; antes `#C27A1A`, ámbar). Hondo `#6f7a05`
+(cerca del `#6b7509` de su hoja); en oscuro el vivo ya cumple. El vivo da 1,88:1 sobre el papel: el texto de acento va en el hondo. `filter:
 saturate(0.7)` en `.proxima-icono` (icono de la tarjeta «Próximamente») es una excepción anotada de la regla 2.
 
 Acentos de los proyectos nuevos (**confirmados por la persona**, 2026-11-27; el hondo y la variante
@@ -501,6 +502,17 @@ puede servir de partida.
 | 50  | **OG de Runtime** (cuando tenga ficha)      | Igual que la 48                                                                 | `tools/og/fuentes/galivelop-runtime/og-base.png`                                                     | La portada                 | Las tres boyas y el cabo, a la derecha (grabado)                                                                                                    |
 | 51  | **Portada de Worlds** (cuando tenga ficha)  | Igual que la 47                                                                 | `public/proyectos/galivelop-worlds/portada.webp` y `-mini`                                           | La tarjeta (46)            | La isla con la esfera armilar                                                                                                                       |
 | 52  | **OG de Worlds** (cuando tenga ficha)       | Igual que la 48                                                                 | `tools/og/fuentes/galivelop-worlds/og-base.png`                                                      | La portada                 | La esfera armilar, a la derecha (grabado)                                                                                                           |
+
+### I. Portadas de Tarkor y toVeriAI (2026-11-29)
+
+Sus portadas no salieron del generador (Tarkor, arte del juego; toVeriAI, captura de su web): solo tienen la vista
+previa en redes (24e, q1438, y 24, q935). La persona pide una portada propia en grabado, como Workflow e IG
+(«1. ok», 2026-11-29); al llegar, la actual pasa a la galería. Pedido: `docs/records/pedido-generador-2026-11-29.md`.
+
+| #   | Recurso                  | Medidas y forma                                                                 | Dónde va                                                                                                  | Hasta entonces                     | Motivo                                                                                                              |
+| --- | ------------------------ | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 53  | **Portada de Tarkor**    | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#E0703A` | `public/proyectos/tarkor/portada.webp`, `-mini` y `-movil`; `portada` de la ficha con `alt` es/gl/en       | Los Pilares Rotos (arte del juego) | Los dos colmillos de marfil atados con cordón y cuenta en el acento (los de la q1438), a la deriva en el mar grabado |
+| 54  | **Portada de toVeriAI**  | Igual que la 53; acento `#2F7A55`                                               | `public/proyectos/toveriai/portada.webp`, `-mini` y `-movil`; `portada` y `cabecera: "ilustracion"`     | La captura de su web               | La boya de medida con esfera y aguja en el acento (la de la q935), con aros en el agua                              |
 
 ## Pasos para aplicarlo
 
