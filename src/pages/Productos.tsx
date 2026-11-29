@@ -4,6 +4,7 @@ import { Link } from '../components/Enlace';
 import { Icono } from '../components/Icono';
 import { buscarPersonaPorId } from '../data/equipo';
 import { productos } from '../data/productos';
+import { ruta } from '../data/proyectos';
 import { estiloAcento } from '../data/tonos';
 import { useIdioma } from '../i18n/Idioma';
 
@@ -48,6 +49,16 @@ export function Productos() {
                   data-guion={`producto-${p.slug}`}
                   style={estiloAcento(p.acento)}
                 >
+                  {p.pagina?.portada && (
+                    <img
+                      className="producto-imagen"
+                      src={ruta(p.pagina.portada.mini)}
+                      alt=""
+                      width={720}
+                      height={405}
+                      loading="lazy"
+                    />
+                  )}
                   <div className="proxima-cabeza">
                     <span className="proxima-icono">
                       <Icono nombre={p.icono} tamano={22} />

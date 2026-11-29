@@ -4,7 +4,7 @@ import { Link } from './Enlace';
 import { buscarPersonaPorId } from '../data/equipo';
 import { MARCA } from '../data/marca';
 import { correoDeProducto, type Producto } from '../data/productos';
-import { buscarProyecto } from '../data/proyectos';
+import { buscarProyecto, ruta } from '../data/proyectos';
 import { useIdioma } from '../i18n/Idioma';
 import { Icono } from './Icono';
 
@@ -37,6 +37,16 @@ export function TarjetaProducto({
       data-guion={`producto-${p.slug}`}
       style={estiloAcento(p.acento)}
     >
+      {p.pagina?.portada && (
+        <img
+          className="producto-imagen"
+          src={ruta(p.pagina.portada.mini)}
+          alt=""
+          width={720}
+          height={405}
+          loading="lazy"
+        />
+      )}
       <div className="proxima-cabeza">
         <span className="proxima-icono">
           <Icono nombre={p.icono} tamano={22} />

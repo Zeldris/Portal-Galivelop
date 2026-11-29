@@ -47,10 +47,23 @@
   display: flex;
   flex-direction: column;
   gap: var(--espacio-12);
-  padding: var(--espacio-24);
+  --relleno-tarjeta: var(--espacio-24);
+  padding: var(--relleno-tarjeta);
   border: 1px solid var(--borde);
   border-top: 3px solid var(--acento-proyecto);
   background: var(--superficie);
+}
+
+/* Portada del producto a sangre arriba de la tarjeta, bajo el filete del acento (como `.proxima-imagen`). */
+.producto-imagen {
+  display: block;
+  width: calc(100% + 2 * var(--relleno-tarjeta));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  --relleno-negativo: calc(-1 * var(--relleno-tarjeta));
+  margin: var(--relleno-negativo) var(--relleno-negativo) var(--espacio-4);
 }
 
 .tarjeta-producto .proxima-icono {
@@ -166,7 +179,7 @@
 
 @media (max-width: 640px) {
   .tarjeta-producto {
-    padding: var(--espacio-20);
+    --relleno-tarjeta: var(--espacio-20);
   }
 }
 
@@ -174,4 +187,3 @@
 .carga-pagina {
   min-height: 70vh;
 }
-
