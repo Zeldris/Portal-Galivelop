@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="gw-size" content="1080x1350">
+<title>No es el tamaño del modelo. Es lo que lo rodea.</title>
+<style>
+  @font-face { font-family: 'Big Shoulders Display Variable'; font-weight: 100 900; src: url('../../../../../../node_modules/@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Literata Variable'; font-weight: 200 900; src: url('../../../../../../node_modules/@fontsource-variable/literata/files/literata-latin-wght-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Literata Variable'; font-weight: 200 900; src: url('../../../../../../node_modules/@fontsource-variable/literata/files/literata-latin-ext-wght-normal.woff2') format('woff2'); unicode-range: U+0100-024F, U+2020-20CF; }
+  @font-face { font-family: 'JetBrains Mono Variable'; font-weight: 100 800; src: url('../../../../../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); }
+  /* Tokens de src/estilos/global.css (tema claro) y docs/marca.md */
+  :root { --celeste: #1aa6df; --celeste-hondo: #0072a8; --papel: #fbfcfd; --reticula: #eef3f6; --tinta: #13212b;
+    --tinta-2: #4a5c69; --texto-3: #5a6d7a; --filete: #b9cbd6; --superficie: #ffffff; --superficie-2: #f1f6f9;
+    --tinte: #e9f5fb;
+    --fuente-titulos: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+    --fuente-texto: 'Literata Variable', Georgia, serif;
+    --fuente-datos: 'JetBrains Mono Variable', ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; color: var(--tinta); font-family: var(--fuente-texto);
+    background-color: var(--papel);
+    background-image: linear-gradient(var(--reticula) 1px, transparent 1px), linear-gradient(90deg, var(--reticula) 1px, transparent 1px);
+    background-size: 24px 24px; padding: 44px 48px 40px; display: flex; flex-direction: column; }
+  .datos { font: 500 22px/1.4 var(--fuente-datos); letter-spacing: .06em; text-transform: uppercase; }
+  .barra { color: var(--celeste-hondo); font-weight: 700; }
+  .barra::before { content: ""; display: inline-block; width: 15px; height: 15px; background: var(--celeste); margin-right: 14px; vertical-align: -1px; }
+  svg { display: block; margin-top: 40px; }
+  .mensaje { margin-top: auto; border-top: 1px dashed var(--filete); padding-top: 26px;
+    font: 800 88px/0.98 var(--fuente-titulos); text-transform: uppercase; letter-spacing: .01em; }
+  .mensaje span { display: block; color: var(--celeste-hondo); }
+  .pie { display: flex; justify-content: space-between; color: var(--texto-3); margin-top: 30px; }
+
+  .t { font: 800 39px var(--fuente-titulos); text-transform: uppercase; letter-spacing: .015em; fill: var(--tinta); }
+  .m { font: 500 22px var(--fuente-datos); fill: var(--tinta); }
+  .mu { font: 700 22px var(--fuente-datos); letter-spacing: .08em; text-transform: uppercase; }
+  .s { font: 400 29px var(--fuente-texto); fill: var(--tinta); paint-order: stroke; stroke: var(--superficie-2); stroke-width: 12px; stroke-linejoin: round; }
+  .sub { font: 400 25px var(--fuente-texto); fill: var(--tinta-2); }
+  .r { font: 800 31px var(--fuente-titulos); text-transform: uppercase; letter-spacing: .03em; fill: #fff; }
+  .caja { fill: var(--superficie); stroke: var(--tinta-2); stroke-width: 2; }
+  .azul { stroke: var(--celeste-hondo); }
+  .lio { fill: none; stroke: var(--tinta-2); stroke-width: 2.5; }
+  .fl { fill: none; stroke: var(--celeste-hondo); stroke-width: 3; }
+</style>
+</head>
+<body>
+  <div class="barra datos">GalivelopCode · Galivelop Developer</div>
+
+  <svg width="984" height="858" viewBox="0 0 984 858">
+    <defs>
+      <marker id="fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4a5c69"/></marker>
+      <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0072a8"/></marker>
+      <g id="ok"><path d="M-9 1L-3 8L10 -8" fill="none" stroke-width="4"/></g>
+      <g id="ko"><path d="M-8 -8L8 8M8 -8L-8 8" fill="none" stroke-width="4"/></g>
+    </defs>
+
+    <!-- IZQUIERDA -->
+    <text class="t" x="0" y="36">Un modelo grande, suelto</text>
+    <text class="sub" x="0" y="78">Lo recibe todo y lo decide todo.</text>
+    <text class="sub" x="448" y="78">Recibe un trozo y decide solo eso.</text>
+    <g transform="translate(0 46)">
+    <path class="caja" d="M1 70H404L419 85V130H1z"/>
+    <rect x="22" y="86" width="30" height="4" fill="#4a5c69"/>
+    <text class="m" x="22" y="118">la tarea entera</text>
+    <path class="lio" d="M210 132V172" marker-end="url(#fg)"/>
+
+    <path d="M1 178H397L419 200V668H1z" fill="#f1f6f9" stroke="#4a5c69" stroke-width="2"/>
+    <text class="mu" x="24" y="222" fill="#4a5c69">modelo grande</text>
+    <!-- enredo -->
+    <path class="lio" d="M150 300C300 250 380 300 330 372" marker-end="url(#fg)"/>
+    <path class="lio" d="M300 420C230 470 380 500 250 548" marker-end="url(#fg)"/>
+    <path class="lio" d="M60 560C-10 470 130 420 70 330" marker-end="url(#fg)"/>
+    <path class="lio" d="M270 392C150 440 90 380 180 322" marker-end="url(#fg)"/>
+    <path class="lio" d="M330 580C420 560 400 450 356 424" marker-end="url(#fg)"/>
+    <path class="lio" d="M120 596C80 660 300 650 230 600C180 566 150 640 200 628" marker-end="url(#fg)"/>
+    <path class="lio" d="M96 290C40 240 190 232 250 262C330 300 250 350 290 366" marker-end="url(#fg)"/>
+    <text class="s" x="36" y="318">planifica</text>
+    <text class="s" x="272" y="408">cambia</text>
+    <text class="s" x="52" y="584">se revisa a sí mismo</text>
+
+    <path class="lio" d="M210 670V706" marker-end="url(#fg)"/>
+    <path d="M0 712H398L420 734V812H0z" fill="#13212b"/>
+    <use href="#ko" x="40" y="762" stroke="#1aa6df"/>
+    <text class="r" x="68" y="773">El error aparece al final</text>
+
+    <!-- DERECHA -->
+    <text class="t" x="448" y="-10">Un modelo pequeño, con raíles</text>
+    <path d="M449 71H962L983 92V667H449z" fill="#e9f5fb" stroke="#0072a8" stroke-width="2"/>
+    <path d="M448 70H962L984 92V124H448z" fill="#0072a8"/>
+    <text x="468" y="108" style="font:800 30px var(--fuente-titulos);letter-spacing:.03em;text-transform:uppercase" fill="#fff">Lo decide la máquina, siempre igual</text>
+
+    <g class="m">
+      <rect x="468" y="141" width="496" height="42" fill="#fff" stroke="#b9cbd6"/><rect x="482" y="156" width="12" height="12" fill="#1aa6df"/><text x="508" y="170">qué se puede tocar</text>
+      <rect x="468" y="191" width="496" height="42" fill="#fff" stroke="#b9cbd6"/><rect x="482" y="206" width="12" height="12" fill="#1aa6df"/><text x="508" y="220">qué se comprueba</text>
+      <rect x="468" y="557" width="496" height="42" fill="#fff" stroke="#b9cbd6"/><rect x="482" y="572" width="12" height="12" fill="#1aa6df"/><text x="508" y="586">cuándo se guarda</text>
+      <rect x="468" y="607" width="496" height="42" fill="#fff" stroke="#b9cbd6"/><rect x="482" y="622" width="12" height="12" fill="#1aa6df"/><text x="508" y="636">qué no se publica en rojo</text>
+    </g>
+
+    <!-- carriles -->
+    <text class="m" x="468" y="274" fill="#0072a8" style="fill:#0072a8">la tarea, en trozos</text>
+    <text class="m" x="964" y="274" text-anchor="end" style="fill:#0072a8">puerta</text>
+    <rect x="606" y="292" width="72" height="206" fill="#13212b"/>
+    <g>
+      <path class="caja azul" d="M469 301H528L540 313V349H469z"/><text class="m" x="504" y="333" text-anchor="middle">01</text>
+      <path class="fl" d="M546 325H598" marker-end="url(#fa)"/><path d="M606 325H678" stroke="#1aa6df" stroke-width="3" stroke-dasharray="6 6"/>
+      <path class="fl" d="M684 325H770" marker-end="url(#fa)"/>
+      <path class="caja azul" d="M808 297L836 325L808 353L780 325z"/><use href="#ok" x="862" y="325" stroke="#0072a8"/><text class="m" x="882" y="333">pasa</text>
+    </g>
+    <g transform="translate(0 70)">
+      <path class="caja azul" d="M469 301H528L540 313V349H469z"/><text class="m" x="504" y="333" text-anchor="middle">02</text>
+      <path class="fl" d="M546 325H598" marker-end="url(#fa)"/><path d="M606 325H678" stroke="#1aa6df" stroke-width="3" stroke-dasharray="6 6"/>
+      <path class="fl" d="M684 325H770" marker-end="url(#fa)"/>
+      <path d="M808 297L836 325L808 353L780 325z" fill="#13212b" stroke="#13212b" stroke-width="2"/><use href="#ko" x="862" y="325" stroke="#13212b"/><text class="m" x="882" y="333">vuelve</text>
+      <path d="M808 355V362H700" fill="none" stroke="#13212b" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#fg)"/>
+    </g>
+    <g transform="translate(0 140)">
+      <path class="caja azul" d="M469 301H528L540 313V349H469z"/><text class="m" x="504" y="333" text-anchor="middle">03</text>
+      <path class="fl" d="M546 325H598" marker-end="url(#fa)"/><path d="M606 325H678" stroke="#1aa6df" stroke-width="3" stroke-dasharray="6 6"/>
+      <path class="fl" d="M684 325H770" marker-end="url(#fa)"/>
+      <path class="caja azul" d="M808 297L836 325L808 353L780 325z"/><use href="#ok" x="862" y="325" stroke="#0072a8"/><text class="m" x="882" y="333">pasa</text>
+    </g>
+    <path d="M642 500V512" stroke="#13212b" stroke-width="2.5"/>
+    <text class="mu" x="642" y="538" text-anchor="middle" fill="#13212b" style="letter-spacing:.04em">el modelo: el criterio</text>
+
+    <path class="fl" d="M716 670V706" marker-end="url(#fa)"/>
+    <path d="M448 712H962L984 734V812H448z" fill="#0072a8"/>
+    <use href="#ok" x="490" y="762" stroke="#fff"/>
+    <text class="r" x="520" y="773">El error se ve en su trozo</text>
+    </g>
+  </svg>
+
+  <div class="mensaje">No es el tamaño del modelo.<span>Es lo que lo rodea.</span></div>
+  <div class="pie datos"><span>zeldris.github.io/Portal-Galivelop</span><span>Galivelop</span></div>
+</body>
+</html>
