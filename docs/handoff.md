@@ -6,7 +6,7 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
 
 | | |
 |---|---|
-| **Actualizado** | 2026-11-17 (audio `es` de siete guiones más, `claude/audio-guiones-es` desde `main` 5fcad8b) |
+| **Actualizado** | 2026-11-29 (vista previa de IG del generador, `claude/imagenes-generador`) |
 | **Rama de trabajo** | `claude/galivelop-dev-portal-1h89ci` (la que publica la tarea semanal); esta sesión, `ccr-b2d381ed-e10ez8` (sigue a `claude/siguiente-fy7bji`, 6dd7795) |
 | **Tarea en curso** | **Guiones en gallego e inglés** (la persona, 2026-11-17: «generar los guiones en gallego e inglés»): los once guiones llevan `gl` y `en` en cada trozo; test `src/data/guiones.test.ts` en verde; su código (tipo `Trozo` y test, 20 líneas) revisado en la sesión, sin hallazgos. Términos unificados con la web: «What's new section», «Tech stack section», «Deep kingdom» y «Red Wind Plains» en inglés, «Thanks for listening.» en todos los cierres. Sin `¿` inicial en gallego (la persona, 2026-11-17; quitado de workflow, IG y unirse, y lo comprueba el test). Antes: auditoría del lector en móvil y guiones de miembro, a la espera de la persona. |
 | **Siguiente paso** | Que la persona lea los textos `gl`/`en` (sobre todo los de los dos miembros); que pruebe el lector en su móvil y revise los guiones de los dos miembros; `/code-review` del código de la rama desde db75c2f y fase 3 (`reviewed.sh`) cuando lo confirme; retro del lector: P2 aplicada (`gw-portal` revisa enfoques y reescribe en es/gl/en), P4 hecha, P3 (leves del lector) hecha y revisada en `ccr-b2d381ed-e10ez8` (2 medios: uno arreglado, otro decidido; leves a pendientes); subida a `main` confirmada por la persona (2026-11-17); grabar los guiones sin audio; refrescar tarjetas compartidas; pedidos al generador: «lectora-es» (23c, 24c y 31f llegaron y se aplicaron el 2026-11-18 en `claude/imagenes-generador`; la OG 24 de Developer llegó, sin sitio hasta que tenga ficha) |
@@ -17,6 +17,8 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
 
 La web se publica los domingos a las 20:45 (hora de Madrid) con la tarea programada «Proyectos semanal» (ver `AGENTS.md`).
 Aquí se apunta lo que está en la rama de trabajo y aún no en `main`.
+
+- 2026-11-29 · **Vista previa de IG del generador** (`claude/imagenes-generador`, contenido): OG 24 de Galivelop IG con tres tarjetas de papel entre aros (q1573, sustituye a la fila de casillas q1148), regenerada en es/gl/en con `ogAlt` nuevo. Fila en `docs/marca.md`. En la misma entrega, iconos 23 de Artifacts, Client Catcher, Forge, Models y Runtime y OG 24 de Artifacts: sin sitio en la web hasta que tengan ficha o tarjeta (quedan en `src/img/`). Falta: confirmación de la persona para `main`; tras publicar, refrescar la tarjeta de IG en redes.
 
 - 2026-11-18 · **Imágenes nuevas del generador** (`claude/imagenes-generador`, contenido): portada de Galivelop-workflow con la 31 definitiva (q1433, sustituye al recorte de la OG 24); vista previa en redes de Tarkor con los dos colmillos atados (q1438, sustituye al anillo; `ogAlt` nuevo) y regenerada en es/gl/en; icono de Tarkor retrazado en curvas (sin escalones). Filas en `docs/marca.md`. La OG de Developer espera a que tenga ficha; la marca de Evaluator, al día en `src/img/` (local, fuera de git). Sin cambio de rutas. Falta: confirmación de la persona para `main`; tras publicar, refrescar la tarjeta de Tarkor en redes.
 
