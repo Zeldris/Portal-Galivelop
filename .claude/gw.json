@@ -182,5 +182,8 @@
         "front/generated"
       ]
     }
-  ]
+  ],
+  "privateCheck": {
+    "requireNames": "never"
+  }
 }
