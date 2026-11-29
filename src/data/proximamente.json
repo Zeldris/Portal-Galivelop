@@ -24,7 +24,8 @@
   {
     "slug": "galivelop-forge",
     "nombre": "Galivelop Forge",
-    "acento": "#d9532b",
+    "acento": "#dc4a2c",
+    "iconoPropio": "proyectos/galivelop-forge/icono.svg",
     "icono": "sparkles",
     "lema": {
       "es": "Fábrica de datos y ajuste fino para los modelos locales del taller.",
@@ -44,7 +45,8 @@
   {
     "slug": "galivelop-runtime",
     "nombre": "Galivelop Runtime",
-    "acento": "#5a6c80",
+    "acento": "#e3a008",
+    "iconoPropio": "proyectos/galivelop-runtime/icono.svg",
     "icono": "cpu",
     "lema": {
       "es": "El núcleo común de los generadores locales: cola, turnos y un candado de máquina compartido.",
@@ -84,7 +86,8 @@
   {
     "slug": "galivelop-models",
     "nombre": "Model Atlas",
-    "acento": "#8a6a3b",
+    "acento": "#b455c8",
+    "iconoPropio": "proyectos/galivelop-models/icono.svg",
     "icono": "chart",
     "lema": {
       "es": "Qué modelo cabe en qué máquina.",
