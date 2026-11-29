@@ -25,7 +25,7 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
 La web se publica los domingos a las 20:45 (hora de Madrid) con la tarea programada «Proyectos semanal» (ver `AGENTS.md`).
 Aquí se apunta lo que está en la rama de trabajo y aún no en `main`.
 
-- 2026-11-29 · **Portada de IG con el mar rehecho y vuelta de la OG q1148** (`claude/imagenes-generador`, contenido): portada 32 con el mar q1670 (y sus versiones mini, móvil y cuadrada), `alt` corregido (faro en el centro); la vista previa q1573 se retira (estilo plano, el generador la rehará) y vuelven la q1148 y su `ogAlt`. Falta: confirmación de la persona para `main`.
+- 2026-11-29 · **Portada de IG con el mar rehecho y vuelta de la OG q1148** (`claude/imagenes-generador`, contenido): portada 32 con el mar q1670 (y sus versiones mini, móvil y cuadrada), `alt` corregido (faro en el centro); la vista previa q1573 se retira (estilo plano, el generador la rehará) y vuelven la q1148 y su `ogAlt`. A `main` el 2026-11-29 con confirmación de la persona («si»), CI en verde en 854dd36; revisado en la sesión (sin código, sin hallazgos).
 
 - 2026-11-29 · **Subida a `main` confirmada por la persona** («hay que llevarlo todo a main»): `claude/imagenes-generador` con las imágenes del 18 y del 29 y la rama `claude/portal-artifacts-watch` fusionada. Revisión en la sesión (diff trivial): sin graves ni medios; leve: el MP3 de `inicio/02-proyectos` aún dice «cinco» (regrabar). Por decidir la persona: acentos del 28 en Forge, Runtime y Models; acento de Watch `#3d7a86`.
 
