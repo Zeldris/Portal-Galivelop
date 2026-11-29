@@ -48,9 +48,9 @@
     "CLI"
   ],
   "ogAlt": {
-    "es": "Vista previa de Galivelop IG: «Pide, prueba, elige», junto a una fila de cinco casillas flotando en el mar grabado, la del centro marcada en violeta",
-    "gl": "Vista previa de Galivelop IG: «Pide, proba, elixe», xunto a unha fila de cinco caixas flotando no mar gravado, a do centro marcada en violeta",
-    "en": "Galivelop IG preview: “Ask, try, choose”, beside a row of five boxes floating in an engraved sea, the middle one checked in violet"
+    "es": "Vista previa de Galivelop IG: «Pide, prueba, elige», junto a tres tarjetas de papel flotando en el mar grabado, la del centro en violeta con un visto",
+    "gl": "Vista previa de Galivelop IG: «Pide, proba, elixe», xunto a tres tarxetas de papel flotando no mar gravado, a do centro en violeta cun visto",
+    "en": "Galivelop IG preview: “Ask, try, choose”, beside three paper cards floating in an engraved sea, the middle one violet with a tick"
   },
   "portada": {
     "src": "proyectos/galivelop-image-generator/portada.webp",
@@ -59,9 +59,9 @@
     "alto": 900,
     "cuadrada": true,
     "alt": {
-      "es": "Portada de Galivelop IG: cuatro hojas de papel flotan en el mar grabado, con un barco de papel, unas ondas, una rosa de los vientos y el sello GV; la del centro lleva una pinza violeta",
-      "gl": "Portada de Galivelop IG: catro follas de papel flotan no mar gravado, cun barco de papel, unhas ondas, unha rosa dos ventos e o selo GV; a do centro leva unha pinza violeta",
-      "en": "Cover of Galivelop IG: four sheets of paper float on an engraved sea, showing a paper boat, ripples, a compass rose and the GV seal; the middle one has a violet clip"
+      "es": "Portada de Galivelop IG: cuatro hojas de papel flotan en el mar grabado, con un barco de papel, un faro en obra, una rosa de los vientos y el sello GV; la del faro, en el centro, lleva una pinza violeta",
+      "gl": "Portada de Galivelop IG: catro follas de papel flotan no mar gravado, cun barco de papel, un faro en obras, unha rosa dos ventos e o selo GV; a do faro, no centro, leva unha pinza violeta",
+      "en": "Cover of Galivelop IG: four sheets of paper float on an engraved sea, showing a paper boat, a lighthouse under construction, a compass rose and the GV seal; the lighthouse one, in the middle, has a violet clip"
     }
   },
   "enlaces": [
