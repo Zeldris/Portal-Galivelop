@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.9.0
+# galivelop-workflow v0.10.0
 """The task record (C11): the contract of a task (`<taskRecord.path>/<id>.md`) and its decision log, one file per
 entry in the folder `<taskRecord.path>/<id>/` that nobody edits afterwards.
 
@@ -51,6 +51,15 @@ PLACEHOLDER = re.compile(r"(?:\s|\u2014|-|\*|\[[ xX]\])*")  # a body of only das
 ACCEPTANCE = "Acceptance"  # the section whose empty body is a checkbox; the config may rename it, the template keeps it
 
 
+def acceptance_section(sections):
+    """The section of `taskRecord.sections` whose body holds the acceptance boxes: `Acceptance` when the list has it,
+    else the third one (the last when the list is shorter). The one rule: trace.py and the hook share it."""
+    for name in sections:
+        if name.lower() == ACCEPTANCE.lower():
+            return name
+    return sections[min(2, len(sections) - 1)]
+
+
 class Refused(Exception):
     pass
 
@@ -71,7 +80,7 @@ def contract_text(config, task_id, title=None, root=None):
     head = f"# {task_id}{SEP}{title or ('<título>' if lang == 'es' else '<title>')}"
     parts = [head]
     for name in tr["sections"]:
-        parts.append(f"## {name}\n\n" + ("- [ ] —" if name == ACCEPTANCE else "—"))
+        parts.append(f"## {name}\n\n" + ("- [ ] —" if name == acceptance_section(tr["sections"]) else "—"))
     parts.append(OPEN_QUESTIONS[lang].format(ref=questions_ref(config, root, tr["path"])))
     return "\n\n".join(parts) + "\n"
 
@@ -107,19 +116,30 @@ def contract_errors(text, config):
     if order != [w.lower() for w in wanted]:
         return [f"the sections are not in the order {', '.join(wanted)}, or one is repeated"]
     bodies = {h.lower(): body for h, body in sections_of(text)}
-    for name in (wanted[0], ACCEPTANCE):  # the goal and the acceptance criteria are the contract: they cannot be the template
+    for name in (wanted[0], acceptance_section(wanted)):  # the goal and the acceptance criteria are the contract: they cannot be the template
         if name in wanted and PLACEHOLDER.fullmatch(bodies.get(name.lower(), "")):
             return [f"the `## {name}` section is empty or still the template; write it (the other sections may stay \u2014)"]
     return []
 
 
-def entry_errors(text, task_id, config):
-    """Why `text` is not a decision log entry for `task_id` (form only); [] if it is."""
-    tr = gwconfig.task_record(config)
+def parse_entry(text):
+    """(date, agent, commit, id) from the header line of a decision log entry, or None when the first line is not
+    `# <date> · <skill or session> · <commit> · <id>` (the one reader of that line: trace.py shares it)."""
     first = next((l for l in text.splitlines() if l.strip()), "")
     parts = first[2:].split(SEP) if first.startswith("# ") else []
     if len(parts) != 4 or not DATE.fullmatch(parts[0].strip()) or not parts[1].strip():
+        return None
+    return tuple(p.strip() for p in parts)
+
+
+def entry_errors(text, task_id, config):
+    """Why `text` is not a decision log entry for `task_id` (form only); [] if it is."""
+    tr = gwconfig.task_record(config)
+    header = parse_entry(text)
+    if header is None:
+        first = next((l for l in text.splitlines() if l.strip()), "")
         return [f"the first line is not `# <date>{SEP}<skill or session>{SEP}<commit>{SEP}<id>`: {first!r}"]
+    parts = header
     commit = parts[2].strip()
     if commit != tr["pendingMarker"] and not re.fullmatch(r"[0-9a-f]{7,64}", commit):
         return [f"the commit field is {commit!r}, not `{tr['pendingMarker']}` or a sha"]
@@ -141,6 +161,7 @@ def _config(root):
         config = gwconfig.load(root)
     except gwconfig.ConfigError as exc:
         raise Refused(f"cannot read .claude/gw.json ({exc}); fix it: python3 {HERE / 'config.py'} validate")
+    use_git_timeout(config)
     return config, Path(config["_root"]), gwconfig.task_record(config)
 
 
@@ -164,7 +185,13 @@ BRANCH_PREFIX = "agent/"
 MARK = "gw/current-task"
 
 
-GIT_TIMEOUT = 10.0  # seconds a git call may take (like config-guard.py's GIT_TIMEOUT); questions-guard.py runs these on every edit
+GIT_TIMEOUT = 10.0  # seconds a git call may take (like config-guard.py's); `taskRecord.gitTimeout` (E30) sets it per run; questions-guard.py runs these on every edit
+
+
+def use_git_timeout(config):
+    """E30 (D2): the git calls of this process take `taskRecord.gitTimeout` seconds (the default for a config `{}`)."""
+    global GIT_TIMEOUT
+    GIT_TIMEOUT = float(gwconfig.task_record(config)["gitTimeout"])
 
 
 class GitStuck(Exception):
@@ -213,6 +240,7 @@ def mark_task(root, config):
 def current_task(root, config):
     """(id, source): the current task and where it came from ("branch" or "mark"); (None, None) when there is none.
     The branch beats the mark."""
+    use_git_timeout(config)
     found = branch_task(root, config)
     if found:
         return found, "branch"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.9.0
+# galivelop-workflow v0.10.0
 """PreToolUse hook: ask the user when a session has launched many subagents, so a loop does not burn tokens unseen,
 and deny a subagent that would run on a model in `models.disabled` (B7, below).
 
@@ -304,8 +304,6 @@ def fields_note(event):
     return missing_note(missing) if missing else None
 
 
-WORKER = "gw-worker"
-REVIEWER = "gw-reviewer"
 GENERAL = "general-purpose"
 
 
@@ -321,6 +319,7 @@ def worker_note(event):
     model, effort = own_model(tool_input), own_model(tool_input, "effort")
     root = project_root()
     agents = os.path.join(str(root), ".claude", "agents") if root is not None else None
+    WORKER, REVIEWER = config.subagent_agents(root)  # subagentWorker, subagentReviewer (E30)
     if model is None or effort is None or agents is None or not os.path.isfile(os.path.join(agents, WORKER + ".md")):
         return None
     review = (f", or `subagent_type: {REVIEWER}` for a review" if os.path.isfile(os.path.join(agents, REVIEWER + ".md"))
