@@ -62,7 +62,8 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  margin: calc(-1 * var(--relleno-tarjeta)) calc(-1 * var(--relleno-tarjeta)) var(--espacio-4);
+  --relleno-negativo: calc(-1 * var(--relleno-tarjeta));
+  margin: var(--relleno-negativo) var(--relleno-negativo) var(--espacio-4);
 }
 
 .tarjeta-producto .proxima-icono {
