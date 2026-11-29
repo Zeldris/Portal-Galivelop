@@ -75,13 +75,13 @@
       "en": "A kit for making living fictional worlds with local AI."
     },
     "fases": {
-      "hechas": 2,
+      "hechas": 3,
       "total": 7
     },
     "siguiente": {
-      "es": "los mapas importados, con su topología",
-      "gl": "os mapas importados, coa súa topoloxía",
-      "en": "imported maps with their topology"
+      "es": "la recuperación de textos del canon (RAG)",
+      "gl": "a recuperación de textos do canon (RAG)",
+      "en": "retrieval over the canon’s text (RAG)"
     },
     "iconoPropio": "proyectos/galivelop-worlds/icono.svg"
   },

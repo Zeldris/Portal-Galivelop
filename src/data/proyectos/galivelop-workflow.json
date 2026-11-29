@@ -7,7 +7,7 @@
   "acento": "#3D6FD9",
   "icono": "proyectos/galivelop-workflow/icono.svg",
   "cabecera": "color",
-  "actualizado": "2026-11-26",
+  "actualizado": "2026-11-29",
   "categoria": {
     "es": "Herramienta · Flujo de trabajo para agentes de IA",
     "gl": "Ferramenta · Fluxo de traballo para axentes de IA",
@@ -36,18 +36,11 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.9.1 · próxima la 0.10 «Estable»",
-    "gl": "En desenvolvemento · v0.9.1 · próxima a 0.10 «Estable»",
-    "en": "In development · v0.9.1 · next up: 0.10 “Stable”"
+    "es": "En desarrollo · v0.10.0 · próxima la 1.0 (Management Center)",
+    "gl": "En desenvolvemento · v0.10.0 · próxima a 1.0 (Management Center)",
+    "en": "In development · v0.10.0 · next up: 1.0 (Management Center)"
   },
-  "etiquetas": [
-    "Claude Code",
-    "AGENTS.md",
-    "Agent Skills",
-    "Bash",
-    "Python",
-    "Git hooks"
-  ],
+  "etiquetas": ["Claude Code", "AGENTS.md", "Agent Skills", "Bash", "Python", "Git hooks"],
   "ogAlt": {
     "es": "Vista previa de Galivelop-workflow: «Relevos sin perder nada», junto a una cadena de boyas blancas en el mar grabado que acaba en una azul con un visto",
     "gl": "Vista previa de Galivelop-workflow: «Relevos sen perder nada», xunto a unha cadea de boias brancas no mar gravado que remata nunha azul cun visto",
@@ -76,11 +69,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.9.1",
+      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.10.0",
       "etiqueta": {
-        "es": "Ver la versión 0.9.1",
-        "gl": "Ver a versión 0.9.1",
-        "en": "View version 0.9.1"
+        "es": "Ver la versión 0.10.0",
+        "gl": "Ver a versión 0.10.0",
+        "en": "View version 0.10.0"
       }
     }
   ],
@@ -132,9 +125,9 @@
       "en": "Galivelop-workflow extracts that method from Tarkor, this portal and other workshop projects, where it already works, and turns it into a versioned repository: rules in AGENTS.md (an open standard any agent understands), plus skills, scripts, hooks and templates in one place. An improvement is made once and reaches every project, and each one declares its own details in a small config file."
     },
     {
-      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.9.1, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará con el Management Center, tras la serie 0.x.",
-      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.9.1, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará co Management Center, tras a serie 0.x.",
-      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.9.1, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive with the Management Center, after the 0.x series."
+      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.10.0, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará con el Management Center, tras la serie 0.x.",
+      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.10.0, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará co Management Center, tras a serie 0.x.",
+      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.10.0, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive with the Management Center, after the 0.x series."
     },
     {
       "es": "Lo propio y lo que reutilizamos, separados. Es desarrollo del taller el método (relevos, bitácora, tres fases antes de publicar), las catorce skills propias, los ganchos y scripts que hacen cumplir las reglas, las plantillas y la forma de aplicarlo y actualizarlo. Para pensar antes de programar (interrogar un plan, investigar, prototipar, diagnosticar, diseñar módulos, hacer la retro) incluye quince skills de Matt Pocock, sin cambios en lo que hacen y con su licencia: de ellas aprendimos a trabajar así.",
@@ -147,9 +140,7 @@
       "en": "We can also set it up in your project: write to us."
     }
   ],
-  "lineas": [
-    "metodo"
-  ],
+  "lineas": ["metodo"],
   "aprendizajes": [
     {
       "es": "Escribir el estado en archivos, no en la conversación: una bitácora al día vale más que la mejor memoria de una sesión.",
@@ -2127,6 +2118,56 @@
       "items": [
         {
           "nombre": {
+            "es": "Estable",
+            "gl": "Estable",
+            "en": "Stable"
+          },
+          "valor": "0.10.0 · 2026-11-29",
+          "texto": {
+            "es": "Versión de solo correcciones y revisiones: refuerza la seguridad de los ganchos y scripts, detecta más datos privados antes de subir, pasa a configurables los límites y avisos y deja la documentación revisada.",
+            "gl": "Versión de só correccións e revisións: reforza a seguridade dos ganchos e scripts, detecta máis datos privados antes de subir, pasa a configurables os límites e avisos e deixa a documentación revisada.",
+            "en": "A release of fixes and reviews only: it hardens the security of the hooks and scripts, catches more private data before pushing, makes limits and warnings configurable and leaves the documentation reviewed."
+          },
+          "detalle": [
+            {
+              "es": "Al actualizar, la skill de mapas pasa su carpeta de docs/mapas a docs/maps: en un proyecto que ya tenga mapas, se renombra con git mv.",
+              "gl": "Ao actualizar, a skill de mapas pasa o seu cartafol de docs/mapas a docs/maps: nun proxecto que xa teña mapas, renómease con git mv.",
+              "en": "When updating, the maps skill moves its folder from docs/mapas to docs/maps: in a project that already has maps, rename it with git mv."
+            },
+            {
+              "es": "Seguridad: el aplicador no escribe ni borra a través de enlaces, el .gitignore ignora los secretos, los ganchos de órdenes peligrosas leen abreviaturas y sustituciones y la guarda del pull request antes de la rama protegida cubre más vías y falla cerrada ante lo ilegible.",
+              "gl": "Seguridade: o aplicador non escribe nin borra a través de ligazóns, o .gitignore ignora os segredos, os ganchos de ordes perigosas len abreviaturas e substitucións e a garda do pull request antes da rama protexida cobre máis vías e falla pechada ante o ilexible.",
+              "en": "Security: the applier neither writes nor deletes through links, .gitignore ignores secrets, the dangerous-command hooks read abbreviations and substitutions, and the pull-request guard before the protected branch covers more routes and fails closed on anything unreadable."
+            },
+            {
+              "es": "Más seguridad: el CI usa acciones fijadas por versión exacta, permisos de solo lectura y sin tokens en los pasos; el nombre de la rama protegida y la ruta del registro de métricas se validan, y un registro fuera del repositorio ya no se acepta.",
+              "gl": "Máis seguridade: o CI usa accións fixadas por versión exacta, permisos de só lectura e sen tokens nos pasos; o nome da rama protexida e a ruta do rexistro de métricas valídanse, e un rexistro fóra do repositorio xa non se acepta.",
+              "en": "More security: CI uses actions pinned to an exact version, read-only permissions and no tokens in its steps; the protected branch name and the metrics ledger path are validated, and a ledger outside the repository is no longer accepted."
+            },
+            {
+              "es": "Anonimización: se detectan más datos privados antes de subir (sesiones, rutas y direcciones IP privadas), la lista local es obligatoria según el destino y las etiquetas y los nombres de rama también se revisan.",
+              "gl": "Anonimización: detéctanse máis datos privados antes de subir (sesións, rutas e enderezos IP privados), a lista local é obrigatoria segundo o destino e as etiquetas e os nomes de rama tamén se revisan.",
+              "en": "Anonymization: more private data is caught before pushing (sessions, paths and private IP addresses), the local list is required depending on the destination, and tags and branch names are checked too."
+            },
+            {
+              "es": "Valores configurables: los límites de tiempo, las listas y los avisos pasan a claves del archivo de configuración, explicadas en su guía, y un script que se cuelga ya bloquea en vez de dejar pasar.",
+              "gl": "Valores configurables: os límites de tempo, as listas e os avisos pasan a claves do arquivo de configuración, explicadas na súa guía, e un script que se colga xa bloquea en vez de deixar pasar.",
+              "en": "Configurable values: time limits, lists and warnings become keys of the configuration file, explained in its guide, and a hung script now blocks instead of letting things through."
+            },
+            {
+              "es": "Documentación revisada: 49 hallazgos registrados, los 12 mecánicos aplicados y el resto anotado como pendiente.",
+              "gl": "Documentación revisada: 49 achados rexistrados, os 12 mecánicos aplicados e o resto anotado como pendente.",
+              "en": "Documentation reviewed: 49 findings recorded, the 12 mechanical ones applied and the rest noted as pending."
+            },
+            {
+              "es": "Al actualizar: un registro de métricas con ruta absoluta o con «..» ya no pasa la validación; se mueve dentro del repositorio y se pone su ruta en la configuración.",
+              "gl": "Ao actualizar: un rexistro de métricas con ruta absoluta ou con «..» xa non pasa a validación; móvese dentro do repositorio e ponse a súa ruta na configuración.",
+              "en": "When updating: a metrics ledger with an absolute path or with “..” no longer passes validation; move it inside the repository and set its path in the configuration."
+            }
+          ]
+        },
+        {
+          "nombre": {
             "es": "Parche de la recogida",
             "gl": "Parche da recollida",
             "en": "Harvest patch"
@@ -3055,11 +3096,7 @@
         "gl": "Regras e skills",
         "en": "Rules and skills"
       },
-      "tecnologias": [
-        "AGENTS.md",
-        "Agent Skills",
-        "Claude Code"
-      ]
+      "tecnologias": ["AGENTS.md", "Agent Skills", "Claude Code"]
     },
     {
       "capa": {
@@ -3067,11 +3104,7 @@
         "gl": "Ganchos e scripts",
         "en": "Hooks and scripts"
       },
-      "tecnologias": [
-        "Bash",
-        "Python",
-        "Git hooks"
-      ]
+      "tecnologias": ["Bash", "Python", "Git hooks"]
     },
     {
       "capa": {
@@ -3079,11 +3112,7 @@
         "gl": "Calidade",
         "en": "Quality"
       },
-      "tecnologias": [
-        "GitHub Actions",
-        "ShellCheck",
-        "JSON Schema"
-      ]
+      "tecnologias": ["GitHub Actions", "ShellCheck", "JSON Schema"]
     },
     {
       "capa": {
@@ -3091,12 +3120,7 @@
         "gl": "Plataformas",
         "en": "Platforms"
       },
-      "tecnologias": [
-        "Linux",
-        "macOS",
-        "bash 3.2",
-        "Python 3"
-      ]
+      "tecnologias": ["Linux", "macOS", "bash 3.2", "Python 3"]
     }
   ],
   "hitos": [
@@ -3289,11 +3313,11 @@
         "gl": "Estable",
         "en": "Stable"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "Repaso completo de la documentación, de la seguridad, de los datos privados y de lo que se puede configurar.",
-        "gl": "Repaso completo da documentación, da seguridade, dos datos privados e do que se pode configurar.",
-        "en": "A full review of the documentation, security, private data and what can be configured."
+        "es": "Publicada el 29 de noviembre: revisión de la seguridad, de la anonimización y de la documentación, y más valores configurables.",
+        "gl": "Publicada o 29 de novembro: revisión da seguridade, da anonimización e da documentación, e máis valores configurables.",
+        "en": "Released on 29 November: a review of security, of anonymization and of the documentation, and more configurable values."
       }
     },
     {
@@ -3348,6 +3372,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-11-29",
+      "texto": {
+        "es": "Publicada la 0.10 «Estable», una versión de solo correcciones y revisiones: refuerza la seguridad de los ganchos y scripts, detecta más datos privados antes de subir, pasa a configurables los límites y avisos y deja la documentación revisada. Al actualizar, la carpeta de mapas de una skill cambia de nombre.",
+        "gl": "Publicada a 0.10 «Estable», unha versión de só correccións e revisións: reforza a seguridade dos ganchos e scripts, detecta máis datos privados antes de subir, pasa a configurables os límites e avisos e deixa a documentación revisada. Ao actualizar, o cartafol de mapas dunha skill cambia de nome.",
+        "en": "Version 0.10 “Stable” is out, a release of fixes and reviews only: it hardens the security of the hooks and scripts, catches more private data before pushing, makes limits and warnings configurable and leaves the documentation reviewed. When updating, one skill’s maps folder is renamed."
+      }
+    },
     {
       "fecha": "2026-11-26",
       "texto": {
@@ -3451,14 +3483,6 @@
         "gl": "Publicada a 0.5.1, de arranxos: o check non se repite cando un commit só engade a marca de revisión, a actualización respecta os pasos propios do CI de cada proxecto e xa non borra scripts que algo segue a usar, e os subaxentes que escriben traballan sempre na súa propia copia do repositorio.",
         "en": "Version 0.5.1 is out, with fixes: the check no longer reruns when a commit only adds the review mark, updating keeps each project’s own CI steps and no longer deletes scripts that something still uses, and subagents that write always work in their own copy of the repository."
       }
-    },
-    {
-      "fecha": "2026-11-04",
-      "texto": {
-        "es": "Publicada la 0.5.0, la primera de la serie con evolutivos: las skills propias pasan a llevar el prefijo gw- y los archivos, carpetas y scripts del flujo reciben nombres coherentes en inglés, con una migración automática al actualizar que no pisa nada. El check ya no se repite si pasó en verde sobre el mismo código, se pueden prohibir las firmas del agente en los commits, hay una forma de correr en local el CI cuando el de GitHub no arranca, se avisa si dos ramas dan de alta tareas distintas con el mismo identificador y las piezas de difusión pueden llevar un canal web para el sitio del proyecto. Llegan además dos skills nuevas, to-spec y wayfinder.",
-        "gl": "Publicada a 0.5.0, a primeira da serie con evolutivos: as skills propias pasan a levar o prefixo gw- e os ficheiros, cartafoles e scripts do fluxo reciben nomes coherentes en inglés, cunha migración automática ao actualizar que non pisa nada. O check xa non se repite se pasou en verde sobre o mesmo código, pódense prohibir as sinaturas do axente nos commits, hai unha forma de correr en local o CI cando o de GitHub non arranca, avísase se dúas ramas dan de alta tarefas distintas co mesmo identificador e as pezas de difusión poden levar un canle web para o sitio do proxecto. Chegan ademais dúas skills novas, to-spec e wayfinder.",
-        "en": "Version 0.5.0 is out, the first of the series with new features: our own skills now carry the gw- prefix and the workflow’s files, folders and scripts get consistent English names, with an automatic migration on update that overwrites nothing. The check no longer repeats if it already passed green on the same code, the agent’s signatures can be banned from commits, there is a way to run CI locally when GitHub’s does not start, a warning appears if two branches add different tasks with the same identifier, and outreach pieces can carry a web channel for the project’s site. Two new skills also arrive, to-spec and wayfinder."
-      }
     }
   ],
   "cifras": [
@@ -3479,7 +3503,7 @@
       }
     },
     {
-      "valor": "3981",
+      "valor": "4189",
       "etiqueta": {
         "es": "pruebas automáticas",
         "gl": "probas automáticas",
@@ -3559,9 +3583,9 @@
         "en": "Open since 0.4; 1.0 with the Management Center"
       },
       "texto": {
-        "es": "El repositorio es público y admite colaboración desde la 0.4. La 1.0 llega con el Management Center, después de la 0.10 «Estable»; para darla por madura, el flujo tiene que funcionar al menos cuatro semanas en tres proyectos de tecnologías distintas.",
-        "gl": "O repositorio é público e admite colaboración desde a 0.4. A 1.0 chega co Management Center, despois da 0.10 «Estable»; para dala por madura, o fluxo ten que funcionar polo menos catro semanas en tres proxectos de tecnoloxías distintas.",
-        "en": "The repository has been public and open to collaboration since 0.4. 1.0 comes with the Management Center, after 0.10 “Stable”; to count as mature, the workflow has to run for at least four weeks on three projects built with different technologies."
+        "es": "El repositorio es público y admite colaboración desde la 0.4. La 1.0 llega con el Management Center, después de la 0.10 «Estable», ya publicada; para darla por madura, el flujo tiene que funcionar al menos cuatro semanas en tres proyectos de tecnologías distintas.",
+        "gl": "O repositorio é público e admite colaboración desde a 0.4. A 1.0 chega co Management Center, despois da 0.10 «Estable», xa publicada; para dala por madura, o fluxo ten que funcionar polo menos catro semanas en tres proxectos de tecnoloxías distintas.",
+        "en": "The repository has been public and open to collaboration since 0.4. 1.0 comes with the Management Center, after 0.10 “Stable”, already out; to count as mature, the workflow has to run for at least four weeks on three projects built with different technologies."
       }
     },
     {

@@ -82,7 +82,7 @@ saturate(0.7)` en `.proxima-icono` (icono de la tarjeta «Próximamente») es un
 
 Acentos de los proyectos nuevos (**confirmados por la persona**, 2026-11-27; el hondo y la variante
 oscura los calcula `estiloAcento` y, si el vivo no da 4,5:1 sobre el papel, se ajusta): **Forge** `#DC4A2C`,
-**Runtime** `#E3A008`, **Worlds** `#2F8F4E` y **Model Atlas** `#B455C8`. Forge, Runtime y Model Atlas cambiaron el
+**Runtime** `#E3A008`, **Worlds** `#5aa832` (antes `#2F8F4E`; confirmado por la persona, 2026-11-29), **Watch** `#e8801a` (confirmado por la persona, 2026-11-29) y **Model Atlas** `#B455C8`. Forge, Runtime y Model Atlas cambiaron el
 2026-11-28 en el generador (aprobados por la persona, con sus iconos; antes `#D9532B`, `#5A6C80` y `#8A6A3B`), junto
 con **Artifacts** `#B0683A` y **Client Catcher** `#159A5C`. Lo que haya en
 `src/data/proximamente.json` y en la ficha de `galivelop-models` manda sobre esta línea.
