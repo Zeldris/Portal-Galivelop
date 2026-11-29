@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-11-17",
+  "actualizado": "2026-11-27",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.6.0 · próxima: pieza de marca",
-    "gl": "En desenvolvemento · v0.6.0 · próxima: peza de marca",
-    "en": "In development · v0.6.0 · next: brand piece"
+    "es": "En desarrollo · v0.8.0 · próxima: nota y descarte",
+    "gl": "En desenvolvemento · v0.8.0 · próxima: nota e descarte",
+    "en": "In development · v0.8.0 · next: note and discard"
   },
   "etiquetas": [
     {
@@ -57,6 +57,7 @@
     "mini": "proyectos/galivelop-image-generator/portada-mini.webp",
     "ancho": 1600,
     "alto": 900,
+    "cuadrada": true,
     "alt": {
       "es": "Portada de Galivelop IG: cuatro hojas de papel flotan en el mar grabado, con un barco de papel, unas ondas, una rosa de los vientos y el sello GV; la del centro lleva una pinza violeta",
       "gl": "Portada de Galivelop IG: catro follas de papel flotan no mar gravado, cun barco de papel, unhas ondas, unha rosa dos ventos e o selo GV; a do centro leva unha pinza violeta",
@@ -75,11 +76,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.6.0",
+      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.8.0",
       "etiqueta": {
-        "es": "Ver la versión 0.6.0",
-        "gl": "Ver a versión 0.6.0",
-        "en": "View version 0.6.0"
+        "es": "Ver la versión 0.8.0",
+        "gl": "Ver a versión 0.8.0",
+        "en": "View version 0.8.0"
       }
     }
   ],
@@ -329,17 +330,25 @@
       "en": "The answer is a per-machine service that knows nothing about any project’s domain: it takes requests (a key and an image profile), generates several attempts, lets you mark a chosen one and delivers it as a PNG with a manifest saying which model, which parameters and which seed produced it, so it can be reproduced. It speaks through a local HTTP API, the gimg command and a three-screen web interface. Its repository and command keep the working name: galivelop-image-generator and gimg."
     },
     {
-      "es": "Hoy el servicio está publicado en su versión 0.5.0, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la medida de marca, una API local y una interfaz en el navegador. Falta comprobar a mano en la Steam Deck el recorrido completo de la interfaz y el arranque bajo demanda, y el piloto con World-Maker-Fantasy.",
-      "gl": "Hoxe o servizo está publicado na súa versión 0.5.0, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a medida de marca, unha API local e unha interface no navegador. Falta comprobar a man na Steam Deck o percorrido completo da interface e o arranque baixo demanda, e o piloto con World-Maker-Fantasy.",
-      "en": "Today the service is published as version 0.5.0, with the code open under the MIT licence: requests, attempts, chosen one, delivery, queue and log, the real engine with its installer, text and logo composed over the image, brand measurement, a local API and a browser interface. Still to check by hand on the Steam Deck: the full walk-through of the interface and the on-demand start, plus the pilot with World-Maker-Fantasy."
+      "es": "Hoy el servicio está publicado en su versión 0.6.0, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la medida de marca, una API local y una interfaz en el navegador. Falta comprobar a mano en la Steam Deck el recorrido completo de la interfaz y el arranque bajo demanda, y el piloto con World-Maker-Fantasy.",
+      "gl": "Hoxe o servizo está publicado na súa versión 0.6.0, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a medida de marca, unha API local e unha interface no navegador. Falta comprobar a man na Steam Deck o percorrido completo da interface e o arranque baixo demanda, e o piloto con World-Maker-Fantasy.",
+      "en": "Today the service is published as version 0.6.0, with the code open under the MIT licence: requests, attempts, chosen one, delivery, queue and log, the real engine with its installer, text and logo composed over the image, brand measurement, a local API and a browser interface. Still to check by hand on the Steam Deck: the full walk-through of the interface and the on-demand start, plus the pilot with World-Maker-Fantasy."
     },
     {
       "es": "Las imágenes e iconos de esta web salen del generador: las portadas por estado de las fichas, los iconos y separadores del inicio, el marco de los retratos, las ilustraciones de la página 404, de los formularios y de «Cómo funciona», las cabeceras del equipo y de novedades, los iconos de los grupos y los marcadores del avance de las fichas, la banda de «¿Quieres participar?», los avisos de lista vacía y de error, las tarjetas de «próximamente» y el icono de Galivelop-workflow. Se pidieron con la hoja de marca del portal, se eligió un intento de cada pedido y los iconos se pasaron a vector con la propia orden gimg.",
       "gl": "As imaxes e iconas desta web saen do xerador: as portadas por estado das fichas, as iconas e separadores do inicio, o marco dos retratos, as ilustracións da páxina 404, dos formularios e de «Como funciona», as cabeceiras do equipo e das novidades, as iconas dos grupos e os marcadores do avance das fichas, a banda de «Queres participar?», os avisos de lista baleira e de erro, as tarxetas de «proximamente» e a icona de Galivelop-workflow. Pedíronse coa folla de marca do portal, elixiuse un intento de cada pedido e as iconas pasáronse a vector coa propia orde gimg.",
       "en": "The images and icons on this website come from the generator: the status covers on project pages, the home-page icons and dividers, the portrait frame, the illustrations on the 404 page, the forms and “How it works”, the team and news headers, the section icons and progress markers on project pages, the “Want to get involved?” band, the empty-list and error notices, the “coming soon” cards and the Galivelop-workflow icon. They were requested with the portal’s brand sheet, one attempt was chosen from each request, and the icons were turned into vectors with gimg itself."
+    },
+    {
+      "es": "También lo implantamos en tu proyecto: escríbenos.",
+      "gl": "Tamén o implantamos no teu proxecto: escríbenos.",
+      "en": "We can also set it up in your project: write to us."
     }
   ],
-  "lineas": ["ia-local", "producto"],
+  "lineas": [
+    "ia-local",
+    "producto"
+  ],
   "aprendizajes": [
     {
       "es": "Nombrar en vez de comparar: el modelo pinta lo que se nombra, así que las comparaciones «como…» sobran en el pedido.",
@@ -959,7 +968,11 @@
         "gl": "Motor",
         "en": "Engine"
       },
-      "tecnologias": ["stable-diffusion.cpp", "Vulkan", "FLUX.2 klein 4B"]
+      "tecnologias": [
+        "stable-diffusion.cpp",
+        "Vulkan",
+        "FLUX.2 klein 4B"
+      ]
     },
     {
       "capa": {
@@ -991,7 +1004,10 @@
         "gl": "Plataforma",
         "en": "Platform"
       },
-      "tecnologias": ["Linux", "Steam Deck"]
+      "tecnologias": [
+        "Linux",
+        "Steam Deck"
+      ]
     }
   ],
   "hitos": [
@@ -1038,58 +1054,90 @@
       }
     },
     {
-      "version": "0.6–0.11",
-      "nombre": {
-        "es": "Proceso de marca",
-        "gl": "Proceso de marca",
-        "en": "Brand process"
-      },
-      "estado": "curso",
-      "detalle": {
-        "es": "Pieza de marca e imagen libre, tandas, contador de fallos, recortar un intento (ya en la 0.6), taller enlazado, entrega por carpetas y nota de marca. Va antes del piloto y de los pasos siguientes.",
-        "gl": "Peza de marca e imaxe libre, quendas, contador de fallos, recortar un intento (xa na 0.6), obradoiro enlazado, entrega por cartafoles e nota de marca. Vai antes do piloto e dos pasos seguintes.",
-        "en": "Brand piece and free image, batches, failure counter, cropping an attempt (already in 0.6), linked workshop, delivery by folders and brand note. It comes before the pilot and the later steps."
-      }
-    },
-    {
       "version": "0.6",
       "nombre": {
-        "es": "Montaje",
-        "gl": "Montaxe",
-        "en": "Assembly"
+        "es": "Recortar",
+        "gl": "Recortar",
+        "en": "Cropping"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "Un formato se compone por capas con piezas del proyecto y archivos propios, y el motor lo encaja en una sola imagen.",
-        "gl": "Un formato compónse por capas con pezas do proxecto e arquivos propios, e o motor encáixao nunha soa imaxe.",
-        "en": "A format is built in layers from the project’s pieces and your own files, and the engine blends it into a single image."
+        "es": "Recortar un intento sin tocar archivos a mano: las portadas y los iconos de una hoja de cuatro salen ya recortados, y el resultado puede llevarse a otro pedido.",
+        "gl": "Recortar un intento sen tocar arquivos a man: as portadas e as iconas dunha folla de catro saen xa recortadas, e o resultado pódese levar a outro pedido.",
+        "en": "Crop an attempt without touching files by hand: covers and icons from a four-up sheet now come out cropped, and the result can be moved to another request."
       }
     },
     {
       "version": "0.7",
       "nombre": {
-        "es": "Cajas de texto antes de generar",
-        "gl": "Caixas de texto antes de xerar",
-        "en": "Text boxes before generating"
+        "es": "Hoja de marca como datos",
+        "gl": "Folla de marca como datos",
+        "en": "Brand sheet as data"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "El texto se coloca antes de generar, para que la imagen le deje sitio y se lea bien.",
-        "gl": "O texto colócase antes de xerar, para que a imaxe lle deixe sitio e se lea ben.",
-        "en": "Text is placed before generating, so the image leaves room for it and it reads well."
+        "es": "Cada proyecto describe su marca en una hoja con datos; el servicio arma el texto de cada pieza y avisa si incumple los vetos. Con pestaña Marca en la interfaz y el Portal y sus productos ya migrados.",
+        "gl": "Cada proxecto describe a súa marca nunha folla con datos; o servizo arma o texto de cada peza e avisa se incumpre os vetos. Con lapela Marca na interface e o Portal e os seus produtos xa migrados.",
+        "en": "Each project describes its brand in a data sheet; the service builds the text of each piece and warns if it breaks the vetoes. With a Brand tab in the interface and the Portal and its products already migrated."
       }
     },
     {
       "version": "0.8",
       "nombre": {
-        "es": "Borrar pedidos desde la interfaz",
-        "gl": "Borrar pedidos desde a interface",
-        "en": "Delete requests from the interface"
+        "es": "Pieza de marca",
+        "gl": "Peza de marca",
+        "en": "Brand piece"
       },
-      "estado": "pendiente"
+      "estado": "hecho",
+      "detalle": {
+        "es": "Pedidos en modo marca o libre, con el texto armado y comprobado desde la hoja de marca; tandas agrupadas en la cola y la galería, y un contador de fallos que para al tercero seguido hasta rellenar un formulario de troubleshooting.",
+        "gl": "Pedidos en modo marca ou libre, co texto armado e comprobado desde a folla de marca; quendas agrupadas na cola e na galería, e un contador de fallos que para ao terceiro seguido ata encher un formulario de troubleshooting.",
+        "en": "Requests in brand or free mode, with the text assembled and checked from the brand sheet; batches grouped in the queue and the gallery, and a failure counter that stops at the third in a row until a troubleshooting form is filled in."
+      }
     },
     {
       "version": "0.9",
+      "nombre": {
+        "es": "Nota y descarte",
+        "gl": "Nota e descarte",
+        "en": "Score and discard"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Cada intento recibe una nota con su desglose y el servicio propone descartar los peores, de forma recuperable.",
+        "gl": "Cada intento recibe unha nota co seu desglose e o servizo propón descartar os peores, de forma recuperable.",
+        "en": "Each attempt gets a score with a breakdown and the service suggests discarding the worst ones, in a recoverable way."
+      }
+    },
+    {
+      "version": "0.10",
+      "nombre": {
+        "es": "Taller, recursos y entrega",
+        "gl": "Obradoiro, recursos e entrega",
+        "en": "Workshop, resources and delivery"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Pasos del taller por tipo de pieza, recursos del proyecto como referencia, edición de la hoja desde la interfaz y entrega por carpetas.",
+        "gl": "Pasos do obradoiro por tipo de peza, recursos do proxecto como referencia, edición da folla desde a interface e entrega por cartafoles.",
+        "en": "Workshop steps for each type of piece, project resources as references, sheet editing from the interface and delivery by folders."
+      }
+    },
+    {
+      "version": "0.11",
+      "nombre": {
+        "es": "Bandeja",
+        "gl": "Bandexa",
+        "en": "Inbox"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Una bandeja donde el servicio deja los juicios que necesita y se contestan sin salir de la interfaz.",
+        "gl": "Unha bandexa onde o servizo deixa os xuízos que precisa e se contestan sen saír da interface.",
+        "en": "An inbox where the service leaves the judgments it needs and they are answered without leaving the interface."
+      }
+    },
+    {
       "nombre": {
         "es": "Piloto con World-Maker-Fantasy",
         "gl": "Piloto con World-Maker-Fantasy",
@@ -1130,6 +1178,54 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-11-27",
+      "texto": {
+        "es": "Publicadas las versiones 0.7.0 y 0.8.0: la hoja de marca como datos y la pieza de marca ya se pueden descargar desde GitHub.",
+        "gl": "Publicadas as versións 0.7.0 e 0.8.0: a folla de marca como datos e a peza de marca xa se poden descargar desde GitHub.",
+        "en": "Versions 0.7.0 and 0.8.0 are out: the brand sheet as data and the brand piece can now be downloaded from GitHub."
+      }
+    },
+    {
+      "fecha": "2026-11-26",
+      "texto": {
+        "es": "Pieza de marca: el pedido puede hacerse en modo marca o libre. En modo marca el servicio arma y comprueba el texto desde la hoja de marca, y avisa si incumple los vetos; «Pasar a imagen libre» cambia el modo. Los pedidos se agrupan en tandas: la cola y la galería las muestran juntas y se pueden mover o cancelar por tanda.",
+        "gl": "Peza de marca: o pedido pode facerse en modo marca ou libre. En modo marca o servizo arma e comproba o texto desde a folla de marca, e avisa se incumpre os vetos; «Pasar a imaxe libre» cambia o modo. Os pedidos agrúpanse en quendas: a cola e a galería amósanas xuntas e pódense mover ou cancelar por quenda.",
+        "en": "Brand piece: a request can be made in brand or free mode. In brand mode the service assembles and checks the text from the brand sheet, and warns if it breaks the vetoes; “Switch to free image” changes the mode. Requests are grouped in batches: the queue and the gallery show them together and they can be moved or cancelled by batch."
+      }
+    },
+    {
+      "fecha": "2026-11-26",
+      "texto": {
+        "es": "Fallos con salida: «No» con motivo y «Ninguno vale» por tanda; un contador de fallos bloquea al tercero seguido hasta rellenar un formulario de troubleshooting, que lo reinicia. «Una tanda más» se puede usar una vez por ciclo, y la interfaz avisa si algo «ya falló antes».",
+        "gl": "Fallos con saída: «Non» con motivo e «Ningún vale» por quenda; un contador de fallos bloquea ao terceiro seguido ata encher un formulario de troubleshooting, que o reinicia. «Unha quenda máis» pódese usar unha vez por ciclo, e a interface avisa se algo «xa fallou antes».",
+        "en": "Failures with a way out: “No” with a reason and “None is good” per batch; a failure counter blocks the third one in a row until a troubleshooting form is filled in, which resets it. “One more batch” can be used once per cycle, and the interface warns if something “failed before”."
+      }
+    },
+    {
+      "fecha": "2026-11-24",
+      "texto": {
+        "es": "Trabajo de fondo: el servicio se pone al día con las versiones 0.8.2 y 0.9 del flujo del taller; quien lo usa no nota cambios.",
+        "gl": "Traballo de fondo: o servizo ponse ao día coas versións 0.8.2 e 0.9 do fluxo do obradoiro; quen o usa non nota cambios.",
+        "en": "Behind the scenes: the service catches up with versions 0.8.2 and 0.9 of the workshop's workflow; nothing changes for those who use it."
+      }
+    },
+    {
+      "fecha": "2026-11-19",
+      "texto": {
+        "es": "Trabajo de fondo: el servicio pone al día su forma de trabajar con la nueva versión del flujo del taller; quien lo usa no nota cambios.",
+        "gl": "Traballo de fondo: o servizo pon ao día a súa forma de traballar coa nova versión do fluxo do obradoiro; quen o usa non nota cambios.",
+        "en": "Behind the scenes: the service brings its way of working up to date with the new version of the workshop's workflow; nothing changes for those who use it."
+      }
+    },
+    {
+      "fecha": "2026-11-18",
+      "texto": {
+        "es": "Hoja de marca como datos: cada proyecto describe su marca en una hoja con datos, que puede heredar de otra. El servicio arma el texto de cada tipo de pieza y avisa si incumple los vetos o el rango de palabras. Desde la línea de órdenes se crea, se prueba y se genera la hoja, y la pestaña Marca la enseña. El Portal y sus cuatro productos ya están migrados; llega con la 0.7.",
+        "gl": "Folla de marca como datos: cada proxecto describe a súa marca nunha folla con datos, que pode herdar doutra. O servizo arma o texto de cada tipo de peza e avisa se incumpre os vetos ou o rango de palabras. Desde a liña de ordes créase, próbase e xérase a folla, e a lapela Marca ensínaa. O Portal e os seus catro produtos xa están migrados; chega coa 0.7.",
+        "en": "Brand sheet as data: each project describes its brand in a data sheet, which can inherit from another. The service builds the text for each type of piece and warns if it breaks the vetoes or the word range. From the command line the sheet is created, tested and generated, and the Brand tab shows it. The Portal and its four products are already migrated; it arrives with 0.7."
+      }
+    },
     {
       "fecha": "2026-11-17",
       "texto": {
@@ -1197,7 +1293,7 @@
   ],
   "cifras": [
     {
-      "valor": "1587",
+      "valor": "1951",
       "etiqueta": {
         "es": "tests automáticos",
         "gl": "tests automáticos",
@@ -1221,7 +1317,7 @@
       }
     },
     {
-      "valor": "4 / 9",
+      "valor": "6 / 12",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

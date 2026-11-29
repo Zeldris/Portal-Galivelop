@@ -25,12 +25,47 @@
       "destino": "ficha",
       "slug": "galivelop-image-generator",
       "bitacora": "docs/traspaso.md",
-      "roadmap": { "ruta": "docs/plan.md", "seccion": "## Fases (aprobadas el 2026-10-25)" }
+      "roadmap": { "ruta": "docs/plan.md", "seccion": "## Fases (aprobadas el 2026-10-25)" },
+      "etiquetas": true
     },
-    "Zeldris/galivelop-voice-generator": { "destino": "proximamente", "slug": "galivelop-voice-generator" },
-    "Zeldris/galivelop-developer": { "destino": "proximamente", "slug": "galivelop-developer" },
+    "Zeldris/galivelop-models": {
+      "destino": "proximamente",
+      "slug": "galivelop-models",
+      "roadmap": { "ruta": "docs/roadmap.md", "seccion": "# Roadmap" },
+      "etiquetas": true
+    },
+    "Zeldris/galivelop-voice-generator": {
+      "destino": "proximamente",
+      "slug": "galivelop-voice-generator",
+      "bitacora": "docs/handoff.md",
+      "roadmap": { "ruta": "docs/plan.md", "seccion": "## Versiones (aprobadas el 2026-11-17)" }
+    },
+    "Zeldris/galivelop-forge": {
+      "destino": "proximamente",
+      "slug": "galivelop-forge",
+      "bitacora": "docs/handoff.md",
+      "roadmap": { "ruta": "docs/roadmap.md", "seccion": "# Roadmap de galivelop-forge" },
+      "etiquetas": true
+    },
+    "Zeldris/galivelop-runtime": {
+      "destino": "proximamente",
+      "slug": "galivelop-runtime",
+      "bitacora": "docs/handoff.md",
+      "roadmap": { "ruta": "docs/roadmap.md", "seccion": "# Roadmap: versiones de `grun`" },
+      "etiquetas": true
+    },
+    "Zeldris/galivelop-worlds": {
+      "destino": "proximamente",
+      "slug": "galivelop-worlds",
+      "bitacora": "docs/handoff.md",
+      "roadmap": { "ruta": "docs/plan.md", "seccion": "# Plan: versiones de galivelop-worlds" }
+    },
+    "Zeldris/galivelop-artifacts": { "destino": "ignorar", "motivo": "validador y formato común de artefactos (gart), solo en diseño: main solo con la plantilla y el ADR, sin código y sin versión; el diseño avanza en la rama claude/arranque (2026-11-27); se reconsidera cuando publique su validador" },
+    "Zeldris/galivelop-watch": { "destino": "ignorar", "motivo": "gvwatch, informe de los registros de vigilancia de gvc: solo diseño (README y borrador del DDD), sin código ni versión (2026-11-27); se reconsidera cuando tenga código o versión" },
+    "Zeldris/galivelop-developer": { "destino": "ignorar", "motivo": "producto privado, ADR 0005, se mantiene a mano" },
     "Zeldris/Portal-Galivelop": { "destino": "ignorar", "motivo": "es este portal" },
     "Zeldris/Zeldris": { "destino": "ignorar", "motivo": "README del perfil de GitHub" },
-    "Zeldris/galivelop-evaluator": { "destino": "ignorar", "motivo": "herramienta interna (mide el RAG de Tarkor); la persona no la quiere en la web por ahora (2026-11-14)" }
+    "Zeldris/galivelop-evaluator": { "destino": "ignorar", "motivo": "producto privado de Álvaro (ADR 0006); su página se mantiene a mano" },
+    "Zeldris/galivelop-client-catcher": { "destino": "ignorar", "motivo": "inteligencia comercial B2B, en desarrollo (0.1.0); la persona lo quiere oculto por ahora, como el evaluator (2026-11-18)" }
   }
 }

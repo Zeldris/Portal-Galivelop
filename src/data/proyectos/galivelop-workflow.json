@@ -7,7 +7,7 @@
   "acento": "#3D6FD9",
   "icono": "proyectos/galivelop-workflow/icono.svg",
   "cabecera": "color",
-  "actualizado": "2026-11-17",
+  "actualizado": "2026-11-26",
   "categoria": {
     "es": "Herramienta · Flujo de trabajo para agentes de IA",
     "gl": "Ferramenta · Fluxo de traballo para axentes de IA",
@@ -36,11 +36,18 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.7.1 · próxima la 0.8 «Front y otros agentes»",
-    "gl": "En desenvolvemento · v0.7.1 · próxima a 0.8 «Front e outros axentes»",
-    "en": "In development · v0.7.1 · next up: 0.8 “Front end and other agents”"
+    "es": "En desarrollo · v0.9.1 · próxima la 0.10 «Estable»",
+    "gl": "En desenvolvemento · v0.9.1 · próxima a 0.10 «Estable»",
+    "en": "In development · v0.9.1 · next up: 0.10 “Stable”"
   },
-  "etiquetas": ["Claude Code", "AGENTS.md", "Agent Skills", "Bash", "Python", "Git hooks"],
+  "etiquetas": [
+    "Claude Code",
+    "AGENTS.md",
+    "Agent Skills",
+    "Bash",
+    "Python",
+    "Git hooks"
+  ],
   "ogAlt": {
     "es": "Vista previa de Galivelop-workflow: «Relevos sin perder nada», junto a una cadena de boyas blancas en el mar grabado que acaba en una azul con un visto",
     "gl": "Vista previa de Galivelop-workflow: «Relevos sen perder nada», xunto a unha cadea de boias brancas no mar gravado que remata nunha azul cun visto",
@@ -69,11 +76,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.7.1",
+      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.9.1",
       "etiqueta": {
-        "es": "Ver la versión 0.7.1",
-        "gl": "Ver a versión 0.7.1",
-        "en": "View version 0.7.1"
+        "es": "Ver la versión 0.9.1",
+        "gl": "Ver a versión 0.9.1",
+        "en": "View version 0.9.1"
       }
     }
   ],
@@ -125,17 +132,24 @@
       "en": "Galivelop-workflow extracts that method from Tarkor, this portal and other workshop projects, where it already works, and turns it into a versioned repository: rules in AGENTS.md (an open standard any agent understands), plus skills, scripts, hooks and templates in one place. An improvement is made once and reaches every project, and each one declares its own details in a small config file."
     },
     {
-      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.7.1, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará con el Management Center, tras la serie 0.x.",
-      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.7.1, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará co Management Center, tras a serie 0.x.",
-      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.7.1, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive with the Management Center, after the 0.x series."
+      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.9.1, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará con el Management Center, tras la serie 0.x.",
+      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.9.1, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará co Management Center, tras a serie 0.x.",
+      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.9.1, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive with the Management Center, after the 0.x series."
     },
     {
-      "es": "Lo propio y lo que reutilizamos, separados. Es desarrollo del taller el método (relevos, bitácora, tres fases antes de publicar), las doce skills propias, los ganchos y scripts que hacen cumplir las reglas, las plantillas y la forma de aplicarlo y actualizarlo. Para pensar antes de programar (interrogar un plan, investigar, prototipar, diagnosticar, diseñar módulos, hacer la retro) incluye quince skills de Matt Pocock, sin cambios en lo que hacen y con su licencia: de ellas aprendimos a trabajar así.",
-      "gl": "O propio e o que reutilizamos, separados. É desenvolvemento do obradoiro o método (relevos, bitácora, tres fases antes de publicar), as doce skills propias, os ganchos e scripts que fan cumprir as regras, as prantillas e a forma de aplicalo e actualizalo. Para pensar antes de programar (interrogar un plan, investigar, prototipar, diagnosticar, deseñar módulos, facer a retro) inclúe quince skills de Matt Pocock, sen cambios no que fan e coa súa licenza: delas aprendemos a traballar así.",
-      "en": "What’s ours and what we reuse, kept apart. The workshop built the method (handoffs, the log, three phases before publishing), the twelve skills of our own, the hooks and scripts that enforce the rules, the templates and the way it is applied and updated. For thinking before coding (grilling a plan, research, prototyping, diagnosing, designing modules, the retro) it includes fifteen skills by Matt Pocock, without changing what they do and under their licence: they taught us to work this way."
+      "es": "Lo propio y lo que reutilizamos, separados. Es desarrollo del taller el método (relevos, bitácora, tres fases antes de publicar), las catorce skills propias, los ganchos y scripts que hacen cumplir las reglas, las plantillas y la forma de aplicarlo y actualizarlo. Para pensar antes de programar (interrogar un plan, investigar, prototipar, diagnosticar, diseñar módulos, hacer la retro) incluye quince skills de Matt Pocock, sin cambios en lo que hacen y con su licencia: de ellas aprendimos a trabajar así.",
+      "gl": "O propio e o que reutilizamos, separados. É desenvolvemento do obradoiro o método (relevos, bitácora, tres fases antes de publicar), as catorce skills propias, os ganchos e scripts que fan cumprir as regras, as prantillas e a forma de aplicalo e actualizalo. Para pensar antes de programar (interrogar un plan, investigar, prototipar, diagnosticar, deseñar módulos, facer a retro) inclúe quince skills de Matt Pocock, sen cambios no que fan e coa súa licenza: delas aprendemos a traballar así.",
+      "en": "What’s ours and what we reuse, kept apart. The workshop built the method (handoffs, the log, three phases before publishing), the fourteen skills of our own, the hooks and scripts that enforce the rules, the templates and the way it is applied and updated. For thinking before coding (grilling a plan, research, prototyping, diagnosing, designing modules, the retro) it includes fifteen skills by Matt Pocock, without changing what they do and under their licence: they taught us to work this way."
+    },
+    {
+      "es": "También lo implantamos en tu proyecto: escríbenos.",
+      "gl": "Tamén o implantamos no teu proxecto: escríbenos.",
+      "en": "We can also set it up in your project: write to us."
     }
   ],
-  "lineas": ["metodo"],
+  "lineas": [
+    "metodo"
+  ],
   "aprendizajes": [
     {
       "es": "Escribir el estado en archivos, no en la conversación: una bitácora al día vale más que la mejor memoria de una sesión.",
@@ -1292,9 +1306,9 @@
         "en": "Our own skills"
       },
       "intro": {
-        "es": "Las doce skills que hemos escrito para el flujo, sacadas de Tarkor, de este portal y de otros proyectos del taller. Las seis primeras sirven en el trabajo diario (dos son opcionales); gw-init, gw-update, gw-doctor y gw-harvest llevan el flujo a cada proyecto y lo mantienen al día, y las dos últimas preparan contenido para redes a partir del trabajo hecho.",
-        "gl": "As doce skills que escribimos para o fluxo, sacadas de Tarkor, deste portal e doutros proxectos do obradoiro. As seis primeiras serven no traballo diario (dúas son opcionais); gw-init, gw-update, gw-doctor e gw-harvest levan o fluxo a cada proxecto e mantéñeno ao día, e as dúas últimas preparan contido para redes a partir do traballo feito.",
-        "en": "The twelve skills we wrote for the workflow, drawn from Tarkor, this portal and other workshop projects. The first six serve day-to-day work (two are optional); gw-init, gw-update, gw-doctor and gw-harvest bring the workflow to each project and keep it up to date, and the last two turn finished work into content for social media."
+        "es": "Las catorce skills que hemos escrito para el flujo, sacadas de Tarkor, de este portal y de otros proyectos del taller. Las siete primeras sirven en el trabajo diario (dos son opcionales); gw-init, gw-update, gw-doctor y gw-harvest llevan el flujo a cada proyecto y lo mantienen al día, gw-seo ayuda con el SEO de las webs y las dos últimas preparan contenido para redes a partir del trabajo hecho.",
+        "gl": "As catorce skills que escribimos para o fluxo, sacadas de Tarkor, deste portal e doutros proxectos do obradoiro. As sete primeiras serven no traballo diario (dúas son opcionais); gw-init, gw-update, gw-doctor e gw-harvest levan o fluxo a cada proxecto e mantéñeno ao día, gw-seo axuda co SEO das webs e as dúas últimas preparan contido para redes a partir do traballo feito.",
+        "en": "The fourteen skills we wrote for the workflow, drawn from Tarkor, this portal and other workshop projects. The first seven serve day-to-day work (two are optional); gw-init, gw-update, gw-doctor and gw-harvest bring the workflow to each project and keep it up to date, gw-seo helps with web SEO and the last two turn finished work into content for social media."
       },
       "items": [
         {
@@ -1373,6 +1387,18 @@
         },
         {
           "nombre": {
+            "es": "gw-mode",
+            "gl": "gw-mode",
+            "en": "gw-mode"
+          },
+          "texto": {
+            "es": "Cambia los modos del flujo, como el de preguntas, con un solo interruptor, y dice en qué estado está cada uno.",
+            "gl": "Cambia os modos do fluxo, como o de preguntas, cun só interruptor, e di en que estado está cada un.",
+            "en": "Switches the workflow’s modes, such as questions, with a single switch, and says what state each one is in."
+          }
+        },
+        {
+          "nombre": {
             "es": "gw-init",
             "gl": "gw-init",
             "en": "gw-init"
@@ -1417,6 +1443,18 @@
             "es": "Recoge, como propuestas, lo que los proyectos cambiaron o inventaron sobre el flujo desde la última vez: de ahí sale cada versión nueva.",
             "gl": "Recolle, como propostas, o que os proxectos cambiaron ou inventaron sobre o fluxo desde a última vez: de aí sae cada versión nova.",
             "en": "Gathers, as proposals, what the projects changed or invented in the workflow since last time: every new version comes from there."
+          }
+        },
+        {
+          "nombre": {
+            "es": "gw-seo",
+            "gl": "gw-seo",
+            "en": "gw-seo"
+          },
+          "texto": {
+            "es": "Prepara y revisa el SEO de una web: títulos, descripciones, datos estructurados y páginas que los buscadores puedan leer, con una lista de lo que falta.",
+            "gl": "Prepara e revisa o SEO dunha web: títulos, descricións, datos estruturados e páxinas que os buscadores poidan ler, cunha lista do que falta.",
+            "en": "Prepares and reviews a website's SEO: titles, descriptions, structured data and pages search engines can read, with a list of what is missing."
           }
         },
         {
@@ -1508,6 +1546,58 @@
             "es": "Pide la misma marca de revisión antes de crear o fusionar un pull request hacia la rama protegida, en los proyectos que publican así.",
             "gl": "Pide a mesma marca de revisión antes de crear ou fusionar un pull request cara á rama protexida, nos proxectos que publican así.",
             "en": "Asks for the same review mark before a pull request into the protected branch is created or merged, in projects that publish that way."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Guarda de preguntas",
+            "gl": "Guarda de preguntas",
+            "en": "Guarda de preguntas"
+          },
+          "valor": "Claude Code",
+          "texto": {
+            "es": "Con el modo de preguntas activo, impide cerrar un turno con preguntas sueltas: obliga a hacerlas en una lista numerada con su recomendación. Si el modo está apagado, solo avisa.",
+            "gl": "Co modo de preguntas activo, impide pechar un turno con preguntas soltas: obriga a facelas nunha lista numerada coa súa recomendación. Se o modo está apagado, só avisa.",
+            "en": "With the questions mode on, it stops a turn from ending with loose questions: they must come as a numbered list with a recommendation. With the mode off, it only warns."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Modo prudente",
+            "gl": "Modo prudente",
+            "en": "Modo prudente"
+          },
+          "valor": "Claude Code",
+          "texto": {
+            "es": "Antes de una orden destructiva pide confirmación a la persona. Está activo por defecto y se puede acotar con excepciones.",
+            "gl": "Antes dunha orde destrutiva pide confirmación á persoa. Está activo por defecto e pódese acotar con excepcións.",
+            "en": "Before a destructive command it asks the person for confirmation. It is on by default and can be narrowed with exceptions."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Guarda de alcance",
+            "gl": "Guarda de alcance",
+            "en": "Guarda de alcance"
+          },
+          "valor": "Claude Code · pre-commit",
+          "texto": {
+            "es": "Avisa o bloquea al tocar un archivo que la ficha de la tarea no prevé, y el pre-commit lo repite como respaldo. Las desviaciones quedan apuntadas para la retro.",
+            "gl": "Avisa ou bloquea ao tocar un ficheiro que a ficha da tarefa non prevé, e o pre-commit repíteo como respaldo. As desviacións quedan apuntadas para a retro.",
+            "en": "Warns or blocks when a file the task sheet does not list is touched, and the pre-commit repeats it as a backstop. Deviations are logged for the retro."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Aviso de CI en rojo",
+            "gl": "Aviso de CI en rojo",
+            "en": "Aviso de CI en rojo"
+          },
+          "valor": "pre-push",
+          "texto": {
+            "es": "Al subir avisa, sin bloquear, si el último CI de la rama está en rojo.",
+            "gl": "Ao subir avisa, sen bloquear, se o último CI da rama está en vermello.",
+            "en": "When pushing it warns, without blocking, if the branch’s last CI run is red."
           }
         },
         {
@@ -2035,6 +2125,256 @@
         "en": "What each version brings, newest first, and under “See the details”, its changes one by one. The full release notes are in the project’s repository."
       },
       "items": [
+        {
+          "nombre": {
+            "es": "Parche de la recogida",
+            "gl": "Parche da recollida",
+            "en": "Harvest patch"
+          },
+          "valor": "0.9.1 · 2026-11-26",
+          "texto": {
+            "es": "Parche de la 0.9: el flujo encuentra su copia también en la nube, el gancho de parada avisa de un CI sin resolver y la revisión y el diagnóstico avisan de más casos. Arregla 17 hallazgos de la revisión, cada uno con su test.",
+            "gl": "Parche da 0.9: o fluxo atopa a súa copia tamén na nube, o gancho de parada avisa dun CI sen resolver e a revisión e o diagnóstico avisan de máis casos. Arranxa 17 achados da revisión, cada un co seu test.",
+            "en": "A 0.9 patch: the workflow finds its copy in the cloud too, the stop hook warns about an unresolved CI, and the review and the diagnosis warn about more cases. It fixes 17 review findings, each with its test."
+          },
+          "detalle": [
+            {
+              "es": "El flujo busca su propia copia también en la disposición de la nube, sin distinguir mayúsculas, acepta direcciones SSH y el diagnóstico dice qué carpetas probó.",
+              "gl": "O fluxo busca a súa propia copia tamén na disposición da nube, sen distinguir maiúsculas, acepta enderezos SSH e o diagnóstico di que cartafoles probou.",
+              "en": "The workflow looks for its own copy in the cloud layout too, ignoring case, accepts SSH addresses, and the diagnosis says which folders it tried."
+            },
+            {
+              "es": "El gancho de parada avisa, una vez por commit, cuando el último commit subido tiene el CI sin resolver.",
+              "gl": "O gancho de parada avisa, unha vez por commit, cando o último commit subido ten o CI sen resolver.",
+              "en": "The stop hook warns, once per commit, when the last pushed commit has its CI unresolved."
+            },
+            {
+              "es": "gw-update se para si la rama va por detrás de la protegida y comprueba que una clave existe antes de recomendarla.",
+              "gl": "gw-update detense se a rama vai por detrás da protexida e comproba que unha clave existe antes de recomendala.",
+              "en": "gw-update stops if the branch is behind the protected one and checks that a key exists before recommending it."
+            },
+            {
+              "es": "El diagnóstico avisa si ninguna entrada del plan casa con la tarea, y los identificadores se leen en cualquier celda de una fila de la bitácora.",
+              "gl": "O diagnóstico avisa se ningunha entrada do plan casa coa tarefa, e os identificadores lense en calquera cela dunha fila da bitácora.",
+              "en": "The diagnosis warns if no plan entry matches the task, and ids are read in any cell of a log row."
+            },
+            {
+              "es": "La comprobación de que un test falla sin su arreglo decide por la ruta del archivo y no por su contenido.",
+              "gl": "A comprobación de que un test falla sen o seu arranxo decide pola ruta do arquivo e non polo seu contido.",
+              "en": "The check that a test fails without its fix decides by the file's path, not by its content."
+            },
+            {
+              "es": "La revisión avisa de un árbol sin confirmar, también con archivos sin seguimiento, y puede mirar el árbol de trabajo.",
+              "gl": "A revisión avisa dunha árbore sen confirmar, tamén con arquivos sen seguimento, e pode mirar a árbore de traballo.",
+              "en": "The review warns about an uncommitted tree, untracked files included, and can look at the working tree."
+            },
+            {
+              "es": "La caché del check ignora el registro de métricas, así que un registro escrito durante el check no obliga a repetirlo al subir.",
+              "gl": "A caché do check ignora o rexistro de métricas, así que un rexistro escrito durante o check non obriga a repetilo ao subir.",
+              "en": "The check cache ignores the metrics ledger, so a ledger written during the check does not force a repeat when pushing."
+            },
+            {
+              "es": "17 hallazgos de la revisión quedan arreglados, cada uno con su test.",
+              "gl": "17 achados da revisión quedan arranxados, cada un co seu test.",
+              "en": "17 review findings are fixed, each with its test."
+            }
+          ]
+        },
+        {
+          "nombre": {
+            "es": "Front",
+            "gl": "Front",
+            "en": "Front"
+          },
+          "valor": "0.9.0 · 2026-11-24",
+          "texto": {
+            "es": "Pruebas de interfaz, idiomas configurables y perfiles de instalación. El flujo aprende a probar la parte visible de una web, a trabajar en el idioma de cada proyecto y a instalarse a la medida de cada persona.",
+            "gl": "Probas de interface, idiomas configurables e perfís de instalación. O fluxo aprende a probar a parte visible dunha web, a traballar no idioma de cada proxecto e a instalarse á medida de cada persoa.",
+            "en": "Interface tests, configurable languages and install profiles. The workflow learns to test the visible side of a website, to work in each project's language and to install itself to fit each person."
+          },
+          "detalle": [
+            {
+              "es": "El idioma del código, el de la documentación, el de lo público y el del agente se configuran por separado, y los ajustes antiguos se migran solos al actualizar.",
+              "gl": "O idioma do código, o da documentación, o do público e o do axente configúranse por separado, e os axustes antigos migran sós ao actualizar.",
+              "en": "The language of the code, the documentation, public texts and the agent are set separately, and old settings migrate by themselves when updating."
+            },
+            {
+              "es": "Hay perfiles de instalación por persona y por cargo; el CI siempre usa el de por defecto.",
+              "gl": "Hai perfís de instalación por persoa e por cargo; o CI usa sempre o por defecto.",
+              "en": "There are install profiles per person and per role; the CI always uses the default one."
+            },
+            {
+              "es": "Las pruebas de interfaz sacan capturas, comprueban la accesibilidad y recorren una matriz de navegadores y tamaños, con su guía y con la versión de las capturas fijada.",
+              "gl": "As probas de interface sacan capturas, comproban a accesibilidade e percorren unha matriz de navegadores e tamaños, coa súa guía e coa versión das capturas fixada.",
+              "en": "Interface tests take screenshots, check accessibility and run through a matrix of browsers and sizes, with their own guide and a pinned version for the screenshots."
+            },
+            {
+              "es": "Una skill nueva ayuda con el SEO de las webs, y el agente avisa si va a leer capturas sueltas en vez de la hoja entera.",
+              "gl": "Unha skill nova axuda co SEO das webs, e o axente avisa se vai ler capturas soltas en vez da folla enteira.",
+              "en": "A new skill helps with web SEO, and the agent warns if it is about to read loose screenshots instead of the whole sheet."
+            },
+            {
+              "es": "Al cerrar una tarea o una fila de la bitácora sale el aviso de limpiar el contexto con /clear, y tras compactar el agente avisa si el modelo no es el que pide la tarea.",
+              "gl": "Ao pechar unha tarefa ou unha fila da bitácora sae o aviso de limpar o contexto con /clear, e tras compactar o axente avisa se o modelo non é o que pide a tarefa.",
+              "en": "Closing a task or a log row shows a warning to clear the context with /clear, and after compacting the agent warns if the model isn't the one the task calls for."
+            },
+            {
+              "es": "La revisión se reparte entre varios revisores cuando el cambio es grande, y traer la rama protegida anota antes las métricas pendientes.",
+              "gl": "A revisión repártese entre varios revisores cando o cambio é grande, e traer a rama protexida anota antes as métricas pendentes.",
+              "en": "The review is split among several reviewers when the change is large, and bringing in the protected branch first records pending metrics."
+            }
+          ]
+        },
+        {
+          "nombre": {
+            "es": "Modelo a la vista",
+            "gl": "Modelo á vista",
+            "en": "Model in sight"
+          },
+          "valor": "0.8.2 · 2026-11-22",
+          "texto": {
+            "es": "Parche de la 0.8: el agente avisa cuando el modelo o el esfuerzo no son los adecuados, la medición y el diagnóstico afinan, y la revisión pide pruebas con datos reales.",
+            "gl": "Parche da 0.8: o axente avisa cando o modelo ou o esforzo non son os axeitados, a medición e o diagnóstico afinan, e a revisión pide probas con datos reais.",
+            "en": "A 0.8 patch: the agent warns when the model or effort isn't the right one, measurement and diagnosis get sharper, and the review asks for tests with real data."
+          },
+          "detalle": [
+            {
+              "es": "El agente se para si el modelo o el esfuerzo recomendados para la tarea no son los de la sesión, y avisa al arrancar si el modelo cambió.",
+              "gl": "O axente detense se o modelo ou o esforzo recomendados para a tarefa non son os da sesión, e avisa ao arrancar se o modelo cambiou.",
+              "en": "The agent stops if the model or effort recommended for the task isn't the session's, and warns at start-up if the model changed."
+            },
+            {
+              "es": "La medición de tokens mide la sesión en curso y no mezcla registros de otras ramas.",
+              "gl": "A medición de tokens mide a sesión en curso e non mestura rexistros doutras ramas.",
+              "en": "Token measurement measures the current session and doesn't mix in records from other branches."
+            },
+            {
+              "es": "El diagnóstico avisa si falta la copia del flujo o si los agentes propios quedan fuera del repositorio.",
+              "gl": "O diagnóstico avisa se falta a copia do fluxo ou se os axentes propios quedan fóra do repositorio.",
+              "en": "The diagnosis warns if the workflow copy is missing or if its own agents are left out of the repository."
+            },
+            {
+              "es": "La bitácora pone sola la fecha de actualización al cambiar una fila.",
+              "gl": "A bitácora pon soa a data de actualización ao cambiar unha fila.",
+              "en": "The log sets its update date by itself when a row changes."
+            },
+            {
+              "es": "El revisor ya no lanza otros agentes, y cada test nuevo se prueba en rojo sin su arreglo.",
+              "gl": "O revisor xa non lanza outros axentes, e cada test novo próbase en vermello sen o seu arranxo.",
+              "en": "The reviewer no longer launches other agents, and each new test is checked to fail without its fix."
+            },
+            {
+              "es": "El aviso de arreglos de una revisión solo salta con frases completas, no con palabras sueltas.",
+              "gl": "O aviso de arranxos dunha revisión só salta con frases completas, non con palabras soltas.",
+              "en": "The review-fixes warning only fires on full phrases, not on loose words."
+            },
+            {
+              "es": "El CI no corre cuando una subida solo toca el registro de métricas, y la revisión pide un test con una muestra real para el código que lee lo que escribe un agente o una persona.",
+              "gl": "O CI non corre cando unha subida só toca o rexistro de métricas, e a revisión pide un test cunha mostra real para o código que le o que escribe un axente ou unha persoa.",
+              "en": "CI doesn't run when a push only touches the metrics record, and the review asks for a test with a real sample for code that reads what an agent or a person writes."
+            }
+          ]
+        },
+        {
+          "nombre": {
+            "es": "Instalación sin tropiezos",
+            "gl": "Instalación sen tropezos",
+            "en": "Smoother installation"
+          },
+          "valor": "0.8.1 · 2026-11-19",
+          "texto": {
+            "es": "Parche de arreglos de la 0.8: actualizar el flujo deja la instalación limpia, la revisión distingue el proyecto de la copia del flujo y la bitácora se protege mejor.",
+            "gl": "Parche de arranxos da 0.8: actualizar o fluxo deixa a instalación limpa, a revisión distingue o proxecto da copia do fluxo e a bitácora protéxese mellor.",
+            "en": "A fix patch for 0.8: updating the workflow leaves a clean installation, the review tells the project apart from the workflow copy and the log is better protected."
+          },
+          "detalle": [
+            {
+              "es": "Actualizar el flujo ya no deja un gancho repetido, y el diagnóstico avisa si lo hay.",
+              "gl": "Actualizar o fluxo xa non deixa un gancho repetido, e o diagnóstico avisa se o hai.",
+              "en": "Updating the workflow no longer leaves a duplicated hook, and the diagnosis warns if there is one."
+            },
+            {
+              "es": "Al migrar la bitácora se guarda en la configuración dónde van los pendientes, o se dice cómo hacerlo.",
+              "gl": "Ao migrar a bitácora gárdase na configuración onde van os pendentes, ou dise como facelo.",
+              "en": "When the log is migrated, where pending items go is saved in the settings, or you are told how to do it."
+            },
+            {
+              "es": "La revisión busca sola la copia del flujo para no revisarla, en vez de tomar el proyecto por el flujo.",
+              "gl": "A revisión busca soa a copia do fluxo para non revisala, en vez de tomar o proxecto polo fluxo.",
+              "en": "The review finds the workflow copy on its own so it isn't reviewed, instead of mistaking the project for the workflow."
+            },
+            {
+              "es": "Los arreglos de una revisión que llegan con una fusión cierran su bloque y cuentan en las métricas.",
+              "gl": "Os arranxos dunha revisión que chegan cunha fusión pechan o seu bloque e contan nas métricas.",
+              "en": "Review fixes that arrive with a merge close their block and count in the metrics."
+            },
+            {
+              "es": "La bitácora no deja perder la fila de la tarea en curso sin cerrar su rama, y sus errores dicen cómo corregirlos.",
+              "gl": "A bitácora non deixa perder a fila da tarefa en curso sen pechar a súa rama, e os seus erros din como corrixilos.",
+              "en": "The log won't let the in-progress task row be lost without closing its branch, and its errors say how to fix them."
+            },
+            {
+              "es": "La fusión de la rama de un subagente espera a que termine en vez de fallar, y la medición de tokens empieza en el último /clear.",
+              "gl": "A fusión da rama dun subaxente agarda a que remate en vez de fallar, e a medición de tokens empeza no último /clear.",
+              "en": "Merging a subagent's branch waits for it to finish instead of failing, and token measurement starts at the last /clear."
+            }
+          ]
+        },
+        {
+          "nombre": {
+            "es": "Preguntas, modos y otros agentes",
+            "gl": "Preguntas, modos e outros axentes",
+            "en": "Questions, modes and other agents"
+          },
+          "valor": "0.8.0 · 2026-11-18",
+          "texto": {
+            "es": "Versión con las preguntas a la persona, un modo prudente, una ficha por tarea y el uso con otros agentes además de Claude Code.",
+            "gl": "Versión coas preguntas á persoa, un modo prudente, unha ficha por tarefa e o uso con outros axentes ademais de Claude Code.",
+            "en": "A release with questions to the person, a cautious mode, a sheet for each task and use with agents other than Claude Code."
+          },
+          "detalle": [
+            {
+              "es": "Las preguntas van en una lista numerada, cada una con su recomendación, y se responde por número; una pregunta ya vista no se repite.",
+              "gl": "As preguntas van nunha lista numerada, cada unha coa súa recomendación, e respóndese por número; unha pregunta xa vista non se repite.",
+              "en": "Questions come in a numbered list, each with its recommendation, and you answer by number; a question already seen is not repeated."
+            },
+            {
+              "es": "Un modo prudente pide confirmación antes de una orden destructiva, y un solo interruptor cambia los modos.",
+              "gl": "Un modo prudente pide confirmación antes dunha orde destrutiva, e un só interruptor cambia os modos.",
+              "en": "A cautious mode asks for confirmation before a destructive command, and a single switch changes the modes."
+            },
+            {
+              "es": "Cada tarea tiene su ficha con criterios de aceptación y un registro de decisiones, y no se cierra sin comprobar sus criterios.",
+              "gl": "Cada tarefa ten a súa ficha con criterios de aceptación e un rexistro de decisións, e non se pecha sen comprobar os seus criterios.",
+              "en": "Each task has its sheet with acceptance criteria and a decision log, and it is not closed without checking its criteria."
+            },
+            {
+              "es": "El alcance de la tarea queda congelado: si se toca algo fuera de lo previsto, se avisa y la desviación se apunta para la retro.",
+              "gl": "O alcance da tarefa queda conxelado: se se toca algo fóra do previsto, avísase e a desviación apúntase para a retro.",
+              "en": "A task’s scope is frozen: if something outside the plan is touched, it warns and the deviation is logged for the retro."
+            },
+            {
+              "es": "Las ramas de exploración, sin ficha, no se pueden fusionar en una rama de trabajo por error.",
+              "gl": "As ramas de exploración, sen ficha, non se poden fusionar nunha rama de traballo por erro.",
+              "en": "Exploration branches, without a sheet, cannot be merged into a working branch by mistake."
+            },
+            {
+              "es": "El flujo se instala también para opencode y Codex, con una guía de lo que funciona fuera de Claude Code.",
+              "gl": "O fluxo instálase tamén para opencode e Codex, cunha guía do que funciona fóra de Claude Code.",
+              "en": "The workflow is also installed for opencode and Codex, with a guide to what works outside Claude Code."
+            },
+            {
+              "es": "Si una prueba falla a veces, se reintenta, se apunta como inestable y se propone arreglarla.",
+              "gl": "Se unha proba falla ás veces, reintentase, apúntase como inestable e propónse arranxala.",
+              "en": "If a test fails now and then, it is retried, logged as flaky and a fix is proposed."
+            },
+            {
+              "es": "Al subir, se avisa si el último CI de la rama está en rojo.",
+              "gl": "Ao subir, avísase se o último CI da rama está en vermello.",
+              "en": "When pushing, it warns if the branch’s last CI run is red."
+            }
+          ]
+        },
         {
           "nombre": {
             "es": "Parche de la recogida",
@@ -2715,7 +3055,11 @@
         "gl": "Regras e skills",
         "en": "Rules and skills"
       },
-      "tecnologias": ["AGENTS.md", "Agent Skills", "Claude Code"]
+      "tecnologias": [
+        "AGENTS.md",
+        "Agent Skills",
+        "Claude Code"
+      ]
     },
     {
       "capa": {
@@ -2723,7 +3067,11 @@
         "gl": "Ganchos e scripts",
         "en": "Hooks and scripts"
       },
-      "tecnologias": ["Bash", "Python", "Git hooks"]
+      "tecnologias": [
+        "Bash",
+        "Python",
+        "Git hooks"
+      ]
     },
     {
       "capa": {
@@ -2731,7 +3079,11 @@
         "gl": "Calidade",
         "en": "Quality"
       },
-      "tecnologias": ["GitHub Actions", "ShellCheck", "JSON Schema"]
+      "tecnologias": [
+        "GitHub Actions",
+        "ShellCheck",
+        "JSON Schema"
+      ]
     },
     {
       "capa": {
@@ -2739,7 +3091,12 @@
         "gl": "Plataformas",
         "en": "Platforms"
       },
-      "tecnologias": ["Linux", "macOS", "bash 3.2", "Python 3"]
+      "tecnologias": [
+        "Linux",
+        "macOS",
+        "bash 3.2",
+        "Python 3"
+      ]
     }
   ],
   "hitos": [
@@ -2850,27 +3207,83 @@
       },
       "estado": "hecho",
       "detalle": {
-        "es": "Publicada el 15 de noviembre con lo hecho: quién firma cada commit, CI validado, libro de tokens sin commits propios y subagentes ligeros en cada peldaño. Lo que faltaba (preguntas, modos, ficha de cada tarea, idiomas configurables) pasa a la 0.8.",
-        "gl": "Publicada o 15 de novembro co feito: quen asina cada commit, CI validado, libro de tokens sen commits propios e subaxentes lixeiros en cada chanzo. O que faltaba (preguntas, modos, ficha de cada tarefa, idiomas configurables) pasa á 0.8.",
-        "en": "Released on 15 November with what was done: who signs each commit, a validated CI, a token ledger without its own commits and lightweight subagents at every rung. What was left (questions, modes, a sheet for each task, configurable languages) moves to 0.8."
+        "es": "Publicada el 15 de noviembre con lo hecho: quién firma cada commit, CI validado, libro de tokens sin commits propios y subagentes ligeros en cada peldaño. Lo que faltaba (preguntas, modos, ficha de cada tarea) llegó en la 0.8.",
+        "gl": "Publicada o 15 de novembro co feito: quen asina cada commit, CI validado, libro de tokens sen commits propios e subaxentes lixeiros en cada chanzo. O que faltaba (preguntas, modos, ficha de cada tarefa) chegou na 0.8.",
+        "en": "Released on 15 November with what was done: who signs each commit, a validated CI, a token ledger without its own commits and lightweight subagents at every rung. What was left (questions, modes, a sheet for each task) arrived in 0.8."
       }
     },
     {
       "version": "0.8",
       "nombre": {
-        "es": "Front y otros agentes",
-        "gl": "Front e outros axentes",
-        "en": "Front end and other agents"
+        "es": "Preguntas y otros agentes",
+        "gl": "Preguntas e outros axentes",
+        "en": "Questions and other agents"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "Las preguntas a la persona, numeradas, con una recomendación y sin repetirse, y un modo prudente con un solo interruptor; una ficha por tarea con sus criterios de aceptación e idiomas configurables; pruebas de interfaz, perfiles de instalación (mínimo, base y completo) y uso con otros agentes y modelos.",
-        "gl": "As preguntas á persoa, numeradas, cunha recomendación e sen repetirse, e un modo prudente cun só interruptor; unha ficha por tarefa cos seus criterios de aceptación e idiomas configurables; probas de interface, perfís de instalación (mínimo, base e completo) e uso con outros axentes e modelos.",
-        "en": "Questions to the person, numbered, with a recommendation and never repeated, and a cautious mode with a single switch; a sheet for each task with its acceptance criteria, and configurable languages; interface tests, install profiles (minimal, core and full) and use with other agents and models."
+        "es": "Publicada el 18 de noviembre: las preguntas a la persona, numeradas y con una recomendación; modo prudente que pide confirmación antes de una orden destructiva; una ficha por tarea con sus criterios y su registro de decisiones; alcance congelado con aviso y ramas de exploración; pruebas inestables detectadas; y uso con opencode y Codex.",
+        "gl": "Publicada o 18 de novembro: as preguntas á persoa, numeradas e cunha recomendación; modo prudente que pide confirmación antes dunha orde destrutiva; unha ficha por tarefa cos seus criterios e o seu rexistro de decisións; alcance conxelado con aviso e ramas de exploración; probas inestables detectadas; e uso con opencode e Codex.",
+        "en": "Released on 18 November: questions to the person, numbered and with a recommendation; a cautious mode that asks for confirmation before a destructive command; a sheet for each task with its criteria and decision log; frozen scope with a warning and exploration branches; flaky tests detected; and use with opencode and Codex."
+      }
+    },
+    {
+      "version": "0.8.1",
+      "nombre": {
+        "es": "Parche",
+        "gl": "Parche",
+        "en": "Patch"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Publicada el 19 de noviembre.",
+        "gl": "Publicada o 19 de novembro.",
+        "en": "Released on 19 November."
+      }
+    },
+    {
+      "version": "0.8.2",
+      "nombre": {
+        "es": "Parche",
+        "gl": "Parche",
+        "en": "Patch"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Publicada el 22 de noviembre.",
+        "gl": "Publicada o 22 de novembro.",
+        "en": "Released on 22 November."
       }
     },
     {
       "version": "0.9",
+      "nombre": {
+        "es": "Front",
+        "gl": "Front",
+        "en": "Front"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Publicada el 24 de noviembre: idiomas configurables para el código, la documentación y lo público; perfiles de instalación por persona y por cargo; pruebas de interfaz con capturas, accesibilidad y matriz; una skill para el SEO de webs; y avisos de limpiar el contexto y de modelo tras compactar.",
+        "gl": "Publicada o 24 de novembro: idiomas configurables para o código, a documentación e o público; perfís de instalación por persoa e por cargo; probas de interface con capturas, accesibilidade e matriz; unha skill para o SEO de webs; e avisos de limpar o contexto e de modelo tras compactar.",
+        "en": "Released on 24 November: configurable languages for code, documentation and public texts; install profiles per person and per role; interface tests with screenshots, accessibility and a matrix; a skill for web SEO; and warnings to clear the context and about the model after compacting."
+      }
+    },
+    {
+      "version": "0.9.1",
+      "nombre": {
+        "es": "Parche de la recogida",
+        "gl": "Parche da recollida",
+        "en": "Harvest patch"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Publicada el 26 de noviembre.",
+        "gl": "Publicada o 26 de novembro.",
+        "en": "Released on 26 November."
+      }
+    },
+    {
+      "version": "0.10",
       "nombre": {
         "es": "Estable",
         "gl": "Estable",
@@ -2935,6 +3348,54 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-11-26",
+      "texto": {
+        "es": "Publicado el parche 0.9.1: el flujo encuentra su propia copia también en la nube, el gancho de parada avisa de un CI sin resolver del último commit subido, gw-update se para si la rama va por detrás, el diagnóstico avisa si ningún id casa con la tarea, la revisión avisa de un árbol sin confirmar y 17 hallazgos de revisión quedan arreglados, cada uno con su test.",
+        "gl": "Publicado o parche 0.9.1: o fluxo atopa a súa propia copia tamén na nube, o gancho de parada avisa dun CI sen resolver do último commit subido, gw-update detense se a rama vai por detrás, o diagnóstico avisa se ningún id casa coa tarefa, a revisión avisa dunha árbore sen confirmar e 17 achados de revisión quedan arranxados, cada un co seu test.",
+        "en": "Patch 0.9.1 is out: the workflow finds its own copy in the cloud too, the stop hook warns about an unresolved CI on the last pushed commit, gw-update stops if the branch is behind, the diagnosis warns if no id matches the task, the review warns about an uncommitted tree, and 17 review findings are fixed, each with its test."
+      }
+    },
+    {
+      "fecha": "2026-11-24",
+      "texto": {
+        "es": "Publicada la 0.9 «Front»: idiomas configurables para el código, la documentación y lo público; perfiles de instalación por persona y por cargo; pruebas de interfaz con capturas, accesibilidad y matriz; una skill para el SEO de webs; avisos de /clear al cerrar tareas y de modelo tras compactar; y la revisión se reparte entre varios revisores.",
+        "gl": "Publicada a 0.9 «Front»: idiomas configurables para o código, a documentación e o público; perfís de instalación por persoa e por cargo; probas de interface con capturas, accesibilidade e matriz; unha skill para o SEO de webs; avisos de /clear ao pechar tarefas e de modelo tras compactar; e a revisión repártese entre varios revisores.",
+        "en": "Version 0.9 “Front” is out: configurable languages for code, documentation and public texts; install profiles per person and per role; interface tests with screenshots, accessibility and a matrix; a skill for web SEO; /clear warnings when closing tasks and a model warning after compacting; and the review is split among several reviewers."
+      }
+    },
+    {
+      "fecha": "2026-11-22",
+      "texto": {
+        "es": "Publicada la 0.8.2: el agente se para si el modelo o el esfuerzo de la sesión no son los que pide la tarea, y avisa al arrancar; la medición de tokens mide la sesión en curso; el diagnóstico detecta más fallos de instalación; y la revisión pide un test con una muestra real para el código que lee lo que escribe un agente o una persona.",
+        "gl": "Publicada a 0.8.2: o axente detense se o modelo ou o esforzo da sesión non son os que pide a tarefa, e avisa ao arrancar; a medición de tokens mide a sesión en curso; o diagnóstico detecta máis fallos de instalación; e a revisión pide un test cunha mostra real para o código que le o que escribe un axente ou unha persoa.",
+        "en": "Version 0.8.2 is out: the agent stops if the session's model or effort isn't what the task calls for, and warns at start-up; token measurement measures the current session; the diagnosis spots more installation faults; and the review asks for a test with a real sample for code that reads what an agent or a person writes."
+      }
+    },
+    {
+      "fecha": "2026-11-19",
+      "texto": {
+        "es": "Publicada la 0.8.1, un parche de arreglos: actualizar el flujo ya no duplica ganchos ni pierde ajustes, la revisión encuentra sola la copia del flujo para no revisarla, y la bitácora protege la fila de la tarea en curso.",
+        "gl": "Publicada a 0.8.1, un parche de arranxos: actualizar o fluxo xa non duplica ganchos nin perde axustes, a revisión atopa soa a copia do fluxo para non revisala, e a bitácora protexe a fila da tarefa en curso.",
+        "en": "Version 0.8.1 is out, a fix patch: updating the workflow no longer duplicates hooks or loses settings, the review finds the workflow copy on its own so it isn't reviewed, and the log protects the row of the task in progress."
+      }
+    },
+    {
+      "fecha": "2026-11-18",
+      "texto": {
+        "es": "Publicada la 0.8.0: el agente pregunta en una lista numerada con su recomendación y se responde por número; hay un modo prudente que confirma antes de una orden destructiva; cada tarea tiene su ficha de criterios y un alcance que avisa si el trabajo se sale; y las ramas de exploración no se fusionan por error.",
+        "gl": "Publicada a 0.8.0: o axente pregunta nunha lista numerada coa súa recomendación e respóndese por número; hai un modo prudente que confirma antes dunha orde destrutiva; cada tarefa ten a súa ficha de criterios e un alcance que avisa se o traballo se sae; e as ramas de exploración non se fusionan por erro.",
+        "en": "Version 0.8.0 is out: the agent asks in a numbered list with its recommendation and you answer by number; a cautious mode confirms before a destructive command; each task has its sheet of criteria and a scope that warns if the work strays; and exploration branches are not merged by mistake."
+      }
+    },
+    {
+      "fecha": "2026-11-18",
+      "texto": {
+        "es": "El flujo también se instala para opencode y Codex, con una guía de lo que funciona fuera de Claude Code y lo que no.",
+        "gl": "O fluxo tamén se instala para opencode e Codex, cunha guía do que funciona fóra de Claude Code e do que non.",
+        "en": "The workflow can now also be installed for opencode and Codex, with a guide to what works outside Claude Code and what does not."
+      }
+    },
     {
       "fecha": "2026-11-16",
       "texto": {
@@ -3002,7 +3463,7 @@
   ],
   "cifras": [
     {
-      "valor": "12",
+      "valor": "14",
       "etiqueta": {
         "es": "skills propias",
         "gl": "skills propias",
@@ -3018,7 +3479,7 @@
       }
     },
     {
-      "valor": "+2.700",
+      "valor": "3981",
       "etiqueta": {
         "es": "pruebas automáticas",
         "gl": "probas automáticas",
@@ -3098,9 +3559,9 @@
         "en": "Open since 0.4; 1.0 with the Management Center"
       },
       "texto": {
-        "es": "El repositorio es público y admite colaboración desde la 0.4. La 1.0 llega con el Management Center, después de la 0.9 «Estable»; para darla por madura, el flujo tiene que funcionar al menos cuatro semanas en tres proyectos de tecnologías distintas.",
-        "gl": "O repositorio é público e admite colaboración desde a 0.4. A 1.0 chega co Management Center, despois da 0.9 «Estable»; para dala por madura, o fluxo ten que funcionar polo menos catro semanas en tres proxectos de tecnoloxías distintas.",
-        "en": "The repository has been public and open to collaboration since 0.4. 1.0 comes with the Management Center, after 0.9 “Stable”; to count as mature, the workflow has to run for at least four weeks on three projects built with different technologies."
+        "es": "El repositorio es público y admite colaboración desde la 0.4. La 1.0 llega con el Management Center, después de la 0.10 «Estable»; para darla por madura, el flujo tiene que funcionar al menos cuatro semanas en tres proyectos de tecnologías distintas.",
+        "gl": "O repositorio é público e admite colaboración desde a 0.4. A 1.0 chega co Management Center, despois da 0.10 «Estable»; para dala por madura, o fluxo ten que funcionar polo menos catro semanas en tres proxectos de tecnoloxías distintas.",
+        "en": "The repository has been public and open to collaboration since 0.4. 1.0 comes with the Management Center, after 0.10 “Stable”; to count as mature, the workflow has to run for at least four weeks on three projects built with different technologies."
       }
     },
     {

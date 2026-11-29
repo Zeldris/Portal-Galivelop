@@ -19,6 +19,7 @@ import {
 import { productosDe } from '../data/productos';
 import { buscarProyecto, ruta } from '../data/proyectos';
 import { formatearMes, useIdioma } from '../i18n/Idioma';
+import { BloqueDiario } from './Diario';
 import { NoEncontrado } from './NoEncontrado';
 
 const MOVIL = '(max-width: 640px)';
@@ -201,6 +202,8 @@ function Ficha({ p }: { p: Persona }) {
             </div>
           </section>
         )}
+
+        <BloqueDiario autor={p.id} />
 
         {p.colabora && (
           <aside className="miembro-colabora" data-guion="colabora">

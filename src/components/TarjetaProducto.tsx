@@ -3,7 +3,7 @@ import { ArrowRight, Mail } from 'lucide-react';
 import { Link } from './Enlace';
 import { buscarPersonaPorId } from '../data/equipo';
 import { MARCA } from '../data/marca';
-import type { Producto } from '../data/productos';
+import { correoDeProducto, type Producto } from '../data/productos';
 import { buscarProyecto } from '../data/proyectos';
 import { useIdioma } from '../i18n/Idioma';
 import { Icono } from './Icono';
@@ -93,9 +93,14 @@ export function TarjetaProducto({
           </dl>
         )}
         <div className="producto-acciones">
+          {p.pagina && (
+            <Link to={`/productos/${p.slug}`} className="boton boton-secundario">
+              {t('productos.ver')} <ArrowRight size={16} />
+            </Link>
+          )}
           <a
             className="boton boton-primario"
-            href={`mailto:${MARCA.correo}?subject=${encodeURIComponent(t('productos.asunto', { producto: p.nombre }))}`}
+            href={correoDeProducto(MARCA.correo, t('productos.asunto', { producto: p.nombre }))}
           >
             <Mail size={16} /> {t('productos.interesa')}
           </a>

@@ -7,12 +7,15 @@ import { leerAncla } from './utils/ancla';
 // el punto de entrada pueda esperarlos antes del primer render (src/main.tsx) y la página reutilice la misma carga.
 const CARGADORES = {
   Inicio: () => import('./pages/Inicio').then((m) => m.Inicio),
+  Diario: () => import('./pages/Diario').then((m) => m.Diario),
+  EntradaDiario: () => import('./pages/EntradaDiario').then((m) => m.EntradaDiario),
   Equipo: () => import('./pages/Equipo').then((m) => m.Equipo),
   Legal: () => import('./pages/Legal').then((m) => m.Legal),
   Miembro: () => import('./pages/Miembro').then((m) => m.Miembro),
   Muro: () => import('./pages/Muro').then((m) => m.Muro),
   NoEncontrado: () => import('./pages/NoEncontrado').then((m) => m.NoEncontrado),
   Novedades: () => import('./pages/Novedades').then((m) => m.Novedades),
+  Producto: () => import('./pages/Producto').then((m) => m.Producto),
   Productos: () => import('./pages/Productos').then((m) => m.Productos),
   Proponer: () => import('./pages/Proponer').then((m) => m.Proponer),
   Proyecto: () => import('./pages/Proyecto').then((m) => m.Proyecto),
@@ -75,12 +78,15 @@ function perezosa<N extends NombrePagina>(nombre: N) {
 }
 
 export const Inicio = perezosa('Inicio');
+export const Diario = perezosa('Diario');
+export const EntradaDiario = perezosa('EntradaDiario');
 export const Equipo = perezosa('Equipo');
 export const Legal = perezosa('Legal');
 export const Miembro = perezosa('Miembro');
 export const Muro = perezosa('Muro');
 export const NoEncontrado = perezosa('NoEncontrado');
 export const Novedades = perezosa('Novedades');
+export const Producto = perezosa('Producto');
 export const Productos = perezosa('Productos');
 export const Proponer = perezosa('Proponer');
 export const Proyecto = perezosa('Proyecto');

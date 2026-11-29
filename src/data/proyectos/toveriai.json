@@ -8,7 +8,7 @@
   "cabecera": "captura",
   "icono": "proyectos/toveriai/icono.png",
   "contacto": "web.admin.toveriai@gmail.com",
-  "actualizado": "2026-11-15",
+  "actualizado": "2026-11-27",
   "categoria": {
     "es": "Plataforma web · Verificación de noticias con IA",
     "gl": "Plataforma web · Verificación de novas con IA",
@@ -699,6 +699,30 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-11-25",
+      "texto": {
+        "es": "Trabajo de fondo: puesta al día de las herramientas internas de trabajo y barrido de pequeños fallos pendientes, para mantener el proyecto ordenado y estable.",
+        "gl": "Traballo de fondo: posta ao día das ferramentas internas de traballo e varrido de pequenos fallos pendentes, para manter o proxecto ordenado e estable.",
+        "en": "Behind the scenes: the internal working tools were brought up to date and small pending bugs were swept up, to keep the project tidy and stable."
+      }
+    },
+    {
+      "fecha": "2026-11-21",
+      "texto": {
+        "es": "La web se usa ya con comodidad desde el móvil: el menú, el pie y las tablas se adaptan a las pantallas pequeñas, y los botones y enlaces son más fáciles de pulsar con el dedo.",
+        "gl": "A web xa se usa con comodidade desde o móbil: o menú, o pé e as táboas adáptanse ás pantallas pequenas, e os botóns e ligazóns son máis doados de premer co dedo.",
+        "en": "The website is now comfortable to use on a phone: the menu, footer and tables adapt to small screens, and buttons and links are easier to tap with a finger."
+      }
+    },
+    {
+      "fecha": "2026-11-16",
+      "texto": {
+        "es": "Trabajo de fondo: reorganización de los proveedores de inteligencia artificial que hacen los análisis, para que el servicio siga estable y no dependa de uno que ya no encaja.",
+        "gl": "Traballo de fondo: reorganización dos provedores de intelixencia artificial que fan as análises, para que o servizo siga estable e non dependa dun que xa non encaixa.",
+        "en": "Behind the scenes: the AI providers that run the analyses were reorganised, so the service stays stable and doesn't rely on one that no longer fits."
+      }
+    },
     {
       "fecha": "2026-11-15",
       "texto": {

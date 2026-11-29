@@ -1,0 +1,72 @@
+{
+  "plugins": [
+    "stylelint-declaration-strict-value"
+  ],
+  "rules": {
+    "scale-unlimited/declaration-strict-value": [
+      [
+        "color",
+        "background-color",
+        "border-color",
+        "border-top-color",
+        "border-right-color",
+        "border-bottom-color",
+        "border-left-color",
+        "outline-color",
+        "fill",
+        "stroke",
+        "margin",
+        "padding",
+        "gap",
+        "row-gap",
+        "column-gap",
+        "margin-top",
+        "margin-right",
+        "margin-bottom",
+        "margin-left",
+        "margin-block",
+        "margin-inline",
+        "margin-block-start",
+        "margin-block-end",
+        "margin-inline-start",
+        "margin-inline-end",
+        "padding-top",
+        "padding-right",
+        "padding-bottom",
+        "padding-left",
+        "padding-block",
+        "padding-inline",
+        "padding-block-start",
+        "padding-block-end",
+        "padding-inline-start",
+        "padding-inline-end",
+        "outline-offset",
+        "font-size"
+      ],
+      {
+        "disableFix": true,
+        "expandShorthand": true,
+        "ignoreFunctions": false,
+        "ignoreValues": [
+          "inherit",
+          "initial",
+          "unset",
+          "revert",
+          "none",
+          "transparent",
+          "currentColor",
+          "currentcolor",
+          "0",
+          "auto",
+          "/^rgb\\(/",
+          "/^color-mix\\(/",
+          "/^linear-gradient\\(/",
+          "#fff",
+          "/%$/",
+          "/^-?[\\d.]+em$/",
+          "/env\\(safe-area-inset-/"
+        ]
+      }
+    ]
+  }
+}

@@ -23,6 +23,8 @@ La presentación pública está en el [README](../README.md).
   envía desde la aplicación de correo de quien lo rellena; si no se abre, se puede copiar.
 - **Idiomas:** castellano, gallego e inglés (detecta el del navegador y recuerda la elección).
 - **Tema** claro y oscuro.
+- **Colores forzados** (Windows Alto contraste, `forced-colors: active`): el bloque final (`src/estilos/colores-forzados.css`, la última hoja) devuelve foco de campos, bordes de botones, píldoras de estado e indicadores hechos con `box-shadow`; no cambia el tema por defecto.
+- **Estilos:** `src/estilos/global.css` es solo la lista ordenada de `@import` de las hojas por área (`base.css`: tokens, temas y reglas generales; `componentes.css`, una por página o zona…, y `colores-forzados.css` al final). Vite las junta en un solo CSS en ese orden, y **el orden importa** (la cascada): una regla que se mueve de hoja puede cambiar el resultado. Los tests leen todo con `leerEstilos()` de `src/estilos/leer-estilos.ts`.
 
 El código de cada proyecto se enlaza desde su ficha («Ver el código en GitHub», tipo `otro` en `enlaces`)
 cuando su repositorio es público; si es privado, no se enlaza. Además, el portal lleva a su versión pública
@@ -57,11 +59,19 @@ Mensaje de la marca (2026-10-04, ampliado el 2026-10-27 con la [ADR 0002](adr/00
 sin vender: expone los proyectos) y **Productos** (lo que sale del taller; sin precios, todo por correo
 con Álvaro; cada integrante es autónomo). Desde la [ADR 0004](adr/0004-productos-en-el-perfil.md) (2026-11-10), los
 productos no tienen página, enlace en el menú ni franja en la portada: se ven en el perfil de cada miembro que los lleva,
-y `/productos` es una página de paso a `/equipo`. Desde la [ADR 0003](adr/0003-codigo-abierto-e-implantacion.md)
+y `/productos` era una página de paso a `/equipo` (desde el 2026-11-24 es el índice de los productos, con enlace discreto en la cabecera y una banda al final del inicio, sin tocar que cada producto es de su responsable). Desde la [ADR 0003](adr/0003-codigo-abierto-e-implantacion.md)
 (2026-11-02), lo maduro tiene el repo público y se ofrece como implantación y servicio de Álvaro (comprarlo sigue
 siendo posible); todo lo público admite colaboración (toVeriAI queda fuera, privado). En la portada, los proyectos
 van primero (y, desde la 0004, Productos ya no sale en ella). Lo que aún no está maduro se oferta limpio como «próximamente», sin explicar en la web cómo va. Galicia es solo una mención (el nombre), no la
 base del mensaje. Marca: azul celeste y blanco de la bandera gallega, sin copiar su composición.
+**Dos productos** ([ADR 0005](adr/0005-galivelopcode-unico-producto.md), 2026-11-22, y
+[ADR 0006](adr/0006-galivelop-evaluator-segundo-producto.md), 2026-11-24, que corrige el «único producto» de la 0005):
+Galivelop Developer, alias **GalivelopCode**, nacido de Galivelop-workflow, y Galivelop Evaluator, alias **GVE**, que
+mide si un cambio en un sistema de IA lo mejora; los dos de Álvaro y privados para siempre. Cada uno tiene página propia
+(`/productos/<slug>`), que explica en llano para qué sirve (con tono de marca, sin prometer lo que no existe), con un
+apartado técnico breve, y invita a escribir. Su código no se enlaza ni se
+cuenta. Workflow, IG y Voice son proyectos de código abierto, no productos: la ficha de Workflow y la de IG dicen que
+también se implantan. Donde este párrafo y los de arriba choquen, manda este.
 **Encargos por miembro** ([ADR 0001](adr/0001-encargos-por-miembro.md), publicado el 2026-10-26): el
 taller no vende, pero cada miembro puede colaborar por su cuenta en proyectos de otras personas. Se dice en la
 página de ese miembro (`colabora`), en una banda discreta de Participa, en «Cómo trabajamos» y en el README, sin
@@ -87,7 +97,12 @@ página de ese miembro (`colabora`), en una banda discreta de Participa, en «C�
    - `colaboracion`: `abierta` (se puede participar) o `privada` (solo se aceptan propuestas e
      interesados; hoy, solo toVeriAI).
    - `cabecera`: `"captura"` si la portada es una captura de web o app (se enmarca en una ventana);
-     sin el campo, la portada se usa de fondo.
+     sin el campo, la portada se usa de fondo. La portada de una ficha (`ilustracion` o `color`) y cada
+     `marca/portada-*` necesitan su `<nombre>-movil.webp` de 960 px (`node scripts/miniatura-webp.mjs <portada.webp>`):
+     el `srcset` de la cabecera y el preload lo piden; un test lo comprueba.
+     Con `"cuadrada": true` en `portada`, los teléfonos (hasta 480 px) bajan `<nombre>-cuadrada.webp` (el centro,
+     540 × 540; `node scripts/miniatura-webp.mjs --cuadrada <portada.webp>`): solo ven ese trozo y pesa la mitad
+     (image-generator, 138 → 79 KB).
    - `galeria` (ilustraciones) y `capturas` (capturas reales de la interfaz; `[]` si no hay) se
      muestran juntas en la galería de arriba: primero las capturas, luego las ilustraciones, con una
      pestaña por grupo si hay los dos. Rota sola cada 6 s en bucle; al usarla a mano se para y
@@ -138,8 +153,28 @@ La invitación de Discord se crea con «Caducar: nunca»: una de 7 o 30 días de
 - `responsable` (id de `equipo.json`, el creador) y `colaboradores` (ids).
 - Sin precio ni forma de conseguirlo: el botón «Me interesa» abre un correo a la marca con el producto en el asunto.
 
+- `alias` (opcional): el otro nombre por el que se le conoce; sale bajo el título y en el `<title>` de su página.
+- Sin precio ni enlace al repositorio si es privado.
+
+**Su página, `/productos/<slug>`** ([ADR 0005](adr/0005-galivelopcode-unico-producto.md)): la tiene el producto con el bloque
+`pagina` en su JSON (tipo `PaginaProducto`); sin él, solo sale en el perfil y la ruta da 404. La pinta
+[`src/pages/Producto.tsx`](../src/pages/Producto.tsx) y la tarjeta del perfil la enlaza con «Ver el producto».
+
+- `actualizado` (AAAA-MM-DD; el `lastmod` del sitemap: se cambia al tocar los textos), `seo` (título y descripción),
+  `portada` (opcional: `src` de 1600 × 900 y `mini` de 720 × 405 y `-movil` de 960 (`node scripts/miniatura-webp.mjs <portada.webp>`), en `public/`, con `alt`; sin ella la cabecera es solo
+  texto), `lema` (un texto por renglón), `entrada`, `problema`, `beneficios` (`titulo` e `items`), `pasosTitulo`,
+  `pasos` (cuatro), `figuras` (diagramas bajo los pasos: `src`, `mini`, `srcOscuro`, `miniOscuro` (la versión del tema oscuro), `ancho`, `alto`, `alt` y `pie`, este opcional; los SVG de
+  Developer y Evaluator salen de `scripts/diagramas/productos.py` y sus webp, de `node scripts/diagramas-webp.mjs gd-harness gd-harness-oscuro gve-evaluacion gve-evaluacion-oscuro`), `garantiasTitulo`, `garantias`, `paraQuien` (`titulo` e `items`), `estadoTexto`,
+  `contacto` y `tecnico` (`papeles` y `papelesTexto`, opcionales; `datos`; `codigo: true` si el valor es una orden). Todo, en los tres idiomas.
+- El estado es solo la etiqueta «Próximamente»: la página no cuenta versiones hechas ni lo que falta.
+- El botón abre un correo a `MARCA.correo` con el asunto `productos.asunto` («<nombre>: Primer contacto», traducido).
+- Su guion de lectura es `src/data/guiones/<slug>.json` (`"pagina": "/productos/<slug>"`); si cambian los pasos o las
+  garantías, se reescribe su trozo y se vuelve a grabar.
+- Un producto nuevo con página: su ruta, en `PAGINAS` de `tools/qa/medir-paginas.cjs`. El sitemap, el `<title>`, la
+  vista previa, el JSON-LD y la línea de `llms.txt` salen solos de `scripts/paginas-estaticas.mjs`.
+
 `npm run check` comprueba todo esto (`src/data/productos.test.ts`) y `scripts/paginas-estaticas.mjs` lista los
-productos en la página estática de cada miembro; `/productos` es una página de paso (`DE_PASO`) a `/equipo`.
+productos en la página estática de cada miembro; `/productos` (2026-11-24) es el índice de los productos, con un enlace gris en la cabecera y una banda al final del inicio; `DE_PASO` quedó vacío.
 
 ## Añadir una página
 
@@ -149,6 +184,7 @@ Una ruta nueva toca siempre los mismos sitios; al hacer `/productos` se olvidaro
   `perezosa(...)` y `PAGINA_DE_PRIMER_SEGMENTO` de `src/paginas.ts` (ver «Carga por partes»).
 - `src/components/Cabecera.tsx` si va en el menú (y `Pie.tsx` si va en el pie).
 - `FIJAS` de `scripts/paginas-estaticas.mjs`: título y descripción en es/gl/en (página estática, sitemap y `llms.txt`).
+- Cabecera de la ficha (R-3b): `scripts/paginas-estaticas.mjs` emite su portada como `<img>` con las mismas clases, `srcset` y `sizes` que `src/pages/Proyecto.tsx`, fuera de `data-estatico`, para que pinte antes del JS. Si cambia el markup de la cabecera de `Proyecto.tsx`, cámbialo en los dos. Medir siempre con barra final (`proyectos/tarkor/`): sin ella `vite preview` sirve el `index.html` sin contenido estático.
 - Si tiene contenido propio, su rama en `cuerpo()` de `scripts/paginas-estaticas.mjs`; sin ella, la página estática
   solo lleva título y descripción (se olvidó con los textos legales, 2026-10-31).
 - `PAGINAS` de `tools/qa/medir-paginas.cjs`, para que `npm run medir` la mida; si trae una rejilla nueva, sus
@@ -166,6 +202,8 @@ la página de cada miembro. Lo leerá la voz `lectora-es` (audio pregrabado) mie
 resalta cada sección: el lector flotante (`src/components/Lector.tsx`).
 
 - `narra`: la fecha de lo que cuenta (en una ficha, su `actualizado`). Si la página cambia, se revisa el guion y la fecha.
+  `npm run check` **avisa** (línea `AVISO guion «…»`, nunca falla; `src/data/guiones.test.ts`, `src/data/guionFecha.ts`) de cada guion
+  con `narra` anterior al `actualizado` de su ficha o producto; inicio y productos, contra el más nuevo de los que listan. Equipo, proponer, unirse, novedades y los miembros no tienen fecha en los datos y se omiten.
 - `trozos`: uno por sección, en orden; `seccion` es el `id` del elemento (`proyectos`, `resumen`, `avance`…) o, si no
   tiene, un nombre fijo (`cabecera`, `vistazo`, `participar`). Cada uno lleva `es` (a mano); `gl` y `en`, traducidos.
 - `enfoques` (opcional, por trozo): en una sección más alta que la pantalla, o que recorre varios elementos (tarjetas,
@@ -243,12 +281,81 @@ La página **Equipo** (`/equipo`) y la **página de cada miembro** (`/equipo/<id
 
 En la ficha de un proyecto, quien figure en su `equipo` con el mismo nombre enlaza a su página.
 
+## Diario del taller
+
+`/diario` es el diario del taller (Q-32): entradas que **cualquiera puede leer**, sobre por qué hacemos las cosas como las
+hacemos, con el tono de [«Mensaje»](#mensaje): en llano, sin prometer lo que no existe. Lo técnico vive en la ficha de
+cada proyecto, no aquí. Normas (la persona, 2026-11-27; fuentes en [`investigacion/tono-del-diario.md`](investigacion/tono-del-diario.md)):
+
+- En primera persona del singular y firmada: habla quien firma («hice», no «hicimos»; la persona, 2026-11-28),
+  salvo un `relato`, que tiene su propio narrador. Una sola idea por entrada; de 2 a 5 minutos de lectura.
+- Sin jerga, sin cifras de rendimiento y sin nombres de versiones ni de archivos. La única fecha es la de publicación.
+- Cuenta el porqué y lo que salió mal, no la lista de lo hecho; no vende. El detalle, con un enlace a la ficha.
+- Solo hechos que consten en el repo o en el del proyecto (ADR, retros, bitácora, sus documentos): no se inventan
+  anécdotas ni citas de quien firma, y lo que no se ha medido se dice que no se ha medido.
+- **Tres tipos** (la persona, 2026-11-27: proyectos y curiosidades, no solo desarrollo): `taller` (cómo trabajamos),
+  `proyecto` (algo de un proyecto concreto: una muestra, unos consejos, una máquina) y `relato` (ficción ambientada en
+  el mundo de un proyecto). Un `relato` es la única excepción a «solo hechos»: usa el canon del proyecto y no toca
+  tramas ni misterios reservados. Termina con la historia: sin notas al pie.
+- **Lo que no se escribe** (la persona, 2026-11-28: «una persona no lo escribiría ni se expondría tanto»). El texto
+  habla del tema, nunca de sí mismo ni de cómo se hizo:
+  - ni qué es inventado, qué es canon o qué se ha resumido;
+  - ni por qué se eligió una imagen, una palabra o un enfoque, ni qué no es la imagen;
+  - ni lo que se deja fuera, ni avisos o disculpas sobre el propio texto.
+  Si una imagen necesita contexto, lo da su `pie` en una frase («Arte del juego»). La duda de qué contar se resuelve
+  así: si la persona que firma no lo diría en voz alta a un desconocido, no va.
+  Tampoco se proponen entradas sobre el propio diario o sobre cómo se escriben sus textos (la persona, 2026-11-28:
+  «no propongas cosas así»).
+  `npm run check` bloquea las frases de este tipo que ya se colaron (`src/data/metatexto.ts`, lista ampliable en los
+  tres idiomas) en el diario y en los textos de canal de `docs/media`; una frase nueva que se cuele se añade allí.
+- **Todas llevan `portada`**, del propio proyecto o de la marca; una imagen que no existe se dibuja con la marca
+  ([`marca.md`](marca.md)) o se pide al generador, nunca de fuera.
+ Cada entrada es
+`src/data/diario/<slug>.json` (el slug es su dirección, `/diario/<slug>`), que carga `src/data/diario.ts`; no hace falta tocar
+código. La más nueva sale primero. Campos:
+
+- `slug`, `fecha` (AAAA-MM-DD: sale en la página, es el `lastmod` del sitemap y el `datePublished`), `autor` (id de
+  `src/data/equipo.json`; la firma enlaza a su perfil), `proyecto` (opcional, slug de una ficha), `titulo`, `bajada`
+  (entradilla) y `descripcion` (para buscadores y redes, 160 caracteres como máximo).
+- `secciones`: cada una con `etiqueta`, `titulo` (el `h2`) y `bloques`. Tipos de bloque: `parrafo` (`texto`; `` `código` `` se
+  pinta como `<code>`), `decision` (`texto` y `cita`), `lista` (`titulo` e `items`) y `animacion` (`proyecto`, `id` de una
+  de las `animaciones` de su ficha, y `pie`; se ve quieta y se puede reproducir), `imagen` (`src`, `ancho`, `alto`, `alt` y `pie`
+  opcional: un `<figure>`) y `galeria` (`imagenes`: lista de `{ src, ancho, alto, alt, pie? }`; rejilla de 2 columnas en móvil y 3 en escritorio).
+- Imágenes: `src` es una ruta bajo `public/` sin barra inicial (`proyectos/tarkor/portada.webp`) y `alt` un texto en los tres
+  idiomas. **Toda imagen lleva `ancho` y `alto`** (enteros, píxeles del archivo real; `src/data/diario.test.ts` los compara con la
+  cabecera del WebP). `portada` (opcional, `{ src, ancho, alto, alt }`) sale bajo la cabecera, como miniatura en la tarjeta del índice y como
+  `og:image` e `image` del `BlogPosting`; la miniatura es su hermana `<nombre>-mini.webp`, que tiene que existir (el test lo
+  comprueba). `ancho` y `alto` van en `width`/`height` del `<img>` y reservan el hueco; portada, imagen y galería se ven enteras, sin recorte
+  (solo la miniatura de la tarjeta conserva 16/9 con `cover`). La portada de la entrada es la imagen LCP: sin `loading="lazy"`,
+  con `fetchpriority="high"` y precargada en el `<head>` estático; las del cuerpo, lazy.
+- `tipo` (opcional): `taller` (por defecto), `proyecto` o `relato`; sale como etiqueta junto a la fecha.
+- **Tres idiomas:** todo texto lleva `es`, `gl` y `en`; `src/data/diario.test.ts` lo comprueba, y también que el autor y el
+  proyecto existen, que los slugs no se repiten y que la animación está en la ficha.
+- **Lectura:** los minutos se calculan (palabras del idioma / 200, hacia arriba, mínimo 1); no se escriben.
+- **Estática y SEO:** `scripts/paginas-estaticas.mjs` genera una página por entrada e idioma (`og:type` `article`, JSON-LD
+  `BlogPosting` con autor, `datePublished` y editor), el índice lleva `Blog` con `blogPost`, el sitemap pone `lastmod` = `fecha`
+  y `llms.txt` tiene una sección «Diario». Tests: `src/estatico.test.ts`, «diario del taller». La tarea semanal no toca
+  `src/data/diario/`; una entrada nueva es código y lleva su `/code-review`.
+
+## Feed de novedades
+
+`scripts/paginas-estaticas.mjs` escribe al construir un feed Atom por idioma con lo mismo que `/novedades` y en su orden
+(novedades de las fichas y publicaciones del muro): `novedades/feed.xml`, `gl/novedades/feed.xml` y
+`en/novedades/feed.xml`. Cada página lo anuncia en su `<head>` (`rel="alternate"`, el de su idioma) y `/novedades`
+lo enlaza («Seguir las novedades por RSS»). Sale solo de los datos: una novedad nueva entra en el feed en el siguiente
+build. Los `id` son URI `tag:zeldris.github.io,2026:novedades/<idioma>/…`, que no cambian con un dominio propio;
+llevan muro o ficha, proyecto, fecha y una huella del texto en castellano (`scripts/id-feed.mjs`), no la posición: meter
+una novedad delante o reordenar las de un día no cambia ningún id; corregir el texto en castellano de una novedad sí. En
+`npm run dev` el feed no existe (lo genera el build). Tests: `src/estatico.test.ts`, «feed Atom de novedades».
+
 ## El muro
 
 `/muro` es una sección tipo red social: publicaciones de todos los proyectos, de la más reciente a la más antigua,
 con un filtro por proyecto (`/muro?proyecto=<slug>`) y un ancla por publicación (`#<slug>-<pieza>`). Cada ficha
-muestra sus 3 últimas con un enlace al muro filtrado. Sin publicaciones, ni el enlace del menú ni la página
-estática existen.
+muestra sus 3 últimas con un enlace al muro filtrado (oculto el muro, el título deja de ser enlace y no sale «ver todas»). **Oculto hasta tener 3 publicaciones** (`UMBRAL_MURO` en
+[`src/data/muro-umbral.ts`](../src/data/muro-umbral.ts), que lee también `scripts/paginas-estaticas.mjs`): por debajo, ni
+enlace en el pie, ni página estática, ni sitemap, ni `llms.txt`; `/muro` da el «no encontrado» y la ficha y
+`/novedades` enseñan las publicaciones sin enlazar al muro.
 
 - **Datos:** `src/data/muro/<slug>/<pieza>.json`, con el formato `Publicacion` de
   [`src/data/tipos.ts`](../src/data/tipos.ts): `proyecto`, `pieza`, `fecha`, `titulo`, `texto` (la entradilla),
@@ -367,6 +474,11 @@ ruta nueva se añade en ese script. La dirección del portal y la clave están e
   `presentacion` (o el de la portada), en el idioma de la página. Una
   tarjeta ya compartida no se refresca sola: Facebook (Sharing Debugger), LinkedIn (Post Inspector), Telegram
   (`@WebpageBot`); en Discord y WhatsApp solo cambia si cambia la URL.
+  La de cada **producto con página** es `public/productos/<slug>/og.jpg` (`og-gl.jpg`, `og-en.jpg`): nombre, alias y
+  lema de su JSON con su acento, sobre su portada o, sin ella, junto a su primera figura (versión oscura). La pinta
+  `tools/og/producto.html` y la renderiza `node tools/og/producto.mjs [slug]`; se vuelve a correr al cambiar el lema,
+  el estado, la portada o la figura. Su texto alternativo lo compone el generador («<nombre> (<alias>), producto de
+  Galivelop: «<lema>»»); `src/data/productos.test.ts` exige las tres.
 - **Título y descripción:** los de cada página van en `FIJAS` del script; los de un proyecto salen de su lema y su
   resumen, salvo que la ficha traiga `seo` (`titulo`, `descripcion`), más cortos: Google corta el título a unos 60
   caracteres y la descripción a unos 160 (`src/data/proyectos.test.ts` lo comprueba para `seo`).

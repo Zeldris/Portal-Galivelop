@@ -1,21 +1,33 @@
 {
   "$schema": "gw/schema/gw.schema.json",
-  "version": "0.7.0",
-  "schemaVersion": 1,
-  "language": "es",
-  "visibleLanguages": [
-    "es",
-    "gl",
-    "en"
-  ],
+  "version": "0.9.0",
+  "schemaVersion": 2,
+  "languages": {
+    "code": "es",
+    "docs": {
+      "primary": "es",
+      "others": []
+    },
+    "public": {
+      "primary": "es",
+      "others": []
+    },
+    "ui": [
+      "es",
+      "gl",
+      "en"
+    ]
+  },
   "logRows": false,
   "protectedBranch": "main",
   "pushToProtected": "direct",
   "install": [
-    "npm ci"
+    "npm ci",
+    "python3 .claude/gw/scripts/front.py install --browsers chromium"
   ],
   "check": [
     "npm run check",
+    "python3 .claude/gw/scripts/generated-check.py",
     "python3 .claude/gw/scripts/ci-local.py --validate"
   ],
   "requireRetro": false,
@@ -61,6 +73,12 @@
         "subagentModel": "light"
       },
       {
+        "case": "Diagrama o figura de una página (SVG con la hoja de docs/marca.md y sus webp): un gw-worker con model fable, no un general-purpose (arranca con 24k en vez de 79k; retro 2026-11-24 P1); el generador, en scripts/diagramas/",
+        "skill": "orchestrate-dealer",
+        "sessionModel": "medium",
+        "subagentModel": "light"
+      },
+      {
         "case": "Cambio acotado: un componente, un estilo o un texto visible (en es, gl y en)",
         "skill": "none",
         "sessionModel": "medium",
@@ -84,5 +102,85 @@
   "taskId": "[A-Z]{2,5}-\\d+",
   "ownedFiles": [
     ".github/workflows/check.yml"
+  ],
+  "agentsSkillsDir": "",
+  "front": {
+    "tokens": "front/tokens.json",
+    "out": "front/generated",
+    "dir": "front",
+    "mainBreakpoints": [
+      "movil",
+      "escritorio"
+    ],
+    "stylelintFiles": [
+      "src/**/*.css"
+    ],
+    "snapshotGlob": "front/**/*-snapshots/*.png",
+    "stylelint": {
+      "spacingProperties": [
+        "margin",
+        "padding",
+        "gap",
+        "row-gap",
+        "column-gap",
+        "margin-top",
+        "margin-right",
+        "margin-bottom",
+        "margin-left",
+        "margin-block",
+        "margin-inline",
+        "margin-block-start",
+        "margin-block-end",
+        "margin-inline-start",
+        "margin-inline-end",
+        "padding-top",
+        "padding-right",
+        "padding-bottom",
+        "padding-left",
+        "padding-block",
+        "padding-inline",
+        "padding-block-start",
+        "padding-block-end",
+        "padding-inline-start",
+        "padding-inline-end",
+        "outline-offset"
+      ],
+      "sizeProperties": [
+        "font-size"
+      ],
+      "ignoreValues": [
+        "inherit",
+        "initial",
+        "unset",
+        "revert",
+        "none",
+        "transparent",
+        "currentColor",
+        "currentcolor",
+        "0",
+        "auto",
+        "/^rgb\\(/",
+        "/^color-mix\\(/",
+        "/^linear-gradient\\(/",
+        "#fff",
+        "/%$/",
+        "/^-?[\\d.]+em$/",
+        "/env\\(safe-area-inset-/"
+      ]
+    },
+    "browsers": {
+      "all": [
+        "chromium"
+      ],
+      "main": []
+    }
+  },
+  "generated": [
+    {
+      "command": "python3 .claude/gw/scripts/front.py generate",
+      "paths": [
+        "front/generated"
+      ]
+    }
   ]
 }

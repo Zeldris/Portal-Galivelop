@@ -17,7 +17,7 @@ done
 # Tests de los scripts de las skills nacidas en el portal: siempre, lleven o no versión (retro 2026-11-05, R2: con
 # «version:» se saltaban en silencio). Las del flujo (con «version:» y fuera de esta lista) se saltan: sus tests esperan
 # el árbol del repo del flujo y se corren allí. Una skill con tests que no es de ninguno de los dos grupos, falla.
-PROPIAS=" gw-portal gw-seo "
+PROPIAS=" gw-portal "
 for d in "$raiz"/.claude/skills/*/scripts; do
   ls "$d"/test_*.py > /dev/null 2>&1 || continue
   skill="$(basename "${d%/scripts}")"
@@ -41,7 +41,7 @@ fijar() {  # fijar <clave> <valor esperado> [--json]
   [ "$real" = "$2" ] || { echo "test-ganchos: $1 de .claude/gw.json cambió; si es a propósito, cámbialo también aquí: $real"; fallos=1; }
 }
 fijar content '["^docs/", "^src/data/.*\\.json$", "^public/.*\\.(webp|png|jpe?g|svg|ico)$", "^(README|GLOSSARY|REVIEW|CLAUDE|AGENTS)\\.md$", "^\\.claude/skills/.*\\.md$"]' --json
-fijar check '["npm run check", "python3 .claude/gw/scripts/ci-local.py --validate"]' --json
+fijar check '["npm run check", "python3 .claude/gw/scripts/generated-check.py", "python3 .claude/gw/scripts/ci-local.py --validate"]' --json
 fijar reviewMark docs/records/reviewed.txt
 fijar protectedBranch main
 fijar pushToProtected direct
@@ -71,9 +71,11 @@ unset CLAUDECODE
   git config user.email t@t; git config user.name t; git config commit.gpgsign false; git config core.hooksPath /dev/null
   mkdir -p .githooks .claude/gw docs/records src/data public bin
   cp "$raiz/.githooks/pre-push" "$raiz/.githooks/pre-commit" .githooks/; cp -R "$raiz/.claude/gw/scripts" "$raiz/.claude/gw/schema" .claude/gw/; cp "$raiz/.claude/gw.json" .claude/
+  # Sin front/ en el repo de prueba: ni tokens ni generados que comprobar (generated-check.py sale en 0).
+  python3 -c 'import json,sys; p=sys.argv[1]; c=json.load(open(p)); c["front"]["tokens"]=None; c["generated"]=[]; json.dump(c,open(p,"w"),indent=2)' .claude/gw.json
   printf '#!/bin/sh\nexit 0\n' > bin/npm; chmod +x bin/npm
   echo bin/ > .gitignore
-  echo a > src/data/a.json; printf '# Pendiente\n' > docs/records/pending.md; echo d > docs/d.md; git add -A; git commit -qm base; git tag base
+  echo a > src/data/a.json; printf '# Pendiente\n\n## Pendiente\n' > docs/records/pending.md; echo d > docs/d.md; git add -A; git commit -qm base; git tag base
   echo x > src/codigo.ts; git add -A; git commit -qm codigo; git tag codigo
   git rev-parse HEAD > docs/records/reviewed.txt; git add -A; git commit -qm marca
   echo y >> docs/d.md; git commit -qam contenido; git tag marcado
@@ -158,7 +160,7 @@ precommit_clave "clave con su forma"          1 "const k = '$clave';"
 precommit_clave "palabra que acaba en prefijo" 0 "const u = 'https://x.com/mu$clave';"
 # commit-msg: sin `logRows` (el portal), comprueba la bitácora solo si el commit la lleva y solo avisa (una celda de más
 # de 800 caracteres): nunca corta el commit, tampoco el de la tarea semanal.
-bitacora() { printf '# Bitácora\n\n## Estado actual\n\n| | |\n|---|---|\n| **Actualizado** | 2026-11-02 |\n| **Siguiente paso** | %s |\n\n## Pendiente\n\nLo pendiente está en [`docs/records/pending.md`](records/pending.md) (0 entradas); se añade y se quita allí.\n' "$1" > docs/handoff.md; git add docs/handoff.md; }
+bitacora() { printf '# Bitácora\n\n## Estado actual\n\n| | |\n|---|---|\n| **Actualizado** | 2026-11-02 |\n| **Siguiente paso** | %s |\n\n## Pendiente\n\nLo pendiente está en [`docs/records/pending.md`](records/pending.md); se añade y se quita allí.\n' "$1" > docs/handoff.md; git add docs/handoff.md; }
 commitmsg() {  # commitmsg <nombre> <sale 0|1> <aviso esperado, o «-» si no debe avisar>
   local salida r
   echo "x" > .git/COMMIT_EDITMSG

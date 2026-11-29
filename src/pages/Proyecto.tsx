@@ -16,13 +16,21 @@ import { ListaRedes } from '../components/IconoRed';
 import { Retrato } from '../components/Retrato';
 import { Separador } from '../components/Separador';
 import { buscarPersona } from '../data/equipo';
-import { PORTADA_ESTADO } from '../data/marca';
-import { idPublicacion, publicacionesDe } from '../data/muro';
+import {
+  ANCHO_ESTADO,
+  MEDIA_CUADRADA,
+  PORTADA_ESTADO,
+  SIZES_CABECERA,
+  cuadradaDe,
+  srcsetCabecera,
+} from '../data/marca';
+import { hayMuro, idPublicacion, publicacionesDe } from '../data/muro';
 import type { Linea } from '../data/lineas';
 import { progreso, proyectos, ruta, useFicha } from '../data/proyectos';
 import type { EstadoHito, Proyecto as TipoProyecto } from '../data/tipos';
 import { useIdioma } from '../i18n/Idioma';
 import { anclaGuion } from '../utils/guion';
+import { BloqueDiario } from './Diario';
 import { NoEncontrado } from './NoEncontrado';
 
 // La ficha se lee de arriba abajo en cinco grupos, como un caso de estudio: qué es y qué lo hace distinto
@@ -207,10 +215,29 @@ export function FichaProyecto({ p }: { p: TipoProyecto }) {
         className={`proyecto-cabecera cabecera-${modoCabecera}${fondoEstado ? ' cabecera-velada' : ''}`}
       >
         {modoCabecera === 'ilustracion' && (
-          <img className="proyecto-fondo" src={ruta(p.portada.src)} alt="" fetchPriority="high" />
+          <picture>
+            {p.portada.cuadrada && (
+              <source media={MEDIA_CUADRADA} srcSet={ruta(cuadradaDe(p.portada.src))} />
+            )}
+            <img
+              className="proyecto-fondo"
+              src={ruta(p.portada.src)}
+              srcSet={srcsetCabecera(p.portada.src, p.portada.ancho, ruta)}
+              sizes={SIZES_CABECERA}
+              alt=""
+              fetchPriority="high"
+            />
+          </picture>
         )}
         {fondoEstado && (
-          <img className="proyecto-fondo" src={ruta(fondoEstado)} alt="" fetchPriority="high" />
+          <img
+            className="proyecto-fondo"
+            src={ruta(fondoEstado)}
+            srcSet={srcsetCabecera(fondoEstado, ANCHO_ESTADO, ruta)}
+            sizes={SIZES_CABECERA}
+            alt=""
+            fetchPriority="high"
+          />
         )}
         {modoCabecera === 'captura' && (
           <img
@@ -585,18 +612,22 @@ export function FichaProyecto({ p }: { p: TipoProyecto }) {
                         <li key={x.pieza}>
                           <time dateTime={x.fecha}>{fecha(x.fecha)}</time>
                           <div>
-                            <Link
-                              to={`/muro?proyecto=${p.slug}#${idPublicacion(x)}`}
-                              className="publicacion-enlace"
-                            >
-                              {tx(x.titulo)}
-                            </Link>
+                            {hayMuro ? (
+                              <Link
+                                to={`/muro?proyecto=${p.slug}#${idPublicacion(x)}`}
+                                className="publicacion-enlace"
+                              >
+                                {tx(x.titulo)}
+                              </Link>
+                            ) : (
+                              <strong>{tx(x.titulo)}</strong>
+                            )}
                             <p>{tx(x.texto)}</p>
                           </div>
                         </li>
                       ))}
                     </ul>
-                    {deMuro.length > PUBLICACIONES_EN_FICHA && (
+                    {hayMuro && deMuro.length > PUBLICACIONES_EN_FICHA && (
                       <Link to={`/muro?proyecto=${p.slug}`} className="vistazo-mas">
                         {t('muro.verTodas', { n: deMuro.length })}{' '}
                         <ArrowRight size={15} aria-hidden="true" />
@@ -670,6 +701,8 @@ export function FichaProyecto({ p }: { p: TipoProyecto }) {
             </section>
           </>
         )}
+
+        <BloqueDiario proyecto={p.slug} />
 
         <aside data-guion="participar" className={`participar participar-${p.colaboracion}`}>
           {/* Banda de la marca (recurso 29), solo con la colaboración abierta; el CSS muestra la del tema. */}

@@ -1,4 +1,4 @@
-<!-- galivelop-workflow v0.7.0 -->
+<!-- galivelop-workflow v0.9.0 -->
 # Glosario del portal
 
 Vocabulario del portal Galivelop. Los términos de cada proyecto (Tarkor, toVeriAI) viven en su repositorio.
@@ -7,15 +7,20 @@ Vocabulario del portal Galivelop. Los términos de cada proyecto (Tarkor, toVeri
   es una sociedad: cada integrante es autónomo.
 - **Taller**: la parte de Galivelop que crea, investiga, innova y aprende; expone sus proyectos, no los vende. Es
   para aprender.
-- **Productos**: la parte de la marca que ofrece lo que sale del taller. Desde la
-  [ADR 0004](docs/adr/0004-productos-en-el-perfil.md) se ven en el perfil de cada miembro que los lleva; `/productos`
-  es una página de paso a `/equipo`.
-  Lo maduro tiene el código abierto y se ofrece como implantación y servicio de Álvaro; quien quiera comprarlo, también
-  puede ([ADR 0003](docs/adr/0003-codigo-abierto-e-implantacion.md)). Sin precios: lo legal y lo financiero, por
-  correo con Álvaro. Lo que aún no está maduro se oferta como «próximamente», sin explicar su estado.
-- **Producto**: lo que la marca ofrece en Productos. Nace de un proyecto del taller; tiene un responsable (el
-  creador) y, si los hay, colaboradores. Datos en `src/data/productos/<slug>.json`; estado `disponible` o
-  `proximamente`.
+- **Productos**: la parte de la marca que ofrece lo que se puede contratar. Desde la
+  [ADR 0006](docs/adr/0006-galivelop-evaluator-segundo-producto.md) hay **dos productos**, los dos de Álvaro y privados:
+  Galivelop Developer (alias GalivelopCode) y Galivelop Evaluator (alias GVE), cada uno con página propia
+  (`/productos/<slug>`) y su tarjeta en el perfil de su responsable;
+  `/productos` es el índice de los productos (desde el 2026-11-24; antes, paso a `/equipo`; [ADR 0004](docs/adr/0004-productos-en-el-perfil.md)). Sin
+  precios: lo legal y lo financiero, por correo con Álvaro.
+- **Producto**: lo que la marca ofrece en Productos; código privado. Tiene un responsable (el creador) y, si los hay,
+  colaboradores. Datos en `src/data/productos/<slug>.json`; estado `disponible` o `proximamente`. Los proyectos de
+  código abierto (Galivelop-workflow, Galivelop IG) **no** son productos: su ficha dice que también se implantan
+  ([ADR 0003](docs/adr/0003-codigo-abierto-e-implantacion.md), ajustada por la 0005).
+- **Diario**: el diario del taller (`/diario`), entradas en llano, para cualquier lector, sobre por qué se hacen las cosas como se hacen (lo técnico vive en las fichas). Cada
+  **entrada** es un `src/data/diario/<slug>.json` (en `/diario/<slug>`), con autor del equipo, fecha, secciones y
+  bloques, y los tres idiomas; no es una novedad ni una publicación del muro. Cómo añadir una: `docs/desarrollo.md#diario-del-taller`.
+- **Entrada** (del diario): ver «Diario».
 - **Novedades**: lo último de cada proyecto (las `novedades` de su ficha) y las publicaciones del muro, juntos y lo
   más reciente primero, en `/novedades`.
 - **Encargo**: proyecto de pago que alguien contrata directamente con un miembro del taller, no con Galivelop

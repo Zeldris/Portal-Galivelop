@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "acento": "#E0703A",
   "icono": "proyectos/tarkor/icono.svg",
-  "actualizado": "2026-11-17",
+  "actualizado": "2026-11-26",
   "categoria": {
     "es": "Videojuego · RPG narrativo con IA local",
     "gl": "Videoxogo · RPG narrativo con IA local",
@@ -4024,6 +4024,30 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-11-26",
+      "texto": {
+        "es": "Sigue la ronda de pruebas jugando, con arreglos comprobados: el aviso de «objetivo cumplido» dice cuál fue, en una escena abierta el campo de texto explica qué puedes hacer, sin energía para una habilidad el combate lo avisa con texto visible y Gistera ya no nombra el clan Maktor al presentarse. El juego y su instalador ponen además al día su flujo de trabajo y sus dependencias.",
+        "gl": "Segue a rolda de probas xogando, con arranxos comprobados: o aviso de «obxectivo cumprido» di cal foi, nunha escena aberta o campo de texto explica que podes facer, sen enerxía para unha habilidade o combate avísao con texto visible e Gistera xa non nomea o clan Maktor ao presentarse. O xogo e o seu instalador poñen ademais ao día o seu fluxo de traballo e as súas dependencias.",
+        "en": "The play-testing round goes on, with fixes checked in play: the “objective achieved” notice says which one, in an open scene the text field explains what you can do, with no energy for a skill combat says so in visible text, and Gistera no longer names the Maktor clan when introducing herself. The game and its installer also update their workflow and dependencies."
+      }
+    },
+    {
+      "fecha": "2026-11-20",
+      "texto": {
+        "es": "Segunda ronda de pruebas jugando con la IA en el propio equipo: los personajes responden con lo que saben del mundo sin desvelar secretos, el combate ya no da por bueno un golpe que no llegó y entiende mejor las esquivas y los escudos, y el lore se encuentra también por nombres cortos, como «los Maktor». El juego y su instalador ponen además al día su flujo de trabajo.",
+        "gl": "Segunda rolda de probas xogando coa IA no propio equipo: os personaxes responden co que saben do mundo sen desvelar segredos, o combate xa non dá por bo un golpe que non chegou e entende mellor as esquivas e os escudos, e o lore atópase tamén por nomes curtos, como «os Maktor». O xogo e o seu instalador poñen ademais ao día o seu fluxo de traballo.",
+        "en": "Second round of play-testing with the AI running on your own machine: characters answer with what they know about the world without giving away secrets, combat no longer counts a blow that never landed and handles dodges and shields better, and lore can also be found by short names, such as “the Maktor”. The game and its installer also update their workflow."
+      }
+    },
+    {
+      "fecha": "2026-11-18",
+      "texto": {
+        "es": "Se investiga qué modelos de generación de imágenes pueden correr en una Steam Deck para ilustrar el mundo con un estilo propio; falta la prueba real en la consola. El juego y su instalador ponen además al día su flujo de trabajo y sus pruebas automáticas.",
+        "gl": "Investígase que modelos de xeración de imaxes poden correr nunha Steam Deck para ilustrar o mundo cun estilo propio; falta a proba real na consola. O xogo e o seu instalador poñen ademais ao día o seu fluxo de traballo e as súas probas automáticas.",
+        "en": "We are researching which image-generation models can run on a Steam Deck to illustrate the world in a style of its own; the real test on the console is still missing. The game and its installer also update their workflow and automated tests."
+      }
+    },
     {
       "fecha": "2026-11-16",
       "texto": {

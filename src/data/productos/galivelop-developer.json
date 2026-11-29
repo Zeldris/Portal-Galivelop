@@ -4,14 +4,447 @@
   "orden": 4,
   "acento": "#0E9A93",
   "icono": "code",
-  "proximo": "galivelop-developer",
   "estado": "proximamente",
   "queOfrece": {
-    "es": "Agente de desarrollo con IA local: programa contigo en tu máquina, sin depender de la nube.",
-    "gl": "Axente de desenvolvemento con IA local: programa contigo na túa máquina, sen depender da nube.",
-    "en": "Local AI development agent: it codes with you on your machine, with no cloud dependency."
+    "es": "Conecta el flujo de trabajo del taller con agentes de IA que funcionan en tu ordenador. Llevan el trabajo del proyecto y tú decides qué entra. Sin nube obligatoria y sin pagar por cada uso.",
+    "gl": "Conecta o fluxo de traballo do obradoiro con axentes de IA que funcionan no teu ordenador. Levan o traballo do proxecto e ti decides que entra. Sen nube obrigatoria e sen pagar por cada uso.",
+    "en": "It connects the workshop’s workflow to AI agents that run on your computer. They carry the project’s work and you decide what goes in. No mandatory cloud and no pay-per-use."
   },
   "servicios": [],
   "responsable": "alvaro-garcia-grana",
-  "colaboradores": []
+  "colaboradores": [],
+  "alias": "GalivelopCode",
+  "pagina": {
+    "actualizado": "2026-11-24",
+    "seo": {
+      "titulo": {
+        "es": "Tu flujo de trabajo, con IA local",
+        "gl": "O teu fluxo de traballo, con IA local",
+        "en": "Your workflow, with local AI"
+      },
+      "descripcion": {
+        "es": "Galivelop Developer, alias GalivelopCode: conecta tu flujo de trabajo con agentes de IA que funcionan en tu propio ordenador. Ellos llevan el trabajo, tú decides qué entra. Sin nube obligatoria. Próximamente.",
+        "gl": "Galivelop Developer, alias GalivelopCode: conecta o teu fluxo de traballo con axentes de IA que funcionan no teu propio ordenador. Eles levan o traballo, ti decides que entra. Sen nube obrigatoria. Proximamente.",
+        "en": "Galivelop Developer, also known as GalivelopCode: it connects your workflow to AI agents that run on your own computer. They carry the work, you decide what goes in. No mandatory cloud. Coming soon."
+      }
+    },
+    "portada": {
+      "src": "proyectos/galivelop-developer/portada.webp",
+      "mini": "proyectos/galivelop-developer/portada-mini.webp",
+      "ancho": 1600,
+      "alto": 900,
+      "alt": {
+        "es": "Un barco de papel sobre el mar, dibujado como un grabado de carta náutica.",
+        "gl": "Un barco de papel sobre o mar, debuxado como un gravado de carta náutica.",
+        "en": "A paper boat on the sea, drawn like a nautical chart engraving."
+      }
+    },
+    "lema": [
+      {
+        "es": "Tu flujo de trabajo,",
+        "gl": "O teu fluxo de traballo,",
+        "en": "Your workflow,"
+      },
+      {
+        "es": "con IA en tu máquina.",
+        "gl": "con IA na túa máquina.",
+        "en": "with AI on your machine."
+      }
+    ],
+    "entrada": {
+      "es": "Galivelop Developer conecta el flujo de trabajo del taller con agentes de IA que funcionan en tu propio ordenador. Ellos llevan el trabajo del proyecto, tú decides qué entra. Sin nube obligatoria y sin pagar por cada uso.",
+      "gl": "Galivelop Developer conecta o fluxo de traballo do obradoiro con axentes de IA que funcionan no teu propio ordenador. Eles levan o traballo do proxecto, ti decides que entra. Sen nube obrigatoria e sen pagar por cada uso.",
+      "en": "Galivelop Developer connects the workshop’s workflow to AI agents that run on your own computer. They carry the project’s work; you decide what goes in. No mandatory cloud and no pay-per-use."
+    },
+    "problema": {
+      "titulo": {
+        "es": "Las IA potentes viven en la nube y se pagan por uso",
+        "gl": "As IA potentes viven na nube e pagan-se por uso",
+        "en": "The powerful AIs live in the cloud and are paid per use"
+      },
+      "texto": {
+        "es": "Para trabajar con una IA en serio hoy hay que enviar tu código fuera, depender de un servicio y asumir una factura que crece con el uso. Y una IA suelta, sin método, hace cambios que nadie ha pedido ni revisado.",
+        "gl": "Para traballar en serio cunha IA hoxe hai que enviar o teu código fóra, depender dun servizo e asumir unha factura que medra co uso. E unha IA solta, sen método, fai cambios que ninguén pediu nin revisou.",
+        "en": "To work seriously with an AI today you have to send your code out, depend on a service and accept a bill that grows with use. And a loose AI with no method makes changes nobody asked for or reviewed."
+      }
+    },
+    "beneficios": {
+      "titulo": {
+        "es": "Qué te da",
+        "gl": "Que che dá",
+        "en": "What you get"
+      },
+      "items": [
+        {
+          "titulo": {
+            "es": "Privado por diseño",
+            "gl": "Privado por deseño",
+            "en": "Private by design"
+          },
+          "texto": {
+            "es": "Tu código y tus datos se quedan en tu ordenador.",
+            "gl": "O teu código e os teus datos quedan no teu ordenador.",
+            "en": "Your code and data stay on your computer."
+          }
+        },
+        {
+          "titulo": {
+            "es": "Coste que no crece",
+            "gl": "Custo que non medra",
+            "en": "A cost that does not grow"
+          },
+          "texto": {
+            "es": "Tus agentes trabajan con tu equipo: sin factura por uso.",
+            "gl": "Os teus axentes traballan co teu equipo: sen factura por uso.",
+            "en": "Your agents work on your own hardware: no per-use bill."
+          }
+        },
+        {
+          "titulo": {
+            "es": "Con método",
+            "gl": "Con método",
+            "en": "With method"
+          },
+          "texto": {
+            "es": "Los agentes siguen el flujo del taller: plan, tareas, revisión y comprobaciones, en vez de improvisar.",
+            "gl": "Os axentes seguen o fluxo do obradoiro: plan, tarefas, revisión e comprobacións, en vez de improvisar.",
+            "en": "The agents follow the workshop’s workflow: plan, tasks, review and checks, instead of improvising."
+          }
+        },
+        {
+          "titulo": {
+            "es": "Tú mandas",
+            "gl": "Ti mandas",
+            "en": "You are in charge"
+          },
+          "texto": {
+            "es": "Nada entra en tu proyecto sin haber pasado revisión.",
+            "gl": "Nada entra no teu proxecto sen pasar revisión.",
+            "en": "Nothing goes into your project without going through review."
+          }
+        }
+      ]
+    },
+    "pasosTitulo": {
+      "es": "Así funciona",
+      "gl": "Así funciona",
+      "en": "How it works"
+    },
+    "pasos": [
+      {
+        "titulo": {
+          "es": "Tu flujo marca el trabajo",
+          "gl": "O teu fluxo marca o traballo",
+          "en": "Your workflow sets the work"
+        },
+        "texto": {
+          "es": "El plan y las tareas de tu proyecto dicen qué toca hacer y con qué límites.",
+          "gl": "O plan e as tarefas do teu proxecto din que toca facer e con que límites.",
+          "en": "Your project’s plan and tasks say what comes next and within what limits."
+        }
+      },
+      {
+        "titulo": {
+          "es": "Un agente local lo hace aparte",
+          "gl": "Un axente local fai o traballo á parte",
+          "en": "A local agent does it separately"
+        },
+        "texto": {
+          "es": "Corre en tu máquina, en una copia de trabajo separada. La versión buena no se toca.",
+          "gl": "Corre na túa máquina, nunha copia de traballo separada. A versión boa non se toca.",
+          "en": "It runs on your machine, in a separate working copy. The good version stays untouched."
+        }
+      },
+      {
+        "titulo": {
+          "es": "Se revisa antes de entrar",
+          "gl": "Revísase antes de entrar",
+          "en": "It is reviewed before it goes in"
+        },
+        "texto": {
+          "es": "Las comprobaciones corren y el flujo pide una revisión antes de integrar el cambio.",
+          "gl": "As comprobacións execútanse e o fluxo pide unha revisión antes de integrar o cambio.",
+          "en": "The checks run and the workflow asks for a review before the change is merged."
+        }
+      },
+      {
+        "titulo": {
+          "es": "Tú das el visto bueno",
+          "gl": "Ti dás o visto e prace",
+          "en": "You give the final say"
+        },
+        "texto": {
+          "es": "Solo entonces el cambio entra en tu proyecto.",
+          "gl": "Só entón o cambio entra no teu proxecto.",
+          "en": "Only then does the change go into your project."
+        }
+      }
+    ],
+    "figuras": [
+      {
+        "src": "/productos/galivelop-developer/gd-harness.webp",
+        "mini": "/productos/galivelop-developer/gd-harness-mini.webp",
+        "srcOscuro": "/productos/galivelop-developer/gd-harness-oscuro.webp",
+        "miniOscuro": "/productos/galivelop-developer/gd-harness-oscuro-mini.webp",
+        "ancho": 1600,
+        "alto": 1050,
+        "alt": {
+          "es": "Esquema de Galivelop Developer: dentro de tu máquina, el flujo del taller marca el trabajo de tres papeles con modelo local (quien organiza, quien hace y quien revisa) y tú das el visto bueno antes de que el cambio entre en tu proyecto.",
+          "gl": "Esquema de Galivelop Developer: dentro da túa máquina, o fluxo do obradoiro marca o traballo de tres papeis con modelo local (quen organiza, quen fai e quen revisa) e ti dás o visto e prace antes de que o cambio entre no teu proxecto.",
+          "en": "Diagram of Galivelop Developer: inside your machine, the workshop's workflow sets the work of three roles running local models (organiser, doer and reviewer), and you give the final say before the change goes into your project."
+        }
+      }
+    ],
+    "garantiasTitulo": {
+      "es": "Por qué fiarse",
+      "gl": "Por que fiarse",
+      "en": "Why you can trust it"
+    },
+    "garantias": [
+      {
+        "titulo": {
+          "es": "En tu máquina",
+          "gl": "Na túa máquina",
+          "en": "On your machine"
+        },
+        "texto": {
+          "es": "Funciona con IA local: sin nube y sin depender de una API de pago. La nube es opcional, solo si la quieres para alguna parte.",
+          "gl": "Funciona con IA local: sen nube e sen depender dunha API de pago. A nube é opcional, só se a queres para algunha parte.",
+          "en": "It runs on local AI: no cloud and no dependence on a paid API. The cloud is optional, only if you want it for some part."
+        }
+      },
+      {
+        "titulo": {
+          "es": "Reglas que no se saltan",
+          "gl": "Regras que non se saltan",
+          "en": "Rules that cannot be skipped"
+        },
+        "texto": {
+          "es": "Lo que el agente no puede tocar lo impide el sistema, no una petición amable al modelo.",
+          "gl": "O que o axente non pode tocar impídeo o sistema, non unha petición amable ao modelo.",
+          "en": "What the agent must not touch is blocked by the system, not by politely asking the model."
+        }
+      },
+      {
+        "titulo": {
+          "es": "El modelo adecuado para cada papel",
+          "gl": "O modelo axeitado para cada papel",
+          "en": "The right model for each role"
+        },
+        "texto": {
+          "es": "Prueba los modelos en tu equipo y elige el que mejor rinde en cada papel, con datos y no a ojo.",
+          "gl": "Proba os modelos no teu equipo e escolle o que mellor rende en cada papel, con datos e non a ollo.",
+          "en": "It tests models on your hardware and picks the one that does best in each role, by evidence rather than by eye."
+        }
+      }
+    ],
+    "paraQuien": {
+      "titulo": {
+        "es": "Para quién es",
+        "gl": "Para quen é",
+        "en": "Who it is for"
+      },
+      "items": [
+        {
+          "es": "Equipos y personas que programan con un método y no quieren que su código salga de casa.",
+          "gl": "Equipos e persoas que programan cun método e non queren que o seu código saia da casa.",
+          "en": "Teams and people who code with a method and do not want their code leaving the house."
+        },
+        {
+          "es": "Quien quiere ayuda de IA sin una factura por uso.",
+          "gl": "Quen quere axuda de IA sen unha factura por uso.",
+          "en": "Anyone who wants AI help without a per-use bill."
+        },
+        {
+          "es": "Estudios y empresas pequeñas con equipos corrientes, no con granjas de servidores.",
+          "gl": "Estudos e empresas pequenas con equipos correntes, non con granxas de servidores.",
+          "en": "Small studios and companies with ordinary hardware, not server farms."
+        }
+      ]
+    },
+    "estadoTexto": {
+      "es": "Está en desarrollo. Si quieres probarlo cuando llegue o contarnos tu caso, escríbenos.",
+      "gl": "Está en desenvolvemento. Se queres probalo cando chegue ou contarnos o teu caso, escríbenos.",
+      "en": "It is in development. If you would like to try it when it arrives, or tell us about your case, write to us."
+    },
+    "contacto": {
+      "titulo": {
+        "es": "¿Te interesa? Escríbele a Álvaro.",
+        "gl": "Interésache? Escríbelle a Álvaro.",
+        "en": "Interested? Write to Álvaro."
+      },
+      "texto": {
+        "es": "Sin precios en la web ni formulario: lo hablamos por correo. Cuéntanos qué proyecto llevas y qué te gustaría que hiciera tu IA local.",
+        "gl": "Sen prezos na web nin formulario: falámolo por correo. Conta que proxecto levas e que che gustaría que fixese a túa IA local.",
+        "en": "No prices on the site and no form: we talk by email. Tell us about your project and what you would like your local AI to do."
+      }
+    },
+    "requisitos": {
+      "intro": {
+        "es": "Lo previsto para la primera versión, probada en una Steam Deck; puede ajustarse antes de que salga.",
+        "gl": "O previsto para a primeira versión, probada nunha Steam Deck; pode axustarse antes de que saia.",
+        "en": "What the first version is planned to need, tested on a Steam Deck; it may change before release."
+      },
+      "items": [
+        {
+          "etiqueta": {
+            "es": "Sistema",
+            "gl": "Sistema",
+            "en": "System"
+          },
+          "valor": {
+            "es": "Linux de 64 bits (x86-64); también SteamOS",
+            "gl": "Linux de 64 bits (x86-64); tamén SteamOS",
+            "en": "64-bit Linux (x86-64); SteamOS too"
+          }
+        },
+        {
+          "etiqueta": {
+            "es": "Memoria",
+            "gl": "Memoria",
+            "en": "Memory"
+          },
+          "valor": {
+            "es": "9 GB libres para el modelo (5 GB con el modelo de reserva); probado con 16 GB compartidos con la gráfica",
+            "gl": "9 GB libres para o modelo (5 GB co modelo de reserva); probado con 16 GB compartidos coa gráfica",
+            "en": "9 GB free for the model (5 GB with the fallback model); tested with 16 GB shared with the graphics"
+          }
+        },
+        {
+          "etiqueta": {
+            "es": "Gráfica",
+            "gl": "Gráfica",
+            "en": "Graphics"
+          },
+          "valor": {
+            "es": "Con Vulkan; vale la integrada",
+            "gl": "Con Vulkan; vale a integrada",
+            "en": "Vulkan-capable; integrated graphics are fine"
+          }
+        },
+        {
+          "etiqueta": {
+            "es": "Software",
+            "gl": "Software",
+            "en": "Software"
+          },
+          "valor": {
+            "es": "Python 3.10 o posterior y git; el motor de IA local, el asistente y los modelos los instala él",
+            "gl": "Python 3.10 ou posterior e git; o motor de IA local, o asistente e os modelos instálaos el",
+            "en": "Python 3.10 or later and git; it installs the local AI engine, the assistant and the models itself"
+          }
+        },
+        {
+          "etiqueta": {
+            "es": "Conexión",
+            "gl": "Conexión",
+            "en": "Connection"
+          },
+          "valor": {
+            "es": "Internet para instalar y descargar los modelos; después, la IA trabaja en tu equipo",
+            "gl": "Internet para instalar e descargar os modelos; despois, a IA traballa no teu equipo",
+            "en": "Internet to install and download the models; after that, the AI works on your machine"
+          }
+        },
+        {
+          "etiqueta": {
+            "es": "Permisos",
+            "gl": "Permisos",
+            "en": "Permissions"
+          },
+          "valor": {
+            "es": "Sin permisos de administrador: todo queda en tu carpeta personal",
+            "gl": "Sen permisos de administrador: todo queda no teu cartafol persoal",
+            "en": "No administrator rights: everything stays in your home folder"
+          }
+        },
+        {
+          "etiqueta": {
+            "es": "Cuentas",
+            "gl": "Contas",
+            "en": "Accounts"
+          },
+          "valor": {
+            "es": "Ninguna para trabajar en local",
+            "gl": "Ningunha para traballar en local",
+            "en": "None to work locally"
+          }
+        }
+      ]
+    },
+    "tecnico": {
+      "papeles": [
+        {
+          "es": "Quien hace",
+          "gl": "Quen fai",
+          "en": "Who does the work"
+        },
+        {
+          "es": "Quien revisa",
+          "gl": "Quen revisa",
+          "en": "Who reviews"
+        },
+        {
+          "es": "Quien organiza",
+          "gl": "Quen organiza",
+          "en": "Who organises"
+        }
+      ],
+      "papelesTexto": {
+        "es": "Cada papel lo cubre el modelo local que mejor rinde en tu equipo, medido, y se puede mezclar con la nube solo si lo quieres.",
+        "gl": "Cada papel cúbreo o modelo local que mellor rende no teu equipo, medido, e pódese mesturar coa nube só se o queres.",
+        "en": "Each role is covered by the local model that performs best on your hardware, measured, and it can be mixed with the cloud only if you want that."
+      },
+      "datos": [
+        {
+          "etiqueta": {
+            "es": "IA",
+            "gl": "IA",
+            "en": "AI"
+          },
+          "valor": {
+            "es": "Local en tu equipo; nube opcional por papel",
+            "gl": "Local no teu equipo; nube opcional por papel",
+            "en": "Local on your machine; cloud optional per role"
+          }
+        },
+        {
+          "etiqueta": {
+            "es": "Flujo",
+            "gl": "Fluxo",
+            "en": "Workflow"
+          },
+          "valor": {
+            "es": "Galivelop-workflow, el del taller",
+            "gl": "Galivelop-workflow, o do obradoiro",
+            "en": "Galivelop-workflow, the workshop’s own"
+          }
+        },
+        {
+          "etiqueta": {
+            "es": "Medición",
+            "gl": "Medición",
+            "en": "Measurement"
+          },
+          "valor": {
+            "es": "Banco de pruebas propio por papel",
+            "gl": "Banco de probas propio por papel",
+            "en": "Its own per-role test bench"
+          }
+        },
+        {
+          "etiqueta": {
+            "es": "Código",
+            "gl": "Código",
+            "en": "Code"
+          },
+          "valor": {
+            "es": "Privado. No se publica",
+            "gl": "Privado. Non se publica",
+            "en": "Private. It is not published"
+          }
+        }
+      ]
+    }
+  }
 }

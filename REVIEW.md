@@ -1,4 +1,4 @@
-<!-- galivelop-workflow v0.7.0 -->
+<!-- galivelop-workflow v0.9.0 -->
 # Guía de revisión
 
 Lo que el revisor (`/code-review`, o cualquier agente que revise un diff) comprueba en cada diff del portal, además
@@ -13,6 +13,11 @@ de git; aquí está lo que pide criterio. Cada regla acaba en `(check: …)`, co
 - Los hallazgos se escriben también en un archivo fuera del árbol (el scratchpad, o
   `"$(git rev-parse --git-dir)/review.md"`), no solo en la conversación: una compactación o un relevo se los lleva, y
   de ese archivo salen los encargos de los arreglos y los leves que se apuntan en la bitácora. (criterio)
+- Cada hallazgo cita su **ancla**: una regla de `REVIEW.md` o de `AGENTS.md`, un criterio de aceptación de la ficha
+  de la tarea (`docs/tasks/<id>.md`), una línea del plan o un fallo demostrado. Formato:
+  `ruta:línea | severidad | ancla | problema. arreglo.` (criterio)
+- Lo que no tiene ancla no es un hallazgo: va aparte, en una sección «Observaciones», sin severidad, y no bloquea el
+  veredicto. (criterio)
 - Un dato que caduca (una versión, un precio, una cuota, un límite de un servicio externo) escrito en el diff lleva su
   fecha y su fuente; si no, es un hallazgo. (criterio)
 - La revisión acaba con un veredicto, uno de tres: `SHIP` (nada que arreglar), `SHIP WITH FIXES` (hay arreglos, ninguno
@@ -45,6 +50,8 @@ de git; aquí está lo que pide criterio. Cada regla acaba en `(check: …)`, co
   todos los sitios a la vez. (criterio)
 - La configuración del flujo vive solo en `.claude/gw.json` y solo la lee `.claude/gw/scripts/config.py`. (criterio)
 - `valor` de un elemento de apartado es texto igual en los tres idiomas, nunca un objeto (React no lo pinta). (criterio)
+- Un cambio que toca una invariante (un dato en un solo sitio, un orden de pasos, un estado que no puede darse) se
+  revisa buscando **los demás sitios que la sostienen**: el cambio no debe romper ninguno. (criterio)
 
 ## Rutas y SEO
 
@@ -59,6 +66,8 @@ de git; aquí está lo que pide criterio. Cada regla acaba en `(check: …)`, co
 
 - Navegadores: los del objetivo por defecto de Vite 8 (`baseline-widely-available`: Safari e iOS 16.4+, Chrome y Edge
   111+, Firefox 114+). Una API que solo falta en versiones anteriores no es un hallazgo. (criterio)
+- Lo que se mira en varios navegadores y en el móvil: APIs que no están en Safari, `100vh` (barra del navegador
+  móvil), foco y teclado. (criterio)
 - Nada desborda en horizontal a 320-390 px, ni con el texto agrandado (cortes en `em` en la cabecera). (criterio)
 - Los botones solo con icono llevan `aria-label`; lo que se mueve solo (la galería) se puede pausar y respeta
   «reducir movimiento». (criterio)
@@ -75,7 +84,7 @@ de git; aquí está lo que pide criterio. Cada regla acaba en `(check: …)`, co
   en los tres idiomas (2026-11-10: el hero seguía presentando «Productos» tras ADR 0004). (criterio)
 - Un componente que usan dos páginas vive en `src/components/`, no dentro de una de ellas (`TarjetaProducto`
   empezó en `pages/Productos.tsx` y lo usaba el inicio, 2026-10-27). (criterio)
-- Una clase de `src/estilos/global.css` que usan dos componentes va acotada por su contenedor
+- Una clase de `src/estilos/*.css` que usan dos componentes va acotada por su contenedor
   (`.apartado-items .tarjeta-imagen`), o las reglas de uno deforman el otro (pasó con `.tarjeta-imagen`, 2026-10-25). (criterio)
 - Un texto con número usa el plural de la plantilla (`{n} {n:elemento|elementos}`, ver `src/i18n/rellenar.ts`), no
   un ternario con dos claves en el componente. (criterio)
@@ -83,7 +92,7 @@ de git; aquí está lo que pide criterio. Cada regla acaba en `(check: …)`, co
   lo rechaza `src/utils/ancla.test.ts`, y las marcas de plural mal escritas, `src/i18n/rellenar.test.ts`. (check: esos
   dos tests)
 - Una forma dentro de otra con menos de 32 px de hueco lleva de radio el de fuera menos el hueco (si sale más de 2 px). (criterio)
-- Un `z-index` positivo nuevo sale de la escala `--z-*` de `global.css` (los negativos solo ordenan fondos dentro de
+- Un `z-index` positivo nuevo sale de la escala `--z-*` de `base.css` (los negativos solo ordenan fondos dentro de
   su caja); una transición usa `--transicion` o `--curva`, nunca `ease` ni `linear` del navegador. (criterio)
 - Los mensajes del sistema (avisos, errores del formulario) son tranquilos y concretos: qué ha pasado y qué hacer, sin
   exclamaciones. Las palabras de relleno («revolucionar», «de vanguardia»…) las rechaza `src/i18n/relleno.test.ts`. (criterio; check: `relleno.test.ts` para el relleno)
@@ -133,6 +142,13 @@ test. (check: `config-guard.py` pregunta antes de editarlos)
   real: arrancarlo y hacer una llamada de punta a punta. Se omite en local si falta el real y falla en el CI.
   (criterio)
 
+- Un test no se condiciona a que exista lo que comprueba (`if (existsSync(…))` «hasta que exista»): así se apaga sin
+  avisar. Si aún falta, va como `it.todo` o como pendiente en `docs/records/pending.md`. (retro 2026-11-24 P4)
+
+- Un test de lógica usa datos sintéticos, no el contenido publicado: sobre las entradas, fichas o productos reales
+  solo pruebas de humo que no cambien al añadir uno (la tarea semanal los añade sin revisar código, y un test que
+  cuenta las entradas reales le rompería la publicación). (retro 2026-11-28 P3)
+
 ## Traído de otro repo: se adapta a los contratos de este
 
 - El código, los scripts o las reglas traídos de otro repositorio se comprueban contra **este** repo, no contra el
@@ -141,3 +157,5 @@ test. (check: `config-guard.py` pregunta antes de editarlos)
 - Lo que viene de un proyecto que sube de otra forma se adapta a cómo sube el portal: directo a `main`, no por PR, y
   la marca de revisión en el repo (`docs/records/reviewed.txt`) para que la vea la tarea semanal. (criterio)
 - Una tabla o un ejemplo de una guía que lee un script lo lee ese script en un test. (criterio)
+- El código que lee lo que escribe un agente o una persona (la línea del selector, trailers, respuestas a preguntas)
+  lleva al menos un test con una muestra real, copiada de una transcripción o de la bitácora. (criterio)
