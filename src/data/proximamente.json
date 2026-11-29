@@ -40,7 +40,8 @@
       "es": "los datos de entrenamiento",
       "gl": "os datos de adestramento",
       "en": "the training data"
-    }
+    },
+    "imagen": "proyectos/galivelop-forge/proxima.webp"
   },
   {
     "slug": "galivelop-runtime",
@@ -66,7 +67,7 @@
   {
     "slug": "galivelop-worlds",
     "nombre": "Galivelop Worlds",
-    "acento": "#2f8f4e",
+    "acento": "#5aa832",
     "icono": "globe",
     "lema": {
       "es": "Un kit para crear mundos de ficción vivos con IA local.",
@@ -81,7 +82,8 @@
       "es": "los mapas importados, con su topología",
       "gl": "os mapas importados, coa súa topoloxía",
       "en": "imported maps with their topology"
-    }
+    },
+    "iconoPropio": "proyectos/galivelop-worlds/icono.svg"
   },
   {
     "slug": "galivelop-models",
@@ -102,7 +104,8 @@
       "es": "los esquemas y el encaje",
       "gl": "os esquemas e o encaixe",
       "en": "the schemas and the fit"
-    }
+    },
+    "imagen": "proyectos/galivelop-models/proxima.webp"
   },
   {
     "slug": "galivelop-artifacts",
@@ -128,7 +131,7 @@
   {
     "slug": "galivelop-watch",
     "nombre": "Galivelop Watch",
-    "acento": "#3d7a86",
+    "acento": "#e8801a",
     "icono": "gauge",
     "lema": {
       "es": "Un informe de las temperaturas, la memoria y las pausas de enfriamiento de cada trabajo local.",
@@ -143,6 +146,7 @@
       "es": "leer los registros de vigilancia",
       "gl": "ler os rexistros de vixilancia",
       "en": "reading the watch logs"
-    }
+    },
+    "iconoPropio": "proyectos/galivelop-watch/icono.svg"
   }
 ]

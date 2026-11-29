@@ -6,7 +6,7 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
 
 | | |
 |---|---|
-| **Actualizado** | 2026-11-29 (vista previa de IG del generador, `claude/imagenes-generador`) |
+| **Actualizado** | 2026-11-29 (entregas de la tarde del generador, `claude/imagenes-generador`) |
 | **Rama de trabajo** | `claude/galivelop-dev-portal-1h89ci` (la que publica la tarea semanal); esta sesión, `ccr-b5664d58-ozb4cv` (sigue a `ccr-1c3b5b63-tdttd6`, 3b46928) |
 | **Tarea en curso** | Diario (la persona, 2026-11-28). **A. Índice con muchas entradas** (Q-53 a Q-57): filtros por tipo y proyecto en la dirección a partir de 10 entradas, meses con años viejos plegados, «Ver más» tras 12, bloque «Del diario» en fichas y perfiles; prototipo aprobado por la persona («Apruebo el indice del diario», 2026-11-28), en implementación con un subagente (código: lleva `/code-review` y marca antes del domingo). **B. «Ningún proyecto nace solo»** (Q-58): texto es aprobado y en singular, y figuras aprobadas, en `docs/tasks/entrada-proyectos-conectados.md`. **C. Primera persona del singular** (la persona, «1. Si 2. Si»): norma cambiada y las cuatro entradas que no son relato, en singular (es, gl y en; 3dcf9c4). Presupuesto de compactaciones: 1 (lleva 5) |
 | **Siguiente paso** | Fases 1 y 2 hechas (retros aprobadas por la persona, 2026-11-28). Fase 3: CI en verde, `check.sh`, `reviewed.sh`, subida directa a `main` («Cuando tengas todo llevalo a main») y fusión en `claude/galivelop-dev-portal-1h89ci`. |
@@ -24,6 +24,8 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
 
 La web se publica los domingos a las 20:45 (hora de Madrid) con la tarea programada «Proyectos semanal» (ver `AGENTS.md`).
 Aquí se apunta lo que está en la rama de trabajo y aún no en `main`.
+
+- 2026-11-29 · **Entregas de la tarde del generador** (`claude/imagenes-generador`, contenido): portada de Workflow con el mar q1670 (q1779, `alt` nuevo), vista previa de IG en grabado rico (q1750, `ogAlt` nuevo, regenerada en es/gl/en), tarjetas «Próximamente» de Forge (q1909) y Models (q1913), e iconos de Watch (faro, q1783) y Worlds (q1785). Acentos confirmados por la persona: Watch `#e8801a`, Worlds `#5aa832`. Filas en `docs/marca.md`. Esperan página: OG de Watch, Artifacts y Developer (esta necesitaría que `producto.html` use una base propia). Falta: confirmación de la persona para `main`; tras publicar, refrescar la tarjeta de IG en redes.
 
 - 2026-11-29 · **Portada de IG con el mar rehecho y vuelta de la OG q1148** (`claude/imagenes-generador`, contenido): portada 32 con el mar q1670 (y sus versiones mini, móvil y cuadrada), `alt` corregido (faro en el centro); la vista previa q1573 se retira (estilo plano, el generador la rehará) y vuelven la q1148 y su `ogAlt`. A `main` el 2026-11-29 con confirmación de la persona («si»), CI en verde en 854dd36; revisado en la sesión (sin código, sin hallazgos).
 
