@@ -61,11 +61,11 @@
     "src": "proyectos/tarkor/portada.webp",
     "mini": "proyectos/tarkor/portada-mini.webp",
     "ancho": 1600,
-    "alto": 640,
+    "alto": 900,
     "alt": {
-      "es": "Los Pilares Rotos, torres de roca roja unidas por puentes colgantes en Las Llanuras",
-      "gl": "Os Piares Rotos, torres de rocha vermella unidas por pontes colgantes nas Chairas",
-      "en": "The Broken Pillars, red rock towers joined by rope bridges in the Plains"
+      "es": "Dos colmillos de marfil atados por la base con un cordón y una cuenta naranja, a la deriva en el mar grabado, arriba a la derecha.",
+      "gl": "Dous cairos de marfil atados pola base cun cordón e unha conta laranxa, á deriva no mar gravado, arriba á dereita.",
+      "en": "Two ivory fangs tied at the base with a cord and an orange bead, adrift in the engraved sea, top right."
     }
   },
   "ogAlt": {
@@ -356,6 +356,17 @@
         "es": "Los Restos de Maktor, la aldea arrasada de Gorhorn",
         "gl": "Os Restos de Maktor, a aldea arrasada de Gorhorn",
         "en": "The Maktor Ruins, Gorhorn’s razed village"
+      }
+    },
+    {
+      "src": "proyectos/tarkor/arte/pilares-rotos-portada.webp",
+      "mini": "proyectos/tarkor/arte/pilares-rotos-portada-mini.webp",
+      "ancho": 1600,
+      "alto": 640,
+      "alt": {
+        "es": "Los Pilares Rotos, torres de roca roja unidas por puentes colgantes en Las Llanuras",
+        "gl": "Os Piares Rotos, torres de rocha vermella unidas por pontes colgantes nas Chairas",
+        "en": "The Broken Pillars, red rock towers joined by rope bridges in the Plains"
       }
     }
   ],

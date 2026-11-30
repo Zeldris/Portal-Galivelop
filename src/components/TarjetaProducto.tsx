@@ -49,7 +49,11 @@ export function TarjetaProducto({
       )}
       <div className="proxima-cabeza">
         <span className="proxima-icono">
-          <Icono nombre={p.icono} tamano={22} />
+          {p.iconoPropio ? (
+            <img src={ruta(p.iconoPropio)} alt="" width={22} height={22} />
+          ) : (
+            <Icono nombre={p.icono} tamano={22} />
+          )}
         </span>
         {p.estado === 'proximamente' && (
           <span className="proxima-etiqueta">{t('proximamente.titulo')}</span>

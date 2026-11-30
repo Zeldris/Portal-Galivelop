@@ -17,6 +17,8 @@ export interface Producto {
   acento: string;
   /** Nombre de un icono de src/components/Icono.tsx. */
   icono: string;
+  /** Icono propio (SVG en `public/`, p. ej. `productos/<slug>/icono.svg`): si lo hay, sustituye al de `icono`. */
+  iconoPropio?: string;
   /** Slug del proyecto del taller con ficha del que nace, si la tiene. */
   proyecto?: string;
   /** Slug de la fila «Próximamente» del inicio, si aún no tiene ficha. */
@@ -57,6 +59,8 @@ export interface PaginaProducto {
   seo: { titulo: Texto; descripcion: Texto };
   /** Imagen de la cabecera; sin ella, la cabecera es solo texto. */
   portada?: Imagen;
+  /** Texto alternativo de su vista previa en redes (`og*.jpg`), si lo que se ve no es la portada; sin él, nombre y lema. */
+  ogAlt?: Texto;
   /** El lema, partido en los renglones del rótulo. */
   lema: Texto[];
   entrada: Texto;
