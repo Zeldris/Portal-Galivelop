@@ -62,7 +62,8 @@
       "es": "el turno compartido de Ollama",
       "gl": "a quenda compartida de Ollama",
       "en": "the shared Ollama turn"
-    }
+    },
+    "imagen": "proyectos/galivelop-runtime/proxima.webp"
   },
   {
     "slug": "galivelop-worlds",
@@ -83,7 +84,8 @@
       "gl": "a recuperación de textos do canon (RAG)",
       "en": "retrieval over the canon’s text (RAG)"
     },
-    "iconoPropio": "proyectos/galivelop-worlds/icono.svg"
+    "iconoPropio": "proyectos/galivelop-worlds/icono.svg",
+    "imagen": "proyectos/galivelop-worlds/proxima.webp"
   },
   {
     "slug": "galivelop-models",
@@ -126,7 +128,8 @@
       "es": "unificar las cuatro copias del validador",
       "gl": "unificar as catro copias do validador",
       "en": "merging the four copies of the validator"
-    }
+    },
+    "imagen": "proyectos/galivelop-artifacts/proxima.webp"
   },
   {
     "slug": "galivelop-watch",
@@ -147,6 +150,7 @@
       "gl": "ler os rexistros de vixilancia",
       "en": "reading the watch logs"
     },
-    "iconoPropio": "proyectos/galivelop-watch/icono.svg"
+    "iconoPropio": "proyectos/galivelop-watch/icono.svg",
+    "imagen": "proyectos/galivelop-watch/proxima.webp"
   }
 ]
