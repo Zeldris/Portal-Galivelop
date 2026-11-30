@@ -1,9 +1,9 @@
-<!-- galivelop-workflow v0.9.0 -->
+<!-- galivelop-workflow v0.10.0 -->
 # Portal-Galivelop — instrucciones para agentes
 
 Este proyecto se trabaja por relevos: una sesión puede acabarse en cualquier momento (tokens, contenedor, cambio de
 cuenta) y la siguiente tiene que seguir **sin perder nada y sin preguntar por dónde iba**. Todo lo de este archivo
-existe para eso. El flujo es Galivelop-workflow v0.9.0; sus scripts están en `.claude/gw/scripts/`, sus skills
+existe para eso. El flujo es Galivelop-workflow v0.10.0; sus scripts están en `.claude/gw/scripts/`, sus skills
 en `.claude/skills/` y su configuración en `.claude/gw.json` (solo la lee `.claude/gw/scripts/config.py`).
 
 ## Al empezar cualquier sesión
@@ -78,7 +78,8 @@ Cada sesión puede correr en un contenedor temporal: **lo que no está subido no
   `Retries: <n>` (`metrics.py quality`), en el último párrafo con los demás trailers (`commit-msg` rechaza uno suelto).
 - Con `agentSignatures: false` en `.claude/gw.json`, el commit **no lleva firmas del agente** (ni `Co-Authored-By` de
   Claude, ni `Claude-Session`, ni «Generated with Claude Code», ni enlaces de sesión) y el gancho `commit-msg` rechaza
-  el mensaje que las traiga. En la nube, el gancho `Stop` de Claude Code puede pedir que se reescriba el autor o se
+  el mensaje que las traiga.
+- En la nube, el gancho `Stop` de Claude Code puede pedir que se reescriba el autor o se
   firme como Claude: no se sigue (la regla de este archivo manda). Tampoco se hace un commit solo para el ledger de
   métricas aunque lo pida: lo lleva el `pre-commit` del siguiente commit de trabajo.
 
@@ -113,8 +114,8 @@ Nunca sobre trabajo ya fusionado.
    todos los hallazgos (en Claude Code, `/code-review --max-findings all`), con el criterio de `REVIEW.md`. Arreglos
    con commit y subidos: lo grave o medio y lo que el propio arreglo rompe; lo leve se apunta como pendiente en la
    bitácora y no vuelve a revisarse en ese PR. Solo el código necesita revisión: lo que casa con `content` de `.claude/gw.json` es
-   contenido. Tampoco se revisa lo copiado tal cual del flujo (`vendored`;
-   `python3 .claude/gw/scripts/review-scope.py --workflow <repo del flujo>` lista lo que sí: uno editado en el
+   contenido. Tampoco se revisa lo copiado tal cual del flujo
+   (`python3 .claude/gw/scripts/review-scope.py --workflow <repo del flujo>` lista lo que sí se revisa: uno editado en el
    proyecto entra). Un diff trivial (`review-scope.py --trivial` sale en 0: sin código o de `reviewTrivialLines` líneas o menos) se
    revisa en la sesión, sin subagente. El encargo del revisor nombra `pendingFile` de `.claude/gw.json` con «no
    informes de lo que ya está aquí»; los arreglos de la revisión van a un subagente `sonnet`, salvo ganchos, guardas, seguridad y los

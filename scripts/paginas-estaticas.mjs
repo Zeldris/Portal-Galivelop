@@ -279,7 +279,7 @@ for (const idioma of IDIOMAS) {
   for (const x of productos.filter((x) => x.pagina)) {
     const og = [`productos/${x.slug}/og-${idioma}.jpg`, `productos/${x.slug}/og.jpg`].find((f) => existsSync(`public/${f}`));
     const vista = og
-      ? { imagen: imagenDe(og), medidas: true, alt: `${x.nombre}${x.alias ? ` (${x.alias})` : ''}, ${ALT_PRODUCTO[idioma][0]}: ${ALT_PRODUCTO[idioma][1]}${x.pagina.lema.map((t) => t[idioma]).join(' ')}${ALT_PRODUCTO[idioma][2]}` }
+      ? { imagen: imagenDe(og), medidas: true, alt: x.pagina.ogAlt?.[idioma] ?? `${x.nombre}${x.alias ? ` (${x.alias})` : ''}, ${ALT_PRODUCTO[idioma][0]}: ${ALT_PRODUCTO[idioma][1]}${x.pagina.lema.map((t) => t[idioma]).join(' ')}${ALT_PRODUCTO[idioma][2]}` }
       : x.pagina.portada
         ? { imagen: imagenDe(x.pagina.portada.src), medidas: false, alt: x.pagina.portada.alt[idioma] }
         : undefined;

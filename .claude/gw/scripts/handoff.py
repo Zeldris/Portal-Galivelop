@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.9.0
+# galivelop-workflow v0.10.0
 """Hand-off log rules. The branch-row rules need `"logRows": true` in .claude/gw.json (a no-op otherwise); the
 size and "Done" rules of `check`, and the `done` subcommand, work on any log.
 
@@ -161,7 +161,6 @@ def today():
     return datetime.date.today().isoformat()
 
 
-FREE_ROWS = {"Actualizado", "Tests", "Updated"}  # shared rows every commit may touch
 ROW = re.compile(r"^\|\s*\*\*(?P<label>.+?) · `(?P<branch>[^`]+)`\*\*\s*\|(?P<text>.*)\|\s*$")
 STATE_HEADING = re.compile(r"^##\s+(Estado actual|Current state|Status)\b.*$", re.M | re.I)
 DONE_HEADING = re.compile(r"^##\s+(Hecho|Done)\b.*$", re.M | re.I)
@@ -182,8 +181,6 @@ LIST_ITEM = re.compile(r"^\s*(?:[-*]|\d+\.)\s")
 DATE_LINE = re.compile(r"^\s*(?:[-*]|\d+\.)?\s*(?:\*\*|`|\[)?\s*\d{4}-\d{2}-\d{2}\b")
 RANGE = r"\s*(?:…|\.\.\.|–|—|\ba\b|\bto\b)\s*"
 TITLE_END = re.compile(r"\s*(?::(?:\s|$)|\.(?:\s|$)|\(|—|✅|\|)")
-CLOSED_TEXT = {"es": "Al fusionarse, rama terminada: no queda nada pendiente en ella.",
-               "en": "Merged, branch finished: nothing is pending on it."}
 
 
 class Usage(Exception):
@@ -196,11 +193,15 @@ def task_id_pattern(config, explicit=None):
     return explicit or os.environ.get("GW_TASK_ID") or config.get("taskId") or gwconfig.schema_default("taskId")
 
 
-def entry_regex(id_src):
+def entry_regex(id_src, any_cell=False):
     """The regex that tells a line opens a task entry (a table row `| D1 |` or a list item `- D1 …`, with or without a
     checkbox, bold, backticks or strike-through): group `id` is the task id, `box` the checkbox, `strike` the `~~`.
-    `id_src` is the id pattern as a non-capturing group. Shared with commit-message.py (valid `Refs:` ids)."""
-    return re.compile(rf"[-|]\s*(?:\[(?P<box>[ xX])\]\s*)?(?P<strike>~~)?\s*(?:\*\*)?`?(?P<id>{id_src})")
+    `id_src` is the id pattern as a non-capturing group. Shared with commit-message.py (valid `Refs:` ids), which
+    keeps the default: the id must open the line's first cell or list item. With `any_cell` (B52, next-id only) a
+    table row may open with other cells (`| 1 | **B3** | …`): the first cell that starts with an id is the entry's;
+    the id must follow a cell's `|` (or the list `-`), never a hyphen inside a cell's text (`D18-D31`, D179)."""
+    head = r"(?:-|(?:\|[^|\n]*)*?\|)" if any_cell else r"[-|]"
+    return re.compile(rf"{head}\s*(?:\[(?P<box>[ xX])\]\s*)?(?P<strike>~~)?\s*(?:\*\*)?`?(?P<id>{id_src})")
 
 
 class Ctx:
@@ -226,6 +227,7 @@ class Ctx:
         self.sep = rf"(?:{RANGE}|\s*(?:,|\by\b|\band\b)\s*)"
         self.closed_box = re.compile(rf"^\s*[-*]\s*\[[xX]\]\s*(?:\*\*)?`?(?P<id>{self.id_src})", re.M)
         self.entry = entry_regex(self.id_src)
+        self.entry_any = entry_regex(self.id_src, any_cell=True)  # next-id only (B52, D179)
         self._titles, self._blob_titles = {}, {}
 
     def git(self, *a):
@@ -279,24 +281,25 @@ class Ctx:
                     out[path] = meta.split()[1 if rev == INDEX else 2]
         return out
 
-    def titles(self, rev):
+    def titles(self, rev, any_cell=False):
         """Task id -> set of titles of the plan entries that open it at `rev`: unindented lines that `entry` matches,
-        done or not (cached by rev and by blob: several revs share most plan files)."""
-        if rev not in self._titles:
+        done or not (cached by rev and by blob: several revs share most plan files). `any_cell` uses `entry_any`."""
+        entry, key = (self.entry_any, (rev, True)) if any_cell else (self.entry, rev)
+        if key not in self._titles:
             res = {}
             for blob in self.plan_blobs(rev).values():
-                if blob not in self._blob_titles:
+                if (blob, any_cell) not in self._blob_titles:
                     found = {}
                     for line in self.git("cat-file", "blob", blob).stdout.splitlines():
-                        m = self.entry.match(line)
+                        m = entry.match(line)
                         if m:
                             rest = re.sub(r"\[[ xX]\]|[*`~]", "", line[m.end("id"):]).lstrip(" ·:—–-|")
                             found.setdefault(m.group("id"), set()).add(" ".join(TITLE_END.split(rest, 1)[0].split()).casefold())
-                    self._blob_titles[blob] = found
-                for i, t in self._blob_titles[blob].items():
+                    self._blob_titles[(blob, any_cell)] = found
+                for i, t in self._blob_titles[(blob, any_cell)].items():
                     res.setdefault(i, set()).update(t)
-            self._titles[rev] = res
-        return self._titles[rev]
+            self._titles[key] = res
+        return self._titles[key]
 
     def entries(self, text):
         """Open plan entries: id -> text from the line that opens it to the next unindented line. Struck and
@@ -334,10 +337,10 @@ def state_rows(text):
     return rows
 
 
-def foreign_rows(before, after, branch):
+def foreign_rows(before, after, branch, free_rows):  # free_rows: handoff.freeRows, shared rows every commit may touch
     b, a = state_rows(before), state_rows(after)
     return [k for k in sorted(a.keys() | b.keys())
-            if a.get(k) != b.get(k) and not k.endswith(f" · {branch}") and k not in FREE_ROWS]
+            if a.get(k) != b.get(k) and not k.endswith(f" · {branch}") and k not in free_rows]
 
 
 def log_at(ctx, rev):
@@ -593,7 +596,8 @@ def lost_task_rows(ctx, args, text):
         return []  # the log is being created
     before = task_row_keys(ctx.show(rev, ctx.log))
     after = set(task_row_keys(text)) | {m.group("branch") for m in map(ROW.match, text.splitlines()) if m}  # any label
-    closed = tuple(CLOSED_TEXT.values())
+    closed = tuple(gwconfig.handoff(ctx.config)["closedText"].values()) + tuple(
+        gwconfig.schema_default("handoff")["closedText"].values())  # a row closed before the text was overridden
     return [(k, line) for k, line in sorted(before.items())
             if k not in after and ROW.match(line) and not any(c in line for c in closed)]  # no branch / closed: nothing to lose
 
@@ -675,7 +679,7 @@ def cmd_own_row(ctx, args):
         parent = ctx.git("rev-parse", "--verify", "-q", f"{args.commit}^").stdout.strip()
         before, after = (log_at(ctx, parent) if parent else ""), log_at(ctx, args.commit)
         fix = "If it is on purpose (closing a PR, a shared row), push with: BITACORA_COMPARTIDA=1 git push"
-    bad = foreign_rows(before, after, branch)
+    bad = foreign_rows(before, after, branch, set(gwconfig.handoff(ctx.config)["freeRows"]))
     for key in bad:
         print(f"handoff: the commit changes the row \"{key}\", which is not {branch}'s; each branch writes only in its own "
               f"row. {fix}")
@@ -768,14 +772,14 @@ def id_prefix(taken):
     return m.group(1) if m else taken
 
 
-def free_id(ctx, revs, taken, ids=(), sep=None):
+def free_id(ctx, revs, taken, ids=(), sep=None, any_cell=False):
     """The next id after the highest one with `taken`'s prefix that any of `revs` (or `ids`) opens, with the separator
     those ids use ("INS-4", "D49"); with none of them, `sep` (default: the one `taken` has)."""
     prefix = taken[:-1] if taken.endswith("-") else id_prefix(taken)
     top = 0
     if sep is None:
         sep = "-" if taken[len(prefix):].startswith("-") else ""
-    for i in [i for rev in revs for i in ctx.titles(rev)] + list(ids):
+    for i in [i for rev in revs for i in ctx.titles(rev, any_cell)] + list(ids):
         m = ID_NUMBER.fullmatch(i[len(prefix):]) if i.startswith(prefix) else None
         if m and int(m.group("num")) >= top:
             top, sep = int(m.group("num")), m.group("sep")
@@ -834,14 +838,14 @@ def cmd_clash(ctx, args):
 
 
 def worktree_ids(ctx):
-    """Ids the plan files in the work tree open (saved, not yet staged or committed)."""
+    """Ids the plan files in the work tree open (saved, not yet staged or committed), any cell (next-id only)."""
     found = set()
     for p in ctx.plans:
         path = ctx.root / p
         files = sorted(path.rglob("*.md")) if path.is_dir() else [path] if path.is_file() else []
         for f in files:
             for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
-                m = ctx.entry.match(line)
+                m = ctx.entry_any.match(line)
                 if m:
                     found.add(m.group("id"))
     return found
@@ -872,9 +876,9 @@ def cmd_next_id(ctx, args):
     prefix = args.prefix
     sep = "-" if prefix.endswith("-") or (ctx.id.fullmatch(f"{prefix}-1") and not ctx.id.fullmatch(f"{prefix}1")) else ""
     used = worktree_ids(ctx) | pending_ids(ctx)
-    nxt = free_id(ctx, revs, prefix, used, sep)
+    nxt = free_id(ctx, revs, prefix, used, sep, any_cell=True)
     if not ctx.id.fullmatch(nxt):
-        known = {id_prefix(i) for i in used | {i for rev in revs for i in ctx.titles(rev)}}
+        known = {id_prefix(i) for i in used | {i for rev in revs for i in ctx.titles(rev, True)}}
         known = sorted(k for k in known if ctx.id.fullmatch(f"{k}1") or ctx.id.fullmatch(f"{k}-1"))
         seen = (f"the prefixes this plan accepts: {', '.join(known)}; for example: handoff.py next-id {known[0]}"
                 if known else "no id in the plan matches that pattern")
@@ -981,9 +985,9 @@ def published_version(ctx):
     fix = (f"archive needs the published version: tag the last release (git tag vX.Y.Z; git fetch --tags if it is "
            f"only on the remote) or create {path} with a \"version\" key, then rerun: "
            f"python3 {HERE / 'handoff.py'} archive")
-    tags = ctx.git("tag", "--list", "v[0-9]*")
+    tags = ctx.git("tag", "--list", gwconfig.release_tag_pattern(ctx.config))
     found = [(tuple(int(g or 0) for g in m.groups()), m.group(0)) for m in
-             (VERSION_IN_TEXT.fullmatch(t.strip()[1:]) for t in (tags.stdout if tags.returncode == 0 else "")
+             (VERSION_IN_TEXT.fullmatch(re.sub(r"^\D+", "", t.strip())) for t in (tags.stdout if tags.returncode == 0 else "")
               .splitlines()) if m]
     if found:
         best = max(found)
@@ -1240,10 +1244,6 @@ def acceptance_reasons(ctx, body, sections):
     return out
 
 
-RUNNERS = ("python", "python3", "bash", "sh", "zsh", "npm", "npx", "yarn", "pnpm", "make", "pytest", "node", "git", "cargo",
-           "go", "uv", "pip", "ruby", "php", "mvn", "gradle", "dotnet", "deno", "bun", "tox", "gh")
-
-
 def runnable(ctx, span):
     """Whether a backquoted text starts like a command: a known program, or an existing script of the project (a bare
     path such as docs/questions.md or a branch name is not one)."""
@@ -1251,7 +1251,7 @@ def runnable(ctx, span):
     if not words or SHA_WORD.fullmatch(span.strip()):
         return False
     first = words[0]
-    if first in RUNNERS:
+    if first in gwconfig.runnable_commands(ctx.config):
         return True
     path = Path(ctx.root) / first
     return first.endswith((".sh", ".py", ".js")) and path.is_file()
@@ -1327,7 +1327,8 @@ def cmd_close_row(ctx, args):
             except gwtask.GitStuck:
                 pass
         return rc
-    text = args.text or CLOSED_TEXT.get(gwconfig.languages(ctx.config)["docs"]["primary"], CLOSED_TEXT["en"])
+    closed_text = gwconfig.handoff(ctx.config)["closedText"]
+    text = args.text or closed_text.get(gwconfig.languages(ctx.config)["docs"]["primary"], closed_text["en"])
     branch = row_branch(ctx, args)
     hit = 0
     if ctx.config.get("logRows"):
@@ -1788,8 +1789,12 @@ def main(argv=None):
     if args.cmd == "clash" and not ((args.merging and not (args.revs or args.merge or args.tip or args.warn))
                                     or (args.merge and not (args.revs or args.warn or args.merging))
                                     or (len(args.revs) >= 2 and not (args.merge or args.tip or args.merging))):
+        try:  # E30 (A10): the example names the project's protectedBranch; no readable config gives the schema default
+            protected = gwconfig.load(args.root)["protectedBranch"]
+        except (gwconfig.ConfigError, OSError, KeyError):
+            protected = "main"
         print("handoff: clash takes REV OTHER... [--warn], --merge M [--tip T], or --merging alone; run: "
-              "handoff.py clash HEAD origin/main", file=sys.stderr)
+              f"handoff.py clash HEAD origin/{protected}", file=sys.stderr)
         return 2
     if getattr(args, "date", None):
         try:

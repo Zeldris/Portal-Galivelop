@@ -4,6 +4,7 @@
   "orden": 5,
   "acento": "#B4C424",
   "icono": "chart",
+  "iconoPropio": "productos/galivelop-evaluator/icono.svg",
   "estado": "proximamente",
   "queOfrece": {
     "es": "Mide si un cambio en tu sistema de IA lo mejora de verdad. Guarda cada prueba y te enseña qué sube y qué baja, con pruebas que se pueden repetir.",
@@ -38,6 +39,11 @@
         "gl": "Unha regra de mareas cravada no mar, coa súa escala de raias e unha bandeiriña amarela no alto, debuxada coma un gravado de carta náutica.",
         "en": "A tide gauge standing in the sea, with its scale of marks and a yellow pennant at the top, drawn like a nautical chart engraving."
       }
+    },
+    "ogAlt": {
+      "es": "Vista previa de Galivelop Evaluator (GVE): una balanza de dos brazos clavada en el mar, con una boya en cada platillo y ondas alrededor, la de la izquierda más hundida, y una banderola ámbar en lo alto, con el texto en el tercio izquierdo.",
+      "gl": "Vista previa de Galivelop Evaluator (GVE): unha balanza de dous brazos cravada no mar, cunha boia en cada prato e ondas arredor, a da esquerda máis afundida, e unha bandeirola ámbar no alto, co texto no terzo esquerdo.",
+      "en": "Galivelop Evaluator (GVE) preview: a two-armed balance planted in the sea, a buoy in each pan with ripples around them, the left one sunk lower, and an amber pennant on top, with the text in the left third."
     },
     "lema": [
       {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.9.0
+# galivelop-workflow v0.10.0
 """Frozen scope (C13, `scopeGuard`): a change of requirements is another task.
 
   scope-guard.py                     PreToolUse hook on Edit, Write, MultiEdit and NotebookEdit (event JSON on stdin)
@@ -65,8 +65,6 @@ def mode_of(cfg):
     """The mode the guard applies (off, warn or block)."""
     return config.scope_guard(cfg)["effective"]
 
-
-VENDORED_TIMEOUT = 30  # seconds `apply.py --vendored` may take before nothing is skipped
 
 IN_PROGRESS = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "REBASE_HEAD", "rebase-merge", "rebase-apply",
                "SQUASH_MSG")  # metrics.IN_PROGRESS, plus `git merge --squash`: the other side's files
@@ -137,14 +135,16 @@ def vendored_lookup(top):
     the answer is not available (a timeout included): then they count as before (the safe side). WHY (D150) is the
     one-line notice naming the fix (`workflowClone` when no clone was found, the by-hand command when apply failed), else None."""
     try:
-        workflow = rs.workflow_dir(None, top, config.load(str(top)))
+        cfg = config.load(str(top))
+        workflow = rs.workflow_dir(None, top, cfg)
     except rs.ScopeError as exc:  # no (usable) clone: the fix is where it is looked for
         return set(), (f"copies of the workflow were not skipped ({first_sentence(exc)}); set `workflowClone` in "
                        f".claude/gw.json or export GW_WORKFLOW=<clone>")
     except (config.ConfigError, OSError, subprocess.SubprocessError):
         return set(), None
     try:
-        return rs.vendored(top, workflow, timeout=VENDORED_TIMEOUT), None
+        # E30: the limit is `scopeGuard.vendoredTimeout`
+        return rs.vendored(top, workflow, timeout=config.scope_guard(cfg)["vendoredTimeout"]), None
     except rs.ScopeError as exc:  # the clone was found but `apply.py --vendored` failed or timed out: not a clone problem
         return set(), (f"copies of the workflow were not skipped ({first_sentence(exc)}); run it by hand: "
                        f"python3 {Path(workflow) / 'scripts' / 'apply.py'} --vendored {top}")

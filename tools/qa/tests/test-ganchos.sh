@@ -62,6 +62,9 @@ done
 tmp="$(mktemp -d)" || exit 1
 trap 'rm -rf "$tmp"' EXIT
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+# Desde la 0.10.0 el pre-push no sube a main sin la lista de nombres privados (privateCheck.requireNames). Aquí se
+# prueba la regla de main, no esa lista: una de prueba, para que el resultado no dependa del equipo ni del entorno.
+export GW_LOCAL_JSON='{"privateNames": ["nombre-de-prueba-del-test"]}'
 unset CLAUDECODE
 # Montaje: cualquier fallo aquí para el test (nunca sigue en la carpeta del repo).
 (

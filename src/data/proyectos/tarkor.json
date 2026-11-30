@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "acento": "#E0703A",
   "icono": "proyectos/tarkor/icono.svg",
-  "actualizado": "2026-11-26",
+  "actualizado": "2026-11-29",
   "categoria": {
     "es": "Videojuego · RPG narrativo con IA local",
     "gl": "Videoxogo · RPG narrativo con IA local",
@@ -61,11 +61,11 @@
     "src": "proyectos/tarkor/portada.webp",
     "mini": "proyectos/tarkor/portada-mini.webp",
     "ancho": 1600,
-    "alto": 640,
+    "alto": 900,
     "alt": {
-      "es": "Los Pilares Rotos, torres de roca roja unidas por puentes colgantes en Las Llanuras",
-      "gl": "Os Piares Rotos, torres de rocha vermella unidas por pontes colgantes nas Chairas",
-      "en": "The Broken Pillars, red rock towers joined by rope bridges in the Plains"
+      "es": "Dos colmillos de marfil atados por la base con un cordón y una cuenta naranja, a la deriva en el mar grabado, arriba a la derecha.",
+      "gl": "Dous cairos de marfil atados pola base cun cordón e unha conta laranxa, á deriva no mar gravado, arriba á dereita.",
+      "en": "Two ivory fangs tied at the base with a cord and an orange bead, adrift in the engraved sea, top right."
     }
   },
   "ogAlt": {
@@ -357,6 +357,17 @@
         "gl": "Os Restos de Maktor, a aldea arrasada de Gorhorn",
         "en": "The Maktor Ruins, Gorhorn’s razed village"
       }
+    },
+    {
+      "src": "proyectos/tarkor/arte/pilares-rotos-portada.webp",
+      "mini": "proyectos/tarkor/arte/pilares-rotos-portada-mini.webp",
+      "ancho": 1600,
+      "alto": 640,
+      "alt": {
+        "es": "Los Pilares Rotos, torres de roca roja unidas por puentes colgantes en Las Llanuras",
+        "gl": "Os Piares Rotos, torres de rocha vermella unidas por pontes colgantes nas Chairas",
+        "en": "The Broken Pillars, red rock towers joined by rope bridges in the Plains"
+      }
     }
   ],
   "capturas": [
@@ -444,11 +455,7 @@
       "en": "Today Tarkor is in alpha: the Red Wind Plains are the playable region and milestone 0.3 “Deep kingdom” is in a play-testing round. The rest of Berig will arrive region by region, and the beta will bring the public installer for Windows and Linux, with the Steam Deck as the performance target."
     }
   ],
-  "lineas": [
-    "ia-local",
-    "mundos",
-    "producto"
-  ],
+  "lineas": ["ia-local", "mundos", "producto"],
   "aprendizajes": [
     {
       "es": "Separar simulación y narración: la IA cuenta la historia, pero los números los deciden reglas que se pueden probar.",
@@ -3818,12 +3825,7 @@
         "gl": "Interface",
         "en": "Frontend"
       },
-      "tecnologias": [
-        "React 19",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS 4"
-      ]
+      "tecnologias": ["React 19", "TypeScript", "Vite", "Tailwind CSS 4"]
     },
     {
       "capa": {
@@ -3831,12 +3833,7 @@
         "gl": "Motor do xogo",
         "en": "Game engine"
       },
-      "tecnologias": [
-        "Node.js",
-        "Fastify 5",
-        "TypeScript",
-        "Prisma 6"
-      ]
+      "tecnologias": ["Node.js", "Fastify 5", "TypeScript", "Prisma 6"]
     },
     {
       "capa": {
@@ -3844,10 +3841,7 @@
         "gl": "Datos",
         "en": "Data"
       },
-      "tecnologias": [
-        "PostgreSQL",
-        "pgvector"
-      ]
+      "tecnologias": ["PostgreSQL", "pgvector"]
     },
     {
       "capa": {
@@ -3855,13 +3849,7 @@
         "gl": "Intelixencia artificial",
         "en": "Artificial intelligence"
       },
-      "tecnologias": [
-        "Ollama",
-        "Llama 3.1 8B",
-        "Qwen 2.5 1.5B",
-        "Qwen 3.5 4B",
-        "nomic-embed-text"
-      ]
+      "tecnologias": ["Ollama", "Llama 3.1 8B", "Qwen 2.5 1.5B", "Qwen 3.5 4B", "nomic-embed-text"]
     },
     {
       "capa": {
@@ -3869,12 +3857,7 @@
         "gl": "Instalador",
         "en": "Installer"
       },
-      "tecnologias": [
-        "Tauri v2",
-        "Rust",
-        "NSIS (Windows)",
-        "AppImage (Linux)"
-      ]
+      "tecnologias": ["Tauri v2", "Rust", "NSIS (Windows)", "AppImage (Linux)"]
     },
     {
       "capa": {
@@ -3882,13 +3865,7 @@
         "gl": "Calidade",
         "en": "Quality"
       },
-      "tecnologias": [
-        "Vitest",
-        "Testing Library",
-        "Playwright",
-        "oxlint",
-        "GitHub Actions"
-      ]
+      "tecnologias": ["Vitest", "Testing Library", "Playwright", "oxlint", "GitHub Actions"]
     }
   ],
   "hitos": [
@@ -4024,6 +4001,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-11-29",
+      "texto": {
+        "es": "El juego y su instalador siguen puliéndose entre rondas de pruebas: el instalador, más probado y más fiable, y el flujo de trabajo del juego, al día.",
+        "gl": "O xogo e o seu instalador seguen puíndose entre rolda e rolda de probas: o instalador, máis probado e máis fiable, e o fluxo de traballo do xogo, ao día.",
+        "en": "The game and its installer keep being polished between play-testing rounds: a better-tested, more reliable installer and the game’s workflow brought up to date."
+      }
+    },
     {
       "fecha": "2026-11-26",
       "texto": {

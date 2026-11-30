@@ -1,0 +1,320 @@
+{
+  "slug": "lo-que-se-puede-hacer-en-tarkor",
+  "fecha": "2026-11-29",
+  "autor": "alvaro-garcia-grana",
+  "tipo": "proyecto",
+  "proyecto": "tarkor",
+  "titulo": {
+    "es": "Lo que se puede hacer en Tarkor",
+    "gl": "O que se pode facer en Tarkor",
+    "en": "What you can do in Tarkor"
+  },
+  "bajada": {
+    "es": "Cazar, levantar una choza con huesos de gargantúa, domar un Canizor, comerciar, pactar o ganarte enemigos: un paseo por las Llanuras del Viento Rojo.",
+    "gl": "Cazar, erguer unha choza con ósos de gargantúa, domar un Canizor, comerciar, pactar ou gañar inimigos: un paseo polas Chairas do Vento Vermello.",
+    "en": "Hunting, raising a hut from gargantua bones, taming a Canizor, trading, making pacts or making enemies: a walk across the Red Wind Plains."
+  },
+  "descripcion": {
+    "es": "Cazar, construir con huesos de gargantúa, capturar un Canizor, comerciar y pactar: lo que ya se puede hacer en Tarkor, nuestro juego de rol.",
+    "gl": "Cazar, construír con ósos de gargantúa, capturar un Canizor, comerciar e pactar: o que xa se pode facer en Tarkor, o noso xogo de rol.",
+    "en": "Hunting, building with gargantua bones, capturing a Canizor, trading and making pacts: what you can already do in Tarkor, our role-playing game."
+  },
+  "portada": {
+    "src": "proyectos/tarkor/arte/location-campamento-serhu.webp",
+    "ancho": 1600,
+    "alto": 640,
+    "alt": {
+      "es": "El campamento del Clan Serhu al atardecer: chozas humeantes tras una empalizada de troncos, en la estepa roja",
+      "gl": "O campamento do Clan Serhu ao solpor: chozas fumegantes tras unha empalizada de troncos, na estepa vermella",
+      "en": "The Serhu Clan camp at sunset: smoking huts behind a log palisade, on the red steppe"
+    }
+  },
+  "secciones": [
+    {
+      "etiqueta": {
+        "es": "Cazar",
+        "gl": "Cazar",
+        "en": "Hunting"
+      },
+      "titulo": {
+        "es": "Cazar, y saber qué no se caza",
+        "gl": "Cazar, e saber que non se caza",
+        "en": "Hunting, and knowing what not to hunt"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Las Llanuras del Viento Rojo dan de comer a quien sabe mirar. Puedes seguir un rastro, abatir la pieza, desollarla y llevarte la piel.",
+            "gl": "As Chairas do Vento Vermello dan de comer a quen sabe mirar. Podes seguir un rastro, abater a peza, esfolala e levar a pel.",
+            "en": "The Red Wind Plains feed whoever knows how to look. You can follow a trail, bring down your prey, skin it and take the hide."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Pero no todo está permitido: la gargantúa es sagrada, cazar crías de Corredor en los Manaderos es una ofensa, y un Múrgol marcado tiene dueño, el Clan Serhu.",
+            "gl": "Pero non todo está permitido: a gargantúa é sagrada, cazar crías de Corredor nos Manadeiros é unha ofensa, e un Múrgol marcado ten dono, o Clan Serhu.",
+            "en": "But not everything is allowed: the gargantua is sacred, hunting Runner calves at the Springs is an offence, and a marked Múrgol has an owner, the Serhu Clan."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Construir",
+        "gl": "Construír",
+        "en": "Building"
+      },
+      "titulo": {
+        "es": "Una casa de huesos",
+        "gl": "Unha casa de ósos",
+        "en": "A house of bones"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Puedes construir tu casa con los huesos de una gargantúa. No hace falta matar a nadie: en el Osario hay huesos largos de sobra, y con cuerda de tendón y pieles cosidas tienes una choza que aguanta el viento.",
+            "gl": "Podes construír a túa casa cos ósos dunha gargantúa. Non fai falta matar a ninguén: no Osario hai ósos longos de abondo, e con corda de tendón e peles cosidas tes unha choza que aguanta o vento.",
+            "en": "You can build your home from the bones of a gargantua. No killing needed: the Ossuary has long bones to spare, and with tendon rope and sewn hides you get a hut that stands up to the wind."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Después llegan el ayuntamiento, las jaulas, el cuartel, la empalizada y la torre.",
+            "gl": "Despois chegan o concello, as gaiolas, o cuartel, a empalizada e a torre.",
+            "en": "Then come the town hall, the cages, the barracks, the palisade and the tower."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "proyectos/tarkor/arte/construccion-choza-basica-orco-llanuras.webp",
+          "ancho": 1600,
+          "alto": 640,
+          "alt": {
+            "es": "Choza de los orcos de las llanuras: un armazón de huesos largos atados, cubierto de pieles cosidas, en la estepa roja",
+            "gl": "Choza dos orcos das chairas, con armazón de ósos longos atados e cuberta de peles cosidas, na estepa vermella",
+            "en": "Plains orc hut, with a frame of long bound bones and a cover of sewn hides, on the red steppe"
+          },
+          "pie": {
+            "es": "Una choza de huesos de gargantúa. Arte del juego.",
+            "gl": "Unha choza de ósos de gargantúa. Arte do xogo.",
+            "en": "A hut of gargantua bones. Art from the game."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Criar y capturar",
+        "gl": "Criar e capturar",
+        "en": "Raising and capturing"
+      },
+      "titulo": {
+        "es": "Tu gente y tus fieras",
+        "gl": "A túa xente e as túas feras",
+        "en": "Your people and your beasts"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Tu gente tiene nombre, se empareja y tiene hijos. También puedes criar ganado.",
+            "gl": "A túa xente ten nome, emparéllase e ten fillos. Tamén podes criar gando.",
+            "en": "Your people have names, pair up and have children. You can raise livestock too."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Y si te atreves, puedes echar la cuerda a un Canizor, el que los Maktor llaman Makt'orik, «guardián nocturno». Es una fiera solitaria y cautelosa que no se deja ver fácilmente; atado y en jaula, es otra historia. Su piel, por cierto, también vale.",
+            "gl": "E se te atreves, podes botarlle a corda a un Canizor, o que os Maktor chaman Makt'orik, «gardián nocturno». É unha fera solitaria e cautelosa que non se deixa ver doadamente; atado e na gaiola, é outra historia. A súa pel, por certo, tamén vale.",
+            "en": "And if you dare, you can throw a rope over a Canizor, the beast the Maktor call Makt'orik, “night guardian”. It is a solitary, wary creature that rarely lets itself be seen; tied up and in a cage, it is another story. Its pelt is worth something too, by the way."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "proyectos/tarkor/arte/fauna-canizor.webp",
+          "ancho": 1600,
+          "alto": 640,
+          "alt": {
+            "es": "Un Canizor de orejas rematadas en rojo, de pie junto a su presa en la hierba seca de la estepa",
+            "gl": "Un Canizor de orellas rematadas en vermello, de pé xunto á súa presa na herba seca da estepa",
+            "en": "A Canizor with red-tipped ears, standing over its prey in the dry grass of the steppe"
+          },
+          "pie": {
+            "es": "Un Canizor, el «guardián nocturno». Arte del juego.",
+            "gl": "Un Canizor, o «gardián nocturno». Arte do xogo.",
+            "en": "A Canizor, the “night guardian”. Art from the game."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Comerciar",
+        "gl": "Comerciar",
+        "en": "Trading"
+      },
+      "titulo": {
+        "es": "El mercado",
+        "gl": "O mercado",
+        "en": "The market"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Las caravanas pasan por el mercado. Lo que cazas, curtes o forjas tiene precio, y lo que te falta, también.",
+            "gl": "As caravanas pasan polo mercado. O que cazas, curtes ou forxas ten prezo, e o que che falta, tamén.",
+            "en": "Caravans pass through the market. What you hunt, tan or forge has a price, and so does whatever you lack."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Pactar",
+        "gl": "Pactar",
+        "en": "Pacts"
+      },
+      "titulo": {
+        "es": "Pactar, o no",
+        "gl": "Pactar, ou non",
+        "en": "Making pacts, or not"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Los clanes se alían y se declaran la guerra entre ellos sin pedirte permiso. A veces vienen a ofrecerte un tratado; otras, bandidos. Puedes pagar tributo o devolver el golpe.",
+            "gl": "Os clans alíanse e decláranse a guerra entre eles sen pedirche permiso. Ás veces veñen ofrecerche un tratado; outras, bandidos. Podes pagar tributo ou devolver o golpe.",
+            "en": "The clans ally and go to war with each other without asking you. Sometimes they come to offer you a treaty; other times, bandits come. You can pay tribute or strike back."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Hablar",
+        "gl": "Falar",
+        "en": "Talking"
+      },
+      "titulo": {
+        "es": "Hablar con quien se deje",
+        "gl": "Falar con quen se deixe",
+        "en": "Talking to whoever will listen"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Si alguna vez te cruzas con un Nabieus, baja la voz. Hablan tan bajo que casi no se oyen, su piel gris parece tragarse la luz y leen la mentira en tus pausas: entre ellos, hasta los silencios tienen gramática. Levantarle la voz a uno es lo peor que puedes hacer.",
+            "gl": "Se algunha vez te cruzas cun Nabieus, baixa a voz. Falan tan baixo que case non se oen, a súa pel gris semella tragar a luz e len a mentira nas túas pausas: entre eles, ata os silencios teñen gramática. Levantarlle a voz a un é o peor que podes facer.",
+            "en": "If you ever cross paths with a Nabieus, lower your voice. They speak so softly you can barely hear them, their grey skin seems to swallow the light, and they read the lie in your pauses: among them, even silences have a grammar. Raising your voice at one is the worst thing you can do."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Y si quieres hablar del tiempo, tienes tema: aquí cada tormenta tiene nombre, desde un Ghurmek, que se aguanta, hasta un Rok'ithek, del que conviene esconderse.",
+            "gl": "E se queres falar do tempo, tes tema: aquí cada tormenta ten nome, desde un Ghurmek, que se aguanta, ata un Rok'ithek, do que convén agocharse.",
+            "en": "And if you want to talk about the weather, there is plenty to say: here every storm has a name, from a Ghurmek, which you can weather, to a Rok'ithek, which you had better hide from."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "proyectos/tarkor/arte/raza-nabieus-cienaga-troncal-macho.webp",
+          "ancho": 1600,
+          "alto": 640,
+          "alt": {
+            "es": "Nabieus de la Ciénaga Troncal, encorvado y de miembros largos, con un bastón y un farol verde entre los árboles del pantano",
+            "gl": "Nabieus da Braña Troncal, encurvado e de membros longos, cun bastón e un farol verde entre as árbores da braña",
+            "en": "Nabieus of the Trunk Swamp, hunched and long-limbed, with a staff and a green lantern among the swamp trees"
+          },
+          "pie": {
+            "es": "Un Nabieus de la Ciénaga. Arte del juego.",
+            "gl": "Un Nabieus da Braña. Arte do xogo.",
+            "en": "A Nabieus of the Swamp. Art from the game."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Oficio",
+        "gl": "Oficio",
+        "en": "Trades"
+      },
+      "titulo": {
+        "es": "Aprender un oficio",
+        "gl": "Aprender un oficio",
+        "en": "Learning a trade"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "En Karot Veku hay doce maestros: herrero, curtidor, peletero, desollador, ganadero, carpintero, sastre, herborista, primeros auxilios, alquimista, cocinero y pescador. Ahumar carne, eso sí, lo sabe hacer cualquiera.",
+            "gl": "En Karot Veku hai doce mestres: ferreiro, curtidor, peleteiro, esfolador, gandeiro, carpinteiro, xastre, herborista, primeiros auxilios, alquimista, cociñeiro e pescador. Afumar carne, iso si, sabe facelo calquera.",
+            "en": "In Karot Veku there are twelve masters: blacksmith, tanner, furrier, skinner, herder, carpenter, tailor, herbalist, first aid, alchemist, cook and fisher. Smoking meat, though, anyone can do."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Explorar",
+        "gl": "Explorar",
+        "en": "Exploring"
+      },
+      "titulo": {
+        "es": "Perderte",
+        "gl": "Perderte",
+        "en": "Getting lost"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Las Agujas Imán te hacen perder el norte, la Grieta Cantora suena cuando sopla el viento y en el Laberinto de Cañones el eco te engaña. Los Túmulos del Honor son tierra sagrada: allí nadie pelea.",
+            "gl": "As Agullas Imán fanche perder o norte, a Greta Cantora soa cando sopra o vento e no Labirinto de Canóns o eco engánate. Os Túmulos da Honra son terra sagrada: alí ninguén pelexa.",
+            "en": "The Magnet Needles make you lose your bearings, the Singing Rift sounds when the wind blows, and in the Canyon Maze the echo deceives you. The Barrows of Honour are sacred ground: no one fights there."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Consecuencias",
+        "gl": "Consecuencias",
+        "en": "Consequences"
+      },
+      "titulo": {
+        "es": "Y todo deja rastro",
+        "gl": "E todo deixa rastro",
+        "en": "And everything leaves a trace"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "La gente se acuerda de lo que le hiciste. Y un enemigo al que dejas con vida puede volver… distinto.",
+            "gl": "A xente lémbrase do que lle fixeches. E un inimigo ao que deixas con vida pode volver… distinto.",
+            "en": "People remember what you did to them. And an enemy you leave alive may come back… changed."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Tarkor sigue en pruebas: hoy se juega esta región, y las demás llegarán.",
+            "gl": "Tarkor segue en probas: hoxe xógase esta rexión, e as demais chegarán.",
+            "en": "Tarkor is still in testing: today you can play this region, and the others will follow."
+          }
+        }
+      ]
+    }
+  ]
+}

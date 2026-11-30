@@ -36,23 +36,16 @@
     "gl": "En produción · Análise de capturas en pausa",
     "en": "Live · Screenshot analysis paused"
   },
-  "etiquetas": [
-    "IA",
-    "React",
-    "Spring Boot",
-    "Java",
-    "MySQL",
-    "Ollama"
-  ],
+  "etiquetas": ["IA", "React", "Spring Boot", "Java", "MySQL", "Ollama"],
   "portada": {
     "src": "proyectos/toveriai/portada.webp",
     "mini": "proyectos/toveriai/portada-mini.webp",
-    "ancho": 1440,
+    "ancho": 1600,
     "alto": 900,
     "alt": {
-      "es": "Portada de toVeriAI: «La verdad no es binaria»",
-      "gl": "Portada de toVeriAI: «A verdade non é binaria»",
-      "en": "toVeriAI home page: “Truth isn’t binary”"
+      "es": "Un nivel de burbuja flotando en el mar grabado, arriba a la derecha, con anillos de espuma a su alrededor y la burbuja en verde vivo.",
+      "gl": "Un nivel de burbulla flotando no mar gravado, arriba á dereita, con aneis de escuma arredor e a burbulla en verde vivo.",
+      "en": "A spirit level floating in the engraved sea, top right, ringed by foam, its bubble a bright green."
     }
   },
   "ogAlt": {
@@ -95,8 +88,8 @@
       }
     },
     {
-      "src": "proyectos/toveriai/portada.webp",
-      "mini": "proyectos/toveriai/portada-mini.webp",
+      "src": "proyectos/toveriai/inicio.webp",
+      "mini": "proyectos/toveriai/inicio-mini.webp",
       "ancho": 1440,
       "alto": 900,
       "alt": {
@@ -201,11 +194,7 @@
       "en": "toVeriAI is live at toveriai.com: five languages, free use without an account, accounts with history and statistics, and a Premium plan in beta. Alongside it, VeriAI is being trained: an in-house model that learns from every analysis."
     }
   ],
-  "lineas": [
-    "informacion",
-    "ia-local",
-    "producto"
-  ],
+  "lineas": ["informacion", "ia-local", "producto"],
   "aprendizajes": [
     {
       "es": "Convertir criterios periodísticos en métricas que una IA puede aplicar y una persona puede entender.",
@@ -528,9 +517,7 @@
         "gl": "Datos",
         "en": "Data"
       },
-      "tecnologias": [
-        "MySQL 8 · TiDB Cloud"
-      ]
+      "tecnologias": ["MySQL 8 · TiDB Cloud"]
     },
     {
       "capa": {
@@ -558,11 +545,7 @@
         "gl": "Despregamento",
         "en": "Deployment"
       },
-      "tecnologias": [
-        "Docker",
-        "Render (API)",
-        "Vercel (web)"
-      ]
+      "tecnologias": ["Docker", "Render (API)", "Vercel (web)"]
     },
     {
       "capa": {
