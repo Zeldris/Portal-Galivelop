@@ -32,6 +32,9 @@ try {
     const x = leer(slug);
     if (!x.pagina) throw new Error(`${slug}: el producto no tiene página`);
     const figura = x.pagina.figuras?.[0];
+    // Una placa propia para redes (tools/og/fuentes/<slug>/og-base.png, con el tercio izquierdo libre para el texto) manda
+    // sobre la portada: es la del producto cuya imagen de redes no es su portada (Evaluator).
+    const base = `tools/og/fuentes/${slug}/og-base.png`;
     mkdirSync(`public/productos/${slug}`, { recursive: true });
     for (const l of IDIOMAS) {
       await pagina.goto(`file://${html}`);
@@ -44,8 +47,8 @@ try {
           frases: x.pagina.lema.map((t) => t[l]),
           acento: x.acento,
           estado: x.estado,
-          fondo: x.pagina.portada ? publico(x.pagina.portada.src) : undefined,
-          figura: !x.pagina.portada && figura ? publico(figura.srcOscuro ?? figura.src) : undefined,
+          fondo: existsSync(base) ? `file://${resolve(base)}` : x.pagina.portada ? publico(x.pagina.portada.src) : undefined,
+          figura: !existsSync(base) && !x.pagina.portada && figura ? publico(figura.srcOscuro ?? figura.src) : undefined,
         },
       );
       await pagina.evaluate(async () => {
