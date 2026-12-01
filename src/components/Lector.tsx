@@ -12,9 +12,8 @@ import {
   teclaPausa,
   type Guion,
   type ZonaLibre,
-  minutosDeAudio,
 } from '../utils/guion';
-import { BotonLector, tomarAudio, type PropsLector } from './LectorCarga';
+import { tomarAudio, type PropsLector } from './LectorCarga';
 import { Icono } from './Icono';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
@@ -102,7 +101,7 @@ function mostrar(el: HTMLElement) {
  * Lector de la página: recorre las secciones del guion (como una presentación), baja hasta cada una, la resalta y
  * reproduce su audio pregrabado. Solo se monta con un guion que tenga audio en el idioma activo.
  */
-export function Lector({ pedido, atendido }: PropsLector) {
+export function Lector({ pedido, atendido, alCambiarAbierto }: PropsLector) {
   const { idioma, t } = useIdioma();
   const { pathname } = useLocation();
   const clave = claveDeGuion(pathname);
@@ -290,8 +289,10 @@ export function Lector({ pedido, atendido }: PropsLector) {
     if (!abierto) abrir();
   }, [pedido, hayGuion, abierto, abrir, atendido]);
 
-  if (!guion) return null;
-  const segundos = guion.duracion?.[idioma];
+  useEffect(() => alCambiarAbierto(abierto), [abierto, alCambiarAbierto]);
+
+  // Cerrado no pinta nada: el botón flotante es de `LectorCarga` y pide abrirlo (`pedido`).
+  if (!guion || !abierto) return null;
   const alternar = () => {
     if (sonando) {
       audio.current?.pause();
@@ -311,18 +312,6 @@ export function Lector({ pedido, atendido }: PropsLector) {
   const ir = (i: number) => i >= 0 && i < trozos.length && reproducir(i);
   const posicion = t('lector.seccion', { n: indice + 1, total: trozos.length });
 
-  if (!abierto) {
-    return (
-      <BotonLector
-        onClick={abrir}
-        dato={
-          segundos
-            ? t('lector.dato', { min: minutosDeAudio(segundos), n: trozos.length })
-            : undefined
-        }
-      />
-    );
-  }
   return (
     <div className="lector" role="region" aria-label={t('lector.region')}>
       <button

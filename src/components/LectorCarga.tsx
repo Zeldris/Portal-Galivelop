@@ -26,6 +26,8 @@ const indice = indiceGuiones as Record<string, EntradaIndice | undefined>;
 export interface PropsLector {
   pedido: boolean;
   atendido: () => void;
+  /** El lector avisa de si está abierto: mientras lo está, `LectorCarga` no pinta el botón flotante. */
+  alCambiarAbierto: (abierto: boolean) => void;
 }
 
 /** Evento con el que la invitación de la cabecera (o quien sea) pide abrir el lector. */
@@ -85,8 +87,8 @@ export function useInfoLector(): InfoLector | null {
   return { minutos: minutosDeAudio(segundos), secciones: n };
 }
 
-/** Botón flotante del lector (cerrado). Lo pinta `LectorCarga` desde el primer render y luego el propio lector. */
-export function BotonLector({ onClick, dato }: { onClick: () => void; dato?: string }) {
+/** Botón flotante del lector (cerrado). */
+function BotonLector({ onClick, dato }: { onClick: () => void; dato?: string }) {
   const { t } = useIdioma();
   const nombre = t('lector.abrir');
   return (
@@ -111,7 +113,9 @@ export function BotonLector({ onClick, dato }: { onClick: () => void; dato?: str
  * Trae el lector (su propio chunk, con los guiones) solo si el guion de la página tiene audio en el idioma activo (`audio` del guion) y tras el primer pintado: no pesa en el JS
  * inicial. Un fallo de red no rompe la página: simplemente no hay lector. Una petición de abrirlo (`abrirLector`)
  * lo trae al momento y se le pasa como `pedido` hasta que lo atiende (`atendido`); vale solo en la página y el idioma
- * en que se hizo. Mientras llega, ya pinta el botón flotante (que pide abrirlo): no aparece con retraso.
+ * en que se hizo. El botón flotante es suyo y se pinta desde el primer render (pide abrirlo); al llegar el lector,
+ * el mismo nodo sigue ahí (sin parpadeo ni pérdida del foco) y se quita solo mientras el lector está abierto. Si el
+ * chunk no llega, no hay botón.
  */
 export function LectorCarga() {
   const { idioma, t } = useIdioma();
@@ -122,10 +126,16 @@ export function LectorCarga() {
   const [Lector, setLector] = useState<ComponentType<PropsLector> | null>(null);
   const [pedidoEn, setPedidoEn] = useState<PedidoLector | null>(null);
   const [ahora, setAhora] = useState(0);
+  const [abierto, setAbierto] = useState(false);
+  const [fallo, setFallo] = useState(false);
   const pedido = pedidoVigente(pedidoEn, aqui, ahora);
   const atendido = useCallback(() => setPedidoEn(null), []);
   // Cambiar de página o de idioma borra la petición pendiente; si no, el lector se abriría solo al volver.
-  useEffect(() => setPedidoEn(null), [aqui]);
+  // El lector se cierra al cambiar de página o idioma (y puede desmontarse sin avisar): el botón vuelve.
+  useEffect(() => {
+    setPedidoEn(null);
+    setAbierto(false);
+  }, [aqui]);
   useEffect(() => {
     if (!hay) return;
     const pedir = () => {
@@ -148,7 +158,11 @@ export function LectorCarga() {
     const cargar = () =>
       import('./Lector').then(
         (m) => vigente && setLector(() => m.Lector),
-        () => vigente && setPedidoEn(null),
+        () => {
+          if (!vigente) return;
+          setPedidoEn(null);
+          setFallo(true);
+        },
       );
     const id = window.setTimeout(cargar, pedido ? 0 : 1500);
     return () => {
@@ -156,12 +170,16 @@ export function LectorCarga() {
       window.clearTimeout(id);
     };
   }, [hay, Lector, pedido]);
-  if (!hay) return null;
-  if (Lector) return <Lector pedido={pedido} atendido={atendido} />;
+  if (!hay || fallo) return null;
   return (
-    <BotonLector
-      onClick={abrirLector}
-      dato={info ? t('lector.dato', { min: info.minutos, n: info.secciones }) : undefined}
-    />
+    <>
+      {abierto ? null : (
+        <BotonLector
+          onClick={abrirLector}
+          dato={info ? t('lector.dato', { min: info.minutos, n: info.secciones }) : undefined}
+        />
+      )}
+      {Lector ? <Lector pedido={pedido} atendido={atendido} alCambiarAbierto={setAbierto} /> : null}
+    </>
   );
 }

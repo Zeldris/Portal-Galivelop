@@ -18,7 +18,6 @@ describe('LectorCarga', () => {
     const html = pintar('/');
     expect(html).toContain('class="lector-boton"');
     expect(html).toMatch(/aria-label="Escuchar la página \d+ min · \d+ secciones"/);
-    expect(html).toMatch(/\d+ min/);
   });
 
   it('no pinta nada en una página sin guion con audio', () => {
