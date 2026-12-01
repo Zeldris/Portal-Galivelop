@@ -185,7 +185,7 @@
   }
 }
 
-/* Mientras se ve la cabecera con la invitación (src/components/LectorInvita.tsx), no hay botón flotante. */
+/* Mientras se ve la invitación (src/components/LectorInvita.tsx), no hay botón flotante; fuera de pantalla, sí. */
 html[data-lector-invita] .lector-boton {
   display: none;
 }

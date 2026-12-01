@@ -3,13 +3,14 @@ import { Play } from 'lucide-react';
 import { useIdioma } from '../i18n/Idioma';
 import { abrirLector, useInfoLector } from './LectorCarga';
 
-/** Atributo de `<html>` mientras la cabecera con la invitación se ve: el botón flotante del lector se oculta (CSS). */
+/** Atributo de `<html>` mientras la invitación se ve: el botón flotante del lector se oculta (CSS). */
 const VISIBLE = 'lectorInvita';
 
 /**
  * Invitación al lector en la cabecera de la página: «Presentación guiada · N min», «Escuchar la página» y qué pasa al
  * pulsar. Se pinta solo con lo que se sabe sin cargar el lector (guion con audio y duración en el idioma activo), así
- * que no mueve el layout al llegar. Mientras la cabecera se ve, no hay botón flotante; al bajar, aparece.
+ * que no mueve el layout al llegar. Mientras la invitación se ve, no hay botón flotante; si no se ve (al bajar, o en móvil
+ * cuando la cabecera la deja por debajo del pliegue), aparece.
  */
 /** `suelta`: va sola bajo el texto de la cabecera (no en una `lector-fila`), con aire encima. */
 export function LectorInvita({ suelta = false }: { suelta?: boolean }) {
@@ -20,14 +21,13 @@ export function LectorInvita({ suelta = false }: { suelta?: boolean }) {
 
   useEffect(() => {
     const el = boton.current;
-    const cabecera = el?.closest('[data-guion="cabecera"]') ?? el;
     const raiz = document.documentElement;
-    if (!cabecera || typeof IntersectionObserver === 'undefined') return;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) raiz.dataset[VISIBLE] = '';
       else delete raiz.dataset[VISIBLE];
     });
-    obs.observe(cabecera);
+    obs.observe(el);
     return () => {
       obs.disconnect();
       delete raiz.dataset[VISIBLE];
