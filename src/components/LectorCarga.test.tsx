@@ -17,7 +17,7 @@ describe('LectorCarga', () => {
   it('pinta el botón flotante en el primer render, antes de que llegue el lector', () => {
     const html = pintar('/');
     expect(html).toContain('class="lector-boton"');
-    expect(html).toMatch(/aria-label="Escuchar la página"/);
+    expect(html).toMatch(/aria-label="Escuchar la página \d+ min · \d+ secciones"/);
     expect(html).toMatch(/\d+ min/);
   });
 

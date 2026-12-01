@@ -88,15 +88,20 @@ export function useInfoLector(): InfoLector | null {
 /** Botón flotante del lector (cerrado). Lo pinta `LectorCarga` desde el primer render y luego el propio lector. */
 export function BotonLector({ onClick, dato }: { onClick: () => void; dato?: string }) {
   const { t } = useIdioma();
+  const nombre = t('lector.abrir');
   return (
-    <button type="button" className="lector-boton" onClick={onClick} aria-label={t('lector.abrir')}>
+    <button
+      type="button"
+      className="lector-boton"
+      onClick={onClick}
+      aria-label={dato ? `${nombre} ${dato}` : nombre}
+    >
       <span className="lector-boton-icono">
         <Play size={22} strokeWidth={1.75} aria-hidden="true" />
       </span>
-      {/* La etiqueta solo se ve desde ~900 px; el nombre accesible es el `aria-label`. */}
+      {/* La etiqueta solo se ve desde ~900 px; el `aria-label` lleva su texto entero (axe: label-content-name-mismatch). */}
       <span className="lector-boton-texto" aria-hidden="true">
-        <strong>{t('lector.abrir')}</strong>
-        {dato ? <small>{dato}</small> : null}
+        <strong>{nombre}</strong> {dato ? <small>{dato}</small> : null}
       </span>
     </button>
   );
