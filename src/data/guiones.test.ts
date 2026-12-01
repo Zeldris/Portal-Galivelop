@@ -45,6 +45,20 @@ describe('audio de los guiones', () => {
     }
   });
 
+  it('cada idioma de `audio` tiene su `duracion` (segundos) y `secciones` cuenta los trozos: node scripts/duracion-audios.mjs', () => {
+    const mal: string[] = [];
+    for (const clave of claves) {
+      const g = leer(clave);
+      for (const idioma of g.audio ?? []) {
+        const s = g.duracion?.[idioma];
+        if (typeof s !== 'number' || !(s > 0)) mal.push(`${clave}: sin duracion.${idioma}`);
+      }
+      if ((g.audio ?? []).length > 0 && g.secciones !== g.trozos.length)
+        mal.push(`${clave}: secciones ${g.secciones} y ${g.trozos.length} trozos`);
+    }
+    expect(mal).toEqual([]);
+  });
+
   it('la clave del guion sale de su ruta', () => {
     for (const clave of claves) expect(claveDeGuion(leer(clave).pagina), clave).toBe(clave);
   });

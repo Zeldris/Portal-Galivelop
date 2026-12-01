@@ -7,6 +7,7 @@ import { productos } from '../data/productos';
 import { ruta } from '../data/proyectos';
 import { estiloAcento } from '../data/tonos';
 import { useIdioma } from '../i18n/Idioma';
+import { LectorInvita } from '../components/LectorInvita';
 
 /**
  * Índice de los productos, `/productos`: una tarjeta por producto, atribuido a su responsable (ADR 0002 y 0004: son de
@@ -38,6 +39,7 @@ export function Productos() {
             <h1>{t('productos.titulo')}</h1>
             <p>{t('productos.intro')}</p>
           </div>
+          <LectorInvita />
         </header>
         <ul className="rejilla-productos productos-indice">
           {productos.map((p) => {

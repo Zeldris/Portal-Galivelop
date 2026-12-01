@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  minutosDeAudio,
   desplazamiento,
   enfoqueEn,
   gestoPausa,
@@ -132,5 +133,15 @@ describe('anclaGuion', () => {
 describe('posicionDeFrase', () => {
   it('ignora una frase vacía', () => {
     expect(posicionDeFrase('texto', '')).toBe(-1);
+  });
+});
+
+describe('minutosDeAudio', () => {
+  it('redondea a minutos, con un mínimo de 1', () => {
+    expect(minutosDeAudio(232)).toBe(4);
+    expect(minutosDeAudio(250)).toBe(4);
+    expect(minutosDeAudio(270)).toBe(5);
+    expect(minutosDeAudio(20)).toBe(1);
+    expect(minutosDeAudio(0)).toBe(1);
   });
 });

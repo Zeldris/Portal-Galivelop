@@ -1,6 +1,8 @@
 {
   "pagina": "/novedades",
   "audio": ["es", "gl", "en"],
+  "duracion": { "es": 49, "gl": 50, "en": 49 },
+  "secciones": 3,
   "narra": "2026-11-17",
   "notas": [
     "Pronunciación: «Galivelop» como se escribe, con acento en la o final (ga-li-ve-LOP).",

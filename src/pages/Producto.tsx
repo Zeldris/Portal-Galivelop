@@ -14,6 +14,7 @@ import { ruta } from '../data/proyectos';
 import { estiloAcento } from '../data/tonos';
 import { useIdioma } from '../i18n/Idioma';
 import { NoEncontrado } from './NoEncontrado';
+import { LectorInvita } from '../components/LectorInvita';
 
 /** Página de un producto, `/productos/<slug>` (ADR 0005). Un producto sin `pagina` solo sale en el perfil: aquí es un 404. */
 export function Producto() {
@@ -109,6 +110,7 @@ function Pagina({ p, pagina }: { p: TipoProducto; pagina: PaginaProducto }) {
               {t('producto.como')} <ArrowDown size={14} />
             </a>
           </div>
+          <LectorInvita suelta />
         </div>
         {pagina.portada && (
           <img

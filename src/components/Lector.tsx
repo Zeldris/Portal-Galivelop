@@ -13,19 +13,32 @@ import {
   type Guion,
   type ZonaLibre,
   lectorDisponible,
+  minutosDeAudio,
 } from '../utils/guion';
+import type { PropsLector } from './LectorCarga';
 import { Icono } from './Icono';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
 const BASE = import.meta.env.BASE_URL;
 const RESALTADO = 'guion-activo';
 const ENFOCADO = 'guion-enfoque';
+/** Elemento a todo el ancho de la ventana: su contorno va por dentro (por fuera no se vería). */
+const A_SANGRE = 'guion-a-sangre';
 const guiones = import.meta.glob<{ default: Guion }>('../data/guiones/*.json');
 
 function quitarResaltado() {
   document
     .querySelectorAll(`.${RESALTADO}, .${ENFOCADO}`)
-    .forEach((e) => e.classList.remove(RESALTADO, ENFOCADO));
+    .forEach((e) => e.classList.remove(RESALTADO, ENFOCADO, A_SANGRE));
+}
+
+/**
+ * Contornea el elemento. El contorno va por fuera, para no pisar el texto; si el elemento ocupa todo el ancho (una
+ * cabecera, una banda), por dentro.
+ */
+function marcar(el: Element, clase: string) {
+  el.classList.add(clase);
+  el.classList.toggle(A_SANGRE, el.getBoundingClientRect().width >= window.innerWidth - 4);
 }
 
 const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,7 +100,7 @@ function mostrar(el: HTMLElement) {
  * Lector de la página: recorre las secciones del guion (como una presentación), baja hasta cada una, la resalta y
  * reproduce su audio pregrabado. Solo se monta con un guion que tenga audio en el idioma activo.
  */
-export function Lector() {
+export function Lector({ pedido, atendido }: PropsLector) {
   const { idioma, t } = useIdioma();
   const { pathname } = useLocation();
   const clave = claveDeGuion(pathname);
@@ -158,10 +171,12 @@ export function Lector() {
       if (!enfoque) return false;
       if (enCurso.current.i === i && enCurso.current.ver === enfoque.ver) return true;
       enCurso.current = { i, ver: enfoque.ver };
-      document.querySelectorAll('.' + ENFOCADO).forEach((e) => e.classList.remove(ENFOCADO));
+      document
+        .querySelectorAll('.' + ENFOCADO)
+        .forEach((e) => e.classList.remove(ENFOCADO, A_SANGRE));
       const el = buscarSeccion(enfoque.ver);
       if (!el) return false;
-      el.classList.add(ENFOCADO);
+      marcar(el, ENFOCADO);
       mostrar(el);
       return true;
     },
@@ -181,7 +196,7 @@ export function Lector() {
       if (!trozo) return;
       quitarResaltado();
       const el = buscarSeccion(trozo.seccion);
-      el?.classList.add(RESALTADO);
+      if (el) marcar(el, RESALTADO);
       enCurso.current = { i, ver: null };
       if (!colocar(i, 0) && el) mostrar(el);
       const a = (audio.current ??= new Audio());
@@ -249,12 +264,20 @@ export function Lector() {
     };
   }, [abierto, sonando]);
 
-  if (!hayGuion) return null;
-
-  const abrir = () => {
+  const abrir = useCallback(() => {
     setAbierto(true);
     reproducir(0);
-  };
+  }, [reproducir]);
+
+  // Una petición de fuera (la invitación de la cabecera) lo abre en cuanto hay guion.
+  useEffect(() => {
+    if (!pedido || !hayGuion) return;
+    atendido();
+    if (!abierto) abrir();
+  }, [pedido, hayGuion, abierto, abrir, atendido]);
+
+  if (!guion) return null;
+  const segundos = guion.duracion?.[idioma];
   const alternar = () => {
     if (sonando) {
       audio.current?.pause();
@@ -280,7 +303,16 @@ export function Lector() {
   if (!abierto) {
     return (
       <button type="button" className="lector-boton" onClick={abrir} aria-label={t('lector.abrir')}>
-        <Play size={22} strokeWidth={1.75} aria-hidden="true" />
+        <span className="lector-boton-icono">
+          <Play size={22} strokeWidth={1.75} aria-hidden="true" />
+        </span>
+        {/* La etiqueta solo se ve desde ~900 px; el nombre accesible es el `aria-label`. */}
+        <span className="lector-boton-texto" aria-hidden="true">
+          <strong>{t('lector.abrir')}</strong>
+          {segundos ? (
+            <small>{t('lector.dato', { min: minutosDeAudio(segundos), n: trozos.length })}</small>
+          ) : null}
+        </span>
       </button>
     );
   }

@@ -1,6 +1,8 @@
 {
   "pagina": "/productos",
   "audio": ["es", "gl", "en"],
+  "duracion": { "es": 46, "gl": 47, "en": 45 },
+  "secciones": 3,
   "narra": "2026-11-24",
   "notas": [
     "Pronunciación: «Galivelop» como se escribe, con acento en la o final (ga-li-ve-LOP). «GalivelopCode» como «Galivelop-coud»; «GVE» letra a letra.",

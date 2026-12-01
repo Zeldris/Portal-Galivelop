@@ -1,6 +1,8 @@
 {
   "pagina": "/equipo",
   "audio": ["es", "gl", "en"],
+  "duracion": { "es": 75, "gl": 74, "en": 78 },
+  "secciones": 4,
   "narra": "2026-11-17",
   "notas": [
     "Pronunciación: «Galivelop» como se escribe, con acento en la o final (ga-li-ve-LOP); «Developer» y «Evaluator» a la inglesa (diveloper, ivaliueitor).",

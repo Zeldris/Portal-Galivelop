@@ -1,6 +1,8 @@
 {
   "pagina": "/productos/galivelop-developer",
   "audio": ["es", "gl", "en"],
+  "duracion": { "es": 113, "gl": 127, "en": 123 },
+  "secciones": 5,
   "narra": "2026-11-24",
   "notas": [
     "Pronunciación: «Galivelop» como se escribe, con acento en la o final (ga-li-ve-LOP); «Developer» a la inglesa. «GalivelopCode» como «Galivelop-coud».",

@@ -21,6 +21,7 @@ import { buscarProyecto, ruta } from '../data/proyectos';
 import { formatearMes, useIdioma } from '../i18n/Idioma';
 import { BloqueDiario } from './Diario';
 import { NoEncontrado } from './NoEncontrado';
+import { LectorInvita } from '../components/LectorInvita';
 
 const MOVIL = '(max-width: 640px)';
 /** Empresas de la trayectoria que se ven en móvil antes de «Ver más». */
@@ -96,6 +97,7 @@ function Ficha({ p }: { p: Persona }) {
               </p>
             )}
             <Cifras p={p} />
+            <LectorInvita suelta />
           </div>
         </header>
 

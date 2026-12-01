@@ -9,6 +9,7 @@ import { hayMuro } from '../data/muro';
 import { entradas } from '../data/novedades';
 import { buscarProyecto, proyectos, ruta } from '../data/proyectos';
 import { useIdioma } from '../i18n/Idioma';
+import { LectorInvita } from '../components/LectorInvita';
 
 /** Las que se ven al entrar; «Ver más» enseña otras tantas. */
 export const POR_TANDA = 20;
@@ -71,6 +72,7 @@ export function Novedades() {
             <Rss size={18} aria-hidden="true" />
             {t('novedades.feed')}
           </a>
+          <LectorInvita />
         </header>
 
         {conNovedades.length > 1 && (

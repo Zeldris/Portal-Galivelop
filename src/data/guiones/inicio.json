@@ -1,5 +1,7 @@
 {
   "audio": ["es", "gl", "en"],
+  "duracion": { "es": 231, "gl": 242, "en": 236 },
+  "secciones": 6,
   "pagina": "/",
   "narra": "2026-11-29",
   "notas": [

@@ -3,6 +3,10 @@ import type { Idioma } from '../data/tipos';
 /** Datos mínimos de un guion de lectura (src/data/guiones/<clave>.json) que usa el lector. */
 export interface Guion {
   audio?: string[];
+  /** Segundos de audio por idioma (suma de sus MP3); lo escribe `scripts/duracion-audios.mjs`. */
+  duracion?: Partial<Record<string, number>>;
+  /** Número de trozos, para la invitación del lector sin cargar el texto; lo escribe el mismo script. */
+  secciones?: number;
   pagina: string;
   trozos: Trozo[];
 }
@@ -94,6 +98,11 @@ export function enfoqueEn(
 /** ¿El lector se ofrece en `idioma`? Solo si el `audio` del guion de la página lo lista. */
 export function lectorDisponible(audio: string[] | undefined, idioma: Idioma): boolean {
   return audio?.includes(idioma) ?? false;
+}
+
+/** Minutos que se muestran de una duración en segundos: redondeados, con un mínimo de 1. */
+export function minutosDeAudio(segundos: number): number {
+  return Math.max(1, Math.round(segundos / 60));
 }
 
 /** Clave del guion de una ruta (la de `pathname` del router, sin prefijo de idioma): `/` es `inicio`; el resto, su último tramo. */

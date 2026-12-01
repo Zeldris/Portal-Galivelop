@@ -221,6 +221,10 @@ resalta cada sección: el lector flotante (`src/components/Lector.tsx`).
   ningún guion con `[]` tiene su carpeta de audio a medias. Al grabar un idioma nuevo, se añade aquí.
 - Las secciones sin `id` llevan `data-guion="<nombre>"` en la página (el lector busca primero el `id`); otro test
   comprueba que cada `seccion` de inicio y tarkor existe en la página.
+- `duracion` y `secciones`: segundos de audio por idioma de `audio` y número de trozos; los pinta la invitación del
+  lector en la cabecera («Presentación guiada · N min», `src/components/LectorInvita.tsx`) sin cargar el lector. Los
+  escribe `node scripts/duracion-audios.mjs` (ffprobe): **se ejecuta al regenerar audios**; un test falla si a un
+  idioma de `audio` le falta su duración.
 - `notas`: pronunciación de los nombres y qué hace envejecer el guion.
 - **Audio:** un MP3 por trozo en `public/audio/<idioma>/<página>/<nn>-<seccion>.mp3` (`nn`, el orden del trozo desde
   `01`), mono a 48 kbps. Sale de los WAV aprobados del generador de voces
