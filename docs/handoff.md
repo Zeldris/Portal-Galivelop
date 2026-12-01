@@ -48,6 +48,8 @@ Aquí se apunta lo que está en la rama de trabajo y aún no en `main`.
 
 Lo pendiente está en [`docs/records/pending.md`](records/pending.md); se añade y se quita allí.
 
+**Pendiente de comprobar por la persona:** probar en un iPhone real que pulsar «Escuchar la página» nada más cargar suena (o abre en pausa).
+
 ## Comprobar el estado
 
 ```bash
