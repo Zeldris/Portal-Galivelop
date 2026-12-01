@@ -7,6 +7,9 @@ import {
   anclaGuion,
   enfoqueDelTrozo,
   lectorDisponible,
+  guionVale,
+  pedidoVigente,
+  VIGENCIA_PEDIDO_MS,
   posicionDeFrase,
   rutaNormal,
   teclaPausa,
@@ -143,5 +146,31 @@ describe('minutosDeAudio', () => {
     expect(minutosDeAudio(270)).toBe(5);
     expect(minutosDeAudio(20)).toBe(1);
     expect(minutosDeAudio(0)).toBe(1);
+  });
+});
+
+describe('pedidoVigente', () => {
+  const p = { en: 'es:/tarkor', cuando: 1000 };
+  it('vale en la misma página e idioma dentro del plazo', () => {
+    expect(pedidoVigente(p, 'es:/tarkor', 1000 + VIGENCIA_PEDIDO_MS)).toBe(true);
+  });
+  it('no vale si se navegó o se cambió de idioma', () => {
+    expect(pedidoVigente(p, 'es:/equipo', 1500)).toBe(false);
+    expect(pedidoVigente(p, 'en:/tarkor', 1500)).toBe(false);
+  });
+  it('no vale si caducó, ni sin pedido', () => {
+    expect(pedidoVigente(p, 'es:/tarkor', 1001 + VIGENCIA_PEDIDO_MS)).toBe(false);
+    expect(pedidoVigente(null, 'es:/tarkor', 1500)).toBe(false);
+  });
+});
+
+describe('guionVale', () => {
+  const g = { pagina: '/tarkor', audio: ['es'], trozos: [{} as never] };
+  it('solo el guion de la página y el idioma actuales', () => {
+    expect(guionVale(g, '/tarkor/', 'es')).toBe(true);
+    expect(guionVale(g, '/equipo', 'es')).toBe(false);
+    expect(guionVale(g, '/tarkor', 'en')).toBe(false);
+    expect(guionVale(null, '/tarkor', 'es')).toBe(false);
+    expect(guionVale({ ...g, trozos: [] }, '/tarkor', 'es')).toBe(false);
   });
 });

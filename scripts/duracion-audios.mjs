@@ -3,6 +3,8 @@
 // secciones. Las escribe en `duracion` y `secciones` de src/data/guiones/<página>.json, tras `audio`: la invitación
 // del lector («Presentación guiada · N min») las pinta sin cargar el audio. Se ejecuta al regenerar audios:
 //   node scripts/duracion-audios.mjs
+// Escribe además `src/data/guiones-indice.json` (`{clave: {pagina, audio, duracion, secciones}}`): lo único que
+// importa `LectorCarga` en el JS inicial, sin el texto de los guiones. `--indice` rehace solo el índice (sin ffprobe).
 // Necesita ffprobe (de ffmpeg). Un test (src/data/guiones.test.ts) falla si a un idioma de `audio` le falta su duración.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -10,6 +12,7 @@ import { join } from 'node:path';
 
 const RAIZ = join(import.meta.dirname, '..');
 const DIR = join(RAIZ, 'src', 'data', 'guiones');
+const SOLO_INDICE = process.argv.includes('--indice');
 
 const segundos = (archivo) =>
   Number(
@@ -18,7 +21,8 @@ const segundos = (archivo) =>
     }).trim(),
   );
 
-for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json'))) {
+const archivos = readdirSync(DIR).filter((x) => x.endsWith('.json'));
+for (const f of SOLO_INDICE ? [] : archivos) {
   const clave = f.replace(/\.json$/, '');
   const ruta = join(DIR, f);
   const texto = readFileSync(ruta, 'utf8');
@@ -42,3 +46,16 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json'))) {
   writeFileSync(ruta, lineas.join('\n'));
   console.log(`${clave}: ${JSON.stringify(duracion)} · ${guion.trozos.length} secciones`);
 }
+
+const indice = {};
+for (const f of archivos) {
+  const g = JSON.parse(readFileSync(join(DIR, f), 'utf8'));
+  indice[f.replace(/\.json$/, '')] = {
+    pagina: g.pagina,
+    audio: g.audio ?? [],
+    duracion: g.duracion ?? {},
+    secciones: g.secciones ?? 0,
+  };
+}
+writeFileSync(join(RAIZ, 'src', 'data', 'guiones-indice.json'), JSON.stringify(indice, null, 2) + '\n');
+console.log(`guiones-indice.json: ${archivos.length} guiones`);

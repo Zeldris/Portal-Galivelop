@@ -168,3 +168,31 @@ export function desplazamiento(top: number, alto: number, zona: ZonaLibre): numb
   if (top >= zona.arriba && top <= zona.arriba + libre * 0.25) return 0;
   return Math.round(top - (zona.arriba + HUECO));
 }
+
+/** Segundos que vale una petición de abrir el lector: pasados, la persona ya no la espera. */
+export const VIGENCIA_PEDIDO_MS = 8000;
+
+/** Una petición de abrir el lector: dónde (`idioma:ruta`) y cuándo (ms) se hizo. */
+export interface PedidoLector {
+  en: string;
+  cuando: number;
+}
+
+/** La petición sigue valiendo si es de esta página e idioma y no ha caducado. */
+export function pedidoVigente(pedido: PedidoLector | null, aqui: string, ahora: number): boolean {
+  return pedido !== null && pedido.en === aqui && ahora - pedido.cuando <= VIGENCIA_PEDIDO_MS;
+}
+
+/** El guion cargado es el de la página y el idioma actuales (tras navegar, el anterior aún está un render). */
+export function guionVale(
+  guion: Pick<Guion, 'pagina' | 'audio' | 'trozos'> | null,
+  pathname: string,
+  idioma: Idioma,
+): boolean {
+  return (
+    guion !== null &&
+    rutaNormal(guion.pagina) === rutaNormal(pathname) &&
+    lectorDisponible(guion.audio, idioma) &&
+    guion.trozos.length > 0
+  );
+}
