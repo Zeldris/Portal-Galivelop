@@ -32,8 +32,9 @@ const ABRIR = 'galivelop:lector-abrir';
 
 // Safari solo deja `play()` dentro de un gesto; el lector llega tras un `import()`, ya fuera de él. Un `Audio` que
 // arranca (en silencio) dentro del clic queda desbloqueado y es el que reutiliza el lector (`tomarAudio`).
+// 50 ms de silencio (8 kHz, 8 bits): con `data` vacío, algún motor no da el audio por desbloqueado.
 const SILENCIO =
-  'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+  'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 let compartido: HTMLAudioElement | null = null;
 
 function desbloquearAudio() {

@@ -113,6 +113,9 @@ export function Lector({ pedido, atendido }: PropsLector) {
   const [indice, setIndice] = useState(0);
   const [sonando, setSonando] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
+  // El `Audio` se toma al primer play, no al montar: si la invitación se pulsa con el lector ya montado, es el que
+  // ella desbloqueó dentro del gesto (iOS). `elAudio` engancha sus eventos en cuanto existe.
+  const [elAudio, setElAudio] = useState<HTMLAudioElement | null>(null);
   const precarga = useRef<HTMLAudioElement | null>(null);
   const hayGuion = guion !== null;
   const trozos = guion?.trozos ?? [];
@@ -212,6 +215,7 @@ export function Lector({ pedido, atendido }: PropsLector) {
       enCurso.current = { i, ver: null };
       if (!colocar(i, 0) && el) mostrar(el);
       const a = (audio.current ??= tomarAudio());
+      setElAudio(a);
       a.src = rutaAudio(BASE, idioma, clave, i, trozo.seccion);
       void a.play().then(() => setSonando(true), alRechazar);
       // Solo el siguiente MP3 se precarga.
@@ -230,7 +234,8 @@ export function Lector({ pedido, atendido }: PropsLector) {
   const alAcabar = useRef<() => void>(() => undefined);
   alAcabar.current = () => (indice + 1 < trozos.length ? reproducir(indice + 1) : cerrar());
   useEffect(() => {
-    const a = (audio.current ??= tomarAudio());
+    const a = elAudio;
+    if (!a) return;
     const fin = () => alAcabar.current();
     const avance = () => alActualizar.current();
     a.addEventListener('ended', fin);
@@ -248,7 +253,7 @@ export function Lector({ pedido, atendido }: PropsLector) {
         precarga.current.load();
       }
     };
-  }, []);
+  }, [elAudio]);
 
   // Un gesto de scroll de la persona pausa la lectura (el scroll del propio lector no cuenta: no es un gesto).
   useEffect(() => {

@@ -102,7 +102,9 @@ async function probar(navegador, guion, ventana, width, height) {
   const pagina = await contexto.newPage();
   const ruta = normalizarRuta(guion.pagina);
   await pagina.goto(BASE + ruta, { waitUntil: 'networkidle' });
-  await pagina.locator('.lector-boton').click();
+  // Con la cabecera a la vista, el botón flotante se oculta y se entra por la invitación (variante B).
+  const invita = pagina.locator('.lector-invita');
+  await ((await invita.isVisible()) ? invita : pagina.locator('.lector-boton')).click();
   const nombre = (ruta.replace(/\//g, '-') || 'inicio') + '-' + ventana;
   let malos = 0;
   for (const [i, trozo] of guion.trozos.entries()) {

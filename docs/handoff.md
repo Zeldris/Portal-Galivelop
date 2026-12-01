@@ -14,7 +14,7 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
 | **Tests** | `npm run check`: tsc 0 errores, `prettier --check` de `src/`, vitest y `tools/qa/tests/test-ganchos.sh`. `npm run build` correcto (57 páginas estáticas, sitemap, robots, llms y feeds) |
 
 ### Para la próxima publicación
-  - **Botón «Escuchar la página», variante B, y foco del lector en móvil (2026-12-01, `ccr-b5664d58-ozb4cv`; código, falta `/code-review` y marca antes de `main`):** invitación en la cabecera (`LectorInvita.tsx`: «Presentación guiada · N min», «Escuchar la página» y la frase de la voz sintética; en móvil, fila de 52 px) en inicio, equipo, productos, novedades, perfiles, fichas, productos y formularios; el flotante, solo al salir de la cabecera y con etiqueta desde 900 px; el lector se abre desde fuera con `abrirLector()` (`LectorCarga.tsx`). `duracion` y `secciones` en cada guion (`node scripts/duracion-audios.mjs`, ffprobe; test en `guiones.test.ts`). Contorno de lectura por fuera (10 px la sección, 5 px el enfoque; por dentro si va a sangre): ya no corta «Cómo está hecho» ni pisa la descripción en 390 px.
+  - **Botón «Escuchar la página», variante B, y foco del lector en móvil (2026-12-01, `ccr-b5664d58-ozb4cv`; código con `/code-review` (4 arreglos, e115ac4) y revisión de esos arreglos (1 medio y 1 leve, arreglados); **a `main` el 2026-12-01 con confirmación de la persona, «Sí, súbelo hoy a main»**):** invitación en la cabecera (`LectorInvita.tsx`: «Presentación guiada · N min», «Escuchar la página» y la frase de la voz sintética; en móvil, fila de 52 px) en inicio, equipo, productos, novedades, perfiles, fichas, productos y formularios; el flotante, solo al salir de la cabecera y con etiqueta desde 900 px; el lector se abre desde fuera con `abrirLector()` (`LectorCarga.tsx`). `duracion` y `secciones` en cada guion (`node scripts/duracion-audios.mjs`, ffprobe; test en `guiones.test.ts`). Contorno de lectura por fuera (10 px la sección, 5 px el enfoque; por dentro si va a sangre): ya no corta «Cómo está hecho» ni pisa la descripción en 390 px.
   - **LinkedIn de las voces de la web (2026-12-01, `ccr-b5664d58-ozb4cv`; contenido, WIP):** `docs/media/2026-12-01/01-voces-en-la-web/` con `linkedin.md` (es) y `sheet.md`; la imagen (captura del lector en Tarkor en tarjeta de marca, 1080×1350) la hace Fable y la aprueba la persona; falta `check.py`. En paralelo, prototipo de Fable para hacer más visible el botón «Escuchar la página» en escritorio (la persona elige variante).
   - **Diario «Escribir para el oído» al día (2026-12-01, `ccr-b5664d58-ozb4cv`; solo contenido, aún no en `main`):** la voz ya habla gallego e inglés (sale «Queda trabajo… solo castellano») y «las páginas principales» en vez de «cada página» (el diario y las legales no tienen lectura), en es/gl/en. Lo enlaza el post de LinkedIn sobre las voces (pieza en `docs/media/2026-12-01/`, en curso).
 
@@ -48,7 +48,7 @@ Aquí se apunta lo que está en la rama de trabajo y aún no en `main`.
 
 Lo pendiente está en [`docs/records/pending.md`](records/pending.md); se añade y se quita allí.
 
-**Pendiente de comprobar por la persona:** probar en un iPhone real que pulsar «Escuchar la página» nada más cargar suena (o abre en pausa).
+**Pendiente de comprobar por la persona:** probar en un iPhone real que pulsar «Escuchar la página» suena, tanto nada más cargar como pasados unos segundos (con el lector ya montado; o abre en pausa).
 
 ## Comprobar el estado
 
