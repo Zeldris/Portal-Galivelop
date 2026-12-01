@@ -34,16 +34,18 @@ describe('índice de los guiones (lo que importa LectorCarga en el JS inicial)',
     expect(indice).toEqual(esperado);
   });
 
-  it('el build no precarga los chunks de los guiones (si hay dist/)', () => {
+  it('el JS inicial del build (script y precargas) no lleva el texto de los guiones (si hay dist/)', () => {
     const html = join(RAIZ, 'dist', 'index.html');
     if (!existsSync(html)) return;
-    const pre = [
-      ...readFileSync(html, 'utf8').matchAll(/<link[^>]+modulepreload[^>]+href="([^"]+)"/g),
-    ].map((m) => m[1]);
-    const guiones = pre.filter((h) =>
-      claves.some((c) => new RegExp(`/${c}-[\\w-]+\\.js$`).test(h)),
-    );
-    expect(guiones).toEqual([]);
+    const doc = readFileSync(html, 'utf8');
+    const hrefs = [
+      ...doc.matchAll(/<link[^>]+modulepreload[^>]+href="([^"]+)"/g),
+      ...doc.matchAll(/<script[^>]+type="module"[^>]+src="([^"]+)"/g),
+    ].map((m) => m[1].replace(/^\/Portal-Galivelop\//, ''));
+    expect(hrefs.length).toBeGreaterThan(0);
+    const frase = leer('tarkor').trozos[0].es.slice(0, 60);
+    const con = hrefs.filter((h) => readFileSync(join(RAIZ, 'dist', h), 'utf8').includes(frase));
+    expect(con).toEqual([]);
   });
 });
 
