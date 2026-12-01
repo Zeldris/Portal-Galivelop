@@ -32,6 +32,8 @@
   --foco-fuera: 2px;
   --foco-fuera-medio: 3px;
   --foco-fuera-amplio: 4px;
+  --guion-seccion: 10px; /* contorno de la sección que lee el lector */
+  --guion-enfoque: 5px; /* contorno del elemento que nombra, dentro de la sección */
   --reticula-paso: 24px;
   --ancho: 1180px;
   /* Espaciado: la escala va de 2 en 2 px hasta 20 y luego a saltos; el nombre es el valor. «--espacio-1» (1 px) para filetes y ajustes finos de relleno o hueco. */
