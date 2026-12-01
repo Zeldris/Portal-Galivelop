@@ -31,11 +31,16 @@ Languages: es
 
 | Image | Alt text | Channels |
 |---|---|---|
+| `media/card.png` | es: Tarjeta de Galivelop con el titular «Esta web no solo se lee: te la presentan» y los idiomas castellano, galego e English. Al lado, una captura de móvil de la ficha de Tarkor con el lector en marcha: el paso 4, «El narrador lo cuenta», aparece contorneado en azul y abajo está la barra del lector, en la sección 3 de 8. | linkedin |
+| `media/card.webp` | es: la misma que `card.png` | ninguno (la genera el render) |
+| `media/lector-tarkor.png` | es: Captura de móvil de la ficha de Tarkor con el lector en marcha: el paso 4, «El narrador lo cuenta», contorneado y la barra del lector en la sección 3 de 8 | ninguno (captura que usa la tarjeta) |
+| `media/lector-tarkor.webp` | es: Captura de móvil de la ficha de Tarkor con el lector en marcha: el paso 4, «El narrador lo cuenta», contorneado y la barra del lector en la sección 3 de 8 | ninguno (captura que usa la tarjeta) |
 
 ## Internal use
 
 - Rama `ccr-b5664d58-ozb4cv`. Entrada del diario puesta al día (voz en gl y en) en 6ca670b; sale con la publicación del domingo: publicar el post después, o subirla antes a `main`.
 - Primer comentario del post: los enlaces del diario en los tres idiomas (ver `linkedin.md`).
+- Imagen de Fable pendiente de aprobar por la persona (asoma «Galería» junto a la barra). Fallos del lector en móvil vistos al capturar: el contorno de la sección corta la primera letra de «Cómo funciona» y «Decisiones de diseño»; al enfocar la descripción, el texto pisa el contorno.
 - Rediseño del botón del lector en prototipo (Fable); si cambia, valorar rehacer la captura.
 
 ## Published
