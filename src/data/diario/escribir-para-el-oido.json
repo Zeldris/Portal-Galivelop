@@ -44,9 +44,9 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Cada página de esta web tiene una lectura en voz alta. No la grabó nadie: es una voz sintética que genero yo, en mis propios equipos, con una herramienta del taller que todavía está en camino.",
-            "gl": "Cada páxina desta web ten unha lectura en voz alta. Non a gravou ninguén: é unha voz sintética que xero eu, nos meus propios equipos, cunha ferramenta do obradoiro que aínda vai de camiño.",
-            "en": "Every page of this website has a read-aloud version. Nobody recorded it: it is a synthetic voice I generate myself, on my own machines, with a workshop tool that is still on its way."
+            "es": "Las páginas principales de esta web tienen una lectura en voz alta. No la grabó nadie: es una voz sintética que genero yo, en mis propios equipos, con una herramienta del taller que todavía está en camino.",
+            "gl": "As páxinas principais desta web teñen unha lectura en voz alta. Non a gravou ninguén: é unha voz sintética que xero eu, nos meus propios equipos, cunha ferramenta do obradoiro que aínda vai de camiño.",
+            "en": "The main pages of this website have a read-aloud version. Nobody recorded it: it is a synthetic voice I generate myself, on my own machines, with a workshop tool that is still on its way."
           }
         },
         {
@@ -190,9 +190,9 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Queda trabajo. De momento la voz solo habla castellano: el gallego y el inglés se leen, pero aún no se escuchan. Cuando tengan voz, pasarán por las mismas pruebas.",
-            "gl": "Queda traballo. De momento a voz só fala castelán: o galego e o inglés lense, pero aínda non se escoitan. Cando teñan voz, pasarán polas mesmas probas.",
-            "en": "There is work left. For now the voice only speaks Spanish: Galician and English can be read, but not yet heard. When they get a voice, it will go through the same tests."
+            "es": "Ahora la voz también habla gallego e inglés. Cada página que tiene lectura se puede escuchar en los tres idiomas de la web.",
+            "gl": "Agora a voz tamén fala galego e inglés. Cada páxina que ten lectura pódese escoitar nos tres idiomas da web.",
+            "en": "The voice now speaks Galician and English too. Every page with a read-aloud version can be heard in all three of the site’s languages."
           }
         }
       ]
