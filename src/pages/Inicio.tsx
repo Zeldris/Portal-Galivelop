@@ -391,7 +391,7 @@ export function Inicio() {
       </section>
 
       {productos.length > 0 && (
-        <section className="banda-productos">
+        <section className="banda-productos" data-guion="productos">
           <div className="contenedor banda-productos-fila">
             <div>
               <h2>{t('productos.banda.titulo')}</h2>

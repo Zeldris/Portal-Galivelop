@@ -11,8 +11,8 @@
     {
       "seccion": "cabecera",
       "es": "¿Qué modelo de inteligencia artificial cabe en tu equipo? Esa es la pregunta que quiere responder Model Atlas. Es un catálogo único de los modelos locales que usa el taller, y de las máquinas donde corren. Versionado, y que se puede comprobar.",
-      "gl": "Que modelo de intelixencia artificial cabe no teu equipo? Esa é a pregunta que quere responder Model Atlas. É un catálogo único dos modelos locais que usa o obradoiro, e das máquinas onde corren. Versionado, e que se pode comprobar.",
-      "en": "Which artificial intelligence model fits on your computer? That is the question Model Atlas wants to answer. It is a single catalogue of the local models the workshop uses, and of the machines they run on. Versioned, and open to checking."
+      "gl": "Que modelo de intelixencia artificial cabe no teu equipo? Esa é a pregunta á que quere responder Model Atlas. É un catálogo único dos modelos locais que usa o obradoiro, e das máquinas onde corren. Versionado, e que se pode comprobar.",
+      "en": "Which artificial intelligence model fits on your computer? That is the question Model Atlas wants to answer. It is a single catalogue of the local models the workshop uses, and of the machines they run on. Versioned, and something you can check."
     },
     {
       "seccion": "vistazo",
@@ -61,8 +61,8 @@
     {
       "seccion": "afondo",
       "es": "Si quieres ir a fondo, hay tres apartados. El primero cuenta qué hay hoy en el catálogo: modelos de texto, de imagen y de voz, las máquinas, los orígenes y las licencias. El segundo es el vocabulario del atlas: modelo, variante, máquina, encaje, medida y recomendación. Y el tercero dice dónde acaba, lo que el atlas no hace.",
-      "gl": "Se queres ir a fondo, hai tres apartados. O primeiro conta que hai hoxe no catálogo: modelos de texto, de imaxe e de voz, as máquinas, as orixes e as licenzas. O segundo é o vocabulario do atlas: modelo, variante, máquina, encaixe, medida e recomendación. E o terceiro di onde acaba, o que o atlas non fai.",
-      "en": "If you want to go deeper, there are three sections. The first tells what is in the catalogue today: text, image and voice models, the machines, the sources and the licences. The second is the atlas vocabulary: model, variant, machine, fit, measurement and recommendation. And the third says where it stops, what the atlas does not do.",
+      "gl": "Se queres ir a fondo, hai tres apartados. O primeiro conta que hai hoxe no catálogo: modelos de texto, de imaxe e de voz, as máquinas, as orixes e as licenzas. O segundo é o vocabulario do atlas: modelo, variante, máquina, encaixe, medida e recomendación. E o terceiro di onde remata, o que o atlas non fai.",
+      "en": "If you want to go deeper, there are three sections. The first tells what is in the catalogue today: text, image and voice models, the machines, the sources and the licences. The second is the atlas vocabulary: model, variant, machine, fit, measurement and recommendation. And the third says where it ends, what the atlas does not do.",
       "enfoques": [
         {
           "frase": "El primero cuenta qué hay hoy",
@@ -78,8 +78,8 @@
         },
         {
           "frase": "Y el tercero dice dónde acaba",
-          "gl": "E o terceiro di onde acaba",
-          "en": "And the third says where it stops",
+          "gl": "E o terceiro di onde remata",
+          "en": "And the third says where it ends",
           "ver": "ap-limites"
         }
       ]
