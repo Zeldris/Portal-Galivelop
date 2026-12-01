@@ -31,20 +31,20 @@ Languages: es
 
 | Image | Alt text | Channels |
 |---|---|---|
-| `media/card.png` | es: Tarjeta de Galivelop con el titular «Esta web no solo se lee: te la presentan», en dos pasos. Paso 1, «Pulsas»: la cabecera de la ficha de Tarkor en escritorio y, ampliada, su invitación «Presentación guiada · 4 min — Escuchar la página». Paso 2, «Escuchas»: un móvil con el lector en marcha, una sección contorneada en azul y la barra del lector abajo. Al pie, los idiomas: castellano, galego e English. | linkedin |
+| `media/card.png` | es: Tarjeta de Galivelop con el titular «Esta web no solo se lee: te la presentan», en dos pasos. Paso 1, «Pulsas»: la cabecera de la página de inicio en escritorio y, ampliada, su invitación «Presentación guiada · 4 min — Escuchar la página». Paso 2, «Escuchas»: un móvil en el inicio con el lector en marcha, una sección contorneada en azul y la barra del lector abajo. Al pie, los idiomas: castellano, galego e English. | linkedin |
 | `media/card.webp` | es: la misma que `card.png` | ninguno (la genera el render) |
-| `media/cabecera-tarkor.png` | es: Captura de escritorio de la cabecera de la ficha de Tarkor: el título, los botones del código y, a la derecha, la invitación «Presentación guiada · 4 min — Escuchar la página» | ninguno (captura que usa la tarjeta) |
-| `media/cabecera-tarkor.webp` | es: Captura de escritorio de la cabecera de la ficha de Tarkor: el título, los botones del código y, a la derecha, la invitación «Presentación guiada · 4 min — Escuchar la página» | ninguno (captura que usa la tarjeta) |
-| `media/invitacion-tarkor.png` | es: La invitación de la cabecera, de cerca: «Presentación guiada · 4 min — Escuchar la página. Te la presentamos sección a sección, con voz sintética. La vista baja sola.» | ninguno (captura que usa la tarjeta) |
-| `media/invitacion-tarkor.webp` | es: La invitación de la cabecera, de cerca: «Presentación guiada · 4 min — Escuchar la página. Te la presentamos sección a sección, con voz sintética. La vista baja sola.» | ninguno (captura que usa la tarjeta) |
-| `media/lector-tarkor.png` | es: Captura de móvil de la ficha de Tarkor con el lector en marcha: la sección «¿Quieres participar en Tarkor?» contorneada en azul y la barra del lector abajo, en la sección 8 de 8 | ninguno (captura que usa la tarjeta) |
-| `media/lector-tarkor.webp` | es: Captura de móvil de la ficha de Tarkor con el lector en marcha: la sección «¿Quieres participar en Tarkor?» contorneada en azul y la barra del lector abajo, en la sección 8 de 8 | ninguno (captura que usa la tarjeta) |
+| `media/cabecera-inicio.png` | es: Captura de escritorio de la cabecera del inicio: el titular «Hacemos reales los proyectos que parecen imposibles», los botones y, debajo, la invitación «Presentación guiada · 4 min — Escuchar la página» | ninguno (captura que usa la tarjeta) |
+| `media/cabecera-inicio.webp` | es: Captura de escritorio de la cabecera del inicio: el titular «Hacemos reales los proyectos que parecen imposibles», los botones y, debajo, la invitación «Presentación guiada · 4 min — Escuchar la página» | ninguno (captura que usa la tarjeta) |
+| `media/invitacion-inicio.png` | es: La invitación de la cabecera, de cerca: «Presentación guiada · 4 min — Escuchar la página. Te la presentamos sección a sección, con voz sintética. La vista baja sola.» | ninguno (captura que usa la tarjeta) |
+| `media/invitacion-inicio.webp` | es: La invitación de la cabecera, de cerca: «Presentación guiada · 4 min — Escuchar la página. Te la presentamos sección a sección, con voz sintética. La vista baja sola.» | ninguno (captura que usa la tarjeta) |
+| `media/lector-inicio.png` | es: Captura de móvil del inicio con el lector en marcha: la sección «Productos de quienes forman el taller» contorneada en azul y la barra del lector abajo, en la sección 6 de 6 | ninguno (captura que usa la tarjeta) |
+| `media/lector-inicio.webp` | es: Captura de móvil del inicio con el lector en marcha: la sección «Productos de quienes forman el taller» contorneada en azul y la barra del lector abajo, en la sección 6 de 6 | ninguno (captura que usa la tarjeta) |
 
 ## Internal use
 
 - Rama `ccr-b5664d58-ozb4cv`. Entrada del diario puesta al día (voz en gl y en) en 6ca670b; sale con la publicación del domingo: publicar el post después, o subirla antes a `main`.
 - Primer comentario del post: los enlaces del diario en los tres idiomas (ver `linkedin.md`).
-- Imagen rehecha el 2026-12-01 con la invitación de la cabecera (bfafc2d): capturas del build local de la rama, escritorio 1440×900 y móvil 390×844, lector arrancado pulsando la invitación. Fallos del lector en móvil vistos en la captura anterior: el contorno de la sección corta la primera letra de «Cómo funciona» y «Decisiones de diseño»; al enfocar la descripción, el texto pisa el contorno.
+- Imagen rehecha el 2026-12-01 con la página de inicio y la invitación de la cabecera (bfafc2d): capturas del build local de la rama, escritorio 1440×900 (bajado 80 px para que la invitación entre entera) y móvil 390×844, lector arrancado pulsando la invitación. En el móvil, sección 6 de 6 con el audio en pausa y la vista bajada 110 px a mano: donde la deja el lector, el texto del diario asoma tras la barra. Fallos del lector en móvil vistos en la ficha de Tarkor: el contorno de la sección corta la primera letra de «Cómo funciona» y «Decisiones de diseño»; al enfocar la descripción, el texto pisa el contorno.
 
 ## Published
 
