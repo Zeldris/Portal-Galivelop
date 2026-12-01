@@ -14,7 +14,7 @@ import {
   type ZonaLibre,
   minutosDeAudio,
 } from '../utils/guion';
-import { tomarAudio, type PropsLector } from './LectorCarga';
+import { BotonLector, tomarAudio, type PropsLector } from './LectorCarga';
 import { Icono } from './Icono';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
@@ -313,18 +313,14 @@ export function Lector({ pedido, atendido }: PropsLector) {
 
   if (!abierto) {
     return (
-      <button type="button" className="lector-boton" onClick={abrir} aria-label={t('lector.abrir')}>
-        <span className="lector-boton-icono">
-          <Play size={22} strokeWidth={1.75} aria-hidden="true" />
-        </span>
-        {/* La etiqueta solo se ve desde ~900 px; el nombre accesible es el `aria-label`. */}
-        <span className="lector-boton-texto" aria-hidden="true">
-          <strong>{t('lector.abrir')}</strong>
-          {segundos ? (
-            <small>{t('lector.dato', { min: minutosDeAudio(segundos), n: trozos.length })}</small>
-          ) : null}
-        </span>
-      </button>
+      <BotonLector
+        onClick={abrir}
+        dato={
+          segundos
+            ? t('lector.dato', { min: minutosDeAudio(segundos), n: trozos.length })
+            : undefined
+        }
+      />
     );
   }
   return (

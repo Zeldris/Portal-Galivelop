@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ComponentType } from 'react';
+import { Play } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useIdioma } from '../i18n/Idioma';
 import indiceGuiones from '../data/guiones-indice.json';
@@ -84,14 +85,32 @@ export function useInfoLector(): InfoLector | null {
   return { minutos: minutosDeAudio(segundos), secciones: n };
 }
 
+/** Botón flotante del lector (cerrado). Lo pinta `LectorCarga` desde el primer render y luego el propio lector. */
+export function BotonLector({ onClick, dato }: { onClick: () => void; dato?: string }) {
+  const { t } = useIdioma();
+  return (
+    <button type="button" className="lector-boton" onClick={onClick} aria-label={t('lector.abrir')}>
+      <span className="lector-boton-icono">
+        <Play size={22} strokeWidth={1.75} aria-hidden="true" />
+      </span>
+      {/* La etiqueta solo se ve desde ~900 px; el nombre accesible es el `aria-label`. */}
+      <span className="lector-boton-texto" aria-hidden="true">
+        <strong>{t('lector.abrir')}</strong>
+        {dato ? <small>{dato}</small> : null}
+      </span>
+    </button>
+  );
+}
+
 /**
  * Trae el lector (su propio chunk, con los guiones) solo si el guion de la página tiene audio en el idioma activo (`audio` del guion) y tras el primer pintado: no pesa en el JS
  * inicial. Un fallo de red no rompe la página: simplemente no hay lector. Una petición de abrirlo (`abrirLector`)
  * lo trae al momento y se le pasa como `pedido` hasta que lo atiende (`atendido`); vale solo en la página y el idioma
- * en que se hizo.
+ * en que se hizo. Mientras llega, ya pinta el botón flotante (que pide abrirlo): no aparece con retraso.
  */
 export function LectorCarga() {
-  const { idioma } = useIdioma();
+  const { idioma, t } = useIdioma();
+  const info = useInfoLector();
   const { pathname } = useLocation();
   const hay = lectorDisponible(indice[claveDeGuion(pathname)]?.audio, idioma);
   const aqui = `${idioma}:${pathname}`;
@@ -132,5 +151,12 @@ export function LectorCarga() {
       window.clearTimeout(id);
     };
   }, [hay, Lector, pedido]);
-  return hay && Lector ? <Lector pedido={pedido} atendido={atendido} /> : null;
+  if (!hay) return null;
+  if (Lector) return <Lector pedido={pedido} atendido={atendido} />;
+  return (
+    <BotonLector
+      onClick={abrirLector}
+      dato={info ? t('lector.dato', { min: info.minutos, n: info.secciones }) : undefined}
+    />
+  );
 }
