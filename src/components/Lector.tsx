@@ -101,7 +101,7 @@ function mostrar(el: HTMLElement) {
  * Lector de la página: recorre las secciones del guion (como una presentación), baja hasta cada una, la resalta y
  * reproduce su audio pregrabado. Solo se monta con un guion que tenga audio en el idioma activo.
  */
-export function Lector({ pedido, atendido, alCambiarAbierto }: PropsLector) {
+export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLector) {
   const { idioma, t } = useIdioma();
   const { pathname } = useLocation();
   const clave = claveDeGuion(pathname);
@@ -123,19 +123,24 @@ export function Lector({ pedido, atendido, alCambiarAbierto }: PropsLector) {
   useEffect(() => {
     setGuion(null);
     const carga = guiones[`../data/guiones/${clave}.json`];
-    if (!carga) return;
+    if (!carga) {
+      alFallar();
+      return;
+    }
     let vigente = true;
     carga().then(
       (m) => {
+        if (!vigente) return;
         const g = m.default;
-        if (vigente && guionVale(g, pathname, idioma)) setGuion(g);
+        if (guionVale(g, pathname, idioma)) setGuion(g);
+        else alFallar();
       },
-      () => undefined,
+      () => vigente && alFallar(),
     );
     return () => {
       vigente = false;
     };
-  }, [clave, idioma, pathname]);
+  }, [clave, idioma, pathname, alFallar]);
 
   const liberar = useCallback(() => {
     if (precarga.current) {

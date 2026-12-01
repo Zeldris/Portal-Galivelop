@@ -28,6 +28,8 @@ export interface PropsLector {
   atendido: () => void;
   /** El lector avisa de si está abierto: mientras lo está, `LectorCarga` no pinta el botón flotante. */
   alCambiarAbierto: (abierto: boolean) => void;
+  /** El guion de esta página (e idioma) no llegó o no vale: sin él no hay lector y el botón se quita aquí. */
+  alFallar: () => void;
 }
 
 /** Evento con el que la invitación de la cabecera (o quien sea) pide abrir el lector. */
@@ -115,7 +117,7 @@ function BotonLector({ onClick, dato }: { onClick: () => void; dato?: string }) 
  * lo trae al momento y se le pasa como `pedido` hasta que lo atiende (`atendido`); vale solo en la página y el idioma
  * en que se hizo. El botón flotante es suyo y se pinta desde el primer render (pide abrirlo); al llegar el lector,
  * el mismo nodo sigue ahí (sin parpadeo ni pérdida del foco) y se quita solo mientras el lector está abierto. Si el
- * chunk no llega, no hay botón.
+ * chunk no llega, no hay botón; si no llega el guion de la página, tampoco en esa página e idioma (`alFallar`).
  */
 export function LectorCarga() {
   const { idioma, t } = useIdioma();
@@ -128,6 +130,8 @@ export function LectorCarga() {
   const [ahora, setAhora] = useState(0);
   const [abierto, setAbierto] = useState(false);
   const [fallo, setFallo] = useState(false);
+  const [falloGuionEn, setFalloGuionEn] = useState<string | null>(null);
+  const alFallar = useCallback(() => setFalloGuionEn(aqui), [aqui]);
   const pedido = pedidoVigente(pedidoEn, aqui, ahora);
   const atendido = useCallback(() => setPedidoEn(null), []);
   // Cambiar de página o de idioma borra la petición pendiente; si no, el lector se abriría solo al volver.
@@ -170,7 +174,7 @@ export function LectorCarga() {
       window.clearTimeout(id);
     };
   }, [hay, Lector, pedido]);
-  if (!hay || fallo) return null;
+  if (!hay || fallo || falloGuionEn === aqui) return null;
   return (
     <>
       {abierto ? null : (
@@ -179,7 +183,14 @@ export function LectorCarga() {
           dato={info ? t('lector.dato', { min: info.minutos, n: info.secciones }) : undefined}
         />
       )}
-      {Lector ? <Lector pedido={pedido} atendido={atendido} alCambiarAbierto={setAbierto} /> : null}
+      {Lector ? (
+        <Lector
+          pedido={pedido}
+          atendido={atendido}
+          alCambiarAbierto={setAbierto}
+          alFallar={alFallar}
+        />
+      ) : null}
     </>
   );
 }
