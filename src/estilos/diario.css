@@ -60,6 +60,13 @@
   list-style: none;
 }
 
+/* Dos columnas desde tableta: a una columna, la tarjeta medía 1114 px y la miniatura de 720 se veía ampliada. */
+@media (min-width: 48em) {
+  .diario-indice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .diario-tarjeta {
   padding: var(--espacio-tarjeta);
   background: var(--superficie);

@@ -233,6 +233,11 @@ describe('imágenes, portada y tipo', () => {
   it('la tarjeta del índice lleva la miniatura -mini.webp, el alt y la etiqueta', () => {
     const html = envolver(<TarjetaEntrada e={prueba} />, '/diario');
     expect(html).toContain('src="/proyectos/p/portada-mini.webp"');
+    // En escritorio y en alta densidad la tarjeta pide más de 720 px: sin el original en el srcset se veía ampliada.
+    expect(html).toContain(
+      'srcSet="/proyectos/p/portada-mini.webp 720w, /proyectos/p/portada.webp 1600w"',
+    );
+    expect(html).toMatch(/sizes="\(min-width: 48em\)/);
     expect(html).toContain('alt="Alt de la portada"');
     expect(html).toContain('<span class="diario-tipo">Relato</span>');
     expect(

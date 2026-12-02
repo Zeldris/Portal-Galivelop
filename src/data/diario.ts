@@ -1,4 +1,5 @@
 import type { Idioma, Texto } from './tipos';
+import { ANCHO_MINI } from './marca';
 import { ruta } from './proyectos';
 
 // Diario del taller (Q-32, Q-37 a Q-42). Cada entrada vive en src/data/diario/<slug>.json, con todo su texto en
@@ -69,6 +70,19 @@ export function miniDe(src: string): string {
 
 /** Ruta pública (con la base de Vite) de la miniatura de la portada. */
 export const rutaMini = (src: string): string => ruta(miniDe(src));
+
+/**
+ * Ancho de la tarjeta del índice (`.diario-indice`): dos columnas desde 48em (514 px como máximo, 50vw menos márgenes
+ * y relleno) y una en móvil (el ancho menos ~72 px). Con él, un móvil o una pantalla normal bajan la miniatura de 720 px
+ * y una de alta densidad, el original.
+ */
+export const SIZES_TARJETA = '(min-width: 48em) min(514px, calc(50vw - 88px)), calc(100vw - 72px)';
+
+/** `srcset` de la miniatura de la tarjeta: la miniatura (720 px) y, si es más ancho, el original. */
+export function srcsetTarjeta(portada: { src: string; ancho: number }): string {
+  const mini = `${rutaMini(portada.src)} ${ANCHO_MINI}w`;
+  return portada.ancho > ANCHO_MINI ? `${mini}, ${ruta(portada.src)} ${portada.ancho}w` : mini;
+}
 
 const modulos = import.meta.glob<{ default: EntradaDiario }>('./diario/*.json', { eager: true });
 

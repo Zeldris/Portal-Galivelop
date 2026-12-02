@@ -2,7 +2,15 @@ import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Link } from '../components/Enlace';
-import { entradas, minutosLectura, rutaMini, tipoDe, type EntradaDiario } from '../data/diario';
+import {
+  entradas,
+  minutosLectura,
+  rutaMini,
+  SIZES_TARJETA,
+  srcsetTarjeta,
+  tipoDe,
+  type EntradaDiario,
+} from '../data/diario';
 import {
   ENTRADAS_POR_TANDA,
   MIN_ENTRADAS_FILTROS,
@@ -41,6 +49,8 @@ export function TarjetaEntrada({
         <img
           className="diario-miniatura"
           src={rutaMini(e.portada.src)}
+          srcSet={srcsetTarjeta(e.portada)}
+          sizes={SIZES_TARJETA}
           alt={tx(e.portada.alt)}
           loading={primera ? undefined : 'lazy'}
           decoding="async"
