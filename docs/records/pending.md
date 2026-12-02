@@ -4,6 +4,16 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Leves de la revisión del índice del diario a dos columnas** (ba422a3, 2026-12-02):
+  (1) Un móvil de densidad 3 baja el original de la portada (117-280 KB frente a 25-58 KB de la miniatura), también en
+  la primera tarjeta de `/diario`: falta una versión `-movil.webp` de 960 px como la de `srcsetCabecera` (`src/data/marca.ts`).
+  (2) `srcsetTarjeta` (`src/data/diario.ts`) repite el mismo archivo con dos anchos si `miniDe` devuelve el `src` sin
+  cambiar (portada que no es `.webp` o ya es `-mini`); hoy no pasa con ninguna entrada. (3) `SIZES_TARJETA` y
+  `SIZES_BLOQUE` copian a mano 514, 88 y 72 px del CSS (`--ancho`, `--espacio-tarjeta`, gap y borde): solo los ata un
+  comentario en `src/estilos/diario.css`. (4) Probar `min()` dentro de `sizes` en Firefox y Safari (la persona): si un
+  navegador lo rechaza, toma `100vw` y en escritorio baja el original.
+  (5) Con la letra raíz a 2× o más y una ventana de 2048 px o más, el bloque «Del diario» cae a una columna
+  (`18rem` y `64em` van en rem, `sizes` en `vw`) y `SIZES_BLOQUE` se queda corto (revisión de 9d7109e).
 - **Leves de la revisión del diario en llano** (b271cd7, 2026-11-27):
   (1) `conCodigo` de `scripts/paginas-estaticas.mjs` se queda sin test en el estático, porque ninguna entrada lleva ya
   `código` (el de React lo cubre `src/utils/codigo.test.tsx`); hace falta una entrada de prueba, y `src/estatico.test.ts`
@@ -148,3 +158,8 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   (d) comentarios viejos en `src/pages/diario.test.tsx`:22 y `src/estatico.test.ts`:369. (e) `src/estatico.test.ts`: sin tests del HTML estático para el tipo ni el og:image de la entrada.
 - **Leves de la revisión del índice y del metatexto (2026-11-28)**, no se vuelven a revisar en este bloque: (a) `src/data/metatexto.ts`:~13: faltan versiones en gallego e inglés de algunas frases («é canon», «is canon», «inventado para o», y «no lo contamos» en inglés).
   (b) `src/data/metatexto.test.ts`:~17: el recorrido salta `media/`, así que `media/source/*.html` (p. ej. `card-en.html`) no se comprueba.
+- **Leves de la revisión del lector guiado (2026-12-01)**, no se vuelven a revisar en este cambio: (5) `src/components/Lector.tsx`: `colocar` quita `A_SANGRE` de todo `.guion-enfoque`, que comparten RESALTADO y ENFOCADO; además, no se recalcula al girar o redimensionar.
+  (6) `src/estilos/impresion.css`: `html[data-lector-invita] .lector-boton {display:none}` oculta el flotante aunque tenga el foco. (7) `scripts/duracion-audios.mjs`: con ffprobe `N/A` escribe NaN; si falta la carpeta de un idioma, lanza un error a medias; suma MP3 huérfanos; hay que validar antes de escribir.
+  (8) Con el lector abierto y en pausa, pulsar la invitación no reanuda. (9) El nombre accesible de `.lector-invita` es largo (mejor `aria-label` y `aria-describedby`). (10) En el hero de inicio, el icono no cambia con hover.
+- **Invitación del lector cortada en escritorio bajo (2026-12-01)**: en el inicio a 1440×900 la invitación de la cabecera queda cortada por abajo sin bajar la vista (se vio al hacer la tarjeta de LinkedIn); revisar alto del hero o subir la invitación.
+- **Sin tests de DOM del lector (2026-12-01)**: el orden «clic en la invitación con el lector ya montado» se comprobó con un script Playwright de un solo uso (mismo `Audio` para el silencio y el MP3; falla sin el arreglo). Si se añade jsdom o un e2e, convertirlo en test.

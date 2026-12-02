@@ -16,6 +16,7 @@ import { proximos } from '../data/proximamente';
 import { proyectos, ruta } from '../data/proyectos';
 import type { EstadoProyecto } from '../data/tipos';
 import { useIdioma } from '../i18n/Idioma';
+import { LectorInvita } from '../components/LectorInvita';
 
 const FILTROS: (EstadoProyecto | 'todos')[] = ['todos', 'publicado', 'desarrollo', 'diseno'];
 /** Con pocos proyectos se ven todos de un vistazo y los filtros sobran. */
@@ -82,13 +83,16 @@ export function Inicio() {
               {t('hero.titulo1')} <span className="destacado">{t('hero.titulo2')}</span>
             </h1>
             <p className="hero-parrafo">{t('hero.texto')}</p>
-            <div className="hero-botones">
-              <a href="#proyectos" className="boton boton-primario">
-                {t('hero.cta.taller')} <ArrowDown size={18} />
-              </a>
-              <Link to="/novedades" className="boton boton-secundario">
-                {t('hero.cta.novedades')} <ArrowRight size={16} />
-              </Link>
+            <div className="lector-fila">
+              <div className="hero-botones">
+                <a href="#proyectos" className="boton boton-primario">
+                  {t('hero.cta.taller')} <ArrowDown size={18} />
+                </a>
+                <Link to="/novedades" className="boton boton-secundario">
+                  {t('hero.cta.novedades')} <ArrowRight size={16} />
+                </Link>
+              </div>
+              <LectorInvita />
             </div>
             <dl className="hero-resumen">
               <div>
@@ -391,7 +395,7 @@ export function Inicio() {
       </section>
 
       {productos.length > 0 && (
-        <section className="banda-productos">
+        <section className="banda-productos" data-guion="productos">
           <div className="contenedor banda-productos-fila">
             <div>
               <h2>{t('productos.banda.titulo')}</h2>

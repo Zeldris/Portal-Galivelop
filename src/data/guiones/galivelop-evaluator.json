@@ -1,6 +1,8 @@
 {
   "pagina": "/productos/galivelop-evaluator",
-  "audio": [],
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 78, "gl": 75, "en": 77 },
+  "secciones": 4,
   "narra": "2026-11-24",
   "notas": [
     "Pronunciación: «Galivelop» como se escribe, con acento en la o final (ga-li-ve-LOP); «Evaluator» a la inglesa; «GVE» letra a letra («ye-ve-e» en gallego y castellano: «yi-vi-i» en inglés).",

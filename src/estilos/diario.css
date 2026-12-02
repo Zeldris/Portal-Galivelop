@@ -60,6 +60,31 @@
   list-style: none;
 }
 
+/* Dos columnas desde tableta: a una columna, la tarjeta medía 1114 px y la miniatura de 720 se veía ampliada. El bloque
+   «Del diario» de fichas y perfiles (de 1 a 3 entradas) va en una columna hasta 64em y desde ahí reparte el ancho
+   entre las que tenga (auto-fit), sin hueco.
+   Si cambian estos anchos, cambia también SIZES_TARJETA y SIZES_BLOQUE de src/data/diario.ts. */
+@media (min-width: 48em) {
+  .diario-indice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .diario-bloque .diario-indice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 64em) {
+  .diario-bloque .diario-indice {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+
+  /* Una sola entrada no se estira a todo el ancho: mide como una de dos. */
+  .diario-bloque .diario-indice > li:only-child {
+    max-width: calc((100% - var(--espacio-20)) / 2);
+  }
+}
+
 .diario-tarjeta {
   padding: var(--espacio-tarjeta);
   background: var(--superficie);
@@ -303,6 +328,9 @@
 .diario-imagen img {
   display: block;
   max-width: 100%;
+  /* Tope de alto para las capturas verticales (un móvil): se ven enteras sin ocupar dos pantallas. */
+  max-height: 40rem;
+  width: auto;
   height: auto;
   border: 1px solid var(--borde);
 }

@@ -1,5 +1,7 @@
 {
-  "audio": ["es"],
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 231, "gl": 242, "en": 236 },
+  "secciones": 6,
   "pagina": "/",
   "narra": "2026-11-29",
   "notas": [
@@ -165,9 +167,9 @@
     },
     {
       "seccion": "participa",
-      "es": "Para terminar, una pregunta: ¿creamos juntos? Galivelop crece con las personas que se suman. No pedimos experiencia: pedimos ganas de construir, de aprender y de hacerlo en equipo. Hay tres caminos. Puedes colaborar en un proyecto abierto, con código, arte, textos, pruebas o investigación. Puedes proponernos ese proyecto que parece imposible. O puedes venir a aprender, que el mejor sitio para hacerlo es un proyecto de verdad. Funciona así: nos escribes, hablamos para ver dónde encajas, empiezas con una tarea pequeña y, desde ahí, creces a tu ritmo. Si tienes un proyecto propio, algunos miembros del equipo aceptan encargos, cada uno por su cuenta: en su perfil ves su trabajo y cómo escribirle. Y si quieres conocernos antes, o solo lanzar una idea, te esperamos en Discord. Gracias por escuchar.",
-      "gl": "Para terminar, unha pregunta: creamos xuntos? Galivelop medra coas persoas que se suman. Non pedimos experiencia: pedimos ganas de construír, de aprender e de facelo en equipo. Hai tres camiños. Podes colaborar nun proxecto aberto, con código, arte, textos, probas ou investigación. Podes propoñernos ese proxecto que parece imposible. Ou podes vir aprender, que o mellor sitio para facelo é un proxecto de verdade. Funciona así: escríbesnos, falamos para ver onde encaixas, comezas cunha tarefa pequena e, desde aí, creces ao teu ritmo. Se tes un proxecto propio, algúns membros do equipo aceptan encargos, cada un pola súa conta: no seu perfil ves o seu traballo e como escribirlle. E se queres coñecernos antes, ou só lanzar unha idea, agardámoste en Discord. Grazas por escoitar.",
-      "en": "To finish, one question: shall we create together? Galivelop grows with the people who join. We do not ask for experience: we ask for the desire to build, to learn and to do it as a team. There are three paths. You can collaborate on an open project, with code, art, texts, testing or research. You can propose to us that project that seems impossible. Or you can come and learn, because the best place to do it is a real project. It works like this: you write to us, we talk to see where you fit, you start with a small task and, from there, you grow at your own pace. If you have a project of your own, some team members take on commissions, each on their own: on their profile you see their work and how to write to them. And if you want to get to know us first, or just throw out an idea, we are waiting for you on Discord. Thanks for listening.",
+      "es": "Para terminar, una pregunta: ¿creamos juntos? Galivelop crece con las personas que se suman. No pedimos experiencia: pedimos ganas de construir, de aprender y de hacerlo en equipo. Hay tres caminos. Puedes colaborar en un proyecto abierto, con código, arte, textos, pruebas o investigación. Puedes proponernos ese proyecto que parece imposible. O puedes venir a aprender, que el mejor sitio para hacerlo es un proyecto de verdad. Funciona así: nos escribes, hablamos para ver dónde encajas, empiezas con una tarea pequeña y, desde ahí, creces a tu ritmo. Si tienes un proyecto propio, algunos miembros del equipo aceptan encargos, cada uno por su cuenta: en su perfil ves su trabajo y cómo escribirle. Y si quieres conocernos antes, o solo lanzar una idea, te esperamos en Discord.",
+      "gl": "Para terminar, unha pregunta: creamos xuntos? Galivelop medra coas persoas que se suman. Non pedimos experiencia: pedimos ganas de construír, de aprender e de facelo en equipo. Hai tres camiños. Podes colaborar nun proxecto aberto, con código, arte, textos, probas ou investigación. Podes propoñernos ese proxecto que parece imposible. Ou podes vir aprender, que o mellor sitio para facelo é un proxecto de verdade. Funciona así: escríbesnos, falamos para ver onde encaixas, comezas cunha tarefa pequena e, desde aí, creces ao teu ritmo. Se tes un proxecto propio, algúns membros do equipo aceptan encargos, cada un pola súa conta: no seu perfil ves o seu traballo e como escribirlle. E se queres coñecernos antes, ou só lanzar unha idea, agardámoste en Discord.",
+      "en": "To finish, one question: shall we create together? Galivelop grows with the people who join. We do not ask for experience: we ask for the desire to build, to learn and to do it as a team. There are three paths. You can collaborate on an open project, with code, art, texts, testing or research. You can propose to us that project that seems impossible. Or you can come and learn, because the best place to do it is a real project. It works like this: you write to us, we talk to see where you fit, you start with a small task and, from there, you grow at your own pace. If you have a project of your own, some team members take on commissions, each on their own: on their profile you see their work and how to write to them. And if you want to get to know us first, or just throw out an idea, we are waiting for you on Discord.",
       "enfoques": [
         {
           "frase": "Puedes colaborar en un proyecto abierto",
@@ -206,6 +208,12 @@
           "ver": "discord"
         }
       ]
+    },
+    {
+      "seccion": "productos",
+      "es": "Y antes de irte, una cosa más: del taller salen también dos productos de Álvaro, Galivelop Developer y Galivelop Evaluator. Los ves en la página de productos. Gracias por escuchar.",
+      "gl": "E antes de marchar, unha cousa máis: do obradoiro saen tamén dous produtos de Álvaro, Galivelop Developer e Galivelop Evaluator. Velos na páxina de produtos. Grazas por escoitar.",
+      "en": "And before you go, one more thing: two products by Álvaro also come out of the workshop, Galivelop Developer and Galivelop Evaluator. You can see them on the products page. Thanks for listening."
     }
   ]
 }

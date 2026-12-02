@@ -1,5 +1,7 @@
 {
-  "audio": ["es"],
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 232, "gl": 250, "en": 243 },
+  "secciones": 8,
   "pagina": "/proyectos/tarkor",
   "narra": "2026-11-15",
   "notas": [

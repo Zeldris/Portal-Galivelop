@@ -12,6 +12,43 @@ const claves = readdirSync(DIR)
 const leer = (clave: string) =>
   JSON.parse(readFileSync(join(DIR, `${clave}.json`), 'utf8')) as Guion;
 
+describe('índice de los guiones (lo que importa LectorCarga en el JS inicial)', () => {
+  it('coincide con los guiones: si no, `node scripts/duracion-audios.mjs --indice`', () => {
+    const indice = JSON.parse(
+      readFileSync(join(__dirname, 'guiones-indice.json'), 'utf8'),
+    ) as Record<string, unknown>;
+    const esperado = Object.fromEntries(
+      claves.map((c) => {
+        const g = leer(c);
+        return [
+          c,
+          {
+            pagina: g.pagina,
+            audio: g.audio ?? [],
+            duracion: g.duracion ?? {},
+            secciones: g.secciones ?? 0,
+          },
+        ];
+      }),
+    );
+    expect(indice).toEqual(esperado);
+  });
+
+  it('el JS inicial del build (script y precargas) no lleva el texto de los guiones (si hay dist/)', () => {
+    const html = join(RAIZ, 'dist', 'index.html');
+    if (!existsSync(html)) return;
+    const doc = readFileSync(html, 'utf8');
+    const hrefs = [
+      ...doc.matchAll(/<link[^>]+modulepreload[^>]+href="([^"]+)"/g),
+      ...doc.matchAll(/<script[^>]+type="module"[^>]+src="([^"]+)"/g),
+    ].map((m) => m[1].replace(/^\/Portal-Galivelop\//, ''));
+    expect(hrefs.length).toBeGreaterThan(0);
+    const frase = leer('tarkor').trozos[0].es.slice(0, 60);
+    const con = hrefs.filter((h) => readFileSync(join(RAIZ, 'dist', h), 'utf8').includes(frase));
+    expect(con).toEqual([]);
+  });
+});
+
 describe('audio de los guiones', () => {
   it('todo guion lleva `audio` (lista, `[]` sin audio): `LectorCarga` lo importa y el build falla sin él', () => {
     const mal = claves.filter((c) => !Array.isArray(leer(c).audio));
@@ -43,6 +80,20 @@ describe('audio de los guiones', () => {
         ).toBe(false);
       }
     }
+  });
+
+  it('cada idioma de `audio` tiene su `duracion` (segundos) y `secciones` cuenta los trozos: node scripts/duracion-audios.mjs', () => {
+    const mal: string[] = [];
+    for (const clave of claves) {
+      const g = leer(clave);
+      for (const idioma of g.audio ?? []) {
+        const s = g.duracion?.[idioma];
+        if (typeof s !== 'number' || !(s > 0)) mal.push(`${clave}: sin duracion.${idioma}`);
+      }
+      if ((g.audio ?? []).length > 0 && g.secciones !== g.trozos.length)
+        mal.push(`${clave}: secciones ${g.secciones} y ${g.trozos.length} trozos`);
+    }
+    expect(mal).toEqual([]);
   });
 
   it('la clave del guion sale de su ruta', () => {

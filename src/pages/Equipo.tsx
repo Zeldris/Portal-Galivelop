@@ -7,6 +7,7 @@ import { Retrato } from '../components/Retrato';
 import { equipo } from '../data/equipo';
 import { buscarProyecto, ruta } from '../data/proyectos';
 import { useIdioma } from '../i18n/Idioma';
+import { LectorInvita } from '../components/LectorInvita';
 
 export function Equipo() {
   const { t, tx } = useIdioma();
@@ -34,6 +35,7 @@ export function Equipo() {
             <h1>{t('equipo.titulo')}</h1>
             <p>{t('equipo.intro')}</p>
           </div>
+          <LectorInvita />
         </header>
 
         <ul className="personas">

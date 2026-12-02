@@ -3,6 +3,10 @@ import type { Idioma } from '../data/tipos';
 /** Datos mínimos de un guion de lectura (src/data/guiones/<clave>.json) que usa el lector. */
 export interface Guion {
   audio?: string[];
+  /** Segundos de audio por idioma (suma de sus MP3); lo escribe `scripts/duracion-audios.mjs`. */
+  duracion?: Partial<Record<string, number>>;
+  /** Número de trozos, para la invitación del lector sin cargar el texto; lo escribe el mismo script. */
+  secciones?: number;
   pagina: string;
   trozos: Trozo[];
 }
@@ -96,6 +100,11 @@ export function lectorDisponible(audio: string[] | undefined, idioma: Idioma): b
   return audio?.includes(idioma) ?? false;
 }
 
+/** Minutos que se muestran de una duración en segundos: redondeados, con un mínimo de 1. */
+export function minutosDeAudio(segundos: number): number {
+  return Math.max(1, Math.round(segundos / 60));
+}
+
 /** Clave del guion de una ruta (la de `pathname` del router, sin prefijo de idioma): `/` es `inicio`; el resto, su último tramo. */
 export function claveDeGuion(pathname: string): string {
   const tramos = pathname.split('/').filter(Boolean);
@@ -158,4 +167,32 @@ export function desplazamiento(top: number, alto: number, zona: ZonaLibre): numb
   // No cabe: si su inicio ya está en el primer cuarto de la zona, se deja (no tiembla).
   if (top >= zona.arriba && top <= zona.arriba + libre * 0.25) return 0;
   return Math.round(top - (zona.arriba + HUECO));
+}
+
+/** Segundos que vale una petición de abrir el lector: pasados, la persona ya no la espera. */
+export const VIGENCIA_PEDIDO_MS = 8000;
+
+/** Una petición de abrir el lector: dónde (`idioma:ruta`) y cuándo (ms) se hizo. */
+export interface PedidoLector {
+  en: string;
+  cuando: number;
+}
+
+/** La petición sigue valiendo si es de esta página e idioma y no ha caducado. */
+export function pedidoVigente(pedido: PedidoLector | null, aqui: string, ahora: number): boolean {
+  return pedido !== null && pedido.en === aqui && ahora - pedido.cuando <= VIGENCIA_PEDIDO_MS;
+}
+
+/** El guion cargado es el de la página y el idioma actuales (tras navegar, el anterior aún está un render). */
+export function guionVale(
+  guion: Pick<Guion, 'pagina' | 'audio' | 'trozos'> | null,
+  pathname: string,
+  idioma: Idioma,
+): boolean {
+  return (
+    guion !== null &&
+    rutaNormal(guion.pagina) === rutaNormal(pathname) &&
+    lectorDisponible(guion.audio, idioma) &&
+    guion.trozos.length > 0
+  );
 }

@@ -32,6 +32,7 @@ import { useIdioma } from '../i18n/Idioma';
 import { anclaGuion } from '../utils/guion';
 import { BloqueDiario } from './Diario';
 import { NoEncontrado } from './NoEncontrado';
+import { LectorInvita } from '../components/LectorInvita';
 
 // La ficha se lee de arriba abajo en cinco grupos, como un caso de estudio: qué es y qué lo hace distinto
 // (resumen), cómo se ve (galería), su mundo o su metodología (a fondo, los apartados propios), cómo está hecho y en
@@ -263,29 +264,32 @@ export function FichaProyecto({ p }: { p: TipoProyecto }) {
               <EtiquetaColaboracion colaboracion={p.colaboracion} />
               <span className="proyecto-fase">{tx(p.fase)}</span>
             </div>
-            <div className="proyecto-acciones">
-              {p.enlaces.length > 0 ? (
-                p.enlaces.map((e) => (
-                  <a
-                    key={e.url}
-                    className="boton boton-primario"
-                    href={e.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {tx(e.etiqueta)} <ExternalLink size={16} />
+            <div className="lector-fila">
+              <div className="proyecto-acciones">
+                {p.enlaces.length > 0 ? (
+                  p.enlaces.map((e) => (
+                    <a
+                      key={e.url}
+                      className="boton boton-primario"
+                      href={e.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {tx(e.etiqueta)} <ExternalLink size={16} />
+                    </a>
+                  ))
+                ) : (
+                  <span className="sin-enlace">
+                    <Lock size={16} /> {t('proyecto.sinEnlace')}
+                  </span>
+                )}
+                {p.contacto && (
+                  <a className="boton boton-cristal" href={`mailto:${p.contacto}`}>
+                    <Mail size={16} /> {t('proyecto.contactar')}
                   </a>
-                ))
-              ) : (
-                <span className="sin-enlace">
-                  <Lock size={16} /> {t('proyecto.sinEnlace')}
-                </span>
-              )}
-              {p.contacto && (
-                <a className="boton boton-cristal" href={`mailto:${p.contacto}`}>
-                  <Mail size={16} /> {t('proyecto.contactar')}
-                </a>
-              )}
+                )}
+              </div>
+              <LectorInvita />
             </div>
           </div>
           {modoCabecera === 'captura' && (

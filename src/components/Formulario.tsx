@@ -4,6 +4,7 @@ import { Link } from './Enlace';
 import { ImagenTema } from './ImagenTema';
 import { MARCA } from '../data/marca';
 import { useIdioma } from '../i18n/Idioma';
+import { LectorInvita } from './LectorInvita';
 
 export interface Correo {
   asunto: string;
@@ -80,6 +81,7 @@ export function PaginaFormulario({ titulo, intro, ilustracion, componer, childre
         <div data-guion="cabecera">
           <h1>{titulo}</h1>
           <p className="formulario-intro">{intro}</p>
+          <LectorInvita suelta />
         </div>
         {ilustracion && (
           <ImagenTema

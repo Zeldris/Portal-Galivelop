@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="gw-size" content="1080x1350">
+<title>Esta web no solo se lee: te la presentan</title>
+<style>
+  @font-face { font-family: 'Big Shoulders Display Variable'; font-weight: 100 900; src: url('../../../../../../node_modules/@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono Variable'; font-weight: 100 800; src: url('../../../../../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); }
+  /* Tokens de docs/marca.md (tema claro) */
+  :root { --celeste: #1aa6df; --celeste-hondo: #0072a8; --papel: #fbfcfd; --reticula: #eef3f6; --tinta: #13212b;
+    --tinta-2: #4a5c69; --filete: #b9cbd6;
+    --fuente-titulos: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+    --fuente-datos: 'JetBrains Mono Variable', ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; color: var(--tinta);
+    background-color: var(--papel);
+    background-image: linear-gradient(var(--reticula) 1px, transparent 1px), linear-gradient(90deg, var(--reticula) 1px, transparent 1px);
+    background-size: 24px 24px; padding: 72px 48px 72px 56px; display: flex; gap: 40px; align-items: stretch; }
+  .texto { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .onda { display: block; }
+  h1 { margin-top: 40px; font: 800 90px/0.96 var(--fuente-titulos); text-transform: uppercase; letter-spacing: .01em; }
+  h1 span { display: block; color: var(--celeste-hondo); margin-top: 16px; }
+  .paso { font: 600 22px/1 var(--fuente-datos); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+  .paso b { display: inline-block; min-width: 34px; padding: 6px 0; margin-right: 14px; text-align: center; font-weight: 700;
+    background: var(--tinta); color: var(--papel); }
+  .uno { margin-top: 40px; }
+  /* Tiempo 1: la cabecera entera, pequeña, y la invitación ampliada debajo; un filete fino las une */
+  .cabecera { position: relative; margin-top: 18px; border: 2px solid var(--tinta); line-height: 0; }
+  .cabecera img { display: block; width: 100%; }
+  .cabecera i { position: absolute; left: 1.3%; top: 82.7%; width: 31%; height: 15.4%; border: 2px solid var(--papel); }
+  .une { width: 2px; height: 28px; margin-left: 17%; background: var(--celeste-hondo); }
+  .invita { position: relative; margin-right: 14px; }
+  .invita::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; background: var(--celeste-hondo); }
+  .invita img { position: relative; display: block; width: 100%; border: 2px solid var(--tinta); background: var(--papel); }
+  .idiomas { margin-top: auto; border-top: 1px dashed var(--filete); padding-top: 22px;
+    font: 600 21px/1 var(--fuente-datos); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2);
+    display: flex; justify-content: space-between; }
+  .idiomas i { font-style: normal; white-space: nowrap; }
+  .idiomas i::before { content: ""; display: inline-block; width: 12px; height: 12px; background: var(--celeste); margin-right: 10px; }
+  /* Tiempo 2: el móvil, con un plano de celeste hondo detrás, esquina con chaflán, sin sombras */
+  .derecha { align-self: center; margin-right: 18px; }
+  .movil { position: relative; width: 424px; height: 917px; margin-top: 18px; }
+  .movil::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; background: var(--celeste-hondo);
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
+  .movil img { position: relative; display: block; width: 424px; height: 917px; border: 2px solid var(--tinta); background: var(--papel); }
+</style>
+</head>
+<body>
+  <div class="texto">
+    <svg class="onda" width="117" height="56" viewBox="0 0 150 72" aria-hidden="true">
+      <g fill="#1aa6df"><rect x="0" y="26" width="12" height="20"/><rect x="23" y="10" width="12" height="52"/><rect x="46" y="0" width="12" height="72" fill="#0072a8"/><rect x="69" y="18" width="12" height="36"/><rect x="92" y="6" width="12" height="60"/><rect x="115" y="28" width="12" height="16"/><rect x="138" y="20" width="12" height="32"/></g>
+    </svg>
+    <h1>Esta web no solo se lee:<span>te la presentan</span></h1>
+    <p class="paso uno"><b>1</b>Pulsas</p>
+    <div class="cabecera"><img src="cabecera-inicio.png" alt=""><i></i></div>
+    <div class="une"></div>
+    <div class="invita"><img src="invitacion-inicio.png" alt=""></div>
+    <div class="idiomas"><i>Castellano</i><i>Galego</i><i>English</i></div>
+  </div>
+  <div class="derecha">
+    <p class="paso"><b>2</b>Escuchas</p>
+    <div class="movil"><img src="lector-inicio.png" alt=""></div>
+  </div>
+</body>
+</html>

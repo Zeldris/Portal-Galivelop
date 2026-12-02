@@ -138,6 +138,188 @@
   box-shadow: var(--sombra);
 }
 
+/* Botón flotante con etiqueta desde ~900 px: icono, «Escuchar la página» y «N min · M secciones»; abajo, solo el icono. */
+.lector-boton {
+  align-items: stretch;
+  padding: 0;
+  min-width: 52px;
+  width: auto;
+}
+
+.lector-boton-icono {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  flex: none;
+}
+
+.lector-boton-texto {
+  display: none;
+}
+
+@media (min-width: 56.25em) {
+  .lector-boton {
+    height: 56px;
+  }
+
+  .lector-boton-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 var(--espacio-18) 0 var(--espacio-14);
+    border-left: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    text-align: left;
+    white-space: nowrap;
+    font: var(--datos);
+    letter-spacing: var(--datos-espaciado);
+    text-transform: uppercase;
+  }
+
+  .lector-boton-texto strong {
+    font-weight: 500;
+    font-size: var(--letra-80);
+  }
+
+  .lector-boton-texto small {
+    font-size: var(--letra-70);
+  }
+}
+
+/* Mientras se ve la invitación (src/components/LectorInvita.tsx), no hay botón flotante; fuera de pantalla, sí. */
+html[data-lector-invita] .lector-boton {
+  display: none;
+}
+
+/* Invitación al lector en la cabecera: tarjeta clara con chaflán y sin sombra, legible también sobre la foto velada. */
+.lector-invita {
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 372px);
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: var(--superficie);
+  color: var(--texto);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chaflan)) 0,
+    100% var(--chaflan),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* El chaflán recorta lo de fuera: el foco va dentro, en el color del texto (contrasta con la tarjeta clara). */
+.lector-invita:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: var(--foco-chaflan);
+}
+
+.lector-invita-icono {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  flex: none;
+  background: var(--celeste-intenso);
+  color: var(--sobre-intenso);
+  transition:
+    background var(--transicion),
+    color var(--transicion);
+}
+
+.lector-invita:hover .lector-invita-icono {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.lector-invita-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  min-width: 0;
+  padding: var(--espacio-14) var(--espacio-20) var(--espacio-16) var(--espacio-18);
+}
+
+.lector-invita-dato {
+  font: var(--datos);
+  font-size: var(--letra-70);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.lector-invita-movil {
+  display: none;
+}
+
+.lector-invita strong {
+  font: 800 var(--letra-150) / 1.05 var(--fuente-titulos);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.lector-invita-frase {
+  font-size: var(--letra-90);
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+
+.lector-invita-suelta {
+  margin-top: var(--espacio-20);
+}
+
+/* Fila de la cabecera con los botones de acción y la invitación: a la derecha si cabe; si no, debajo. */
+.lector-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espacio-16) var(--espacio-32);
+}
+
+/* Móvil: una fila-botón de 52 px bajo los botones de la cabecera. */
+@media (max-width: 37.5em) {
+  .lector-invita {
+    width: 100%;
+    min-height: 52px;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--chaflan-pequeno)) 0,
+      100% var(--chaflan-pequeno),
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .lector-invita-icono {
+    width: 52px;
+  }
+
+  .lector-invita-texto {
+    justify-content: center;
+    gap: var(--espacio-1);
+    padding: var(--espacio-8) var(--espacio-14);
+  }
+
+  .lector-invita strong {
+    font: var(--datos);
+    font-size: var(--letra-80);
+    letter-spacing: var(--datos-espaciado);
+  }
+
+  .lector-invita-ancho,
+  .lector-invita-frase {
+    display: none;
+  }
+
+  .lector-invita-movil {
+    display: block;
+  }
+}
+
 .lector {
   position: fixed;
   left: 50%;
@@ -180,22 +362,37 @@
   white-space: nowrap;
 }
 
+/* Contorno de lo que se lee, por fuera para no pisar el texto: la sección a 10 px y, dentro de ella, el elemento
+   enfocado a 5 px, para que los dos se distingan cuando comparten borde. Con 3 px de grosor, el de la sección cabe en
+   el margen de 16 px del móvil. Una sección a todo el ancho (cabecera, banda) lo lleva por dentro: por fuera no se
+   vería. */
 .guion-activo,
 .guion-enfoque {
   outline: 3px solid var(--celeste-intenso);
-  outline-offset: var(--foco-dentro);
+  outline-offset: var(--guion-seccion);
   transition: outline-color var(--transicion);
 }
 
-/* El elemento que se está leyendo dentro de una sección alta: solo contorno, sin fondo que tape el texto. */
 .guion-enfoque {
-  outline-offset: var(--foco-fuera-amplio);
+  outline-offset: var(--guion-enfoque);
+}
+
+.guion-activo.guion-a-sangre,
+.guion-enfoque.guion-a-sangre {
+  outline-offset: var(--foco-dentro);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lector-invita-icono,
   .guion-activo,
   .guion-enfoque {
     transition: none;
   }
 }
 
+
+/* Sobre el celeste del hero de inicio, el icono de la invitación no se distinguiría: va en tinta. */
+.hero .lector-invita-icono {
+  background: var(--tinta);
+  color: var(--blanco);
+}

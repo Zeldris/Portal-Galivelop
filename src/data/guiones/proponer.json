@@ -1,6 +1,8 @@
 {
   "pagina": "/participa/proponer",
-  "audio": ["es"],
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 48, "gl": 52, "en": 48 },
+  "secciones": 2,
   "narra": "2026-11-17",
   "notas": [
     "Pronunciación: «Galivelop» como se escribe, con acento en la o final (ga-li-ve-LOP).",

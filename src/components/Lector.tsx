@@ -7,25 +7,39 @@ import {
   desplazamiento,
   enfoqueDelTrozo,
   gestoPausa,
+  guionVale,
   rutaAudio,
-  rutaNormal,
   teclaPausa,
   type Guion,
   type ZonaLibre,
-  lectorDisponible,
 } from '../utils/guion';
+import { tomarAudio, type PropsLector } from './LectorCarga';
 import { Icono } from './Icono';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
 const BASE = import.meta.env.BASE_URL;
 const RESALTADO = 'guion-activo';
 const ENFOCADO = 'guion-enfoque';
+/** Elemento a todo el ancho de la ventana: su contorno va por dentro (por fuera no se vería). */
+const A_SANGRE = 'guion-a-sangre';
 const guiones = import.meta.glob<{ default: Guion }>('../data/guiones/*.json');
 
 function quitarResaltado() {
   document
     .querySelectorAll(`.${RESALTADO}, .${ENFOCADO}`)
-    .forEach((e) => e.classList.remove(RESALTADO, ENFOCADO));
+    .forEach((e) => e.classList.remove(RESALTADO, ENFOCADO, A_SANGRE));
+}
+
+/**
+ * Contornea el elemento. El contorno va por fuera, para no pisar el texto; si el elemento ocupa todo el ancho (una
+ * cabecera, una banda), por dentro.
+ */
+function marcar(el: Element, clase: string) {
+  el.classList.add(clase);
+  el.classList.toggle(
+    A_SANGRE,
+    el.getBoundingClientRect().width >= document.documentElement.clientWidth - 4,
+  );
 }
 
 const sinMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,15 +101,20 @@ function mostrar(el: HTMLElement) {
  * Lector de la página: recorre las secciones del guion (como una presentación), baja hasta cada una, la resalta y
  * reproduce su audio pregrabado. Solo se monta con un guion que tenga audio en el idioma activo.
  */
-export function Lector() {
+export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLector) {
   const { idioma, t } = useIdioma();
   const { pathname } = useLocation();
   const clave = claveDeGuion(pathname);
-  const [guion, setGuion] = useState<Guion | null>(null);
+  const [guionCargado, setGuion] = useState<Guion | null>(null);
+  // Tras navegar, el guion de la página anterior aún está un render: solo vale el de la página e idioma actuales.
+  const guion = guionVale(guionCargado, pathname, idioma) ? guionCargado : null;
   const [abierto, setAbierto] = useState(false);
   const [indice, setIndice] = useState(0);
   const [sonando, setSonando] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
+  // El `Audio` se toma al primer play, no al montar: si la invitación se pulsa con el lector ya montado, es el que
+  // ella desbloqueó dentro del gesto (iOS). `elAudio` engancha sus eventos en cuanto existe.
+  const [elAudio, setElAudio] = useState<HTMLAudioElement | null>(null);
   const precarga = useRef<HTMLAudioElement | null>(null);
   const hayGuion = guion !== null;
   const trozos = guion?.trozos ?? [];
@@ -104,25 +123,24 @@ export function Lector() {
   useEffect(() => {
     setGuion(null);
     const carga = guiones[`../data/guiones/${clave}.json`];
-    if (!carga) return;
+    if (!carga) {
+      alFallar();
+      return;
+    }
     let vigente = true;
     carga().then(
       (m) => {
+        if (!vigente) return;
         const g = m.default;
-        if (
-          vigente &&
-          rutaNormal(g.pagina) === rutaNormal(pathname) &&
-          lectorDisponible(g.audio, idioma) &&
-          g.trozos.length > 0
-        )
-          setGuion(g);
+        if (guionVale(g, pathname, idioma)) setGuion(g);
+        else alFallar();
       },
-      () => undefined,
+      () => vigente && alFallar(),
     );
     return () => {
       vigente = false;
     };
-  }, [clave, idioma, pathname]);
+  }, [clave, idioma, pathname, alFallar]);
 
   const liberar = useCallback(() => {
     if (precarga.current) {
@@ -158,10 +176,12 @@ export function Lector() {
       if (!enfoque) return false;
       if (enCurso.current.i === i && enCurso.current.ver === enfoque.ver) return true;
       enCurso.current = { i, ver: enfoque.ver };
-      document.querySelectorAll('.' + ENFOCADO).forEach((e) => e.classList.remove(ENFOCADO));
+      document
+        .querySelectorAll('.' + ENFOCADO)
+        .forEach((e) => e.classList.remove(ENFOCADO, A_SANGRE));
       const el = buscarSeccion(enfoque.ver);
       if (!el) return false;
-      el.classList.add(ENFOCADO);
+      marcar(el, ENFOCADO);
       mostrar(el);
       return true;
     },
@@ -175,21 +195,33 @@ export function Lector() {
   const alActualizar = useRef<() => void>(() => undefined);
   alActualizar.current = colocarAhora;
 
+  // Safari rechaza `play()` fuera de un gesto (`NotAllowedError`): el lector queda abierto en pausa y con el botón de
+  // reproducir enfocado, para que un toque lo arranque.
+  const botonPlay = useRef<HTMLButtonElement | null>(null);
+  const [enfocarPlay, setEnfocarPlay] = useState(false);
+  const alRechazar = useCallback((e: unknown) => {
+    setSonando(false);
+    if (e instanceof DOMException && e.name === 'NotAllowedError') setEnfocarPlay(true);
+  }, []);
+  useEffect(() => {
+    if (!enfocarPlay || !abierto) return;
+    botonPlay.current?.focus();
+    setEnfocarPlay(false);
+  }, [enfocarPlay, abierto]);
+
   const reproducir = useCallback(
     (i: number) => {
       const trozo = trozos[i];
       if (!trozo) return;
       quitarResaltado();
       const el = buscarSeccion(trozo.seccion);
-      el?.classList.add(RESALTADO);
+      if (el) marcar(el, RESALTADO);
       enCurso.current = { i, ver: null };
       if (!colocar(i, 0) && el) mostrar(el);
-      const a = (audio.current ??= new Audio());
+      const a = (audio.current ??= tomarAudio());
+      setElAudio(a);
       a.src = rutaAudio(BASE, idioma, clave, i, trozo.seccion);
-      void a.play().then(
-        () => setSonando(true),
-        () => setSonando(false),
-      );
+      void a.play().then(() => setSonando(true), alRechazar);
       // Solo el siguiente MP3 se precarga.
       const sig = trozos[i + 1];
       if (sig) {
@@ -199,14 +231,15 @@ export function Lector() {
       }
       setIndice(i);
     },
-    [trozos, idioma, clave, colocar],
+    [trozos, idioma, clave, colocar, alRechazar],
   );
 
   // Al acabar un trozo, el siguiente; tras el último, se cierra solo.
   const alAcabar = useRef<() => void>(() => undefined);
   alAcabar.current = () => (indice + 1 < trozos.length ? reproducir(indice + 1) : cerrar());
   useEffect(() => {
-    const a = (audio.current ??= new Audio());
+    const a = elAudio;
+    if (!a) return;
     const fin = () => alAcabar.current();
     const avance = () => alActualizar.current();
     a.addEventListener('ended', fin);
@@ -224,7 +257,7 @@ export function Lector() {
         precarga.current.load();
       }
     };
-  }, []);
+  }, [elAudio]);
 
   // Un gesto de scroll de la persona pausa la lectura (el scroll del propio lector no cuenta: no es un gesto).
   useEffect(() => {
@@ -249,12 +282,22 @@ export function Lector() {
     };
   }, [abierto, sonando]);
 
-  if (!hayGuion) return null;
-
-  const abrir = () => {
+  const abrir = useCallback(() => {
     setAbierto(true);
     reproducir(0);
-  };
+  }, [reproducir]);
+
+  // Una petición de fuera (la invitación de la cabecera) lo abre en cuanto hay guion.
+  useEffect(() => {
+    if (!pedido || !hayGuion) return;
+    atendido();
+    if (!abierto) abrir();
+  }, [pedido, hayGuion, abierto, abrir, atendido]);
+
+  useEffect(() => alCambiarAbierto(abierto), [abierto, alCambiarAbierto]);
+
+  // Cerrado no pinta nada: el botón flotante es de `LectorCarga` y pide abrirlo (`pedido`).
+  if (!guion || !abierto) return null;
   const alternar = () => {
     if (sonando) {
       audio.current?.pause();
@@ -268,22 +311,12 @@ export function Lector() {
       const enfoque = enfoqueDelTrozo(trozo, idioma, fraccion);
       const el = buscarSeccion(enfoque?.ver ?? trozo.seccion);
       if (el) mostrar(el);
-      void a.play().then(
-        () => setSonando(true),
-        () => setSonando(false),
-      );
+      void a.play().then(() => setSonando(true), alRechazar);
     } else reproducir(indice);
   };
   const ir = (i: number) => i >= 0 && i < trozos.length && reproducir(i);
   const posicion = t('lector.seccion', { n: indice + 1, total: trozos.length });
 
-  if (!abierto) {
-    return (
-      <button type="button" className="lector-boton" onClick={abrir} aria-label={t('lector.abrir')}>
-        <Play size={22} strokeWidth={1.75} aria-hidden="true" />
-      </button>
-    );
-  }
   return (
     <div className="lector" role="region" aria-label={t('lector.region')}>
       <button
@@ -296,6 +329,7 @@ export function Lector() {
       </button>
       <button
         type="button"
+        ref={botonPlay}
         onClick={alternar}
         aria-label={sonando ? t('lector.pausar') : t('lector.reanudar')}
       >

@@ -1,0 +1,198 @@
+{
+  "alvaro-garcia-grana": {
+    "pagina": "/equipo/alvaro-garcia-grana",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 137,
+      "gl": 140,
+      "en": 134
+    },
+    "secciones": 7
+  },
+  "equipo": {
+    "pagina": "/equipo",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 75,
+      "gl": 74,
+      "en": 78
+    },
+    "secciones": 4
+  },
+  "galivelop-developer": {
+    "pagina": "/productos/galivelop-developer",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 113,
+      "gl": 127,
+      "en": 123
+    },
+    "secciones": 5
+  },
+  "galivelop-evaluator": {
+    "pagina": "/productos/galivelop-evaluator",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 78,
+      "gl": 75,
+      "en": 77
+    },
+    "secciones": 4
+  },
+  "galivelop-image-generator": {
+    "pagina": "/proyectos/galivelop-image-generator",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 225,
+      "gl": 238,
+      "en": 229
+    },
+    "secciones": 8
+  },
+  "galivelop-workflow": {
+    "pagina": "/proyectos/galivelop-workflow",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 230,
+      "gl": 247,
+      "en": 244
+    },
+    "secciones": 8
+  },
+  "inicio": {
+    "pagina": "/",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 231,
+      "gl": 242,
+      "en": 236
+    },
+    "secciones": 6
+  },
+  "novedades": {
+    "pagina": "/novedades",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 49,
+      "gl": 50,
+      "en": 49
+    },
+    "secciones": 3
+  },
+  "productos": {
+    "pagina": "/productos",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 46,
+      "gl": 47,
+      "en": 45
+    },
+    "secciones": 3
+  },
+  "proponer": {
+    "pagina": "/participa/proponer",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 48,
+      "gl": 52,
+      "en": 48
+    },
+    "secciones": 2
+  },
+  "raquel-c": {
+    "pagina": "/equipo/raquel-c",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 119,
+      "gl": 124,
+      "en": 121
+    },
+    "secciones": 7
+  },
+  "tarkor": {
+    "pagina": "/proyectos/tarkor",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 232,
+      "gl": 250,
+      "en": 243
+    },
+    "secciones": 8
+  },
+  "toveriai": {
+    "pagina": "/proyectos/toveriai",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 215,
+      "gl": 230,
+      "en": 240
+    },
+    "secciones": 8
+  },
+  "unirse": {
+    "pagina": "/participa/unirse",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 47,
+      "gl": 61,
+      "en": 53
+    },
+    "secciones": 2
+  }
+}

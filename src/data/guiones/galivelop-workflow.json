@@ -1,6 +1,8 @@
 {
   "pagina": "/proyectos/galivelop-workflow",
-  "audio": ["es"],
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 230, "gl": 247, "en": 244 },
+  "secciones": 8,
   "narra": "2026-11-29",
   "notas": [
     "Pronunciación: «Galivelop» como ga-li-ve-LOP; «workflow» a la inglesa (uórk-flou); «Matt Pocock» a la inglesa (mat po-cok); «Dex Horthy» a la inglesa; «Claude» a la francesa (clod); «GitHub» a la inglesa (guit-jab); «Management Center» a la inglesa (ma-nach-ment sen-ter). Los nombres de skills y archivos (gw-selector, AGENTS.md, bitácora) no se leen: se describen con palabras.",
