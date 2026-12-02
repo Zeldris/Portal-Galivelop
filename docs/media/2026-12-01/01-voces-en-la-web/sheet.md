@@ -50,3 +50,4 @@ Languages: es
 
 | Channel | Language | Date | Link |
 |---|---|---|---|
+| linkedin | es | 2026-12-02 | (sin enlace apuntado) |
