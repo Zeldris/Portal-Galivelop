@@ -328,6 +328,9 @@
 .diario-imagen img {
   display: block;
   max-width: 100%;
+  /* Tope de alto para las capturas verticales (un móvil): se ven enteras sin ocupar dos pantallas. */
+  max-height: 40rem;
+  width: auto;
   height: auto;
   border: 1px solid var(--borde);
 }

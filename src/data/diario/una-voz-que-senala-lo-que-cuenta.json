@@ -1,0 +1,272 @@
+{
+  "slug": "una-voz-que-senala-lo-que-cuenta",
+  "fecha": "2026-12-02",
+  "autor": "alvaro-garcia-grana",
+  "tipo": "taller",
+  "titulo": {
+    "es": "Una voz que señala lo que cuenta",
+    "gl": "Unha voz que sinala o que conta",
+    "en": "A voice that points at what it says"
+  },
+  "bajada": {
+    "es": "Que una web se pueda escuchar no basta. Si la voz habla de una tarjeta, tienes que saber cuál es. Así llegué a la forma en que hoy te presentan esta página.",
+    "gl": "Que unha web se poida escoitar non abonda. Se a voz fala dunha tarxeta, tes que saber cal é. Así cheguei á forma en que hoxe che presentan esta páxina.",
+    "en": "A website you can listen to is not enough. If the voice talks about a card, you need to know which one. This is how I got to the way this page is presented to you today."
+  },
+  "descripcion": {
+    "es": "Cómo la voz de esta web recorre cada página sección a sección y señala lo que nombra, y lo que hubo que arreglar en el móvil.",
+    "gl": "Como a voz desta web percorre cada páxina sección a sección e sinala o que nomea, e o que houbo que arranxar no móbil.",
+    "en": "How this website's voice walks each page section by section and points at what it names, and what had to be fixed on mobile."
+  },
+  "portada": {
+    "src": "marca/diario-lector.webp",
+    "ancho": 1600,
+    "alto": 1062,
+    "alt": {
+      "es": "Cabecera del inicio de Galivelop con la invitación «Escuchar la página» y la duración de la presentación guiada",
+      "gl": "Cabeceira do inicio de Galivelop co convite «Escoitar a páxina» e a duración da presentación guiada",
+      "en": "The Galivelop home page header with the “Listen to the page” invitation and the length of the guided tour"
+    }
+  },
+  "secciones": [
+    {
+      "etiqueta": {
+        "es": "El punto de partida",
+        "gl": "O punto de partida",
+        "en": "The starting point"
+      },
+      "titulo": {
+        "es": "Escuchar sin perderse",
+        "gl": "Escoitar sen perderse",
+        "en": "Listening without getting lost"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Leer una página en voz alta es fácil: un audio y un botón. Lo difícil es que quien escucha sepa en cada momento de qué se le está hablando.",
+            "gl": "Ler unha páxina en voz alta é doado: un audio e un botón. O difícil é que quen escoita saiba en cada momento de que se lle está a falar.",
+            "en": "Reading a page aloud is easy: one audio file and a button. The hard part is making sure the listener knows, at every moment, what is being talked about."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Por eso el lector no reproduce la página de un tirón. La recorre por secciones, y cada sección tiene su propio trozo de audio. Cuando empieza uno, la página baja hasta esa sección y la rodea con un contorno, para que sepas dónde mirar.",
+            "gl": "Por iso o lector non reproduce a páxina dunha tirada. Percórrea por seccións, e cada sección ten o seu propio anaco de audio. Cando empeza un, a páxina baixa ata esa sección e rodéaa cun contorno, para que saibas onde mirar.",
+            "en": "That is why the reader does not play the page in one go. It walks through it section by section, and each section has its own piece of audio. When one starts, the page scrolls down to that section and draws an outline around it, so you know where to look."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Quien habla no soy yo: es un narrador que presenta la página, también la mía, como lo haría alguien que te enseña el sitio.",
+            "gl": "Quen fala non son eu: é un narrador que presenta a páxina, tamén a miña, como o faría alguén que che ensina o sitio.",
+            "en": "The one speaking is not me: it is a narrator who presents the page, mine included, the way someone showing you around would."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Señalar",
+        "gl": "Sinalar",
+        "en": "Pointing"
+      },
+      "titulo": {
+        "es": "La voz señala",
+        "gl": "A voz sinala",
+        "en": "The voice points"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Hay secciones más altas que la pantalla, o con varias tarjetas. Ahí no basta con marcar el bloque entero. Cuando la voz nombra un proyecto, un paso o un campo de un formulario, el contorno salta a ese elemento y lo trae a la vista.",
+            "gl": "Hai seccións máis altas ca pantalla, ou con varias tarxetas. Aí non abonda con marcar o bloque enteiro. Cando a voz nomea un proxecto, un paso ou un campo dun formulario, o contorno salta a ese elemento e tráeo á vista.",
+            "en": "Some sections are taller than the screen, or hold several cards. There, marking the whole block is not enough. When the voice names a project, a step or a form field, the outline jumps to that element and brings it into view."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-lector-enfoque.webp",
+          "ancho": 1440,
+          "alto": 900,
+          "alt": {
+            "es": "Sección «Líneas de trabajo» del inicio rodeada por un contorno, con un segundo contorno en la tarjeta «Mundos que viven solos» y la barra del lector abajo",
+            "gl": "Sección «Liñas de traballo» do inicio rodeada por un contorno, cun segundo contorno na tarxeta «Mundos que viven sós» e a barra do lector abaixo",
+            "en": "The “Areas of work” section of the home page with an outline around it, a second outline on the “Worlds that live on their own” card and the reader bar at the bottom"
+          },
+          "pie": {
+            "es": "La voz llega a la segunda línea de trabajo.",
+            "gl": "A voz chega á segunda liña de traballo.",
+            "en": "The voice reaches the second area of work."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "No apunto a mano en qué segundo pasa cada cosa. Cada señal va atada a una frase del texto, y el momento se calcula según dónde cae esa frase dentro del trozo. Así, si vuelvo a generar una voz, las señales siguen en su sitio sin tocar nada.",
+            "gl": "Non apunto a man en que segundo pasa cada cousa. Cada sinal vai atado a unha frase do texto, e o momento calcúlase segundo onde cae esa frase dentro do anaco. Así, se volvo xerar unha voz, os sinais seguen no seu sitio sen tocar nada.",
+            "en": "I do not note down by hand the second at which each thing happens. Each cue is tied to a sentence of the text, and the moment is worked out from where that sentence falls within the piece. So if I generate a voice again, the cues stay in place without touching anything."
+          }
+        },
+        {
+          "tipo": "decision",
+          "texto": {
+            "es": "Cada señal va atada a una frase, no a un segundo del reloj.",
+            "gl": "Cada sinal vai atado a unha frase, non a un segundo do reloxo.",
+            "en": "Each cue is tied to a sentence, not to a second on the clock."
+          },
+          "cita": {
+            "es": "Una norma del taller",
+            "gl": "Unha norma do obradoiro",
+            "en": "A workshop rule"
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "También quería que la pantalla no bailara. Si el elemento ya se ve entero, la vista no se mueve; si no cabe, se coloca su principio. En un móvil, saltar de una tarjeta a la de al lado sin ese cuidado hace temblar la página.",
+            "gl": "Tamén quería que a pantalla non bailase. Se o elemento xa se ve enteiro, a vista non se move; se non cabe, colócase o seu principio. Nun móbil, saltar dunha tarxeta á do lado sen ese coidado fai tremer a páxina.",
+            "en": "I also wanted the screen not to jump around. If the element is already fully visible, the view does not move; if it does not fit, its start is placed in view. On a phone, hopping from one card to the next without that care makes the page shake."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-lector-movil.webp",
+          "ancho": 720,
+          "alto": 1558,
+          "alt": {
+            "es": "Inicio de Galivelop en un móvil con el lector en marcha: una sección rodeada por un contorno y la barra del lector abajo",
+            "gl": "Inicio de Galivelop nun móbil co lector en marcha: unha sección rodeada por un contorno e a barra do lector abaixo",
+            "en": "The Galivelop home page on a phone with the reader playing: a section with an outline around it and the reader bar at the bottom"
+          },
+          "pie": {
+            "es": "El lector en un móvil.",
+            "gl": "O lector nun móbil.",
+            "en": "The reader on a phone."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "La invitación",
+        "gl": "O convite",
+        "en": "The invitation"
+      },
+      "titulo": {
+        "es": "Invitar a escuchar",
+        "gl": "Convidar a escoitar",
+        "en": "Inviting you to listen"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "El primer lector se abría con un botón flotante en una esquina. Funcionaba, pero no decía qué ibas a encontrar.",
+            "gl": "O primeiro lector abríase cun botón flotante nunha esquina. Funcionaba, pero non dicía que ías atopar.",
+            "en": "The first reader opened from a floating button in a corner. It worked, but it did not tell you what you would find."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Probé varias formas antes de quedarme con una. Ahora, en la cabecera de cada página que tiene lectura, hay una invitación: «Escuchar la página», cuánto dura la presentación y el aviso de que la voz es sintética. El botón flotante sigue, pero solo aparece cuando la invitación ya no está en pantalla.",
+            "gl": "Probei varias formas antes de quedar cunha. Agora, na cabeceira de cada páxina que ten lectura, hai un convite: «Escoitar a páxina», canto dura a presentación e o aviso de que a voz é sintética. O botón flotante segue, pero só aparece cando o convite xa non está na pantalla.",
+            "en": "I tried several designs before settling on one. Now, in the header of every page that can be read aloud, there is an invitation: “Listen to the page”, how long the tour lasts and a note that the voice is synthetic. The floating button is still there, but it only shows up once the invitation is off the screen."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-lector-invitacion.webp",
+          "ancho": 744,
+          "alto": 242,
+          "alt": {
+            "es": "Invitación de la cabecera: «Presentación guiada», su duración, el botón «Escuchar la página» y el aviso de la voz sintética",
+            "gl": "Convite da cabeceira: «Presentación guiada», a súa duración, o botón «Escoitar a páxina» e o aviso da voz sintética",
+            "en": "The header invitation: “Guided tour”, its length, the “Listen to the page” button and the synthetic voice note"
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Tropiezos",
+        "gl": "Tropezos",
+        "en": "Stumbles"
+      },
+      "titulo": {
+        "es": "Lo que se torció en el móvil",
+        "gl": "O que se torceu no móbil",
+        "en": "What went wrong on mobile"
+      },
+      "bloques": [
+        {
+          "tipo": "lista",
+          "titulo": {
+            "es": "Tres cosas que tuve que arreglar",
+            "gl": "Tres cousas que tiven que arranxar",
+            "en": "Three things I had to fix"
+          },
+          "items": [
+            {
+              "es": "El contorno se dibujaba por dentro de la sección, y en pantallas estrechas cortaba el principio de un título y pisaba el texto de debajo. Ahora va por fuera.",
+              "gl": "O contorno debuxábase por dentro da sección, e en pantallas estreitas cortaba o principio dun título e pisaba o texto de debaixo. Agora vai por fóra.",
+              "en": "The outline was drawn inside the section, and on narrow screens it cut off the start of a heading and ran over the text below. Now it goes outside."
+            },
+            {
+              "es": "En los móviles más estrechos, la invitación quedaba por debajo del borde de la pantalla y el botón flotante seguía escondido. No había forma de empezar sin bajar. Ahora el botón sale siempre que la invitación no se ve.",
+              "gl": "Nos móbiles máis estreitos, o convite quedaba por debaixo do bordo da pantalla e o botón flotante seguía agochado. Non había forma de empezar sen baixar. Agora o botón sae sempre que o convite non se ve.",
+              "en": "On the narrowest phones, the invitation sat below the edge of the screen and the floating button stayed hidden. There was no way to start without scrolling. Now the button appears whenever the invitation is out of sight."
+            },
+            {
+              "es": "El botón tardaba en aparecer, porque esperaba a que llegara el lector entero. Ahora está desde el primer momento, y el lector llega al pulsarlo.",
+              "gl": "O botón tardaba en aparecer, porque agardaba a que chegase o lector enteiro. Agora está desde o primeiro momento, e o lector chega ao premelo.",
+              "en": "The button was slow to appear, because it waited for the whole reader to arrive. Now it is there from the start, and the reader arrives when you press it."
+            }
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Queda una por comprobar: que en un iPhone suene a la primera al pulsar. Está preparado para ello, pero aún no lo he probado en uno de verdad.",
+            "gl": "Queda unha por comprobar: que nun iPhone soe á primeira ao premer. Está preparado para iso, pero aínda non o probei nun de verdade.",
+            "en": "One is still to be checked: that on an iPhone it plays the first time you press. It is prepared for that, but I have not yet tried it on a real one."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "El control",
+        "gl": "O control",
+        "en": "Control"
+      },
+      "titulo": {
+        "es": "A tu ritmo",
+        "gl": "Ao teu ritmo",
+        "en": "At your own pace"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Si mientras escuchas te pones a bajar por tu cuenta, el lector se pausa: entiendo que quieres leer a tu ritmo. Puedes volver a la sección anterior, saltar a la siguiente o cerrarlo cuando quieras.",
+            "gl": "Se mentres escoitas te pos a baixar pola túa conta, o lector pausa: entendo que queres ler ao teu ritmo. Podes volver á sección anterior, saltar á seguinte ou pechalo cando queiras.",
+            "en": "If you start scrolling on your own while listening, the reader pauses: I take it you want to read at your own pace. You can go back to the previous section, skip to the next one or close it whenever you like."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "La presentación está en castellano, gallego e inglés, en las páginas principales de la web. Si quieres probarla, la invitación está arriba del todo.",
+            "gl": "A presentación está en castelán, galego e inglés, nas páxinas principais da web. Se queres probala, o convite está arriba de todo.",
+            "en": "The tour is in Spanish, Galician and English, on the website's main pages. If you want to try it, the invitation is right at the top."
+          }
+        }
+      ]
+    }
+  ]
+}
