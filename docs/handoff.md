@@ -6,11 +6,11 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
 
 | | |
 |---|---|
-| **Actualizado** | 2026-12-02 (índice del diario a dos columnas, `ccr-b5664d58-ozb4cv`) |
+| **Actualizado** | 2026-12-02 (diario a `main`, `ccr-b5664d58-ozb4cv`) |
 | **Rama de trabajo** | `claude/galivelop-dev-portal-1h89ci` (la que publica la tarea semanal); esta sesión, `ccr-b5664d58-ozb4cv` (sigue a `ccr-1c3b5b63-tdttd6`, 3b46928) |
 | **Tarea en curso** | Diario (la persona, 2026-11-28). **A. Índice con muchas entradas** (Q-53 a Q-57): filtros por tipo y proyecto en la dirección a partir de 10 entradas, meses con años viejos plegados, «Ver más» tras 12, bloque «Del diario» en fichas y perfiles; prototipo aprobado por la persona («Apruebo el indice del diario», 2026-11-28), en implementación con un subagente (código: lleva `/code-review` y marca antes del domingo). **B. «Ningún proyecto nace solo»** (Q-58): texto es aprobado y en singular, y figuras aprobadas, en `docs/tasks/entrada-proyectos-conectados.md`. **C. Primera persona del singular** (la persona, «1. Si 2. Si»): norma cambiada y las cuatro entradas que no son relato, en singular (es, gl y en; 3dcf9c4). Presupuesto de compactaciones: 1 (lleva 5) |
 | **Siguiente paso** | Fusionar `main` en `claude/galivelop-dev-portal-1h89ci` (la rama semanal) para que el domingo no publique atrás. Las og 50, 48, 39 y 52 esperan la página de su proyecto. |
-| **En `main`** | **Imágenes del generador del 2026-11-30** (`claude/imagenes-generador-2`, subida directa con confirmación de la persona, «1. si», CI en verde en 719958c): portadas de Tarkor y toVeriAI, icono y og de Evaluator, tarjetas de Runtime, Artifacts, Watch y Worlds y las piezas del portal. Antes: 0.10.0 y Reddit (765bb30, 2026-11-29). |
+| **En `main`** | **Diario del 2026-12-02** (subida directa con confirmación de la persona, «Llevamos a main los últimos cambios», 04da303; check y CI en verde sobre el mismo commit): índice del diario a dos columnas con `srcset`, entrada «Una voz que señala lo que cuenta», «Escribir para el oído» al día y la pieza de LinkedIn de las voces. Antes: imágenes del generador del 2026-11-30 (719958c). |
 | **Tests** | `npm run check`: tsc 0 errores, `prettier --check` de `src/`, vitest y `tools/qa/tests/test-ganchos.sh`. `npm run build` correcto (57 páginas estáticas, sitemap, robots, llms y feeds) |
 
 ### Para la próxima publicación
@@ -28,7 +28,7 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
   - Lo anterior está en `main` desde el 2026-11-29 (765bb30); su detalle (avisos, audios pendientes, leves), en [`docs/records/handoff-archive.md`](records/handoff-archive.md#para-la-próxima-publicación-en-main-el-2026-11-29).
 
 La web se publica los domingos a las 20:45 (hora de Madrid) con la tarea programada «Proyectos semanal» (ver `AGENTS.md`).
-Aquí se apunta lo que está en la rama de trabajo y aún no en `main`.
+Aquí se apunta lo que está en la rama de trabajo y aún no en `main`. Todo lo de arriba está en `main` desde el 2026-12-02 (04da303).
 
 ## Hecho
 
