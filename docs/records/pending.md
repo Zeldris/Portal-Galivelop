@@ -12,6 +12,8 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   `SIZES_BLOQUE` copian a mano 514, 88 y 72 px del CSS (`--ancho`, `--espacio-tarjeta`, gap y borde): solo los ata un
   comentario en `src/estilos/diario.css`. (4) Probar `min()` dentro de `sizes` en Firefox y Safari (la persona): si un
   navegador lo rechaza, toma `100vw` y en escritorio baja el original.
+  (5) Con la letra raíz a 2× o más y una ventana de 2048 px o más, el bloque «Del diario» cae a una columna
+  (`18rem` y `64em` van en rem, `sizes` en `vw`) y `SIZES_BLOQUE` se queda corto (revisión de 9d7109e).
 - **Leves de la revisión del diario en llano** (b271cd7, 2026-11-27):
   (1) `conCodigo` de `scripts/paginas-estaticas.mjs` se queda sin test en el estático, porque ninguna entrada lleva ya
   `código` (el de React lo cubre `src/utils/codigo.test.tsx`); hace falta una entrada de prueba, y `src/estatico.test.ts`
