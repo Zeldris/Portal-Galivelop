@@ -4,6 +4,14 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Leves de la revisión del índice del diario a dos columnas** (ba422a3, 2026-12-02):
+  (1) Un móvil de densidad 3 baja el original de la portada (117-280 KB frente a 25-58 KB de la miniatura), también en
+  la primera tarjeta de `/diario`: falta una versión `-movil.webp` de 960 px como la de `srcsetCabecera` (`src/data/marca.ts`).
+  (2) `srcsetTarjeta` (`src/data/diario.ts`) repite el mismo archivo con dos anchos si `miniDe` devuelve el `src` sin
+  cambiar (portada que no es `.webp` o ya es `-mini`); hoy no pasa con ninguna entrada. (3) `SIZES_TARJETA` y
+  `SIZES_BLOQUE` copian a mano 514, 88 y 72 px del CSS (`--ancho`, `--espacio-tarjeta`, gap y borde): solo los ata un
+  comentario en `src/estilos/diario.css`. (4) Probar `min()` dentro de `sizes` en Firefox y Safari (la persona): si un
+  navegador lo rechaza, toma `100vw` y en escritorio baja el original.
 - **Leves de la revisión del diario en llano** (b271cd7, 2026-11-27):
   (1) `conCodigo` de `scripts/paginas-estaticas.mjs` se queda sin test en el estático, porque ninguna entrada lleva ya
   `código` (el de React lo cubre `src/utils/codigo.test.tsx`); hace falta una entrada de prueba, y `src/estatico.test.ts`

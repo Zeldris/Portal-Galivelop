@@ -238,6 +238,12 @@ describe('imágenes, portada y tipo', () => {
       'srcSet="/proyectos/p/portada-mini.webp 720w, /proyectos/p/portada.webp 1600w"',
     );
     expect(html).toMatch(/sizes="\(min-width: 48em\)/);
+    // Una portada de 720 px o menos solo tiene la miniatura: dos candidatos con el mismo ancho serían un srcset inválido.
+    const estrecha = envolver(
+      <TarjetaEntrada e={{ ...prueba, portada: { ...prueba.portada!, ancho: 720, alto: 405 } }} />,
+      '/diario',
+    );
+    expect(estrecha).toContain('srcSet="/proyectos/p/portada-mini.webp 720w"');
     expect(html).toContain('alt="Alt de la portada"');
     expect(html).toContain('<span class="diario-tipo">Relato</span>');
     expect(

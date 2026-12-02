@@ -6,6 +6,7 @@ import {
   entradas,
   minutosLectura,
   rutaMini,
+  SIZES_BLOQUE,
   SIZES_TARJETA,
   srcsetTarjeta,
   tipoDe,
@@ -35,9 +36,12 @@ export function TarjetaEntrada({
   e,
   primera = false,
   Titulo = 'h2',
+  sizes = SIZES_TARJETA,
 }: {
   e: EntradaDiario;
   primera?: boolean;
+  /** `sizes` de la miniatura según la rejilla donde se pinte: el índice o el bloque «Del diario». */
+  sizes?: string;
   /** Nivel del título según dónde se pinte: bajo un encabezado de mes o de bloque, h3. */
   Titulo?: 'h2' | 'h3';
 }) {
@@ -50,7 +54,7 @@ export function TarjetaEntrada({
           className="diario-miniatura"
           src={rutaMini(e.portada.src)}
           srcSet={srcsetTarjeta(e.portada)}
-          sizes={SIZES_TARJETA}
+          sizes={sizes}
           alt={tx(e.portada.alt)}
           loading={primera ? undefined : 'lazy'}
           decoding="async"
@@ -99,7 +103,7 @@ export function BloqueDiario(
       <ul className="diario-indice">
         {recientes.map((e) => (
           <li key={e.slug}>
-            <TarjetaEntrada e={e} Titulo="h3" />
+            <TarjetaEntrada e={e} Titulo="h3" sizes={SIZES_BLOQUE} />
           </li>
         ))}
       </ul>

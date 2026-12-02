@@ -78,6 +78,9 @@ export const rutaMini = (src: string): string => ruta(miniDe(src));
  */
 export const SIZES_TARJETA = '(min-width: 48em) min(514px, calc(50vw - 88px)), calc(100vw - 72px)';
 
+/** Ancho de la tarjeta en el bloque «Del diario» de fichas y perfiles: una columna hasta 64em; desde ahí, 2 o 3. */
+export const SIZES_BLOQUE = '(min-width: 64em) min(514px, calc(50vw - 88px)), calc(100vw - 72px)';
+
 /** `srcset` de la miniatura de la tarjeta: la miniatura (720 px) y, si es más ancho, el original. */
 export function srcsetTarjeta(portada: { src: string; ancho: number }): string {
   const mini = `${rutaMini(portada.src)} ${ANCHO_MINI}w`;
