@@ -4,11 +4,8 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
-- **Enganchar `npm run probar:audio` antes de `main`** (2026-12-03): (1) y (2) de la comprobación determinista del
-  audio ya están (`src/utils/formatoMp3.test.ts` en el check; `tools/qa/probar-audio.cjs` tras el build). Falta (3):
-  correrla en `.githooks/pre-push` o en el CI cuando el diff toque `src/components/Lector*`, `src/utils/audio*` o
-  `public/audio/`; toca ganchos, así que lo decide la persona. La regla 2 (nada sonando cuando arranca una voz) no
-  saltó en Chromium con la versión rota: si Android confirma otra causa, reescribir las reglas con ella.
+- **Reglas de `probar:audio` con la causa de Android** (2026-12-03): la regla 2 (nada sonando cuando arranca una voz)
+  no saltó en Chromium con la versión rota; si la prueba de la persona en Android confirma otra causa, reescribirlas.
 - **Leves de la revisión del índice del diario a dos columnas** (ba422a3, 2026-12-02):
   (1) Un móvil de densidad 3 baja el original de la portada (117-280 KB frente a 25-58 KB de la miniatura), también en
   la primera tarjeta de `/diario`: falta una versión `-movil.webp` de 960 px como la de `srcsetCabecera` (`src/data/marca.ts`).

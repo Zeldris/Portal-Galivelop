@@ -171,6 +171,20 @@ jobs:
       # Portal: el build de la web tras el check.
       - name: Build
         run: npm run build
+      # Portal: la prueba del audio del lector (tools/qa/probar-audio.cjs, 2026-12-03), solo si el cambio frente a la
+      # rama base toca el lector, sus audios o la propia prueba. Playwright no es dependencia: se instala aquí, sin guardar.
+      - name: Audio del lector
+        run: |
+          base=origin/main
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then base="origin/$GITHUB_BASE_REF"; fi
+          if git diff --quiet "$(git merge-base "$base" HEAD)" HEAD -- 'src/components/Lector*' 'src/utils/audioEntero*' \
+              'src/utils/formatoMp3*' 'src/utils/guion*' src/data/guiones public/audio tools/qa/probar-audio.cjs; then
+            echo "el cambio no toca el lector ni sus audios; sin prueba de audio"
+            exit 0
+          fi
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          npm run probar:audio
       - name: Base branch's pre-commit over the pull request
         if: github.event_name == 'pull_request'
         run: |
