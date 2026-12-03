@@ -4,8 +4,6 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
-- **Reglas de `probar:audio` con la causa de Android** (2026-12-03): la regla 2 (nada sonando cuando arranca una voz)
-  no saltó en Chromium con la versión rota; si la prueba de la persona en Android confirma otra causa, reescribirlas.
 - **Leves de la revisión del índice del diario a dos columnas** (ba422a3, 2026-12-02):
   (1) Un móvil de densidad 3 baja el original de la portada (117-280 KB frente a 25-58 KB de la miniatura), también en
   la primera tarjeta de `/diario`: falta una versión `-movil.webp` de 960 px como la de `srcsetCabecera` (`src/data/marca.ts`).
