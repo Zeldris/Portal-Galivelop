@@ -526,21 +526,27 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-59
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-03
 - Question: Audio del lector que suena mal en la primera visita: ¿en qué aparato y navegador pasa?
 - Recommendation: Dime el aparato y el navegador exactos (p. ej. iPhone 13, Safari)
+- Answer: Android Chrome
+- Answered: 2026-12-03
 
 ## Q-60
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-03
 - Question: ¿Cómo suena mal? a) entrecortado, con cortes o saltos; b) distorsionado o metálico, como un teléfono; c) más rápido, lento o con otro tono; d) dos voces a la vez o con eco
 - Recommendation: a, b, c o d; si es otra cosa, descríbela
+- Answer: con eco, como en un baño y con la voz de fondo; al recargar suena bien
+- Answered: 2026-12-03
 
 ## Q-61
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-03
 - Question: ¿Suena mal toda la lectura o solo el principio (la primera sección)?
 - Recommendation: Indica si pasa en todas las secciones o solo en la primera
+- Answer: solo la cabecera; también al cambiar de idioma sin recargar
+- Answered: 2026-12-03
