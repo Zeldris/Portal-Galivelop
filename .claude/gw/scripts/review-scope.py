@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.1
 """The files the phase 1 `/code-review` reads before the protected branch: the branch's diff without `vendored` files (D82).
 
   python3 review-scope.py [--base REV] [--workflow DIR] [--all] [--worktree]
@@ -220,7 +220,17 @@ def main(argv=None):
                   f"--worktree: python3 {Path(__file__).name} --worktree", file=sys.stderr)
         skip = set()
         if not args.all:
-            skip = vendored(root, workflow_dir(args.workflow, root, cfg))
+            try:
+                skip = vendored(root, workflow_dir(args.workflow, root, cfg))
+            except ScopeError as exc:
+                # E98: only the list of vendored files needs the workflow copy. --trivial can decide without it, on
+                # the whole diff: that counts more lines (the vendored copies too), so it can say "not trivial" for
+                # a diff that is, never the reverse. A copy given by hand (--workflow, GW_WORKFLOW) that is wrong
+                # stays an error.
+                if not args.trivial or args.workflow or os.environ.get("GW_WORKFLOW"):
+                    raise
+                print(f"{PROG}: warning: no workflow copy, so vendored files are not left out of the --trivial "
+                      f"count ({exc})", file=sys.stderr)
         kept = [p for p in paths if p not in skip]
         if args.trivial:
             return trivial(root, cfg, base, kept)

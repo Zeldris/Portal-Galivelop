@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.1
 """Hand-off log rules. The branch-row rules need `"logRows": true` in .claude/gw.json (a no-op otherwise); the
 size and "Done" rules of `check`, and the `done` subcommand, work on any log.
 
@@ -79,8 +79,8 @@ contradicting "Next" lines, so each branch writes only in its own row and the ro
                                                  (the pre-commit hook, so the failure comes before the commit, not at
                                                  the push); passes at once if the log is not staged or is new, on a
                                                  detached HEAD (WARNING) and while a merge, cherry-pick or rebase is closing
-  handoff.py set-row TEXT [--branch BRANCH]     rewrite the text of BRANCH's row (default: the current branch) without
-                                                 closing it; fails, and writes nothing, if the row is missing, TEXT is
+  handoff.py set-row TEXT [--branch BRANCH] [--create]     rewrite the text of BRANCH's row (default: the current branch) without
+                                                 closing it; fails, and writes nothing, if the row is missing (--create adds it), TEXT is
                                                  empty or has a newline, or it passes 600 characters; prints the
                                                  row as written and n/limit (set-row and close-row); both also set
                                                  today's date in the "Updated" row, if the log has one (D154)
@@ -381,10 +381,11 @@ def done_problems(text, add, recheck, limit):
         glued = GLUED_ITEM.search(line)
         if glued:
             out.append(f"an item is glued to the end of another one (\"…{line[max(glued.start() - 15, 0):glued.end() + 10]}…\"); "
-                       f"put each item on its own line, as \"N. \", then rerun: {recheck}")
+                       f"put each item on its own line, as \"N. \", then rerun: {recheck}; do not edit the Done section by hand, "
+                       f"add entries with: {add}")
     if numbers and numbers != list(range(1, len(numbers) + 1)):
         out.append("the Done items are numbered " + ", ".join(map(str, numbers)) + "; number them 1..n in order "
-                   f"(the next entry renumbers them: {add})")
+                   f"(do not edit the Done section by hand: the next entry renumbers them: {add})")
     if len(numbers) > limit:
         out.append(f"the Done section has {len(numbers)} items (limit {limit}); delete the oldest ones, the history "
                    f"is in git (the next entry drops them: {add})")
@@ -1122,8 +1123,10 @@ def write_atomic(path, data):
             pass
 
 
-def rewrite_row(ctx, branch, text):
-    """Replace the text of `branch`'s row in the log file. Returns (rows found, the new row); writes only if exactly 1."""
+def rewrite_row(ctx, branch, text, create=False):
+    """Replace the text of `branch`'s row in the log file. Returns (rows found, the new row); writes only if exactly 1.
+    With `create` and no row for the branch, the row is added under the last branch row (E113), with that row's label
+    (else the Spanish or English default), and 1 is returned."""
     path = ctx.root / ctx.log
     try:
         with open(path, encoding="utf-8", newline="") as f:  # Path.read_text(newline=) is Python 3.13+
@@ -1138,6 +1141,28 @@ def rewrite_row(ctx, branch, text):
         if m and m.group("branch") == branch:
             lines[i] = new = f"| **{m.group('label')} · `{branch}`** | {text} |"
             hit += 1
+    if hit == 0 and create:
+        rows = [(i, ROW.match(l)) for i, l in enumerate(lines) if ROW.match(l)]
+        if rows:
+            at, last = rows[-1]
+            label = last.group("label")
+        else:
+            at = next((i for i, l in enumerate(lines) if STATE_HEADING.match(l)), None)
+            if at is None:
+                return 0, None
+            end = next((j for j in range(at + 1, len(lines)) if lines[j].startswith("#")), len(lines))
+            table = [j for j in range(at + 1, end) if lines[j].startswith("|")]  # only the state section's own table
+            english = log_is_english(ctx)
+            if table:
+                at = table[-1]
+            else:  # E121: no table there: make one, never put the row in another section's table
+                head = ["", "| Field | Value |", "|---|---|"] if english else ["", "| Campo | Valor |", "|---|---|"]
+                lines[at + 1:at + 1] = head
+                at += len(head)
+            label = "Task in progress" if english else "Tarea en curso"
+        new = f"| **{label} · `{branch}`** | {text} |"
+        lines.insert(at + 1, new)
+        hit = 1
     if hit == 1:
         day = today()  # D154: the commit-msg rejects a stale "Updated" row
         for i, line in enumerate(lines):
@@ -1357,9 +1382,10 @@ def cmd_set_row(ctx, args):
         print(f"handoff: the text has {len(text)} characters (limit {limit}); shorten it, or move what is done to the Done "
               f"section: python3 {HERE / 'handoff.py'} done \"<text>\"")
         return 1
-    hit, row = rewrite_row(ctx, branch, text)
+    hit, row = rewrite_row(ctx, branch, text, create=args.create)
     if hit != 1:
-        print(f"handoff: found {hit} rows for {branch}, expected 1; add the row first: edit {ctx.log}")
+        print(f"handoff: found {hit} rows for {branch}, expected 1; add the row: python3 {HERE / 'handoff.py'} set-row "
+              f"--create \"<text>\" --branch {branch}")
         return 1
     print(f"handoff: row of {branch} updated in {ctx.log} ({len(text)} characters); commit it together with the work")
     show_row(ctx, row, text)
@@ -1779,6 +1805,7 @@ def main(argv=None):
     w = sub.add_parser("set-row")
     w.add_argument("text")
     w.add_argument("--branch", dest="branch_opt")
+    w.add_argument("--create", action="store_true")
     args = p.parse_args(argv)
     if args.cmd == "own-row" and (args.staged == (args.commit is not None) or (args.commit is None) != (args.branch is None)):
         print("handoff: own-row takes COMMIT BRANCH, or --staged alone; run: handoff.py own-row --staged", file=sys.stderr)

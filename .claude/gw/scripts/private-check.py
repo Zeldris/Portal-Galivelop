@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.1
 """Nothing private reaches the public repo (plan §10, E2): key formats, e-mail addresses and private names.
 
   python3 private-check.py --range A..B   # what the commits of A..B add, one commit at a time
@@ -11,6 +11,9 @@
   python3 private-check.py --names-required --dest BRANCH  # only whether the push to BRANCH needs the local list and
                                           # it is missing (exit 1, with both fixes); the pre-push runs it on the
                                           # destination of every pushed ref, even one that brings no new commit
+  python3 private-check.py --init-local   # write .claude/gw.local.json with the names that look private (git user name,
+                                          # e-mail local part, owner and repo of origin) minus those a tracked file
+                                          # already shows; never overwrites, needs the file git-ignored (E114)
   options: --no-names (skip the private names), --root PATH, --rev REV (read .claude/gw.json as commit REV has it),
            --base SHA / --remote NAME / --ref BRANCH (the pre-push passes them: the remote tip already pushed, the
            remote and the branch pushed, so a failure names the exact command that fixes only the unpushed commits),
@@ -47,6 +50,7 @@ Exit 0 clean, 1 something found (at most 10 hits, `path:line: <kind> <match>`), 
 The config is read by config.py, the only reader of .claude/gw.json and .claude/gw.local.json. Python 3.8+.
 """
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -330,6 +334,52 @@ def no_list_message(settings):
             f'{{"privateNames": ["..."]}}, then push again')
 
 
+def init_local(root, settings):
+    """--init-local (E114): create the local list from names that look private and are not already public (a name a
+    tracked file shows is public: git grep). 0 written, 1 refused (the file exists, or is not git-ignored)."""
+    path = root / config.LOCAL_REL
+    rel = config.LOCAL_REL.as_posix()
+    if path.exists():
+        print(f"{PROG}: {rel} already exists; edit it by hand (it is never overwritten)", file=sys.stderr)
+        return 1
+    try:
+        git(root, "check-ignore", "-q", rel)
+    except CheckError:
+        print(f"{PROG}: {rel} is not git-ignored, so it could be committed; add it to .gitignore first "
+              f"(python3 {HERE / 'apply.py'} {root} does it), then run this again", file=sys.stderr)
+        return 1
+
+    def conf(key):
+        try:
+            return git(root, "config", key).strip()
+        except CheckError:
+            return ""
+    found = []
+    url = conf("remote.origin.url")
+    m = re.search(r"[:/]([^/:]+)/([^/]+?)(?:\.git)?/?$", url)
+    email = conf("user.email")
+    for cand in (conf("user.name"), email.split("@")[0] if "@" in email else "", m.group(1) if m else "",
+                 m.group(2) if m else ""):
+        if len(cand) >= 3 and cand.lower() not in [c.lower() for c in found]:
+            found.append(cand)
+    names, public = [], []
+    for cand in found:
+        try:
+            shown = bool(git(root, "grep", "-l", "-i", "-F", "-e", cand, "HEAD", "--").strip())
+        except CheckError:  # exit 1 of git grep: not found
+            shown = False
+        (public if shown else names).append(cand)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"privateNames": names}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{PROG}: wrote {rel} with {len(names)} name(s): {', '.join(names) or '(none)'}")
+    if public:
+        print(f"{PROG}: left out (already public in a tracked file): {', '.join(public)}")
+    print(f"{PROG}: add the project names, clients and people you want kept private, then check: "
+          f"python3 {HERE / 'config.py'} --root {root} local; in a cloud container, put the same JSON "
+          f"object (not a path) in ${settings['localEnv']}")
+    return 0
+
+
 def names_required(root, cfg, settings, args):
     """--names-required: 1 when the push to --ref needs the list and there is none, 0 otherwise (a malformed list
     still raises: exit 2). Asked apart from the scans so a push that brings no new commit is not let through."""
@@ -351,6 +401,8 @@ def main(argv=None):
     what.add_argument("--names-required", action="store_true",
                       help="scan nothing: exit 1 if privateCheck.requireNames asks for the local list for --dest "
                            "(else --ref) and there is none, else 0")
+    what.add_argument("--init-local", action="store_true",
+                      help="create .claude/gw.local.json from names that look private and are not already public")
     parser.add_argument("--label", default="text", help="what --text is called in the findings (default: text)")
     parser.add_argument("--no-names", action="store_true", help="skip the private names of .claude/gw.local.json")
     parser.add_argument("--root", help="project path (default: as config.py finds it)")
@@ -369,6 +421,8 @@ def main(argv=None):
             print(f"{PROG}: off (privateCheck is false in .claude/gw.json)", file=sys.stderr)
             return 0
         names = None
+        if args.init_local:
+            return init_local(root, settings)
         if args.names_required:
             return names_required(root, cfg, settings, args)
         if not args.no_names:

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.1
 # Claude Code PreToolUse hook: no pull request reaches the protected branch without /code-review of the same code,
 # and none is merged with CI not green (plan §5.2). Reads the hook JSON (tool_name, tool_input) on stdin.
 #   - Create: mcp__github__create_pull_request, mcp__github__update_pull_request that sets `base` to the protected
@@ -24,7 +24,8 @@
 #     Create through the API: POST (or -f/-F fields, which make gh send a POST) on repos/<o>/<r>/pulls, base and head
 #     from its fields. A write body this hook cannot read (--input, -F x=@file, curl -d @file, -T) on those paths is
 #     blocked.
-#   - Blocked outright, since nothing can be checked: an API write (POST/PATCH/PUT/DELETE) on
+#   - Blocked outright, since nothing can be checked: mcp__github__push_files, create_or_update_file and delete_file
+#     with branch <protected> (or none: the default branch), and an API write (POST/PATCH/PUT/DELETE) on
 #     repos/<o>/<r>/git/refs/heads/<protected> (or POST git/refs with ref=refs/heads/<protected>) and POST on
 #     repos/<o>/<r>/merges into <protected>, PUT/DELETE on repos/<o>/<r>/contents/… with branch <protected> (or none:
 #     the default branch); a GraphQL call (gh api graphql, curl …/graphql) with any mutation among mergePullRequest,
@@ -783,6 +784,9 @@ def classify(event):
                  "how": "update_pull_request", "reopens": data.get("state") == "open"}]
     if name in ("merge_pull_request", "enable_pr_auto_merge"):
         return [{"kind": "merge", "base": None, "head": None, "repo": repo, "number": number, "how": name}]
+    if name in ("push_files", "create_or_update_file", "delete_file"):
+        # these commit straight to a branch through the API; no branch means the repo's default (protected) one
+        return [{"kind": "ref", "base": data.get("branch") or None, "repo": repo, "how": name}]
     return []  # update_pull_request_branch and the rest bring nothing new to the protected branch
 
 
@@ -1163,7 +1167,7 @@ input="$(cat)"
 # (backslash + letter in the raw input, also after a backslash continuation), which separate words like a space.
 word='(\\([tnr]|u000[9aAdD])|[^[:alnum:]_-])'
 tool='"tool_name"[[:space:]]*:[[:space:]]*'
-pr_tools="${tool}\"mcp__[^\"]*(create_pull_request|update_pull_request|merge_pull_request|enable_pr_auto_merge)\""
+pr_tools="${tool}\"mcp__[^\"]*(create_pull_request|update_pull_request|merge_pull_request|enable_pr_auto_merge|push_files|create_or_update_file|delete_file)\""
 bash_tool="${tool}\"Bash\""
 gh="(^|$word)(gh|curl)$word"
 end="($word|\$)"

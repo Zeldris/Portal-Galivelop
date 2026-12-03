@@ -4,7 +4,7 @@ description: Run the main session as an orchestrator that deals work out to clea
 license: MIT
 compatibility: Claude Code or any Agent Skills agent with subagents; git; reads .claude/gw.json
 metadata:
-  version: "0.10.0"
+  version: "0.10.1"
   source: "Galivelop workshop; generalised from the Tarkor, installer and portal gw-orchestrate-dealer"
 ---
 
@@ -29,7 +29,7 @@ Config values used below come from `.claude/gw.json`: `check`, `log` (handover f
 | Review what returns: `git log`, `git diff --stat`; the whole diff only when in doubt | Commit and push its work, log update in the same commit |
 | `/code-review`, `/gw-opt-tokens`, `/retro`, PR and merge | none |
 
-A read of more than ~200 lines, or a long output, in the main session is a chunk that was not dealt out.
+A read of more than ~200 lines, or a long output, in the main session is a chunk that was not dealt out. **Each task id with code is a chunk by default** (`gw-worker` where it exists): the main session plans, reviews the diff and commits; it implements only the one-file fixes of step 1 (`0.10.1`: 773 main calls at 123k against 86 worker calls at 63k).
 
 ## Steps
 
@@ -134,6 +134,7 @@ A read of more than ~200 lines, or a long output, in the main session is a chunk
   passes a short `/code-review` by a reviewer subagent as soon as the chunk returns, before the next chunk starts
   (commit it first, as `WIP:` if needed). The reviewer compares the diff with the contract (step 3); its fixes land
   before moving on. If the whole-branch review follows right away and is decided, the last block skips its own.
+- **`/code-review` is not wrapped in a reviewer subagent:** the command already runs its own agents; run it as is.
 - **Before the PR, only what matters:** fix what is serious or medium, and what the fix itself breaks; log the minor
   findings in the pending file (`pendingFile`, else `log`), not reviewed again in this PR (`/code-review --max-findings
   all` lists them), or every fix brings new findings and the PR never ends. Its fixes are dealt too (next rule); only a

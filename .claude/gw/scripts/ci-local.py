@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.1
 """Runs the project's GitHub Actions CI on this machine, for when GitHub does not start it (no Actions quota, no
 runners), and with --record records the result in the config's `ciLocalLog` (default docs/records/ci-local.md).
 The PR hook (review-before-main.sh) takes a committed green record as the CI of a PR whose CI never started; a CI
@@ -581,6 +581,10 @@ def changed_files(root, base):
     return sorted(set(out.stdout.split("\n") + extra.stdout.split("\n")) - {""})
 
 
+def as_list(value):
+    return value if isinstance(value, list) else []
+
+
 def matrix_combos(strategy, ev):
     """The matrix combinations of a job ([{}] without a matrix); raises Unknown for one built by an expression."""
     matrix = (strategy or {}).get("matrix") if isinstance(strategy, dict) else None
@@ -593,10 +597,12 @@ def matrix_combos(strategy, ev):
         if not isinstance(v, list):
             raise Unknown(f"matrix.{k} comes from an expression")
     combos = [dict(zip(axes, values)) for values in itertools.product(*axes.values())] if axes else []
-    for ex in matrix.get("exclude") or []:
+    # include/exclude built by an expression cannot be read here: the static axes stand (the expression's extra
+    # combinations are another OS in practice, which this machine could not run anyway)
+    for ex in as_list(matrix.get("exclude")):
         combos = [c for c in combos if not all(c.get(k) == v for k, v in ex.items())]
     originals = [dict(c) for c in combos]
-    for inc in matrix.get("include") or []:
+    for inc in as_list(matrix.get("include")):
         hit = False
         for c, orig in zip(combos, originals):
             if orig is not None and all(orig.get(k, v) == v for k, v in inc.items() if k in orig):

@@ -1,5 +1,5 @@
 {
-  "$comment": "galivelop-workflow v0.10.0",
+  "$comment": "galivelop-workflow v0.10.1",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/zeldris/Galivelop-workflow/main/schema/gw.schema.json",
   "title": "Galivelop-workflow project config (.claude/gw.json)",
@@ -304,6 +304,12 @@
       "default": 80,
       "description": "A13: lines of the template diff apply.py prints for a seeded file the project edited (the rest is counted)."
     },
+    "applyFetchTimeout": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 60,
+      "description": "E121: seconds apply.py waits for the git fetch of the workflow tag of the installed version in a shallow clone; 0 = no limit. A failed or timed-out fetch only warns."
+    },
     "doctorScanBytes": {
       "type": "integer",
       "minimum": 1000,
@@ -325,6 +331,30 @@
       "uniqueItems": true,
       "default": ["success", "neutral", "skipped"],
       "description": "A13: the conclusions of a finished check-run that ci-status.py (and the merge guard review-before-main.sh, from the protected branch's config) counts as green. A run with any other conclusion, or not finished, is not green."
+    },
+    "ciWaitTimeout": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 5400,
+      "description": "E108: seconds ci-status.py --wait polls a pending CI before giving up (exit 1, still pending); 0 = one look, no wait."
+    },
+    "ciWaitInterval": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 30,
+      "description": "E108: seconds between two polls of ci-status.py --wait."
+    },
+    "ciWaitNoneGrace": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 600,
+      "description": "E121: seconds ci-status.py --wait waits for a commit that no CI has reported on (check.yml may ignore it by paths-ignore or branches-ignore) before giving up with state none; 0 = do not wait for it."
+    },
+    "ciWaitErrors": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 3,
+      "description": "E121: consecutive failed polls (network, API) of ci-status.py --wait before it gives up with exit 2; a single failure is retried."
     },
     "ciStatusTimeout": {
       "type": "integer",
@@ -432,6 +462,7 @@
         "subagentCounterStaleDays",
         "subagentTranscriptBytes",
         "subagentCapAction",
+        "subagentProjectNote",
         "contextGuard",
         "doctorTestDirsIgnore",
         "commitFormat",
@@ -457,6 +488,7 @@
         "mergeCleanup",
         "pushRetryDelays",
         "pushLsRemoteTimeout",
+        "pushShowCi",
         "decisionsFile",
         "wholeReadSkipExtensions",
         "wholeReadPaths",
@@ -466,12 +498,19 @@
         "wholeReadRepeatOnly",
         "wholeReadStaleDays",
         "wholeReadShortLines",
+        "roadmapEditGuard",
+        "roadmapDestinationWords",
         "screenshotSheet",
         "scoutMaxAgeDays",
         "harvest",
         "applyDiffLines",
+        "applyFetchTimeout",
         "ciGreenConclusions",
         "ciStatusTimeout",
+        "ciWaitTimeout",
+        "ciWaitInterval",
+        "ciWaitNoneGrace",
+        "ciWaitErrors",
         "ciStepTimeout",
         "ciSystemCommands",
         "doctorScanBytes",
@@ -1212,13 +1251,20 @@
           "type": "boolean",
           "default": true,
           "description": "D142: session-start.sh compares the session model the last gw-selector line of the transcript recommends (`Session: <model> <effort>`) with the model the session runs on (the hook's `model`, else the last assistant message) and warns when their families differ, so a resumed session does not carry on with the wrong model. false turns the warning off."
+        },
+        "sessionSearchBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 33554432,
+          "description": "E103: how far back in the transcript (bytes) models.py session-check looks for the last gw-selector `Session:` line when it is not in the last subagent.subagentTranscriptBytes: the window doubles up to this size. Past it the check says it did not run."
         }
       },
       "default": {
         "disabled": [],
         "agentFields": ["model", "effort"],
         "checkLevers": true,
-        "sessionCheck": true
+        "sessionCheck": true,
+        "sessionSearchBytes": 33554432
       },
       "description": "Which models the workflow may use (B7) and how each agent gets its model and effort (B11)."
     },
@@ -1450,10 +1496,13 @@
         "filePattern": {"type": "string", "minLength": 1, "default": "(^|/)retro-[^/]*\\.md$"},
         "statusMarker": {"type": "string", "minLength": 1, "default": "(Estado|Status)"},
         "decidedWords": {"type": "string", "minLength": 1, "default": "aplicad[ao]s?|rechazad[ao]s?|aplazad[ao]s?|decidid[ao]s?|aprobad[ao]s?|applied|rejected|deferred|decided|approved"},
-        "pendingWords": {"type": "string", "minLength": 1, "default": "pendientes?|pending|undecided|sin decidir|aún no|not yet"}
+        "pendingWords": {"type": "string", "minLength": 1, "default": "pendientes?|pending|undecided|sin decidir|aún no|not yet"},
+        "sweepHeading": {"type": "string", "minLength": 1, "default": "^#+ .*(Barrido|Sweep)"},
+        "sweepNone": {"type": "string", "minLength": 1, "default": "ningún script|no script"},
+        "sweepMinItems": {"type": "integer", "minimum": 1, "default": 2}
       },
-      "default": {"filePattern": "(^|/)retro-[^/]*\\.md$", "statusMarker": "(Estado|Status)", "decidedWords": "aplicad[ao]s?|rechazad[ao]s?|aplazad[ao]s?|decidid[ao]s?|aprobad[ao]s?|applied|rejected|deferred|decided|approved", "pendingWords": "pendientes?|pending|undecided|sin decidir|aún no|not yet"},
-      "description": "How reviewed.sh (requireRetro) finds and reads a retro, as regexes in the common subset of grep -E and Python re: filePattern (matched in the path of each file the branch adds), statusMarker (the text after the opening ** of the line that starts the status paragraph), decidedWords (whole words that record the decision) and pendingWords (words that cancel it, in any position of that paragraph). Each key falls back to its default."
+      "default": {"filePattern": "(^|/)retro-[^/]*\\.md$", "statusMarker": "(Estado|Status)", "decidedWords": "aplicad[ao]s?|rechazad[ao]s?|aplazad[ao]s?|decidid[ao]s?|aprobad[ao]s?|applied|rejected|deferred|decided|approved", "pendingWords": "pendientes?|pending|undecided|sin decidir|aún no|not yet", "sweepHeading": "^#+ .*(Barrido|Sweep)", "sweepNone": "ningún script|no script", "sweepMinItems": 2},
+      "description": "How reviewed.sh (requireRetro) finds and reads a retro, as regexes in the common subset of grep -E and Python re: filePattern (matched in the path of each file the branch adds), statusMarker (the text after the opening ** of the line that starts the status paragraph), decidedWords (whole words that record the decision) and pendingWords (words that cancel it, in any position of that paragraph); E116: sweepHeading (a heading of the retro that opens a sweep proposal), sweepMinItems (how many list items under it list the minors it clears) and sweepNone (words that say no script has enough, instead). Each key falls back to its default."
     },
     "redWithoutFix": {
       "type": "object",
@@ -1487,6 +1536,16 @@
       "minimum": 0,
       "default": 30,
       "description": "Seconds each `git ls-remote` of push.sh (the check that the remote has the pushed commit) may take before it counts as unreadable (D94); 0 = no limit."
+    },
+    "subagentProjectNote": {
+      "type": "boolean",
+      "default": true,
+      "description": "E116: with true, the first subagent call of a session gets one reminder (subagent-cap.py) to read the project file of gw-orchestrate-dealer and of gw-selector (.claude/gw/<skill>.md) when it exists, since the skills say 'if it exists' and a session that does not look misses it; false: no reminder."
+    },
+    "pushShowCi": {
+      "type": "boolean",
+      "default": true,
+      "description": "E117: after a successful push, push.sh prints the CI state of the commit origin had before it (ci-status.py --sha), so a red does not go unseen for several pushes. It only informs: it never changes the exit code, and an unreadable CI (no network, no GitHub origin) prints one line."
     },
     "pushMarkerOrphanMinutes": {
       "type": "integer",
@@ -1617,6 +1676,19 @@
       "minimum": 0,
       "default": 40,
       "description": "Lines above which a Bash range read (sed -n A,Bp, head -n N) of the hand-off log or a roadmapFiles file bigger than wholeReadWarnBytes counts as a whole read for whole-read.py (E85); a shorter range says nothing. 0 = every range warns."
+    },
+    "roadmapEditGuard": {
+      "type": "string",
+      "enum": ["deny", "warn", "off"],
+      "default": "deny",
+      "description": "What whole-read.py does with a Bash command that edits a roadmapFiles file in place (sed -i, sed --in-place, perl -i) (E123): deny it, warn and let it run, or off. The fix it names: roadmap.py done <id>, which marks the row in every language."
+    },
+    "roadmapDestinationWords": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "minItems": 1,
+      "default": ["para el parche", "para la", "for patch", "for the patch"],
+      "description": "Phrases that, right before a backticked version in a roadmap task cell, name it as the row's destination (E125): roadmap.py list <version> and version.py --release take those rows of any table, besides the version's own section. A version closing the cell's final parenthesis (; `X`) also counts; origin phrases (retro de la `X`) match none."
     },
     "screenshotSheet": {
       "type": "object",

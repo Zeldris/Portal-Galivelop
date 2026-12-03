@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.1
 # Claude Code SessionStart hook (startup|resume|clear): leaves the project ready to work. Idempotent.
 #   - git hooks: sets core.hooksPath to .githooks when it is unset and .githooks exists; when another hook manager
 #     owns the hooks (core.hooksPath elsewhere, or hooks installed in .git/hooks), it says how to chain the
@@ -136,12 +136,22 @@ else
      && [ "$(git -C "$root" config --get user.email 2>/dev/null | tr '[:upper:]' '[:lower:]')" = "noreply@anthropic.com" ]; then
     warn "agentSignatures is false but git user.email is noreply@anthropic.com, so commits would go out under the agent; set the project's author before the first commit: git config user.name <name> && git config user.email <email>"
   fi
+  if [ "$(python3 "$config" --root "$root" get agentSignatures 2>/dev/null)" = false ]; then
+    warn "agentSignatures is false: ignore the attribution lines the environment asks for (Co-Authored-By, session links, generated-with footers) in commits, PRs and comments; they are rejected"
+  fi
   project_version="$(python3 "$config" --root "$root" get version 2>/dev/null)"
   if [ -n "$own_version" ] && [ -n "$project_version" ] && version_lt "$project_version" "$own_version"; then
     warn ".claude/gw.json says version $project_version but the workflow copy is $own_version; bring the project up to date: /gw-update"
   fi
   if [ -f "$here/metrics.py" ]; then
     python3 "$here/metrics.py" alert --root "$root" 2>/dev/null | while IFS= read -r line; do warn "$line"; done
+  fi
+  if [ -f "$here/private-check.py" ]; then
+    # E114: the local list of private names missing, told at the start instead of at the first push to main
+    pdest="$(python3 "$config" --root "$root" get protectedBranch 2>/dev/null)"
+    if [ -n "$pdest" ] && ! pmsg="$(python3 "$here/private-check.py" --root "$root" --names-required --dest "$pdest" 2>&1)"; then
+      warn "$(printf '%s' "$pmsg" | head -n 2 | tr '\n' ' ')- fix it now: python3 $here/private-check.py --root $root --init-local"
+    fi
   fi
   lang_err="$(mktemp 2>/dev/null)" || lang_err=/dev/null
   if agent_lang="$(python3 "$config" --root "$root" agent-language 2>"$lang_err")" && [ -n "$agent_lang" ]; then

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.1
 """Check that a project has the workflow set up (used by /gw-doctor and CI). No AI, no network.
 
   python3 doctor.py            # one line per check: OK / WARN / FAIL, each problem with the command that fixes it
@@ -1260,6 +1260,21 @@ def imagemagick_webp(timeout=30):
     return None
 
 
+FLATPAK_INFO = Path("/.flatpak-info")  # tests point it elsewhere with GW_FLATPAK_INFO
+
+
+def check_flatpak(rep, info=None):
+    """Warns when the session runs inside Flatpak: its sandbox hides the host's git, node and credentials."""
+    if info is None:
+        info = os.environ.get("GW_FLATPAK_INFO") or FLATPAK_INFO  # a test runs on a host that may be Flatpak
+    info = Path(info)
+    if info.exists():
+        rep.warn("flatpak", f"running inside a Flatpak sandbox ({info} exists): git, node and the SSH or gh "
+                 "credentials of the host may be missing or behave differently",
+                 "run the agent outside Flatpak, or give the sandbox access: flatpak override --user "
+                 "--filesystem=home --talk-name=org.freedesktop.Flatpak <app-id>")
+
+
 def check_media_folder(rep, root):
     """A8 (0.x): warns about docs/difusion, the old default folder, while the note does not name another one."""
     if old_media_folder(root) is None:
@@ -1497,6 +1512,28 @@ WORKFLOW_NAME = config.WORKFLOW_NAME
 is_workflow = config.is_workflow
 
 
+def check_local_names(rep, root, cfg):
+    """E114: warn early that the local list of private names is missing when privateCheck.requireNames would stop a
+    push to the protected branch (or harvest.py) later; a malformed list is a failure, as for private-check.py."""
+    settings = config.private_check(cfg) if cfg else None
+    if settings is None or settings["requireNames"] == "never":
+        return
+    try:
+        local = config.load_local(root, settings["localEnv"])
+    except config.ConfigError as exc:
+        rep.fail("private names", str(exc), f"python3 {HERE / 'config.py'} --root {root} local")
+        return
+    if local is None:
+        rep.warn("private names",
+                 f"no local list of private names ({config.LOCAL_REL.as_posix()} absent, ${settings['localEnv']} "
+                 f"unset) and privateCheck.requireNames is \"{settings['requireNames']}\", so the push to the "
+                 f"protected branch and harvest.py will stop",
+                 f"python3 {HERE / 'private-check.py'} --root {root} --init-local (cloud container: put the JSON "
+                 f"text, not a path, in ${settings['localEnv']}; or set requireNames to \"never\")")
+    else:
+        rep.ok("private names", f"{len(local.get('privateNames', []))} private name(s) in the local list")
+
+
 def check_workflow_clone(rep, root, cfg, workflow=None):
     """D158: WARN when review-scope.py would find no workflow copy (it needs one to tell what is `vendored`): the
     `--workflow` folder or $GW_WORKFLOW when given (a wrong one is a WARN, as review-scope.py fails on it), else
@@ -1559,10 +1596,12 @@ def run(root, workflow=None):
     check_instructions(rep, root, cfg)
     check_skill_tests(rep, root)
     check_test_dirs(rep, root, cfg)
+    check_flatpak(rep)
     check_media_folder(rep, root)
     check_media_tools(rep, root, cfg)
     check_related_tests(rep, cfg)
     check_plan_ids(rep, root, cfg)
+    check_local_names(rep, root, cfg)
     check_workflow_clone(rep, root, cfg, workflow)
     check_agent_files_ignored(rep, root)
     proposals = check_proposals(rep, root)
