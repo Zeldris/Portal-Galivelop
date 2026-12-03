@@ -35,6 +35,8 @@ const elegidos = pedidas.length
   : guiones;
 // Cuánto se espera a que suene la voz de un paso (descarga entera incluida).
 const ESPERA_MS = 15000;
+// Cuánto se sigue mirando tras la primera voz de un paso, por si arranca otra que no toca.
+const MARGEN_MS = 1500;
 
 // En la página, antes de todo: registra cada elemento que llama a `play()` y, en cada `playing`, qué suena (la URL
 // del MP3 aunque vaya por una URL de objeto), el trozo que marca el lector y si otro elemento sonaba a la vez.
@@ -79,11 +81,17 @@ async function esperarVoz(pagina, desde, idioma, clave, n) {
     const nuevos = await pagina.evaluate((d) => window.__audio.sonados.slice(d), desde);
     const voces = nuevos.filter((s) => s.url !== 'data:');
     if (voces.length) {
-      const v = voces[0];
+      // Un margen tras la primera voz: una descarga vieja (otro idioma, otro trozo) que llegue tarde también cuenta.
+      await pagina.waitForTimeout(MARGEN_MS);
+      const todas = (await pagina.evaluate((d) => window.__audio.sonados.slice(d), desde)).filter(
+        (s) => s.url !== 'data:',
+      );
       const f = [];
-      if (!v.url.includes(busca)) f.push(`suena ${v.url.replace(/^.*\/audio\//, '')}, tocaba ${busca.slice(7)}…`);
-      if (!v.posicion.startsWith(`${n}/`)) f.push(`el lector marca ${v.posicion}`);
-      return { f, url: v.url };
+      for (const v of todas) {
+        if (!v.url.includes(busca)) f.push(`suena ${v.url.replace(/^.*\/audio\//, '')}, tocaba ${busca.slice(7)}…`);
+        if (!v.posicion.startsWith(`${n}/`)) f.push(`el lector marca ${v.posicion}`);
+      }
+      return { f: [...new Set(f)], url: todas[0].url };
     }
     await pagina.waitForTimeout(100);
   }
