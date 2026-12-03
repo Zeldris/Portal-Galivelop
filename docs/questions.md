@@ -523,3 +523,24 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: Sí: taller en primera persona, «ningún proyecto nace solo», con las cadenas que consten en los repos; lo de próximamente como planes
 - Answer: ok (la propone la persona, 2026-11-28)
 - Answered: 2026-11-28
+
+## Q-59
+- Refs:
+- Status: open
+- Asked: 2026-12-03
+- Question: Audio del lector que suena mal en la primera visita: ¿en qué aparato y navegador pasa?
+- Recommendation: Dime el aparato y el navegador exactos (p. ej. iPhone 13, Safari)
+
+## Q-60
+- Refs:
+- Status: open
+- Asked: 2026-12-03
+- Question: ¿Cómo suena mal? a) entrecortado, con cortes o saltos; b) distorsionado o metálico, como un teléfono; c) más rápido, lento o con otro tono; d) dos voces a la vez o con eco
+- Recommendation: a, b, c o d; si es otra cosa, descríbela
+
+## Q-61
+- Refs:
+- Status: open
+- Asked: 2026-12-03
+- Question: ¿Suena mal toda la lectura o solo el principio (la primera sección)?
+- Recommendation: Indica si pasa en todas las secciones o solo en la primera
