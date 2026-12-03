@@ -35,34 +35,39 @@ export interface PropsLector {
 /** Evento con el que la invitación de la cabecera (o quien sea) pide abrir el lector. */
 const ABRIR = 'galivelop:lector-abrir';
 
-// Safari solo deja `play()` dentro de un gesto; el lector llega tras un `import()`, ya fuera de él. Un `Audio` que
-// arranca (en silencio) dentro del clic queda desbloqueado y es el que reutiliza el lector (`tomarAudio`).
-// 50 ms de silencio (8 kHz, 8 bits): con `data` vacío, algún motor no da el audio por desbloqueado.
+// Safari solo deja `play()` dentro de un gesto; el lector llega tras un `import()`, ya fuera de él. El `Audio` arranca
+// (en silencio) dentro del primer clic y queda desbloqueado. Es uno solo para toda la visita (`tomarAudio`): con uno
+// nuevo en cada clic, tras cambiar de idioma el silencio sonaba en otro elemento a la vez que la primera sección, y en
+// Chrome de Android esa primera sección se oía mal. El silencio va en el mismo formato que las voces (MP3 mono de
+// 24 kHz, 48 kbps; antes, un WAV de 8 kHz), para que el primer trozo no herede otra configuración de salida.
 const SILENCIO =
-  'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
-let compartido: HTMLAudioElement | null = null;
+  'data:audio/mpeg;base64,//NkxAAAAANIAAAAAExBTUVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NkxHwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+let elemento: HTMLAudioElement | null = null;
+let desbloqueado = false;
 
 function desbloquearAudio() {
-  if (compartido || typeof Audio === 'undefined') return;
+  if (desbloqueado || typeof Audio === 'undefined') return;
   try {
-    const a = new Audio(SILENCIO);
-    compartido = a;
+    const a = (elemento ??= new Audio());
+    desbloqueado = true;
+    a.src = SILENCIO;
     void a.play().then(
       () => {
         if (a.src === SILENCIO) a.pause();
       },
-      () => undefined,
+      (e: unknown) => {
+        // Solo un rechazo del navegador deja el audio bloqueado; un `AbortError` es el lector cambiando el `src`.
+        if (e instanceof DOMException && e.name === 'NotAllowedError') desbloqueado = false;
+      },
     );
   } catch {
-    compartido = null;
+    desbloqueado = false;
   }
 }
 
-/** El `Audio` desbloqueado por la invitación (una sola vez) o uno nuevo. */
+/** El `Audio` de la visita (el que desbloqueó la invitación, si ya la pulsaron); siempre el mismo. */
 export function tomarAudio(): HTMLAudioElement {
-  const a = compartido ?? new Audio();
-  compartido = null;
-  return a;
+  return (elemento ??= new Audio());
 }
 
 /** Abre el lector de la página desde fuera de `Lector.tsx` (lo trae ya si aún no se cargó). */
