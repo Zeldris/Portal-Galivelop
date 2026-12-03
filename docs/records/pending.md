@@ -4,6 +4,15 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Comprobación determinista del audio del lector** (la persona, 2026-12-03: «un proceso determinista que asegure que
+  los contenidos funcionan como deben»). Cuando la persona confirme en Android la causa del primer audio que suena mal,
+  convertirla en comprobación, no en skill (`AGENTS.md`: lo comprobable lo hace un script). Propuesta: (1) en
+  `npm run check`, un test que exija que todos los MP3 de `public/audio/` y el silencio de `LectorCarga.tsx` compartan
+  formato (códec, frecuencia, canales; ffprobe o cabecera MP3). (2) Ampliar `tools/qa/probar-lector.cjs` con
+  `play()`/`src` instrumentados (como en la reproducción del 2026-12-03) y estas reglas: un solo elemento de audio en
+  la visita, nada más sonando cuando arranca un trozo, y los recorridos primera visita, cambio de idioma y vuelta.
+  (3) Engancharlo antes de `main` cuando el diff toque el lector o los audios. Si la causa resulta otra, reescribir las
+  reglas con ella.
 - **Leves de la revisión del índice del diario a dos columnas** (ba422a3, 2026-12-02):
   (1) Un móvil de densidad 3 baja el original de la portada (117-280 KB frente a 25-58 KB de la miniatura), también en
   la primera tarjeta de `/diario`: falta una versión `-movil.webp` de 960 px como la de `srcsetCabecera` (`src/data/marca.ts`).
