@@ -18,6 +18,7 @@
     "auditar:rendimiento": "node tools/qa/auditar-rendimiento.cjs",
     "capturas": "node tools/qa/capturas.cjs",
     "probar:lector": "node tools/qa/probar-lector.cjs",
+    "probar:audio": "node tools/qa/probar-audio.cjs",
     "auditar:seguridad": "node tools/qa/auditar-seguridad.cjs",
     "auditar:a11y": "node tools/qa/auditar-accesibilidad.cjs",
     "seo": "python3 .claude/skills/gw-seo/scripts/check_seo.py dist"
