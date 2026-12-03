@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProveedorIdioma } from '../i18n/Idioma';
 import { LectorCarga } from './LectorCarga';
 
@@ -26,7 +26,7 @@ describe('LectorCarga', () => {
 });
 
 /** `Audio` de mentira: cuenta los que se crean y qué suena en cada uno. */
-function audioFalso() {
+function audioFalso(rechazo?: string) {
   const creados: { src: string; sonados: string[] }[] = [];
   class Falso {
     src = '';
@@ -36,7 +36,7 @@ function audioFalso() {
     }
     play() {
       this.sonados.push(this.src);
-      return Promise.resolve();
+      return rechazo ? Promise.reject(new DOMException('', rechazo)) : Promise.resolve();
     }
     pause() {}
   }
@@ -44,9 +44,41 @@ function audioFalso() {
 }
 
 describe('audio del lector', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.resetModules();
+  beforeEach(() => vi.resetModules());
+  afterEach(() => vi.unstubAllGlobals());
+
+  const preparar = async (rechazo?: string) => {
+    const falso = audioFalso(rechazo);
+    vi.stubGlobal('Audio', falso.Falso);
+    vi.stubGlobal('window', { dispatchEvent: () => true });
+    return { ...falso, ...(await import('./LectorCarga')) };
+  };
+  const esperar = () => new Promise((r) => setTimeout(r, 0));
+
+  it('un rechazo del navegador (NotAllowedError) deja repetir el desbloqueo en el siguiente clic', async () => {
+    const { creados, abrirLector } = await preparar('NotAllowedError');
+    abrirLector();
+    await esperar();
+    abrirLector();
+    expect(creados[0].sonados).toHaveLength(2);
+  });
+
+  it('un AbortError (el lector cambió el src) no repite el desbloqueo', async () => {
+    const { creados, abrirLector } = await preparar('AbortError');
+    abrirLector();
+    await esperar();
+    abrirLector();
+    expect(creados[0].sonados).toHaveLength(1);
+  });
+
+  it('con el elemento ya en el lector, un clic no le pone el silencio (aunque el desbloqueo fallara)', async () => {
+    const { creados, abrirLector, tomarAudio } = await preparar('NotAllowedError');
+    abrirLector();
+    tomarAudio().src = 'blob:voz';
+    await esperar();
+    abrirLector();
+    expect(creados[0].src).toBe('blob:voz');
+    expect(creados[0].sonados).toHaveLength(1);
   });
 
   it('usa un solo Audio en toda la visita: volver a pulsar (p. ej. tras cambiar de idioma) no crea otro', async () => {
