@@ -221,20 +221,25 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
       if (!colocar(i, 0) && el) mostrar(el);
       const a = (audio.current ??= tomarAudio());
       setElAudio(a);
-      // Mientras baja, nada suena y sin `src`: reanudar vuelve aquí en vez de seguir con el trozo anterior.
+      // Mientras baja, nada suena y sin `src` (con `load()`: sin la duración ni el instante del trozo anterior), y se
+      // cuenta como sonando: pausar (botón o scroll) sube el `turno` y la descarga ya no arranca; reanudar vuelve aquí.
       a.pause();
       a.removeAttribute('src');
-      setSonando(false);
+      a.load();
+      setSonando(true);
       const mio = ++turno.current;
-      const traer = (almacen.current ??= crearAlmacenAudio()).traer;
-      void traer(rutaAudio(BASE, idioma, clave, i, trozo.seccion)).then((src) => {
+      const alm = (almacen.current ??= crearAlmacenAudio());
+      const url = rutaAudio(BASE, idioma, clave, i, trozo.seccion);
+      // Solo el siguiente MP3 se precarga; lo demás se cancela y se suelta.
+      const sig = trozos[i + 1];
+      const urlSig = sig ? rutaAudio(BASE, idioma, clave, i + 1, sig.seccion) : null;
+      alm.soltarSalvo(urlSig ? [url, urlSig] : [url]);
+      void alm.traer(url).then((src) => {
         if (mio !== turno.current) return;
         a.src = src;
         void a.play().then(() => setSonando(true), alRechazar);
       });
-      // Solo el siguiente MP3 se precarga.
-      const sig = trozos[i + 1];
-      if (sig) void traer(rutaAudio(BASE, idioma, clave, i + 1, sig.seccion));
+      if (urlSig) void alm.traer(urlSig);
       setIndice(i);
     },
     [trozos, idioma, clave, colocar, alRechazar],
@@ -274,6 +279,7 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
   useEffect(() => {
     if (!abierto || !sonando) return;
     const pausar = () => {
+      turno.current++;
       audio.current?.pause();
       setSonando(false);
     };
@@ -311,6 +317,7 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
   if (!guion || !abierto) return null;
   const alternar = () => {
     if (sonando) {
+      turno.current++;
       audio.current?.pause();
       setSonando(false);
     } else if (audio.current?.src && !audio.current.ended) {

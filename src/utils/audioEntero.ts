@@ -7,20 +7,29 @@
  */
 export interface AlmacenAudio {
   traer(url: string): Promise<string>;
-  /** Suelta las URL de objeto; lo que aún se esté descargando se suelta al llegar. */
+  /** Cancela las descargas y suelta las URL de objeto de todo lo que no esté en `conservar` (el trozo y el siguiente). */
+  soltarSalvo(conservar: readonly string[]): void;
+  /** Cancela y suelta todo. */
   liberar(): void;
 }
 
 export interface OpcionesAlmacen {
-  descargar?: (url: string) => Promise<Blob>;
+  descargar?: (url: string, senal: AbortSignal) => Promise<Blob>;
   crearUrl?: (blob: Blob) => string;
   revocar?: (url: string) => void;
 }
 
-async function descargarEntero(url: string): Promise<Blob> {
-  const r = await fetch(url);
+async function descargarEntero(url: string, senal: AbortSignal): Promise<Blob> {
+  const r = await fetch(url, { signal: senal });
   if (!r.ok) throw new Error(`HTTP ${r.status} en ${url}`);
   return r.blob();
+}
+
+interface Entrada {
+  promesa: Promise<string>;
+  control: AbortController;
+  objeto: string | null;
+  vigente: boolean;
 }
 
 export function crearAlmacenAudio({
@@ -28,39 +37,39 @@ export function crearAlmacenAudio({
   crearUrl = (b) => URL.createObjectURL(b),
   revocar = (u) => URL.revokeObjectURL(u),
 }: OpcionesAlmacen = {}): AlmacenAudio {
-  let entradas = new Map<string, Promise<string>>();
-  let creadas: string[] = [];
-  let generacion = 0;
+  const entradas = new Map<string, Entrada>();
+  const soltarSalvo = (conservar: readonly string[]) => {
+    for (const [url, e] of entradas) {
+      if (conservar.includes(url)) continue;
+      e.vigente = false;
+      e.control.abort();
+      if (e.objeto) revocar(e.objeto);
+      entradas.delete(url);
+    }
+  };
   return {
     traer(url) {
       const hay = entradas.get(url);
-      if (hay) return hay;
-      const gen = generacion;
-      const promesa = descargar(url).then(
+      if (hay) return hay.promesa;
+      const control = new AbortController();
+      const e: Entrada = { promesa: Promise.resolve(url), control, objeto: null, vigente: true };
+      e.promesa = descargar(url, control.signal).then(
         (blob) => {
-          const objeto = crearUrl(blob);
-          // Liberado mientras bajaba: nadie la usará.
-          if (gen !== generacion) {
-            revocar(objeto);
-            return url;
-          }
-          creadas.push(objeto);
-          return objeto;
+          // Soltada mientras bajaba: nadie la usará.
+          if (!e.vigente) return url;
+          e.objeto = crearUrl(blob);
+          return e.objeto;
         },
         () => {
           // Un fallo no se guarda: el siguiente intento vuelve a descargar.
-          if (gen === generacion) entradas.delete(url);
+          if (entradas.get(url) === e) entradas.delete(url);
           return url;
         },
       );
-      entradas.set(url, promesa);
-      return promesa;
+      entradas.set(url, e);
+      return e.promesa;
     },
-    liberar() {
-      generacion++;
-      creadas.forEach(revocar);
-      creadas = [];
-      entradas = new Map();
-    },
+    soltarSalvo,
+    liberar: () => soltarSalvo([]),
   };
 }
