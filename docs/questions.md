@@ -607,10 +607,12 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-68
 - Refs: gw-portal
-- Status: open
+- Status: answered
 - Asked: 2026-12-04
 - Question: Acento de Galivelop Terminal: ¿#6C5CE7 (el de su repo, casi igual que el violeta del generador #7C5CD6) o #3B5BDB?
 - Recommendation: #3B5BDB (índigo): se distingue del violeta del generador y da 5,52 en claro
+- Answer: #6C5CE7, el de la marca de Terminal
+- Answered: 2026-12-04
 
 ## Q-69
 - Refs: gw-portal
