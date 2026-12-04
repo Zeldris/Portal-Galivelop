@@ -23,9 +23,9 @@
   },
   "seo": {
     "descripcion": {
-      "es": "Generador de voces con IA local: diseña una voz, compara tomas, elige una y produce frases con ella, en una Steam Deck o un equipo propio. Código abierto.",
-      "gl": "Xerador de voces con IA local: deseña unha voz, compara tomas, elixe unha e produce frases con ela, nunha Steam Deck ou nun equipo propio. Código aberto.",
-      "en": "Local AI voice generator: design a voice, compare takes, choose one and produce lines with it, on a Steam Deck or your own computer. Open source."
+      "es": "Generador de voces con IA local: diseña una voz, compara tomas, elige una y produce frases con ella, en una Steam Deck o un equipo propio. Código público.",
+      "gl": "Xerador de voces con IA local: deseña unha voz, compara tomas, elixe unha e produce frases con ela, nunha Steam Deck ou nun equipo propio. Código público.",
+      "en": "Local AI voice generator: design a voice, compare takes, choose one and produce lines with it, on a Steam Deck or your own computer. Public code."
     }
   },
   "fase": {

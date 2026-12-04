@@ -6,7 +6,7 @@ Texto para que la persona lo pase al generador de voces. **Estado:** los trozos 
 Terminal y Voice Generator, los siete trozos; Model Atlas, solo los reescritos (`02-vistazo`, `03-resumen` y
 `06-avance`; los demás siguen como en `docs/records/pedido-voces-2026-11-27.md`). Si el guion cambia antes de grabar,
 se vuelve a copiar aquí. Las voces de gallego e inglés (`lectora-gl`, `lectora-en`) se dan por las mismas que ya leen
-esas páginas: a confirmar. Los guiones entran con `"audio": []` hasta que lleguen los MP3.
+esas páginas (confirmado, Q-70). Los guiones entran con `"audio": []` hasta que lleguen los MP3.
 
 **Al recibirlos:** la persona pasa los WAV a MP3 (`ffmpeg`, 48 kbps mono) a `public/audio/<idioma>/<slug>/<nn>-<seccion>.mp3`
 y después se corre `node scripts/duracion-audios.mjs` (escribe `duracion` y `secciones` de cada guion).
@@ -116,7 +116,7 @@ Pronunciación: «Galivelop» como ga-li-ve-LOP; «Voice Generator» a la ingles
 ¿Cómo se consigue una voz que suene siempre igual, hecha con inteligencia artificial en tu propio equipo? Eso es Galivelop Voice Generator. Un servicio local para diseñar, elegir y producir voces para los proyectos del taller.
 
 2. galivelop-voice-generator/02-vistazo.wav
-¿En qué punto está? Está en desarrollo, con el código abierto. La versión publicada es la cero punto dos. Ya trae el motor de voz real, la línea de órdenes y la interfaz web. En la rama principal hay más: la voz desde una muestra y la ficha de escucha. Falta algo importante, y lo contamos igual: la comprobación final a mano en la Steam Deck. Lo último que ha cambiado lo tienes en las novedades, más abajo.
+¿En qué punto está? Está en desarrollo, con el código público. La versión publicada es la cero punto dos. Ya trae el motor de voz real, la línea de órdenes y la interfaz web. En la rama principal hay más: la voz desde una muestra y la ficha de escucha. Falta algo importante, y lo contamos igual: la comprobación final a mano en la Steam Deck. Lo último que ha cambiado lo tienes en las novedades, más abajo.
 
 3. galivelop-voice-generator/03-resumen.wav
 Las voces hechas con inteligencia artificial tienen un problema: la misma semilla no da la misma toma en cualquier máquina. Sin un proceso, cada proyecto acaba con voces sueltas que nadie sabe rehacer. Galivelop Voice Generator pone ese proceso. Una voz se diseña y produce varias tomas. Se escuchan, se comparan y se elige una, que queda fijada. Las frases se generan con esa voz, y si la voz cambia, las ya hechas se marcan como desfasadas. Cada toma se revisa sola, y después una persona la escucha. También puede partir de una muestra de audio. Todo queda guardado, y el servicio cuida la memoria de la máquina. No decide quién habla: eso lo decide cada proyecto.
@@ -147,7 +147,7 @@ Pronunciación: «Galivelop» como ga-li-ve-LOP; «Voice Generator» a la ingles
 Como se consegue unha voz que soe sempre igual, feita con intelixencia artificial no teu propio equipo? Iso é Galivelop Voice Generator. Un servizo local para deseñar, elixir e producir voces para os proxectos do obradoiro.
 
 2. galivelop-voice-generator/02-vistazo.wav
-En que punto está? Está en desenvolvemento, co código aberto. A versión publicada é a cero punto dous. Xa trae o motor de voz real, a liña de ordes e a interface web. Na rama principal hai máis: a voz desde unha mostra e a ficha de escoita. Falta algo importante, e contámolo igual: a comprobación final a man na Steam Deck. O último que cambiou tenolo nas novidades, máis abaixo.
+En que punto está? Está en desenvolvemento, co código público. A versión publicada é a cero punto dous. Xa trae o motor de voz real, a liña de ordes e a interface web. Na rama principal hai máis: a voz desde unha mostra e a ficha de escoita. Falta algo importante, e contámolo igual: a comprobación final a man na Steam Deck. O último que cambiou tenolo nas novidades, máis abaixo.
 
 3. galivelop-voice-generator/03-resumen.wav
 As voces feitas con intelixencia artificial teñen un problema: a mesma semente non dá a mesma toma en calquera máquina. Sen un proceso, cada proxecto remata con voces soltas que ninguén sabe refacer. Galivelop Voice Generator pon ese proceso. Unha voz deséñase e produce varias tomas. Escóitanse, compáranse e elíxese unha, que queda fixada. As frases xéranse con esa voz, e se a voz cambia, as xa feitas márcanse como desfasadas. Cada toma revísase soa, e despois unha persoa escóitaa. Tamén pode partir dunha mostra de audio. Todo queda gardado, e o servizo coida a memoria da máquina. Non decide quen fala: iso decídeo cada proxecto.
@@ -178,7 +178,7 @@ Pronunciación: «Galivelop» como ga-li-ve-LOP; «Voice Generator» a la ingles
 How do you get a voice that always sounds the same, made with artificial intelligence on your own computer? That is Galivelop Voice Generator. A local service to design, choose and produce voices for the workshop's projects.
 
 2. galivelop-voice-generator/02-vistazo.wav
-Where does it stand? It is in development, with open code. The published version is zero point two. It already brings the real voice engine, the command line and the web interface. The main branch has more: voice from a sample and the listening sheet. Something important is still missing, and we tell you anyway: the final hands-on check on the Steam Deck. What changed most recently is in the What's new section, further down.
+Where does it stand? It is in development, with public code. The published version is zero point two. It already brings the real voice engine, the command line and the web interface. The main branch has more: voice from a sample and the listening sheet. Something important is still missing, and we tell you anyway: the final hands-on check on the Steam Deck. What changed most recently is in the What's new section, further down.
 
 3. galivelop-voice-generator/03-resumen.wav
 Voices made with artificial intelligence have a problem: the same seed does not give the same take on every machine. Without a process, each project ends up with loose voices nobody knows how to redo. Galivelop Voice Generator provides that process. A voice is designed and produces several takes. You listen, compare and choose one, which gets fixed. Lines are generated with that voice, and if the voice changes, those already made are marked as stale. Each take is checked automatically, and then a person listens to it. It can also start from an audio sample. Everything is recorded, and the service looks after the machine's memory. It does not decide who speaks: each project does.
