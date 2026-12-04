@@ -152,5 +152,25 @@
     },
     "iconoPropio": "proyectos/galivelop-watch/icono.svg",
     "imagen": "proyectos/galivelop-watch/proxima.webp"
+  },
+  {
+    "slug": "galivelop-ade",
+    "nombre": "Galivelop ADE",
+    "acento": "#0097ac",
+    "icono": "code",
+    "lema": {
+      "es": "Un entorno de desarrollo local para trabajar con agentes sobre tus repos: el estado del flujo, los cambios y las aprobaciones, en una sola ventana.",
+      "gl": "Un contorno de desenvolvemento local para traballar con axentes sobre os teus repos: o estado do fluxo, os cambios e as aprobacións, nunha soa xanela.",
+      "en": "A local development environment for working with agents on your repos: the workflow status, the changes and the approvals, in a single window."
+    },
+    "fases": {
+      "hechas": 0,
+      "total": 6
+    },
+    "siguiente": {
+      "es": "llevar a main el diseño y la primera prueba",
+      "gl": "levar a main o deseño e a primeira proba",
+      "en": "taking the design and the first spike to main"
+    }
   }
 ]

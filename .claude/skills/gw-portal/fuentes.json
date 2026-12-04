@@ -67,6 +67,12 @@
       "roadmap": { "ruta": "docs/records/ddd-galivelop-artifacts.md", "seccion": "## 7. Escalera de hitos" },
       "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño; 3 de 12 hitos hechos (gart-H1, H2 y H9, PR 1)"
     },
+    "Zeldris/galivelop-ade": {
+      "destino": "proximamente",
+      "slug": "galivelop-ade",
+      "roadmap": { "ruta": "docs/roadmap.md", "seccion": "# Roadmap" },
+      "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo privado, sin enlace al código"
+    },
     "Zeldris/galivelop-watch": {
       "destino": "proximamente",
       "slug": "galivelop-watch",

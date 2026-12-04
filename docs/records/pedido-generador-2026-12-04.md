@@ -1,4 +1,4 @@
-# Pedido al generador: portadas, OG e icono de Terminal, Voice Generator y Model Atlas, filas 57-61 y 38-39 de la sección H (2026-12-04)
+# Pedido al generador: Terminal, Voice Generator, Model Atlas y ADE, filas 57-63 y 38-39 de la sección H (2026-12-04)
 
 Texto para que la persona lo pase a la sesión del generador (`Zeldris/galivelop-image-generator`). Desde el portal no
 se modifica ese repo. Los tres proyectos pasan a ficha (`docs/records/pendiente-<slug>/ficha.json`). Las filas 38 y 39
@@ -7,7 +7,7 @@ ficha (`#b455c8`, no el `#8A6A3B` del primer pedido). El acento de Terminal, `#6
 
 ---
 
-Pedidos del Portal Galivelop del 2026-12-04 (sección H de `docs/marca.md` del portal). Estilo grabado rico sobre el mar
+Pedidos del Portal Galivelop del 2026-12-04 (filas 38-39 y 57-63 de la sección H de `docs/marca.md` del portal). Estilo grabado rico sobre el mar
 q1670, como las portadas de Workflow (q1779) e IG; el motivo como objeto físico dentro del agua y el acento del proyecto
 en el sitio del verde alga. Sin texto ni números en la imagen. Las portadas, perfil `portada` (1344×768 → 1600×900),
 tercio inferior de agua tranquila, 2-4 candidatas por pedido. El icono, SVG 512 de línea simple, una tinta, pasado por
@@ -43,5 +43,15 @@ hondo» del instalador) y un chaflán arriba a la derecha como rasgo de composic
    `src/img/galivelop-models/38-portada-models.png` (la `proxima.webp` actual, q1913, es otra imagen: tres boyas).
 7. **39 · OG de Model Atlas.** 1200×630, tercio izquierdo de agua tranquila. El mismo atlas abierto, a la derecha.
    Llega como `tools/og/fuentes/galivelop-models/og-base.png`.
+
+**Galivelop ADE (acento `#0097ac`, petróleo; entra en próximamente)**
+
+8. **62 · Icono de Galivelop ADE.** SVG 512 en `#0097ac`: el monograma **GVA** que pide su marca (trazo 12/128), en
+   línea de una tinta y sin cuadrado de fondo; el mismo que su repo espera del generador. Llega a
+   `public/proyectos/galivelop-ade/icono.svg`.
+9. **63 · Tarjeta de Galivelop ADE.** Perfil de las tarjetas de próximamente (1600×900 → `proxima.webp` 720×405, agua
+   tranquila abajo). Una baliza cuadrada flotando, con la esquina de arriba a la derecha cortada a 45° (el chaflán de
+   su marca), unida por cabos a tres boyas pequeñas; banderín en el acento. Su marca no admite degradados, desenfoques
+   ni esquinas redondeadas. Llega a `src/img/galivelop-ade/63-tarjeta-ade.png`.
 
 Al entregarlas: número de intento (q…) de cada una para la tabla de `docs/marca.md` del portal.

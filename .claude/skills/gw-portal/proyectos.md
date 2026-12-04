@@ -58,7 +58,7 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 - Galivelop Evaluator se puede nombrar (tiene página de producto), sin enlazar ni contar su código; galivelop-developer no se nombra. El repo es público: su enlace está en `enlaces`.
 - Sin imágenes nuevas salvo que el usuario las pida.
 
-## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-voice-generator, Zeldris/galivelop-forge, Zeldris/galivelop-runtime, Zeldris/galivelop-worlds, Zeldris/galivelop-artifacts y Zeldris/galivelop-watch; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
+## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-voice-generator, Zeldris/galivelop-forge, Zeldris/galivelop-runtime, Zeldris/galivelop-worlds, Zeldris/galivelop-artifacts, Zeldris/galivelop-watch y Zeldris/galivelop-ade; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
 
 - Son los proyectos sin ficha que salen atenuados al final del inicio. De cada uno lee SOLO, en su rama por defecto (origin/HEAD), la tabla de fases de docs/plan.md y las filas «Fase / tarea» y «Siguiente paso» de su bitácora, docs/handoff.md o docs/traspaso.md (git show origin/HEAD:<ruta>). Actualiza "fases" (hechas = fases cerradas en main; total = fases del plan) y "siguiente" (el paso que viene, en pocas palabras, sin identificadores internos, en es/gl/en). No toques nombre, lema, icono ni acento, y no escribas novedades: no tienen ficha.
 - Dónde está la tabla de cada uno (el informe la trae en «roadmap» si `fuentes.json` la declara) y cómo se cuentan sus fases; la bitácora de los tres nuevos es docs/handoff.md:
@@ -67,6 +67,7 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
   · galivelop-runtime: la tabla «Versión | Hito» de docs/roadmap.md: el diseño y las versiones 0.1 a 0.5 y 1.0 (7; la fila «en gimg» es de otro repo y no cuenta); una versión está hecha cuando todos los pasos de su sección lo están y tiene su etiqueta vX.Y.0.
   · galivelop-artifacts: la «Escalera de hitos» (§7) de docs/records/ddd-galivelop-artifacts.md, gart-H1 a H12 (12); hechas = hitos fusionados en main (hoy H1, H2 y H9).
   · galivelop-watch: la tabla de hitos (§7) de docs/ddd.md, gvwatch-H1 a H7 (7); hechas = hitos fusionados en main (hoy ninguno, solo diseño).
+  · galivelop-ade: las versiones de docs/roadmap.md, 0.0 a 0.5 (6); hecha = fusionada en main (la 0.0, diseño y spike, está cerrada en su rama p0-close y espera su PR a main). Repo privado: no se enlaza.
   · galivelop-worlds: la tabla «Versión | Hito» de docs/plan.md, de 0.0 a 1.0 (7); hecha = fusionada en main (la bitácora lo dice; aún sin etiquetas).
 - Si un repo tiene ya ficha en src/data/proyectos/, quita su entrada de proximamente.json. Un proyecto nuevo no se añade aquí: lo añade a mano una sesión de trabajo.
 
