@@ -553,24 +553,30 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-62
 - Refs: gw-portal
-- Status: open
+- Status: answered
 - Asked: 2026-12-04
 - Question: galivelop-terminal (GVTerm: mod de Claude Code con línea de estado, panel, subagentes y CI de la rama, temas de terminal e instalador Tauri; público, v0.1.0 cerrada el 2026-12-04): ¿ficha, próximamente o ignorar?
 - Recommendation: ficha (pública, v0.1.0 publicada y se instala; pedido de imágenes y voz)
+- Answer: ficha
+- Answered: 2026-12-04
 
 ## Q-63
 - Refs: gw-portal
-- Status: open
+- Status: answered
 - Asked: 2026-12-04
 - Question: galivelop-ade (privado, 1 commit del 2026-12-04, fase F0 de diseño sin empezar): ¿ignorar hasta que tenga algo, o próximamente?
 - Recommendation: ignorar por ahora (sin README ni código; solo el flujo instalado)
+- Answer: entra (próximamente: un commit y sin README)
+- Answered: 2026-12-04
 
 ## Q-64
 - Refs: gw-portal
-- Status: open
+- Status: answered
 - Asked: 2026-12-04
 - Question: galivelop-client-center (privado, gestoría interna de Galivelop con contratos y facturas; 60 commits, fase 2): ¿ignorar, o producto privado con página a mano (ADR nuevo, como Developer y Evaluator)?
 - Recommendation: ignorar: herramienta interna con datos de clientes
+- Answer: ignorar, no entra
+- Answered: 2026-12-04
 
 ## Q-65
 - Refs: gw-portal
