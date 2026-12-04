@@ -1,0 +1,152 @@
+{
+  "pagina": "/proyectos/galivelop-voice-generator",
+  "audio": [],
+  "narra": "2026-12-04",
+  "notas": [
+    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «Voice Generator» a la inglesa (vois yénereitor); «Steam Deck» a la inglesa (estim dek); «Python» a la inglesa (páizon). Los nombres «gvoice», «qwentts.cpp» y «Ollama» no se nombran en el guion.",
+    "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran.",
+    "Envejece con cada versión publicada (hoy la cero punto dos; en la rama principal ya están la voz desde muestra y la escucha, la cero punto tres y la cero punto cuatro) y con la comprobación real pendiente en la Steam Deck."
+  ],
+  "trozos": [
+    {
+      "seccion": "cabecera",
+      "es": "¿Cómo se consigue una voz que suene siempre igual, hecha con inteligencia artificial en tu propio equipo? Eso es Galivelop Voice Generator. Un servicio local para diseñar, elegir y producir voces para los proyectos del taller.",
+      "gl": "Como se consegue unha voz que soe sempre igual, feita con intelixencia artificial no teu propio equipo? Iso é Galivelop Voice Generator. Un servizo local para deseñar, elixir e producir voces para os proxectos do obradoiro.",
+      "en": "How do you get a voice that always sounds the same, made with artificial intelligence on your own computer? That is Galivelop Voice Generator. A local service to design, choose and produce voices for the workshop's projects."
+    },
+    {
+      "seccion": "vistazo",
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La versión publicada es la cero punto dos. Ya trae el motor de voz real, la línea de órdenes y la interfaz web. En la rama principal hay más: la voz desde una muestra y la ficha de escucha. Falta algo importante, y lo contamos igual: la comprobación final a mano en la Steam Deck. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A versión publicada é a cero punto dous. Xa trae o motor de voz real, a liña de ordes e a interface web. Na rama principal hai máis: a voz desde unha mostra e a ficha de escoita. Falta algo importante, e contámolo igual: a comprobación final a man na Steam Deck. O último que cambiou tenolo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The published version is zero point two. It already brings the real voice engine, the command line and the web interface. The main branch has more: voice from a sample and the listening sheet. Something important is still missing, and we tell you anyway: the final hands-on check on the Steam Deck. What changed most recently is in the What's new section, further down."
+    },
+    {
+      "seccion": "resumen",
+      "es": "Las voces hechas con inteligencia artificial tienen un problema: la misma semilla no da la misma toma en cualquier máquina. Sin un proceso, cada proyecto acaba con voces sueltas que nadie sabe rehacer. Galivelop Voice Generator pone ese proceso. Una voz se diseña y produce varias tomas. Se escuchan, se comparan y se elige una, que queda fijada. Las frases se generan con esa voz, y si la voz cambia, las ya hechas se marcan como desfasadas. Cada toma se revisa sola, y después una persona la escucha. También puede partir de una muestra de audio. Todo queda guardado, y el servicio cuida la memoria de la máquina. No decide quién habla: eso lo decide cada proyecto.",
+      "gl": "As voces feitas con intelixencia artificial teñen un problema: a mesma semente non dá a mesma toma en calquera máquina. Sen un proceso, cada proxecto remata con voces soltas que ninguén sabe refacer. Galivelop Voice Generator pon ese proceso. Unha voz deséñase e produce varias tomas. Escóitanse, compáranse e elíxese unha, que queda fixada. As frases xéranse con esa voz, e se a voz cambia, as xa feitas márcanse como desfasadas. Cada toma revísase soa, e despois unha persoa escóitaa. Tamén pode partir dunha mostra de audio. Todo queda gardado, e o servizo coida a memoria da máquina. Non decide quen fala: iso decídeo cada proxecto.",
+      "en": "Voices made with artificial intelligence have a problem: the same seed does not give the same take on every machine. Without a process, each project ends up with loose voices nobody knows how to redo. Galivelop Voice Generator provides that process. A voice is designed and produces several takes. You listen, compare and choose one, which gets fixed. Lines are generated with that voice, and if the voice changes, those already made are marked as stale. Each take is checked automatically, and then a person listens to it. It can also start from an audio sample. Everything is recorded, and the service looks after the machine's memory. It does not decide who speaks: each project does.",
+      "enfoques": [
+        {
+          "frase": "Una voz se diseña y produce varias tomas",
+          "gl": "Unha voz deséñase e produce varias tomas",
+          "en": "A voice is designed and produces several takes",
+          "ver": "caracteristica-disenar-y-elegir"
+        },
+        {
+          "frase": "También puede partir de una muestra de audio",
+          "gl": "Tamén pode partir dunha mostra de audio",
+          "en": "It can also start from an audio sample",
+          "ver": "caracteristica-voz-desde-una-muestra"
+        },
+        {
+          "frase": "las ya hechas se marcan como desfasadas",
+          "gl": "as xa feitas márcanse como desfasadas",
+          "en": "those already made are marked as stale",
+          "ver": "caracteristica-frases-que-no-se-desfasan-en-silencio"
+        },
+        {
+          "frase": "Cada toma se revisa sola",
+          "gl": "Cada toma revísase soa",
+          "en": "Each take is checked automatically",
+          "ver": "caracteristica-pruebas-sin-oido-y-ficha-de-escucha"
+        },
+        {
+          "frase": "el servicio cuida la memoria de la máquina",
+          "gl": "o servizo coida a memoria da máquina",
+          "en": "the service looks after the machine's memory",
+          "ver": "caracteristica-cuida-la-maquina"
+        }
+      ]
+    },
+    {
+      "seccion": "afondo",
+      "es": "Si quieres ir a fondo, hay dos apartados. El primero cuenta qué hay hoy: la línea de órdenes, el motor de voz, la interfaz y las pruebas. Y el segundo dice dónde acaba, lo que el generador no hace.",
+      "gl": "Se queres ir a fondo, hai dous apartados. O primeiro conta que hai hoxe: a liña de ordes, o motor de voz, a interface e as probas. E o segundo di onde remata, o que o xerador non fai.",
+      "en": "If you want to go deeper, there are two sections. The first tells what there is today: the command line, the voice engine, the interface and the tests. And the second says where it ends, what the generator does not do.",
+      "enfoques": [
+        {
+          "frase": "El primero cuenta qué hay hoy",
+          "gl": "O primeiro conta que hai hoxe",
+          "en": "The first tells what there is today",
+          "ver": "ap-que-hay"
+        },
+        {
+          "frase": "Y el segundo dice dónde acaba",
+          "gl": "E o segundo di onde remata",
+          "en": "And the second says where it ends",
+          "ver": "ap-limites"
+        }
+      ]
+    },
+    {
+      "seccion": "tecnica",
+      "es": "¿Y cómo está hecho? Es una herramienta de desarrollo, no de juego: prepara las voces y el juego las reproduce. Cada toma guarda la máquina, la semilla, el motor y los modelos, porque la misma semilla suena distinta en el procesador y en la gráfica. Hay dos vías de voz: una rápida, por descripción, y otra de calidad, desde una muestra. Y el motor actual es solo el primer candidato, no el definitivo. Está escrito solo con la biblioteca estándar de Python. Por el camino aprendimos que una voz con inteligencia artificial no se repite entre máquinas. Y que el acento sale de una muestra, no de una instrucción.",
+      "gl": "E como está feito? É unha ferramenta de desenvolvemento, non de xogo: prepara as voces e o xogo reprodúceas. Cada toma garda a máquina, a semente, o motor e os modelos, porque a mesma semente soa distinta no procesador e na gráfica. Hai dúas vías de voz: unha rápida, por descrición, e outra de calidade, desde unha mostra. E o motor actual é só o primeiro candidato, non o definitivo. Está escrito só coa biblioteca estándar de Python. Polo camiño aprendemos que unha voz con intelixencia artificial non se repite entre máquinas. E que o acento sae dunha mostra, non dunha instrución.",
+      "en": "And how is it built? It is a development tool, not a game one: it prepares the voices and the game plays them. Each take records the machine, the seed, the engine and the models, because the same seed sounds different on the processor and on the graphics card. There are two voice routes: a fast one, by description, and a quality one, from a sample. And the current engine is only the first candidate, not the final one. It is written using only Python's standard library. Along the way we learned that a voice made with artificial intelligence does not repeat across machines. And that the accent comes from a sample, not from an instruction.",
+      "enfoques": [
+        {
+          "frase": "Es una herramienta de desarrollo, no de juego",
+          "gl": "É unha ferramenta de desenvolvemento, non de xogo",
+          "en": "It is a development tool, not a game one",
+          "ver": "decision-1"
+        },
+        {
+          "frase": "Cada toma guarda la máquina",
+          "gl": "Cada toma garda a máquina",
+          "en": "Each take records the machine",
+          "ver": "decision-3"
+        },
+        {
+          "frase": "Hay dos vías de voz",
+          "gl": "Hai dúas vías de voz",
+          "en": "There are two voice routes",
+          "ver": "decision-4"
+        },
+        {
+          "frase": "el motor actual es solo el primer candidato",
+          "gl": "o motor actual é só o primeiro candidato",
+          "en": "the current engine is only the first candidate",
+          "ver": "decision-5"
+        }
+      ]
+    },
+    {
+      "seccion": "avance",
+      "es": "En el avance ves el camino. Ya están hechas la primera versión, con el motor y la interfaz, y la segunda, con los efectos. Están en curso la voz desde una muestra y la ficha de escucha, que falta probar a mano en la Steam Deck. Después vienen el paquete de voces para los juegos, la conversión de voz y el servicio local. Y al final, el piloto y la fauna. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Xa están feitas a primeira versión, co motor e a interface, e a segunda, cos efectos. Están en curso a voz desde unha mostra e a ficha de escoita, que falta probar a man na Steam Deck. Despois veñen o paquete de voces para os xogos, a conversión de voz e o servizo local. E ao final, o piloto e a fauna. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. The first version, with the engine and the interface, and the second, with the effects, are already done. In progress are voice from a sample and the listening sheet, which still need testing by hand on the Steam Deck. Then come the voice package for games, voice conversion and the local service. And at the end, the pilot and fauna. Below are the news, week by week.",
+      "enfoques": [
+        {
+          "frase": "la primera versión, con el motor y la interfaz",
+          "gl": "a primeira versión, co motor e a interface",
+          "en": "The first version, with the engine and the interface",
+          "ver": "hito-0-1-nucleo-motor-y-primera-interfaz"
+        },
+        {
+          "frase": "la segunda, con los efectos",
+          "gl": "a segunda, cos efectos",
+          "en": "the second, with the effects",
+          "ver": "hito-0-2-voz-de-lectura-y-efectos"
+        },
+        {
+          "frase": "la voz desde una muestra",
+          "gl": "a voz desde unha mostra",
+          "en": "voice from a sample",
+          "ver": "hito-0-3-voz-desde-muestra"
+        },
+        {
+          "frase": "la ficha de escucha",
+          "gl": "a ficha de escoita",
+          "en": "the listening sheet",
+          "ver": "hito-0-4-muestreo-y-escucha"
+        }
+      ]
+    },
+    {
+      "seccion": "participar",
+      "es": "Galivelop Voice Generator está abierto a colaboración, y el código es público. Si quieres aportar, aprender o simplemente saber más, escríbenos y te contamos cómo. Gracias por escuchar.",
+      "gl": "Galivelop Voice Generator está aberto a colaboración, e o código é público. Se queres achegar, aprender ou simplemente saber máis, escríbenos e contámosche como. Grazas por escoitar.",
+      "en": "Galivelop Voice Generator is open to collaboration, and the code is public. If you want to contribute, learn or just know more, write to us and we will tell you how. Thanks for listening."
+    }
+  ]
+}
