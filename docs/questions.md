@@ -604,3 +604,24 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: ignorar por ahora: parado desde el 2026-10-24 y aún en diseño
 - Answer: ignorar, no entra
 - Answered: 2026-12-04
+
+## Q-68
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-04
+- Question: Acento de Galivelop Terminal: ¿#6C5CE7 (el de su repo, casi igual que el violeta del generador #7C5CD6) o #3B5BDB?
+- Recommendation: #3B5BDB (índigo): se distingue del violeta del generador y da 5,52 en claro
+
+## Q-69
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-04
+- Question: Voice Generator es público pero sin LICENSE y su ficha dice «código abierto»: ¿se cambia a «código público» o le pones licencia al repo antes de publicar?
+- Recommendation: quitar «código abierto» y dejar «código público» hasta que tenga LICENSE
+
+## Q-70
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-04
+- Question: Pedido de voces: ¿cómo se llaman las voces de gallego e inglés del portal? El pedido pone lectora-gl y lectora-en, supuestos.
+- Recommendation: dime los nombres que usas en el generador de voces
