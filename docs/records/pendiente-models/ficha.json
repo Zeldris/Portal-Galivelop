@@ -5,7 +5,7 @@
   "colaboracion": "abierta",
   "estado": "desarrollo",
   "acento": "#b455c8",
-  "actualizado": "2026-11-27",
+  "actualizado": "2026-12-04",
   "categoria": {
     "es": "Catálogo de modelos de IA local",
     "gl": "Catálogo de modelos de IA local",
@@ -29,9 +29,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.1.0 · próxima: esquemas y encaje",
-    "gl": "En desenvolvemento · v0.1.0 · próxima: esquemas e encaixe",
-    "en": "In development · v0.1.0 · next: schemas and fit"
+    "es": "En desarrollo · v0.3.1 · próxima: las medidas",
+    "gl": "En desenvolvemento · v0.3.1 · próxima: as medidas",
+    "en": "In development · v0.3.1 · next: measurements"
   },
   "etiquetas": [
     {
@@ -90,12 +90,14 @@
       "en": "The atlas does not download, run or measure models. It says where each one comes from and with which fingerprint; speed and quality measurements will be collected from whoever measures, and each tool’s settings stay in that tool."
     },
     {
-      "es": "Hoy está publicada la versión 0.1.0: el catálogo inicial, con trece modelos y dos máquinas, y la detección del hardware del equipo en Linux y Windows. La respuesta a si un modelo cabe y la recomendación por tarea llegan en las versiones siguientes.",
-      "gl": "Hoxe está publicada a versión 0.1.0: o catálogo inicial, con trece modelos e dúas máquinas, e a detección do hardware do equipo en Linux e Windows. A resposta a se un modelo cabe e a recomendación por tarefa chegan nas versións seguintes.",
-      "en": "Version 0.1.0 is published today: the initial catalogue, with thirteen models and two machines, and detection of the computer’s hardware on Linux and Windows. The answer to whether a model fits, and the recommendation by task, arrive in the following versions."
+      "es": "Hoy está publicada la versión 0.3.1. El atlas ya lee el hardware del equipo, valida el catálogo, dice si una variante cabe en una máquina, recomienda por tarea y licencia, se maneja desde una línea de órdenes y exporta una copia del catálogo con su huella. Lo que falta son las medidas reales, que esperan a Galivelop Evaluator.",
+      "gl": "Hoxe está publicada a versión 0.3.1. O atlas xa le o hardware do equipo, valida o catálogo, di se unha variante cabe nunha máquina, recomenda por tarefa e licenza, manexase desde unha liña de ordes e exporta unha copia do catálogo coa súa pegada. O que falta son as medidas reais, que agardan por Galivelop Evaluator.",
+      "en": "Version 0.3.1 is published today. The atlas already reads the computer’s hardware, validates the catalogue, says whether a variant fits on a machine, recommends by task and licence, is driven from a command line and exports a copy of the catalogue with its fingerprint. What is missing are the real measurements, which wait for Galivelop Evaluator."
     }
   ],
-  "lineas": ["ia-local"],
+  "lineas": [
+    "ia-local"
+  ],
   "aprendizajes": [
     {
       "es": "Antes de unificar, comparar: los mismos modelos estaban descritos en cuatro sitios y no decían lo mismo. Primero se hizo la tabla de diferencias y después la migración.",
@@ -174,9 +176,35 @@
         "en": "Fits or does not fit"
       },
       "texto": {
-        "es": "En camino: un veredicto por variante y máquina (cabe, justo, no cabe o falta un dato), con su motivo, y una recomendación por tarea.",
-        "gl": "En camiño: un veredicto por variante e máquina (cabe, xusto, non cabe ou falta un dato), co seu motivo, e unha recomendación por tarefa.",
-        "en": "On the way: a verdict per variant and machine (fits, tight, does not fit, or data missing), with its reason, and a recommendation by task."
+        "es": "Un veredicto por variante y máquina (cabe, justo, no cabe o falta un dato), con la memoria estimada y su motivo, y una recomendación por tarea y por licencia.",
+        "gl": "Un veredicto por variante e máquina (cabe, xusto, non cabe ou falta un dato), coa memoria estimada e o seu motivo, e unha recomendación por tarefa e por licenza.",
+        "en": "A verdict per variant and machine (fits, tight, does not fit, or data missing), with the estimated memory and its reason, and a recommendation by task and by licence."
+      }
+    },
+    {
+      "icono": "code",
+      "titulo": {
+        "es": "Una orden para cada cosa",
+        "gl": "Unha orde para cada cousa",
+        "en": "One command for each thing"
+      },
+      "texto": {
+        "es": "Desde la línea de órdenes se detecta el equipo, se comprueba el encaje, se pide una recomendación y se consulta el catálogo, en castellano o en inglés y, si se quiere, con salida en datos.",
+        "gl": "Desde a liña de ordes detéctase o equipo, compróbase o encaixe, pídese unha recomendación e consúltase o catálogo, en castelán ou en inglés e, se se quere, con saída en datos.",
+        "en": "From the command line you detect the computer, check the fit, ask for a recommendation and look up the catalogue, in Spanish or English and, if you want, with data output."
+      }
+    },
+    {
+      "icono": "map",
+      "titulo": {
+        "es": "Copia con huella",
+        "gl": "Copia con pegada",
+        "en": "Fingerprinted copy"
+      },
+      "texto": {
+        "es": "El catálogo se exporta con un manifiesto que da la huella de cada archivo y de todo el conjunto, para que cada herramienta lleve una copia y pueda comprobar de qué versión sale.",
+        "gl": "O catálogo expórtase cun manifesto que dá a pegada de cada ficheiro e de todo o conxunto, para que cada ferramenta leve unha copia e poida comprobar de que versión sae.",
+        "en": "The catalogue is exported with a manifest that gives the fingerprint of each file and of the whole set, so each tool can carry a copy and check which version it comes from."
       }
     },
     {
@@ -225,9 +253,9 @@
         "en": "Check the fit"
       },
       "texto": {
-        "es": "Con la memoria que necesita la variante y la que tiene la máquina, un veredicto con su motivo. Llega en la próxima versión.",
-        "gl": "Coa memoria que necesita a variante e a que ten a máquina, un veredicto co seu motivo. Chega na próxima versión.",
-        "en": "From the memory the variant needs and the memory the machine has, a verdict with its reason. It arrives in the next version."
+        "es": "Con la memoria que necesita la variante y la que tiene la máquina, un veredicto con su motivo. Ya funciona.",
+        "gl": "Coa memoria que necesita a variante e a que ten a máquina, un veredicto co seu motivo. Xa funciona.",
+        "en": "From the memory the variant needs and the memory the machine has, a verdict with its reason. This already works."
       }
     },
     {
@@ -237,9 +265,21 @@
         "en": "Recommend"
       },
       "texto": {
-        "es": "Para una tarea y una máquina, la lista ordenada de variantes que caben, filtrada por licencia. También en camino.",
-        "gl": "Para unha tarefa e unha máquina, a lista ordenada de variantes que caben, filtrada por licenza. Tamén en camiño.",
-        "en": "For a task and a machine, the ordered list of variants that fit, filtered by licence. Also on the way."
+        "es": "Para una tarea y una máquina, la lista ordenada de variantes que caben, filtrada por licencia. Ya funciona.",
+        "gl": "Para unha tarefa e unha máquina, a lista ordenada de variantes que caben, filtrada por licenza. Xa funciona.",
+        "en": "For a task and a machine, the ordered list of variants that fit, filtered by licence. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Llevarlo a cada herramienta",
+        "gl": "Levalo a cada ferramenta",
+        "en": "Take it to each tool"
+      },
+      "texto": {
+        "es": "Una exportación copia el catálogo con su huella a otro proyecto, todo o nada, para que pueda comprobar que la copia es la buena. Ya está hecha; falta que las herramientas la usen.",
+        "gl": "Unha exportación copia o catálogo coa súa pegada a outro proxecto, todo ou nada, para que poida comprobar que a copia é a boa. Xa está feita; falta que as ferramentas a usen.",
+        "en": "An export copies the catalogue with its fingerprint into another project, all or nothing, so it can check the copy is the right one. It is done; what remains is for the tools to use it."
       }
     }
   ],
@@ -252,9 +292,9 @@
         "en": "What is in the catalogue"
       },
       "intro": {
-        "es": "El catálogo inicial, tal como se publicó en la versión 0.1.0. Su forma es provisional hasta que lleguen los esquemas.",
-        "gl": "O catálogo inicial, tal como se publicou na versión 0.1.0. A súa forma é provisional ata que cheguen os esquemas.",
-        "en": "The initial catalogue, as published in version 0.1.0. Its shape is provisional until the schemas arrive."
+        "es": "El catálogo tal como se publicó en la versión 0.3.1. Ya lo validan unos esquemas, y cada modelo y cada máquina tiene su archivo de datos.",
+        "gl": "O catálogo tal como se publicou na versión 0.3.1. Xa o validan uns esquemas, e cada modelo e cada máquina ten o seu ficheiro de datos.",
+        "en": "The catalogue as published in version 0.3.1. Schemas now validate it, and each model and each machine has its own data file."
       },
       "items": [
         {
@@ -263,11 +303,11 @@
             "gl": "Modelos",
             "en": "Models"
           },
-          "valor": "13",
+          "valor": "15",
           "texto": {
-            "es": "De texto, de imagen, de voz y de búsqueda por significado, con una variante cada uno por ahora.",
-            "gl": "De texto, de imaxe, de voz e de busca por significado, cunha variante cada un polo de agora.",
-            "en": "For text, image, voice and search by meaning, with one variant each for now."
+            "es": "De texto, de imagen, de voz, de transcripción y de búsqueda por significado, con una variante cada uno por ahora.",
+            "gl": "De texto, de imaxe, de voz, de transcrición e de busca por significado, cunha variante cada un polo de agora.",
+            "en": "For text, image, voice, transcription and search by meaning, with one variant each for now."
           }
         },
         {
@@ -505,7 +545,11 @@
         "gl": "Detección",
         "en": "Detection"
       },
-      "tecnologias": ["Linux", "Windows", "Steam Deck"]
+      "tecnologias": [
+        "Linux",
+        "Windows",
+        "Steam Deck"
+      ]
     },
     {
       "capa": {
@@ -551,9 +595,9 @@
       },
       "estado": "hecho",
       "detalle": {
-        "es": "El catálogo inicial, con trece modelos y dos máquinas, y la detección del hardware en Linux y Windows. Falta la prueba real en la Steam Deck y en Windows.",
-        "gl": "O catálogo inicial, con trece modelos e dúas máquinas, e a detección do hardware en Linux e Windows. Falta a proba real na Steam Deck e en Windows.",
-        "en": "The initial catalogue, with thirteen models and two machines, and hardware detection on Linux and Windows. The real test on the Steam Deck and on Windows is still to do."
+        "es": "El catálogo inicial, hoy con quince modelos y dos máquinas, y la detección del hardware en Linux y Windows. Falta la prueba real en la Steam Deck y en Windows.",
+        "gl": "O catálogo inicial, hoxe con quince modelos e dúas máquinas, e a detección do hardware en Linux e Windows. Falta a proba real na Steam Deck e en Windows.",
+        "en": "The initial catalogue, today with fifteen models and two machines, and hardware detection on Linux and Windows. The real test on the Steam Deck and on Windows is still to do."
       }
     },
     {
@@ -563,11 +607,11 @@
         "gl": "Esquemas e encaixe",
         "en": "Schemas and fit"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "Los esquemas que validan el catálogo, el veredicto de si una variante cabe en una máquina y la recomendación por tarea y licencia.",
-        "gl": "Os esquemas que validan o catálogo, o veredicto de se unha variante cabe nunha máquina e a recomendación por tarefa e licenza.",
-        "en": "The schemas that validate the catalogue, the verdict on whether a variant fits on a machine, and the recommendation by task and licence."
+        "es": "Los esquemas que validan el catálogo, el veredicto de si una variante cabe en una máquina y la recomendación por tarea y licencia. Publicado en la versión 0.3.0.",
+        "gl": "Os esquemas que validan o catálogo, o veredicto de se unha variante cabe nunha máquina e a recomendación por tarefa e licenza. Publicado na versión 0.3.0.",
+        "en": "The schemas that validate the catalogue, the verdict on whether a variant fits on a machine, and the recommendation by task and licence. Published in version 0.3.0."
       }
     },
     {
@@ -577,11 +621,11 @@
         "gl": "Exportación e ordes",
         "en": "Export and commands"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "La copia con huella para cada herramienta, la línea de órdenes y la página del atlas en este portal.",
-        "gl": "A copia con pegada para cada ferramenta, a liña de ordes e a páxina do atlas neste portal.",
-        "en": "The fingerprinted copy for each tool, the command line and the atlas page on this portal."
+        "es": "La copia con huella para cada herramienta, la línea de órdenes y el generador de la página del atlas para este portal. Publicado en la versión 0.3.0; la página aún no está aquí.",
+        "gl": "A copia con pegada para cada ferramenta, a liña de ordes e o xerador da páxina do atlas para este portal. Publicado na versión 0.3.0; a páxina aínda non está aquí.",
+        "en": "The fingerprinted copy for each tool, the command line and the generator of the atlas page for this portal. Published in version 0.3.0; the page is not here yet."
       }
     },
     {
@@ -591,15 +635,47 @@
         "gl": "Medidas",
         "en": "Measurements"
       },
-      "estado": "pendiente",
+      "estado": "curso",
       "detalle": {
-        "es": "Recoger medidas reales de cada variante en cada máquina y compararlas con lo estimado.",
-        "gl": "Recoller medidas reais de cada variante en cada máquina e comparalas co estimado.",
-        "en": "Collecting real measurements of each variant on each machine and comparing them with the estimate."
+        "es": "La exportación y la validación del catálogo ya son más estrictas (versión 0.3.1). Falta recoger medidas reales de cada variante en cada máquina y compararlas con lo estimado, que espera una versión de Galivelop Evaluator.",
+        "gl": "A exportación e a validación do catálogo xa son máis estritas (versión 0.3.1). Falta recoller medidas reais de cada variante en cada máquina e comparalas co estimado, que agarda por unha versión de Galivelop Evaluator.",
+        "en": "Export and catalogue validation are already stricter (version 0.3.1). Still to do: collecting real measurements of each variant on each machine and comparing them with the estimate, which waits for a version of Galivelop Evaluator."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-03",
+      "texto": {
+        "es": "Publicada la versión 0.3.1: la exportación copia todo o nada y sus errores salen traducidos, y el catálogo se valida con más rigor, sin avisos falsos derivados de otro fallo.",
+        "gl": "Publicada a versión 0.3.1: a exportación copia todo ou nada e os seus erros saen traducidos, e o catálogo valídase con máis rigor, sen avisos falsos derivados doutro fallo.",
+        "en": "Version 0.3.1 published: the export copies all or nothing and its errors come out translated, and the catalogue is validated more strictly, without false warnings caused by another fault."
+      }
+    },
+    {
+      "fecha": "2026-12-03",
+      "texto": {
+        "es": "Publicada la versión 0.3.0: el atlas ya dice si una variante cabe, cabe justa o no cabe en una máquina, con la memoria estimada y su motivo, y recomienda variantes por tarea con filtro de licencia.",
+        "gl": "Publicada a versión 0.3.0: o atlas xa di se unha variante cabe, cabe xusta ou non cabe nunha máquina, coa memoria estimada e o seu motivo, e recomenda variantes por tarefa con filtro de licenza.",
+        "en": "Version 0.3.0 published: the atlas now says whether a variant fits, fits tightly or does not fit on a machine, with the estimated memory and its reason, and recommends variants by task with a licence filter."
+      }
+    },
+    {
+      "fecha": "2026-12-03",
+      "texto": {
+        "es": "También en la 0.3.0: una línea de órdenes para detectar el equipo, comprobar el encaje y consultar el catálogo, y la exportación del catálogo con un manifiesto que da la huella de cada archivo.",
+        "gl": "Tamén na 0.3.0: unha liña de ordes para detectar o equipo, comprobar o encaixe e consultar o catálogo, e a exportación do catálogo cun manifesto que dá a pegada de cada ficheiro.",
+        "en": "Also in 0.3.0: a command line to detect the computer, check the fit and look up the catalogue, and the catalogue export with a manifest that gives the fingerprint of each file."
+      }
+    },
+    {
+      "fecha": "2026-12-03",
+      "texto": {
+        "es": "El catálogo suma dos modelos de transcripción de voz a texto y llega a quince modelos, con los esquemas que lo validan.",
+        "gl": "O catálogo suma dous modelos de transcrición de voz a texto e chega a quince modelos, cos esquemas que o validan.",
+        "en": "The catalogue adds two speech-to-text models and reaches fifteen models, with the schemas that validate it."
+      }
+    },
     {
       "fecha": "2026-11-27",
       "texto": {
@@ -611,7 +687,7 @@
   ],
   "cifras": [
     {
-      "valor": "13",
+      "valor": "15",
       "etiqueta": {
         "es": "modelos en el catálogo",
         "gl": "modelos no catálogo",
@@ -635,7 +711,15 @@
       }
     },
     {
-      "valor": "2 / 5",
+      "valor": "241",
+      "etiqueta": {
+        "es": "tests automáticos",
+        "gl": "tests automáticos",
+        "en": "automated tests"
+      }
+    },
+    {
+      "valor": "4 / 5",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",
@@ -651,9 +735,9 @@
         "en": "One catalogue, several copies"
       },
       "texto": {
-        "es": "Cada herramienta trabajará con una copia del catálogo dentro de su propio repositorio, con una huella que dice de qué versión sale. Sin red y sin servidor.",
-        "gl": "Cada ferramenta traballará cunha copia do catálogo dentro do seu propio repositorio, cunha pegada que di de que versión sae. Sen rede e sen servidor.",
-        "en": "Each tool will work from a copy of the catalogue inside its own repository, with a fingerprint that says which version it comes from. No network and no server."
+        "es": "Cada herramienta trabajará con una copia del catálogo dentro de su propio repositorio, con una huella que dice de qué versión sale. La exportación ya existe. Sin red y sin servidor.",
+        "gl": "Cada ferramenta traballará cunha copia do catálogo dentro do seu propio repositorio, cunha pegada que di de que versión sae. A exportación xa existe. Sen rede e sen servidor.",
+        "en": "Each tool will work from a copy of the catalogue inside its own repository, with a fingerprint that says which version it comes from. The export already exists. No network and no server."
       }
     },
     {
