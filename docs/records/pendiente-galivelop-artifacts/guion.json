@@ -1,0 +1,110 @@
+{
+  "pagina": "/proyectos/galivelop-artifacts",
+  "audio": [],
+  "narra": "2026-12-03",
+  "notas": [
+    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «Artifacts» a la inglesa (ártifacts); «Python» a la inglesa (páizon); «Linux» (línux); «Windows» a la inglesa (uíndous); «macOS» (mac o ese). El paquete «gart» no se nombra en el guion.",
+    "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran.",
+    "Envejece con cada versión (hoy la cero punto uno publicada; lo siguiente, los primeros proyectos que lo usan, la cero punto dos) y con el estado de las pruebas de las copias en los repos que las usan."
+  ],
+  "trozos": [
+    {
+      "seccion": "cabecera",
+      "es": "¿Cómo sabe un proyecto que el archivo que recibe está bien hecho? Esa es la pregunta que responde Galivelop Artifacts. Es un formato común y un validador para los archivos que se pasan entre los proyectos del taller.",
+      "gl": "Como sabe un proxecto que o ficheiro que recibe está ben feito? Esa é a pregunta que responde Galivelop Artifacts. É un formato común e un validador para os ficheiros que se pasan entre os proxectos do obradoiro.",
+      "en": "How does a project know the file it receives is well formed? That is the question Galivelop Artifacts answers. It is a shared format and a validator for the files the workshop's projects pass to each other."
+    },
+    {
+      "seccion": "vistazo",
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La versión publicada es la cero punto uno. Trae el validador, las migraciones, la huella estable, la línea de órdenes y el kit de copia. Lo siguiente es llevarlo a los primeros proyectos que lo usan, la versión cero punto dos. Y falta algo importante, y lo contamos igual: probar esas copias en los repositorios de verdad. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A versión publicada é a cero punto un. Trae o validador, as migracións, a pegada estable, a liña de ordes e o kit de copia. O seguinte é levalo aos primeiros proxectos que o usan, a versión cero punto dous. E falta algo importante, e contámolo igual: probar esas copias nos repositorios de verdade. O último que cambiou tenolo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The published version is zero point one. It brings the validator, the migrations, the stable fingerprint, the command line and the copy kit. Next is bringing it to the first projects that use it, version zero point two. And something important is still missing, and we tell you anyway: testing those copies in the real repositories. What changed most recently is in the What's new section, further down."
+    },
+    {
+      "seccion": "resumen",
+      "es": "Los proyectos del taller se pasan archivos entre sí. Un pedido, un catálogo, una lista de versiones. Cada uno llevaba su propia copia del código que comprueba el archivo, y las cuatro copias ya no coincidían. Galivelop Artifacts es ese comprobador, escrito una sola vez. Describe cómo es un archivo y lo valida. Lo pasa a la versión siguiente cuando el formato cambia. Y saca una huella, un número de control, que es el mismo en cualquier máquina. No usa nada fuera de Python y no necesita red. Cada proyecto sigue siendo dueño de sus formatos. Este solo pone lo que todos comparten.",
+      "gl": "Os proxectos do obradoiro pásanse ficheiros entre si. Un pedido, un catálogo, unha lista de versións. Cada un levaba a súa propia copia do código que comproba o ficheiro, e as catro copias xa non coincidían. Galivelop Artifacts é ese comprobador, escrito unha soa vez. Describe como é un ficheiro e valídao. Pásao á versión seguinte cando o formato cambia. E saca unha pegada, un número de control, que é o mesmo en calquera máquina. Non usa nada fóra de Python e non precisa rede. Cada proxecto segue sendo dono dos seus formatos. Este só pon o que todos comparten.",
+      "en": "The workshop's projects pass files to each other. A request, a catalogue, a version list. Each one carried its own copy of the code that checks the file, and the four copies no longer matched. Galivelop Artifacts is that checker, written once. It describes what a file looks like and validates it. It moves it to the next version when the format changes. And it produces a fingerprint, a check number, that is the same on any machine. It uses nothing outside Python and needs no network. Each project still owns its formats. This one only provides what they all share.",
+      "enfoques": [
+        {
+          "frase": "Describe cómo es un archivo y lo valida",
+          "gl": "Describe como é un ficheiro e valídao",
+          "en": "It describes what a file looks like and validates it",
+          "ver": "caracteristica-falla-cerrado"
+        },
+        {
+          "frase": "saca una huella, un número de control",
+          "gl": "saca unha pegada, un número de control",
+          "en": "it produces a fingerprint, a check number",
+          "ver": "caracteristica-huella-estable"
+        }
+      ]
+    },
+    {
+      "seccion": "afondo",
+      "es": "Más abajo hay dos apartados. El primero cuenta lo que ya funciona desde la línea de órdenes. El segundo explica qué hace y qué no hace, que es poco a propósito.",
+      "gl": "Máis abaixo hai dous apartados. O primeiro conta o que xa funciona desde a liña de ordes. O segundo explica que fai e que non fai, que é pouco a propósito.",
+      "en": "Further down there are two sections. The first tells what already works from the command line. The second explains what it does and does not do, which is deliberately little.",
+      "enfoques": [
+        {
+          "frase": "El primero cuenta lo que ya funciona",
+          "gl": "O primeiro conta o que xa funciona",
+          "en": "The first tells what already works",
+          "ver": "ap-cli"
+        },
+        {
+          "frase": "El segundo explica qué hace y qué no hace",
+          "gl": "O segundo explica que fai e que non fai",
+          "en": "The second explains what it does and does not do",
+          "ver": "ap-limites"
+        }
+      ]
+    },
+    {
+      "seccion": "tecnica",
+      "es": "Hay decisiones que explican cómo es. Cada proyecto publica solo sus formatos, y un test lo comprueba. Una copia no se edita nunca, y otro test avisa si alguien la toca. Donde las copias antiguas discrepaban, gana la regla más estricta. Y los datos que cambian, como la fecha, no cuentan para la huella.",
+      "gl": "Hai decisións que explican como é. Cada proxecto publica só os seus formatos, e un test compróbao. Unha copia non se edita nunca, e outro test avisa se alguén a toca. Onde as copias antigas discrepaban, gana a regra máis estrita. E os datos que cambian, como a data, non contan para a pegada.",
+      "en": "Some decisions explain what it is like. Each project publishes only its own formats, and a test checks it. A copy is never edited, and another test warns if someone touches it. Where the old copies disagreed, the strictest rule wins. And data that changes, like the date, does not count toward the fingerprint.",
+      "enfoques": [
+        {
+          "frase": "Cada proyecto publica solo sus formatos",
+          "gl": "Cada proxecto publica só os seus formatos",
+          "en": "Each project publishes only its own formats",
+          "ver": "decision-1"
+        },
+        {
+          "frase": "Una copia no se edita nunca",
+          "gl": "Unha copia non se edita nunca",
+          "en": "A copy is never edited",
+          "ver": "decision-2"
+        }
+      ]
+    },
+    {
+      "seccion": "avance",
+      "es": "El primer paso está hecho, con el validador, la huella y el kit de copia. Lo siguiente es que los primeros proyectos lo usen de verdad, en lugar de sus copias antiguas.",
+      "gl": "O primeiro paso está feito, co validador, a pegada e o kit de copia. O seguinte é que os primeiros proxectos o usen de verdade, en lugar das súas copias antigas.",
+      "en": "The first step is done, with the validator, the fingerprint and the copy kit. Next is for the first projects to really use it, instead of their old copies.",
+      "enfoques": [
+        {
+          "frase": "con el validador, la huella y el kit de copia",
+          "gl": "co validador, a pegada e o kit de copia",
+          "en": "with the validator, the fingerprint and the copy kit",
+          "ver": "hito-0-1-validador-canon-y-kit-de-copia"
+        },
+        {
+          "frase": "los primeros proyectos lo usen de verdad",
+          "gl": "os primeiros proxectos o usen de verdade",
+          "en": "the first projects to really use it",
+          "ver": "hito-0-2-primeros-proyectos-que-lo-usan"
+        }
+      ]
+    },
+    {
+      "seccion": "participar",
+      "es": "¿Usas JSON entre proyectos y quieres opinar? El código es abierto. Puedes verlo en GitHub y escribirnos.",
+      "gl": "Usas JSON entre proxectos e queres opinar? O código é aberto. Podes velo en GitHub e escribirnos.",
+      "en": "Do you pass JSON between projects and want to weigh in? The code is open. You can see it on GitHub and write to us."
+    }
+  ]
+}
