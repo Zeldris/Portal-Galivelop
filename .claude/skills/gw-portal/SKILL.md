@@ -63,6 +63,16 @@ Se elige por lo que diga la persona o el prompt; sin indicación, **informe**.
      es, sacada de su README, con la lista «Lo que necesita cada destino» (abajo). Cuenta también los repos nuevos
      **privados** (`add_repo` en lectura para leerlos), los de **otra cuenta** (solo si están en `extras`) y los
      **archivados o sin actividad** (propón `ignorar`, no ficha).
+   - **Próximamente maduros**: cada entrada de «próximamente» se valora para pasar a ficha. Criterios: (a) algo que
+     funciona y se puede usar o enseñar (versión cerrada o etiquetada, o una pieza de punta a punta); (b) un README que
+     dice qué es y para qué sirve; (c) material para todos los campos de una ficha como las publicadas (descripción,
+     fase, hitos con fecha, cifras comprobables, al menos 3 novedades, enlace si es público); (d) sin bloqueo de otro
+     proyecto para lo básico. Veredicto por entrada: **pasa a ficha** (cumple todo), **ficha adelantada** (no se
+     publica aún, pero su avance es estable y la ficha no quedaría vieja en semanas; solo con certeza) o **sigue**.
+     En aplicar, la de «pasa a ficha» y la adelantada se redactan en `docs/records/pendiente-<slug>/` (`ficha.json` y
+     `guion.json`, como `pendiente-models/`) y la de «pasa a ficha» lleva además sus pedidos (5b); se publica cuando
+     llegan portada, `-mini` y OG y la persona lo confirma. Una ficha adelantada se relee en cada pasada. En semanal,
+     solo se apunta el veredicto en «Para la próxima publicación».
    - **Faltas de lo existente**: de cada ficha y cada «próximamente», comprueba qué piezas de la lista le faltan (imagen
      de tarjeta ausente, icono propio, guion sin audio, acento sin confirmar o sin contraste, enlace al código) y
      lístalas en «Pedidos pendientes».
@@ -87,7 +97,8 @@ Se elige por lo que diga la persona o el prompt; sin indicación, **informe**.
 
    En modo informe, aquí se para.
 
-   **5b. Pedidos** (solo aplicar, para un repo nuevo propuesto como ficha o próximamente): abre en `docs/records/` el
+   **5b. Pedidos** (solo aplicar, para un repo nuevo propuesto como ficha o próximamente, y para un «próximamente»
+   que pasa a ficha): abre en `docs/records/` el
    pedido de imágenes (`pedido-generador-<fecha>.md`, con sus filas nuevas al final de la tabla de proyectos nuevos de
    `docs/marca.md`, sin «entregado») y, si lleva ficha, el de voz (`pedido-voces-<fecha>.md`), al estilo de los
    existentes. Cítalos en el informe y en «Para la próxima publicación». En semanal solo se apuntan allí, sin abrirlos.
