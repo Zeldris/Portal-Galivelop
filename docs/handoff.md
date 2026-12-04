@@ -6,10 +6,10 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
 
 | | |
 |---|---|
-| **Actualizado** | 2026-12-03 (Galivelop-workflow 0.10.1, `ccr-b5664d58-ozb4cv`) |
-| **Rama de trabajo** | `claude/galivelop-dev-portal-1h89ci` (la que publica la tarea semanal); esta sesión, `ccr-b5664d58-ozb4cv` (sigue a `ccr-1c3b5b63-tdttd6`, 3b46928) |
-| **Tarea en curso** | **Audio del lector con eco en Chrome de Android** (la persona, 2026-12-03; Q-59 a Q-61): la descarga entera (en `main`) no lo arregló: «sigue pasando que el primer audio al cambiar de idioma se escucha mal». Segundo arreglo (un solo `Audio` por visita y silencio de desbloqueo en MP3 de 24 kHz), revisado y a `main` con confirmación de la persona; falta la prueba en su Android. Presupuesto de compactaciones: 1 |
-| **Siguiente paso** | Llevar a `main` la comprobación del audio (revisión en curso; la persona aceptó las recomendaciones y confirmó el arreglo en Android); las og 50, 48, 39 y 52 esperan la página de su proyecto; el iPhone, la persona. |
+| **Actualizado** | 2026-12-04 (Galivelop-workflow 0.10.1, `ccr-365f3b87-34eiag`) |
+| **Rama de trabajo** | `claude/galivelop-dev-portal-1h89ci` (la que publica la tarea semanal); esta sesión, `ccr-365f3b87-34eiag` (desde `main`, e9abfbf; sigue a `ccr-b5664d58-ozb4cv`) |
+| **Tarea en curso** | **`/gw-portal` en modo informe** (2026-12-04): recogida hecha y leídos todos los repos (subagentes); repos nuevos: mayoral-harness, IBM-i-Logistica y Labs-Log-Detective no entran (Q-65 a Q-67); galivelop-terminal, galivelop-ade y galivelop-client-center esperan respuesta (Q-62 a Q-64); la persona dice que hay más `galivelop-*` nuevos que la app de GitHub no lista: esperar sus nombres. Presupuesto de compactaciones: 1 |
+| **Siguiente paso** | Con Q-62 a Q-64 contestadas y los repos que falten añadidos, dar el informe de `/gw-portal` (propuestas de los subagentes: novedades de Tarkor, el analizador de noticias, image-generator y workflow 0.10.1; fases de Models y Artifacts) y, si la persona lo pide, pasarlo a modo aplicar. Antes: las og 50, 48, 39 y 52 esperan la página de su proyecto; el iPhone, la persona. |
 | **En `main`** | **Galivelop-workflow 0.10.1** (2026-12-03, con confirmación de la persona, 039b43d; check y CI en verde). Antes: **Diario del 2026-12-02** (subida directa con confirmación de la persona, «Llevamos a main los últimos cambios», 04da303; check y CI en verde sobre el mismo commit): índice del diario a dos columnas con `srcset`, entrada «Una voz que señala lo que cuenta», «Escribir para el oído» al día y la pieza de LinkedIn de las voces. Antes: imágenes del generador del 2026-11-30 (719958c). |
 | **Tests** | `npm run check`: tsc 0 errores, `prettier --check` de `src/`, vitest y `tools/qa/tests/test-ganchos.sh`. `npm run build` correcto (57 páginas estáticas, sitemap, robots, llms y feeds) |
 

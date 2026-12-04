@@ -550,3 +550,51 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: Indica si pasa en todas las secciones o solo en la primera
 - Answer: solo la cabecera; también al cambiar de idioma sin recargar
 - Answered: 2026-12-03
+
+## Q-62
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-04
+- Question: galivelop-terminal (GVTerm: mod de Claude Code con línea de estado, panel, subagentes y CI de la rama, temas de terminal e instalador Tauri; público, v0.1.0 cerrada el 2026-12-04): ¿ficha, próximamente o ignorar?
+- Recommendation: ficha (pública, v0.1.0 publicada y se instala; pedido de imágenes y voz)
+
+## Q-63
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-04
+- Question: galivelop-ade (privado, 1 commit del 2026-12-04, fase F0 de diseño sin empezar): ¿ignorar hasta que tenga algo, o próximamente?
+- Recommendation: ignorar por ahora (sin README ni código; solo el flujo instalado)
+
+## Q-64
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-04
+- Question: galivelop-client-center (privado, gestoría interna de Galivelop con contratos y facturas; 60 commits, fase 2): ¿ignorar, o producto privado con página a mano (ADR nuevo, como Developer y Evaluator)?
+- Recommendation: ignorar: herramienta interna con datos de clientes
+
+## Q-65
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: Saul-BT/mayoral-harness (privado, otra cuenta: harness de Claude Code para los repos de Mayoral, plugins y biblioteca de contexto): ¿entra en extras o se ignora?
+- Recommendation: ignorar: harness de Mayoral, ajeno a Galivelop
+- Answer: ignorar, no entra
+- Answered: 2026-12-04
+
+## Q-66
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: IBM-i-Logistica (privado, otra cuenta: mini WMS en RPG IV para IBM i, preparado para una entrevista; parado desde el 2026-11-05): ¿entra o se ignora?
+- Recommendation: ignorar: ejercicio de entrevista de Raquel
+- Answer: ignorar, no entra
+- Answered: 2026-12-04
+
+## Q-67
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: Labs-Log-Detective (privado, otra cuenta: laboratorio para diagnosticar fallos reales con evaluación determinista, FastAPI + Angular, portfolio; solo diseño y ADR, parado desde el 2026-10-24): ¿próximamente o ignorar?
+- Recommendation: ignorar por ahora: parado desde el 2026-10-24 y aún en diseño
+- Answer: ignorar, no entra
+- Answered: 2026-12-04
