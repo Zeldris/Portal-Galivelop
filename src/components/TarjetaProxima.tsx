@@ -29,8 +29,8 @@ export function TarjetaProxima({ proximo: p }: { proximo: Proximo }) {
           {tx(p.lema)}
         </p>
       </div>
-      <EtiquetaTipo tipo={p.tipo} />
       <div className="proxima-avance">
+        <EtiquetaTipo tipo={p.tipo} />
         <div
           className="barra"
           role="progressbar"

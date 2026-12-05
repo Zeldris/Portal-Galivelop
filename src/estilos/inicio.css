@@ -481,13 +481,13 @@
   gap: var(--espacio-12);
 }
 
-/* Compacta, atenuada y sin hover: no se puede abrir. Icono, nombre y lema en una línea, tipo y avance de fases. */
+/* Compacta, atenuada y sin hover: no se puede abrir. Icono, nombre y lema arriba; tipo y avance de fases abajo. */
 .tarjeta-proxima {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas:
-    'icono texto tipo'
-    'avance avance avance';
+    'icono texto'
+    'avance avance';
   align-items: center;
   gap: var(--espacio-8) var(--espacio-12);
   padding: var(--espacio-14) var(--espacio-16);
@@ -508,8 +508,7 @@
 }
 
 .tarjeta-proxima .etiqueta-tipo {
-  grid-area: tipo;
-  align-self: start;
+  flex: none;
 }
 
 .proxima-avance {
@@ -567,16 +566,17 @@
   margin-top: var(--espacio-2);
   color: var(--texto-2);
   font-size: var(--letra-80);
-  /* Una sola línea: el resto, con «…» (el texto entero va en `title` y lo lee el lector de pantalla). */
-  white-space: nowrap;
+  /* Dos líneas como mucho: el resto, con «…» (el texto entero va en `title` y lo lee el lector de pantalla). */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .tarjeta-proxima .barra > span {
   filter: saturate(0.6);
 }
-
 
 /* ---------- Tipo de proyecto, filtros y pliegues de las listas largas ---------- */
 

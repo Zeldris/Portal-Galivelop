@@ -33,7 +33,8 @@ describe('Inicio (reintento tras un fallo)', () => {
     const segunda = cargarPagina('Inicio');
     expect(segunda).not.toBe(primera);
     await expect(segunda).resolves.toBeTypeOf('function');
-  });
+    // El import real de Inicio, en frío, pasa de los 5 s por defecto en la Deck con la suite entera.
+  }, 20_000);
 });
 
 const BASE = import.meta.env.BASE_URL;
