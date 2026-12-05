@@ -634,38 +634,48 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-71
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-05
 - Question: Portada, fichas: ¿cuántas se ven y qué pasa con el resto?
 - Recommendation: a) mostrar 6 fichas (dos filas en escritorio) y el resto plegado en un <details> «Ver los N restantes»; con un filtro activo se ven todas las de ese filtro
+- Answer: a
+- Answered: 2026-12-05
 
 ## Q-72
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-05
 - Question: Portada, próximamente: ¿cómo se compacta?
 - Recommendation: a) tarjetas compactas (monograma, nombre, una línea y la barra de avance) en rejilla densa; mismas anclas data-guion
+- Answer: a
+- Answered: 2026-12-05
 
 ## Q-73
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-05
 - Question: Menú «Proyectos»: ¿cómo se compacta en escritorio y en móvil?
 - Recommendation: a) escritorio: panel a dos columnas agrupado por estado, sin miniaturas a partir de 8; móvil: «Proyectos» plegado por defecto (hoy va siempre abierto)
+- Answer: a
+- Answered: 2026-12-05
 
 ## Q-74
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-05
 - Question: ¿Página propia /proyectos con la lista entera?
 - Recommendation: a) no todavía: con el plegado basta; una página /proyectos cuando pasen de ~15 (ruta nueva, no toca las indexadas)
+- Answer: sustituida por Q-77
+- Answered: 2026-12-05
 
 ## Q-75
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-05
 - Question: ¿Prototipo antes de implementar?
 - Recommendation: a) sí: prototipo con 2-3 variantes publicado como Artifact para verlo en el móvil antes de tocar el código
+- Answer: no: aplicar ya sin prototipo
+- Answered: 2026-12-05
 
 ## Q-76
 - Refs:
@@ -678,14 +688,18 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-77
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-05
 - Question: Con 30+ proyectos, ¿página /proyectos con todo (cambia la recomendación de Q-74)?
 - Recommendation: a) sí, ahora que se esperan 30+: portada con destacados por familia (3 por familia + «ver los N de esta familia») y /proyectos con todo, filtrable por familia y estado; el menú agrupa por familia
+- Answer: a
+- Answered: 2026-12-05
 
 ## Q-78
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-05
 - Question: ¿Valen estos cinco tipos y este reparto de los repos?
 - Recommendation: a) cinco tipos: Juegos (Tarkor, Worlds) · Aplicaciones (toVeriAI, Client Catcher, Log Detective) · Servicios (Image Generator, Voice Generator) · Herramientas (Workflow, Terminal, ADE, Watch; Developer y Evaluator si pasan a ficha) · Componentes (Runtime, Artifacts, Models, Forge, Shared Dealer); gl Xogos/Aplicacións/Servizos/Ferramentas/Compoñentes, en Games/Apps/Services/Tools/Components
+- Answer: a
+- Answered: 2026-12-05
