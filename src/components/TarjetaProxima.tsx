@@ -2,9 +2,10 @@ import { estiloAcento } from '../data/tonos';
 import type { Proximo } from '../data/proximamente';
 import { ruta } from '../data/proyectos';
 import { useIdioma } from '../i18n/Idioma';
+import { EtiquetaTipo } from './EtiquetaTipo';
 import { Icono } from './Icono';
 
-/** Tarjeta atenuada y sin enlace de un proyecto que aún no tiene ficha. */
+/** Tarjeta compacta, atenuada y sin enlace, de un proyecto que aún no tiene ficha. */
 export function TarjetaProxima({ proximo: p }: { proximo: Proximo }) {
   const { t, tx } = useIdioma();
   const avance = Math.round((p.fases.hechas / p.fases.total) * 100);
@@ -15,35 +16,21 @@ export function TarjetaProxima({ proximo: p }: { proximo: Proximo }) {
       data-guion={`proxima-${p.slug}`}
       style={estiloAcento(p.acento)}
     >
-      {p.imagen ? (
-        <img
-          className="proxima-imagen"
-          src={ruta(p.imagen)}
-          alt=""
-          width={720}
-          height={405}
-          loading="lazy"
-        />
-      ) : (
-        // Hasta que llegue su ilustración, celeste plano con isobatas (docs/marca.md, recurso 15).
-        <span className="proxima-imagen proxima-imagen-vacia" aria-hidden="true">
-          <img src={ruta('marca/isobatas.svg')} alt="" loading="lazy" />
-        </span>
-      )}
-      <div className="proxima-cabeza">
-        <span className="proxima-icono">
-          {p.iconoPropio ? (
-            <img src={ruta(p.iconoPropio)} alt="" width={20} height={20} />
-          ) : (
-            <Icono nombre={p.icono} tamano={20} />
-          )}
-        </span>
-        <span className="proxima-etiqueta">{t('proximamente.titulo')}</span>
+      <span className="proxima-icono">
+        {p.iconoPropio ? (
+          <img src={ruta(p.iconoPropio)} alt="" width={22} height={22} />
+        ) : (
+          <Icono nombre={p.icono} tamano={22} />
+        )}
+      </span>
+      <div className="proxima-texto">
+        <h4>{p.nombre}</h4>
+        <p className="proxima-lema" title={tx(p.lema)}>
+          {tx(p.lema)}
+        </p>
       </div>
-      <h4>{p.nombre}</h4>
-      <p className="proxima-lema">{tx(p.lema)}</p>
-      <div className="tarjeta-fase">
-        <span>{fases}</span>
+      <EtiquetaTipo tipo={p.tipo} />
+      <div className="proxima-avance">
         <div
           className="barra"
           role="progressbar"
@@ -55,7 +42,9 @@ export function TarjetaProxima({ proximo: p }: { proximo: Proximo }) {
         >
           <span style={{ width: `${avance}%` }} />
         </div>
-        <span>{t('proximamente.siguiente', { paso: tx(p.siguiente) })}</span>
+        <span className="proxima-cifra" title={fases}>
+          {p.fases.hechas}/{p.fases.total}
+        </span>
       </div>
     </article>
   );

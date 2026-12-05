@@ -42,7 +42,8 @@
   top: 100%;
   left: 50%;
   translate: -50% 0;
-  width: 460px;
+  /* Una columna por tipo: 250 px cada una, sin pasar del ancho de la ventana. */
+  width: min(calc(var(--columnas, 1) * 250px + 2 * var(--espacio-10)), calc(100vw - 32px));
   padding: var(--espacio-10);
   margin-top: var(--espacio-6);
   background: var(--superficie);
@@ -72,6 +73,22 @@
   transform: none;
 }
 
+.submenu-grupos {
+  display: grid;
+  grid-template-columns: repeat(var(--columnas, 1), minmax(0, 1fr));
+  gap: var(--espacio-10);
+}
+
+.submenu-tipo {
+  margin: 0 0 var(--espacio-4);
+  padding: var(--espacio-4) var(--espacio-8);
+  border-bottom: 1px solid var(--borde);
+  font: var(--datos);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
 .submenu-panel ul {
   list-style: none;
   margin: 0;
@@ -80,9 +97,23 @@
   gap: var(--espacio-4);
 }
 
+/* Con muchos proyectos, sin miniaturas: solo el nombre y, debajo, el estado. */
+.submenu-panel.compacto {
+  width: min(calc(var(--columnas, 1) * 220px + 2 * var(--espacio-10)), calc(100vw - 32px));
+}
+
+.cabecera-nav .submenu-panel.compacto .submenu-proyecto {
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--espacio-6) var(--espacio-8);
+}
+
+.submenu-panel.compacto .submenu-proyecto .estado {
+  grid-column: 1;
+}
+
 .cabecera-nav .submenu-proyecto {
   display: grid;
-  grid-template-columns: 56px 1fr auto;
+  grid-template-columns: 56px minmax(0, 1fr);
   align-items: center;
   gap: var(--espacio-12);
   padding: var(--espacio-8);
@@ -119,6 +150,8 @@
 }
 
 .submenu-proyecto .estado {
+  grid-column: 2;
+  justify-self: start;
   font-size: var(--letra-70);
   padding: var(--espacio-2) var(--espacio-8);
 }
@@ -145,10 +178,8 @@
     padding: var(--espacio-12) var(--espacio-14);
     font-size: var(--letra-100);
   }
-  .submenu-boton svg {
-    display: none;
-  }
-  /* En el menú móvil el submenú va siempre abierto, dentro del flujo. */
+
+  /* En el menú móvil «Proyectos» va plegado y se abre con su botón; abierto, el panel va dentro del flujo. */
   .submenu-panel,
   .submenu.abierto .submenu-panel {
     position: static;
@@ -161,8 +192,21 @@
     box-shadow: none;
     background: none;
     opacity: 1;
-    visibility: visible;
     transform: none;
+  }
+  .submenu-panel {
+    display: none;
+  }
+  .submenu.abierto .submenu-panel {
+    display: block;
+    visibility: visible;
+  }
+  .submenu-grupos {
+    grid-template-columns: 1fr;
+    gap: var(--espacio-8);
+  }
+  .submenu-panel.compacto {
+    width: auto;
   }
   .cabecera-nav .submenu-proyecto {
     grid-template-columns: 44px 1fr;
