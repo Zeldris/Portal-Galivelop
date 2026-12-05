@@ -631,3 +631,38 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: dime los nombres que usas en el generador de voces
 - Answer: ok
 - Answered: 2026-12-04
+
+## Q-71
+- Refs:
+- Status: open
+- Asked: 2026-12-05
+- Question: Portada, fichas: ¿cuántas se ven y qué pasa con el resto?
+- Recommendation: a) mostrar 6 fichas (dos filas en escritorio) y el resto plegado en un <details> «Ver los N restantes»; con un filtro activo se ven todas las de ese filtro
+
+## Q-72
+- Refs:
+- Status: open
+- Asked: 2026-12-05
+- Question: Portada, próximamente: ¿cómo se compacta?
+- Recommendation: a) tarjetas compactas (monograma, nombre, una línea y la barra de avance) en rejilla densa; mismas anclas data-guion
+
+## Q-73
+- Refs:
+- Status: open
+- Asked: 2026-12-05
+- Question: Menú «Proyectos»: ¿cómo se compacta en escritorio y en móvil?
+- Recommendation: a) escritorio: panel a dos columnas agrupado por estado, sin miniaturas a partir de 8; móvil: «Proyectos» plegado por defecto (hoy va siempre abierto)
+
+## Q-74
+- Refs:
+- Status: open
+- Asked: 2026-12-05
+- Question: ¿Página propia /proyectos con la lista entera?
+- Recommendation: a) no todavía: con el plegado basta; una página /proyectos cuando pasen de ~15 (ruta nueva, no toca las indexadas)
+
+## Q-75
+- Refs:
+- Status: open
+- Asked: 2026-12-05
+- Question: ¿Prototipo antes de implementar?
+- Recommendation: a) sí: prototipo con 2-3 variantes publicado como Artifact para verlo en el móvil antes de tocar el código
