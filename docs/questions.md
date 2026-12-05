@@ -666,3 +666,17 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Asked: 2026-12-05
 - Question: ¿Prototipo antes de implementar?
 - Recommendation: a) sí: prototipo con 2-3 variantes publicado como Artifact para verlo en el móvil antes de tocar el código
+
+## Q-76
+- Refs:
+- Status: open
+- Asked: 2026-12-05
+- Question: Categorías: ¿usamos las líneas de trabajo o una categoría nueva, y cuáles?
+- Recommendation: a) un campo nuevo «familia» con UNA por proyecto (las líneas se solapan: ia-local y producto están en 3 de 4 fichas); propuesta: Juegos y mundos · IA en tu equipo · Información verificable · Método y herramientas del taller
+
+## Q-77
+- Refs:
+- Status: open
+- Asked: 2026-12-05
+- Question: Con 30+ proyectos, ¿página /proyectos con todo (cambia la recomendación de Q-74)?
+- Recommendation: a) sí, ahora que se esperan 30+: portada con destacados por familia (3 por familia + «ver los N de esta familia») y /proyectos con todo, filtrable por familia y estado; el menú agrupa por familia
