@@ -46,7 +46,7 @@ hondo» del instalador) y un chaflán arriba a la derecha como rasgo de composic
 
 **Galivelop ADE (acento `#0097ac`, petróleo; entra en próximamente)**
 
-8. **62 · Icono de Galivelop ADE.** SVG 512 en `#0097ac`: el monograma **GVA** que pide su marca (trazo 12/128), en
+8. **62 · Icono de Galivelop ADE.** SVG 512 en `#0097ac`: el monograma **GVADE** que pide su marca (trazo 12/128), en
    línea de una tinta y sin cuadrado de fondo; el mismo que su repo espera del generador. Llega a
    `public/proyectos/galivelop-ade/icono.svg`.
 9. **63 · Tarjeta de Galivelop ADE.** Perfil de las tarjetas de próximamente (1600×900 → `proxima.webp` 720×405, agua

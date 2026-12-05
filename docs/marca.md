@@ -84,7 +84,7 @@ Acentos de los proyectos nuevos (**confirmados por la persona**, 2026-11-27; el 
 oscura los calcula `estiloAcento` y, si el vivo no da 4,5:1 sobre el papel, se ajusta): **Forge** `#DC4A2C`,
 **Runtime** `#E3A008`, **Worlds** `#5aa832` (antes `#2F8F4E`; confirmado por la persona, 2026-11-29), **Watch** `#e8801a` (confirmado por la persona, 2026-11-29) y **Model Atlas** `#B455C8`. Forge, Runtime y Model Atlas cambiaron el
 2026-11-28 en el generador (aprobados por la persona, con sus iconos; antes `#D9532B`, `#5A6C80` y `#8A6A3B`), junto
-con **Artifacts** `#B0683A` y **Client Catcher** `#159A5C`. Lo que haya en
+con **Artifacts** `#B0683A` (monograma GVA) y **Client Catcher** `#159A5C`. Lo que haya en
 `src/data/proximamente.json` y en la ficha de `galivelop-models` manda sobre esta línea.
 
 ## Tokens
@@ -526,7 +526,7 @@ puede servir de partida.
 | 59  | **Icono de Galivelop Terminal**             | SVG 512, línea simple, `#6C5CE7`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-terminal/icono.svg` e `iconoPropio`                                      | Icono de lucide            | Monograma GVT de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                          |
 | 60  | **Portada de Galivelop Voice Generator**    | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#D9467A` | `public/proyectos/galivelop-voice-generator/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | La tarjeta (15v)           | Una boya de campana con ondas de sonido en el agua y un banderín en el acento (rosa), grabada sobre el mar                                          |
 | 61  | **OG de Galivelop Voice Generator**         | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-voice-generator/og-base.png` y `node tools/og/traducir.mjs galivelop-voice-generator --es` | La portada                 | La boya de campana con sus ondas, a la derecha (grabado)                                                                                            |
-| 62  | **Icono de Galivelop ADE**                  | SVG 512, línea simple, `#0097ac`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-ade/icono.svg` e `iconoPropio`                                           | Icono de lucide (`code`)   | Monograma GVA de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                                       |
+| 62  | **Icono de Galivelop ADE**                  | SVG 512, línea simple, `#0097ac`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-ade/icono.svg` e `iconoPropio`                                           | Icono de lucide (`code`)   | Monograma GVADE de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                                     |
 | 63  | **Tarjeta de Galivelop ADE**                | Igual que la 42; acento `#0097ac` (petróleo)                                    | `public/proyectos/galivelop-ade/proxima.webp` e `imagen` de su entrada                               | Celeste plano con isobatas | Una baliza cuadrada flotando, con la esquina de arriba a la derecha cortada a 45°, unida por cabos a tres boyas pequeñas; banderín en el acento (grabado) |
 
 Filas 57-61 (2026-12-04): Galivelop Terminal y Galivelop Voice Generator pasan a ficha. Pedido:
@@ -535,8 +535,11 @@ Filas 57-61 (2026-12-04): Galivelop Terminal y Galivelop Voice Generator pasan a
 (`docs/marca.md` de Terminal; Q-68, 2026-12-04).
 
 Filas 62-63 (2026-12-04): Galivelop ADE entra en próximamente (Q-63). Acento petróleo `#0097ac` (hondo `#008094`) y
-monograma GVA, de la marca de su repo (privado: sin enlace al código); su chaflán de 45° arriba a la derecha es el
-rasgo de la tarjeta. Pedido: `docs/records/pedido-generador-2026-12-04.md`.
+monograma GVADE, de la marca de su repo (privado: sin enlace al código); su chaflán de 45° arriba a la derecha es el
+rasgo de la tarjeta. Pedido: `docs/records/pedido-generador-2026-12-04.md`. El monograma GVA es de Galivelop
+Artifacts (acento `#B0683A`), no del ADE (corregido el 2026-12-05); el icono actual de Artifacts
+(`public/proyectos/galivelop-artifacts/icono.svg`) se queda mientras no se decida. Los dos SVG los entrega el generador
+(el GVADE, pendiente).
 
 ### I. Portadas de Tarkor y toVeriAI (2026-11-29)
 
