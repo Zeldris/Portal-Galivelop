@@ -94,6 +94,11 @@ página de ese miembro (`colabora`), en una banda discreta de Participa, en «C�
    - `orden`: el siguiente número libre (el mayor de los existentes más uno). El portal muestra
      primero el último añadido, el de mayor `orden`.
    - `estado`: `publicado`, `desarrollo` o `diseno`.
+   - `tipo`: **obligatorio**, uno de `juego`, `aplicacion`, `servicio`, `herramienta` o `componente`
+     (`TIPOS` de [`src/data/tipos.ts`](../src/data/tipos.ts); su nombre en los tres idiomas está en `tipo.*` de
+     `src/i18n/textos.ts`). Agrupa el proyecto en la portada, en el menú y en `/proyectos`. Lo mismo vale para cada
+     entrada de `src/data/proximamente.json` y para las fichas preparadas de `docs/records/pendiente-*/ficha.json`;
+     un test falla si falta o no es uno de los cinco.
    - `colaboracion`: `abierta` (se puede participar) o `privada` (solo se aceptan propuestas e
      interesados; hoy, solo toVeriAI).
    - `cabecera`: `"captura"` si la portada es una captura de web o app (se enmarca en una ventana);
@@ -131,7 +136,17 @@ página de ese miembro (`colabora`), en una banda discreta de Participa, en «C�
    - Las secciones que dejes vacías (`[]`) no se muestran.
 5. `npm run check`: los tests avisan si falta un texto en algún idioma, una imagen o un icono.
 
-No hay que tocar código: cualquier `.json` de esa carpeta aparece solo en la portada.
+No hay que tocar código: cualquier `.json` de esa carpeta aparece solo en la portada, en el menú y en `/proyectos`.
+
+**Muchos proyectos** (`src/data/porTipo.ts`): la portada filtra por tipo (desde 5 proyectos, `FILTRAR_DESDE` de `Inicio.tsx`), enseña
+las `FICHAS_VISIBLES` primeras fichas y el resto, plegado, con un enlace a `/proyectos` (todos, agrupados por tipo,
+con filtros por tipo y estado); los próximos van en tarjetas compactas y los que pasan de `PROXIMOS_VISIBLES`, plegados;
+y el menú pasa a columnas por tipo, sin miniaturas desde `MENU_COMPACTO_DESDE`, y en móvil va plegado.
+**Regla: lo que se pliega, solo con `<details>` (`src/components/Pliegue.tsx`), nunca con `hidden`, `display:none` por
+clase ni un render condicional de lo que se ve por defecto.** El lector de voz busca las secciones por `data-guion`
+y abre los `<details>` que las contienen (`abrirPliegues`); en un elemento oculto de otra manera no puede
+enfocarlas y el guion se salta o se desfasa. `src/pages/guion.test.tsx` falla si una sección o enfoque de cualquier
+guion queda dentro de un elemento oculto en el render por defecto. `/proyectos` no tiene guion de voz.
 
 Correo (recibe los formularios), Discord y GitHub de la marca: [`src/data/marca.ts`](../src/data/marca.ts). El
 JSON-LD de `scripts/paginas-estaticas.mjs` y el README los repiten, y `src/data/marca.test.ts` exige que coincidan.

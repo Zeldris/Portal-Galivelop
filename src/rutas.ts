@@ -5,6 +5,7 @@
 export type PaginaDeRuta =
   | 'Inicio'
   | 'Proyecto'
+  | 'Proyectos'
   | 'Miembro'
   | 'Proponer'
   | 'Unirse'
@@ -19,6 +20,8 @@ export type PaginaDeRuta =
   | 'NoEncontrado';
 
 const PAGINA_DE_PRIMER_SEGMENTO: Record<string, PaginaDeRuta> = {
+  // `/proyectos` es el índice; `/proyectos/<slug>` es la ficha (arriba).
+  proyectos: 'Proyectos',
   muro: 'Muro',
   novedades: 'Novedades',
   equipo: 'Equipo',

@@ -66,7 +66,10 @@ describe('paginaDeRuta (qué chunk se espera antes del primer render)', () => {
     ['aviso-legal/', 'Legal'],
     ['privacidad/', 'Legal'],
     ['terminos/', 'Legal'],
-    ['proyectos/', 'NoEncontrado'],
+    ['proyectos/', 'Proyectos'],
+    ['proyectos', 'Proyectos'],
+    ['gl/proyectos/', 'Proyectos'],
+    ['proyectos/tarkor/otra/', 'NoEncontrado'],
     ['muro/otra/', 'NoEncontrado'],
     ['no-existe/', 'NoEncontrado'],
   ])('%s -> %s', (ruta, pagina) => {
