@@ -5,7 +5,7 @@
   "colaboracion": "abierta",
   "estado": "desarrollo",
   "acento": "#D9467A",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "categoria": {
     "es": "Generador de voces con IA local",
     "gl": "Xerador de voces con IA local",
@@ -147,9 +147,22 @@
         "en": "Voice from a sample"
       },
       "texto": {
-        "es": "Un pedido puede partir de un audio propio, con su origen y su licencia anotados, en lugar de una descripción.",
-        "gl": "Un pedido pode partir dun audio propio, co seu orixe e a súa licenza anotados, en lugar dunha descrición.",
-        "en": "A request can start from your own audio, with its source and licence recorded, instead of a description."
+        "es": "Un pedido puede partir de un clip de voz humana, o de una huella sola, con su origen y su licencia anotados, en lugar de una descripción.",
+        "gl": "Un pedido pode partir dun clip de voz humana, ou dunha pegada soa, co seu orixe e a súa licenza anotados, en lugar dunha descrición.",
+        "en": "A request can start from a human-voice clip, or from a print alone, with its source and licence recorded, instead of a description."
+      }
+    },
+    {
+      "icono": "highlighter",
+      "titulo": {
+        "es": "Leer y partir textos",
+        "gl": "Ler e partir textos",
+        "en": "Reading and splitting texts"
+      },
+      "texto": {
+        "es": "Una frase puede leerse con un texto distinto del que se ve, o partirse y leerse trozo a trozo con una pausa entre ellos.",
+        "gl": "Unha frase pode lerse cun texto distinto do que se ve, ou partirse e lerse anaco a anaco cunha pausa entre eles.",
+        "en": "A line can be read with a text different from the one shown, or split and read piece by piece with a pause between them."
       }
     },
     {
@@ -489,9 +502,9 @@
       },
       "estado": "curso",
       "detalle": {
-        "es": "Hecho en la rama principal: el pedido desde una muestra y su interfaz. Falta probarlo a mano en la Steam Deck y publicar la versión.",
-        "gl": "Feito na rama principal: o pedido desde unha mostra e a súa interface. Falta probalo a man na Steam Deck e publicar a versión.",
-        "en": "Done on the main branch: the request from a sample and its interface. Still to try by hand on the Steam Deck and to publish the version."
+        "es": "Hecho en la rama principal: voces desde un clip de voz humana o desde una huella sola, y frases que se leen con otro texto o se parten en trozos. Falta el filtro automático de tomas, probarlo a mano en la Steam Deck y publicar la versión.",
+        "gl": "Feito na rama principal: voces desde un clip de voz humana ou desde unha pegada soa, e frases que se len con outro texto ou se parten en anacos. Falta o filtro automático de tomas, probalo a man na Steam Deck e publicar a versión.",
+        "en": "Done on the main branch: voices from a human-voice clip or from a print alone, and lines read with another text or split into pieces. Still missing: the automatic take filter, testing by hand on the Steam Deck and publishing the version."
       }
     },
     {
@@ -609,6 +622,22 @@
   ],
   "novedades": [
     {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Voces desde un clip de voz humana o desde una huella sola, también desde la interfaz, donde llevan su distintivo de «clonada».",
+        "gl": "Voces desde un clip de voz humana ou desde unha pegada soa, tamén desde a interface, onde levan o seu distintivo de «clonada».",
+        "en": "Voices from a human-voice clip or from a print alone, also from the interface, where they carry a “cloned” badge."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Una frase puede leerse con otro texto del que se muestra, o partirse y leerse trozo a trozo, con una pausa entre ellos.",
+        "gl": "Unha frase pode lerse con outro texto do que se mostra, ou partirse e lerse anaco a anaco, cunha pausa entre eles.",
+        "en": "A line can be read with a different text from the one shown, or split and read piece by piece, with a pause between them."
+      }
+    },
+    {
       "fecha": "2026-11-27",
       "texto": {
         "es": "Antes de generar, el servicio libera los modelos que Ollama tenga cargados en memoria, para que la voz quepa en la Steam Deck.",
@@ -667,7 +696,7 @@
       }
     },
     {
-      "valor": "2 / 11",
+      "valor": "2 / 14",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

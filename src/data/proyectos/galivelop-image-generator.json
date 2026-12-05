@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-11-27",
+  "actualizado": "2026-12-05",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -1179,6 +1179,14 @@
   ],
   "novedades": [
     {
+      "fecha": "2026-12-03",
+      "texto": {
+        "es": "Puesta al día de la forma de trabajar del proyecto y de su documentación. El servicio no cambia.",
+        "gl": "Posta ao día da forma de traballar do proxecto e da súa documentación. O servizo non cambia.",
+        "en": "The project’s way of working and its documentation were brought up to date. The service itself doesn’t change."
+      }
+    },
+    {
       "fecha": "2026-11-27",
       "texto": {
         "es": "Publicadas las versiones 0.7.0 y 0.8.0: la hoja de marca como datos y la pieza de marca ya se pueden descargar desde GitHub.",
@@ -1280,14 +1288,6 @@
         "es": "Versión 0.4.1, de arreglos: al abrir la interfaz se usa siempre la versión más reciente del generador, aunque quede uno antiguo en marcha, y dos arranques a la vez ya no dejan funcionando el viejo.",
         "gl": "Versión 0.4.1, de arranxos: ao abrir a interface úsase sempre a versión máis recente do xerador, aínda que quede un antigo en marcha, e dous arranques á vez xa non deixan funcionando o vello.",
         "en": "Version 0.4.1, a fixes release: opening the interface always uses the latest version of the generator, even if an older one is still running, and two starts at once no longer leave the old one in place."
-      }
-    },
-    {
-      "fecha": "2026-11-05",
-      "texto": {
-        "es": "Versión 0.4.0: interfaz en el navegador, en castellano e inglés, con plantillas elegibles por pieza y un editor para mover y cambiar el tamaño del titular, el logo y los adornos, con el contraste medido en directo. El código pasa a ser abierto con licencia MIT.",
-        "gl": "Versión 0.4.0: interface no navegador, en castelán e inglés, con modelos de composición elixibles por peza e un editor para mover e cambiar o tamaño do titular, do logo e dos adornos, co contraste medido en directo. O código pasa a ser aberto con licenza MIT.",
-        "en": "Version 0.4.0: a browser interface, in Spanish and English, with selectable templates per piece and an editor to move and resize the headline, logo and ornaments, with contrast measured live. The code is now open under the MIT licence."
       }
     }
   ],

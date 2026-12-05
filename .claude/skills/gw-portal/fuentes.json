@@ -80,6 +80,7 @@
       "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño (7 hitos, ninguno hecho)"
     },
     "Zeldris/galivelop-developer": { "destino": "ignorar", "motivo": "producto privado, ADR 0005, se mantiene a mano" },
+    "Zeldris/galivelop-shared-dealer": { "destino": "ignorar", "motivo": "En diseño, sin código (2026-12-05): entra en próximamente cuando tenga su primera pieza." },
     "Zeldris/Portal-Galivelop": { "destino": "ignorar", "motivo": "es este portal" },
     "Zeldris/Zeldris": { "destino": "ignorar", "motivo": "README del perfil de GitHub" },
     "Zeldris/galivelop-evaluator": { "destino": "ignorar", "motivo": "producto privado de Álvaro (ADR 0006); su página se mantiene a mano" },

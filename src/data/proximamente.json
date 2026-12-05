@@ -56,12 +56,12 @@
     },
     "fases": {
       "hechas": 4,
-      "total": 7
+      "total": 8
     },
     "siguiente": {
-      "es": "el turno compartido de Ollama",
-      "gl": "a quenda compartida de Ollama",
-      "en": "the shared Ollama turn"
+      "es": "coordinar toda la máquina",
+      "gl": "coordinar toda a máquina",
+      "en": "coordinating the whole machine"
     },
     "imagen": "proyectos/galivelop-runtime/proxima.webp"
   },
@@ -121,13 +121,13 @@
       "en": "A shared format and a validator for the files the workshop’s projects pass to each other."
     },
     "fases": {
-      "hechas": 3,
-      "total": 12
+      "hechas": 13,
+      "total": 15
     },
     "siguiente": {
-      "es": "unificar las cuatro copias del validador",
-      "gl": "unificar as catro copias do validador",
-      "en": "merging the four copies of the validator"
+      "es": "llevarlo a los proyectos que lo usan",
+      "gl": "levalo aos proxectos que o usan",
+      "en": "bringing it to the projects that use it"
     },
     "imagen": "proyectos/galivelop-artifacts/proxima.webp"
   },
@@ -164,13 +164,13 @@
       "en": "A local development environment for working with agents on your repos: the workflow status, the changes and the approvals, in a single window."
     },
     "fases": {
-      "hechas": 0,
+      "hechas": 1,
       "total": 6
     },
     "siguiente": {
-      "es": "llevar a main el diseño y la primera prueba",
-      "gl": "levar a main o deseño e a primeira proba",
-      "en": "taking the design and the first spike to main"
+      "es": "el armazón: abrir un repo y una sesión de Claude Code",
+      "gl": "o armazón: abrir un repo e unha sesión de Claude Code",
+      "en": "the shell: opening a repo and a Claude Code session"
     }
   }
 ]

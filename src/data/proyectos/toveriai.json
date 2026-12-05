@@ -8,7 +8,7 @@
   "cabecera": "captura",
   "icono": "proyectos/toveriai/icono.png",
   "contacto": "web.admin.toveriai@gmail.com",
-  "actualizado": "2026-11-27",
+  "actualizado": "2026-12-05",
   "categoria": {
     "es": "Plataforma web · Verificación de noticias con IA",
     "gl": "Plataforma web · Verificación de novas con IA",
@@ -682,6 +682,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-02",
+      "texto": {
+        "es": "Trabajo de fondo: afinadas las herramientas con las que se mide la calidad de los análisis, para que sus resultados sean más fiables.",
+        "gl": "Traballo de fondo: afinadas as ferramentas coas que se mide a calidade das análises, para que os seus resultados sexan máis fiables.",
+        "en": "Behind the scenes: the tools that measure the quality of the analyses were fine-tuned, so their results are more reliable."
+      }
+    },
     {
       "fecha": "2026-11-25",
       "texto": {

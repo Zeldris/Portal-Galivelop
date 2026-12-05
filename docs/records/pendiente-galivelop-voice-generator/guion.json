@@ -17,7 +17,7 @@
     {
       "seccion": "vistazo",
       "es": "¿En qué punto está? Está en desarrollo, con el código público. La versión publicada es la cero punto dos. Ya trae el motor de voz real, la línea de órdenes y la interfaz web. En la rama principal hay más: la voz desde una muestra y la ficha de escucha. Falta algo importante, y lo contamos igual: la comprobación final a mano en la Steam Deck. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código público. A versión publicada é a cero punto dous. Xa trae o motor de voz real, a liña de ordes e a interface web. Na rama principal hai máis: a voz desde unha mostra e a ficha de escoita. Falta algo importante, e contámolo igual: a comprobación final a man na Steam Deck. O último que cambiou tenolo nas novidades, máis abaixo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código público. A versión publicada é a cero punto dous. Xa trae o motor de voz real, a liña de ordes e a interface web. Na rama principal hai máis: a voz desde unha mostra e a ficha de escoita. Falta algo importante, e contámolo igual: a comprobación final a man na Steam Deck. O último que cambiou telo nas novidades, máis abaixo.",
       "en": "Where does it stand? It is in development, with public code. The published version is zero point two. It already brings the real voice engine, the command line and the web interface. The main branch has more: voice from a sample and the listening sheet. Something important is still missing, and we tell you anyway: the final hands-on check on the Steam Deck. What changed most recently is in the What's new section, further down."
     },
     {
@@ -114,7 +114,7 @@
       "seccion": "avance",
       "es": "En el avance ves el camino. Ya están hechas la primera versión, con el motor y la interfaz, y la segunda, con los efectos. Están en curso la voz desde una muestra y la ficha de escucha, que falta probar a mano en la Steam Deck. Después vienen el paquete de voces para los juegos, la conversión de voz y el servicio local. Y al final, el piloto y la fauna. Debajo están las novedades, semana a semana.",
       "gl": "No avance ves o camiño. Xa están feitas a primeira versión, co motor e a interface, e a segunda, cos efectos. Están en curso a voz desde unha mostra e a ficha de escoita, que falta probar a man na Steam Deck. Despois veñen o paquete de voces para os xogos, a conversión de voz e o servizo local. E ao final, o piloto e a fauna. Debaixo están as novidades, semana a semana.",
-      "en": "In the progress section you see the road. The first version, with the engine and the interface, and the second, with the effects, are already done. In progress are voice from a sample and the listening sheet, which still need testing by hand on the Steam Deck. Then come the voice package for games, voice conversion and the local service. And at the end, the pilot and fauna. Below are the news, week by week.",
+      "en": "In the progress section you see the road. The first version, with the engine and the interface, and the second, with the effects, are already done. In progress are voice from a sample and the listening sheet, which still need testing by hand on the Steam Deck. Then come the voice package for games, voice conversion and the local service. And at the end, the pilot and fauna. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "la primera versión, con el motor y la interfaz",

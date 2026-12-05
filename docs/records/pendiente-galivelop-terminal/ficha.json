@@ -5,7 +5,7 @@
   "colaboracion": "abierta",
   "estado": "desarrollo",
   "acento": "#6C5CE7",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -29,9 +29,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.1.0 · próxima: lenguaje y marca en el mod",
-    "gl": "En desenvolvemento · v0.1.0 · próxima: linguaxe e marca no mod",
-    "en": "In development · v0.1.0 · next: language and brand in the mod"
+    "es": "En desarrollo · v0.3.0 · próxima: pruebas reales y 1.0",
+    "gl": "En desenvolvemento · v0.3.0 · próxima: probas reais e 1.0",
+    "en": "In development · v0.3.0 · next: real tests and 1.0"
   },
   "etiquetas": [
     {
@@ -78,9 +78,9 @@
       "en": "Working with Claude Code in the terminal leaves many things you cannot see at a glance: how much context is left, which model is answering, what the subagents are doing, how much they have spent, or whether the branch’s CI is green. To find out, you had to ask or go and look somewhere else."
     },
     {
-      "es": "GVTerm es un mod: código que corre dentro de tu sesión de Claude Code y dibuja una línea de estado bajo el prompt, un panel con /gvterm y una tabla de subagentes. Está en castellano o en inglés, según el idioma del sistema.",
-      "gl": "GVTerm é un mod: código que corre dentro da túa sesión de Claude Code e debuxa unha liña de estado baixo o prompt, un panel con /gvterm e unha táboa de subagentes. Está en castelán ou en inglés, segundo o idioma do sistema.",
-      "en": "GVTerm is a mod: code that runs inside your Claude Code session and draws a status line under the prompt, a panel with /gvterm and a subagent table. It speaks Spanish or English, depending on the system language."
+      "es": "GVTerm es un mod: código que corre dentro de tu sesión de Claude Code y dibuja una línea de estado bajo el prompt, un panel con /gvterm y una tabla del trabajo en segundo plano. El panel se abre a ventana entera o en un resumen de una fila, y en un repositorio con Galivelop-workflow enseña el flujo. Está en castellano o en inglés, según el idioma del sistema.",
+      "gl": "GVTerm é un mod: código que corre dentro da túa sesión de Claude Code e debuxa unha liña de estado baixo o prompt, un panel con /gvterm e unha táboa do traballo en segundo plano. O panel ábrese a ventá enteira ou nun resumo dunha fila, e nun repositorio con Galivelop-workflow ensina o fluxo. Está en castelán ou en inglés, segundo o idioma do sistema.",
+      "en": "GVTerm is a mod: code that runs inside your Claude Code session and draws a status line under the prompt, a panel with /gvterm and a background-work table. The panel opens full-window or as a one-row summary, and in a repository with Galivelop-workflow it shows the workflow. It speaks Spanish or English, depending on the system language."
     },
     {
       "es": "Con la versión 0.1.0 el repositorio se parte en tres piezas: el mod, un instalador de escritorio para Linux y Windows que lo instala y lo actualiza, y unos temas de color para seis emuladores de terminal. Como un mod no puede cambiar los colores del emulador, los temas van aparte y los aplica el instalador, o tú a mano.",
@@ -88,9 +88,9 @@
       "en": "With version 0.1.0 the repository splits into three pieces: the mod, a desktop installer for Linux and Windows that installs and updates it, and colour themes for six terminal emulators. Since a mod cannot change the emulator’s colours, the themes live apart and the installer applies them, or you do it by hand."
     },
     {
-      "es": "Es un mod de terceros: corre código dentro de tu sesión, así que su README pide leer antes lo que registra. Lo que aún no existe, la tabla de trabajo en segundo plano, la espera en la línea de estado y la prueba en máquinas reales, está en el avance y se cuenta como en camino.",
-      "gl": "É un mod de terceiros: corre código dentro da túa sesión, así que o seu README pide ler antes o que rexistra. O que aínda non existe, a táboa de traballo en segundo plano, a espera na liña de estado e a proba en máquinas reais, está no avance e cóntase como en camiño.",
-      "en": "It is a third-party mod: it runs code inside your session, so its README asks you to read what it registers first. What does not exist yet, the background-work table, waiting shown in the status line and testing on real machines, is in the roadmap and is told as on its way."
+      "es": "Es un mod de terceros: corre código dentro de tu sesión, así que su README pide leer antes lo que registra. Lo que aún falta, la prueba en máquinas reales y ver los modelos de IA locales con un Ollama real, está en el avance y se cuenta como en camino.",
+      "gl": "É un mod de terceiros: corre código dentro da túa sesión, así que o seu README pide ler antes o que rexistra. O que aínda falta, a proba en máquinas reais e ver os modelos de IA locais cun Ollama real, está no avance e cóntase como en camiño.",
+      "en": "It is a third-party mod: it runs code inside your session, so its README asks you to read what it registers first. What is still missing, testing on real machines and seeing the local AI models with a real Ollama, is in the roadmap and is told as on its way."
     }
   ],
   "lineas": [
@@ -130,9 +130,9 @@
         "en": "Subagent table"
       },
       "texto": {
-        "es": "Tipo, modelo y esfuerzo, tokens, estado, tiempo y gasto de cada uno. Los terminados siguen dos minutos y sale un aviso al acabar o fallar.",
-        "gl": "Tipo, modelo e esforzo, tokens, estado, tempo e gasto de cada un. Os terminados seguen dous minutos e sae un aviso ao acabar ou fallar.",
-        "en": "Type, model and effort, tokens, status, time and cost of each one. Finished ones stay for two minutes and a notice appears when one ends or fails."
+        "es": "Subagentes, shells, monitores, workflows y tareas programadas: su estado, tiempo y gasto, con aviso al acabar o fallar. Los terminados siguen dos minutos.",
+        "gl": "Subaxentes, shells, monitores, workflows e tarefas programadas: o seu estado, tempo e gasto, con aviso ao rematar ou fallar. Os terminados seguen dous minutos.",
+        "en": "Subagents, shells, monitors, workflows and scheduled tasks: their status, time and cost, with a notice when they finish or fail. Finished ones stay for two minutes."
       }
     },
     {
@@ -149,6 +149,19 @@
       }
     },
     {
+      "icono": "chart",
+      "titulo": {
+        "es": "Espera, flujo y modelos locales",
+        "gl": "Espera, fluxo e modelos locais",
+        "en": "Waiting, workflow and local models"
+      },
+      "texto": {
+        "es": "La línea de estado dice qué espera la sesión: un permiso, una pregunta o el límite de uso. El panel enseña el siguiente paso del flujo y los modelos de IA locales cargados.",
+        "gl": "A liña de estado di que espera a sesión: un permiso, unha pregunta ou o límite de uso. O panel ensina o seguinte paso do fluxo e os modelos de IA locais cargados.",
+        "en": "The status line says what the session is waiting for: a permission, a question or the usage limit. The panel shows the workflow’s next step and the loaded local AI models."
+      }
+    },
+    {
       "icono": "highlighter",
       "titulo": {
         "es": "Colores con sentido",
@@ -156,9 +169,9 @@
         "en": "Colours that mean something"
       },
       "texto": {
-        "es": "Verde, celeste, amarillo y rojo dicen siempre cómo está algo, y siempre con su icono. Azul, morado, claro y gris son títulos, modelo, datos y etiquetas: no indican estado.",
-        "gl": "Verde, celeste, amarelo e vermello din sempre como está algo, e sempre coa súa icona. Azul, morado, claro e gris son títulos, modelo, datos e etiquetas: non indican estado.",
-        "en": "Green, light blue, yellow and red always say how something is, always with its icon. Blue, purple, light and grey are titles, model, data and labels: they do not indicate status."
+        "es": "Verde, celeste, ámbar y magenta dicen siempre cómo está algo, y siempre con su icono, sobre la paleta Galivelop, oscura o clara según tu tema. Azul, morado, claro y gris son títulos, modelo, datos y etiquetas: no indican estado.",
+        "gl": "Verde, celeste, ámbar e maxenta din sempre como está algo, e sempre coa súa icona, sobre a paleta Galivelop, escura ou clara segundo o teu tema. Azul, morado, claro e gris son títulos, modelo, datos e etiquetas: non indican estado.",
+        "en": "Green, light blue, amber and magenta always say how something is, always with its icon, on the Galivelop palette, dark or light to match your theme. Blue, purple, light and grey are titles, model, data and labels: they do not indicate status."
       }
     },
     {
@@ -208,9 +221,9 @@
         "en": "Open a new session"
       },
       "texto": {
-        "es": "La línea de estado aparece bajo el prompt, y /gvterm abre el panel con la tabla de subagentes. Ya funciona.",
-        "gl": "A liña de estado aparece baixo o prompt, e /gvterm abre o panel coa táboa de subagentes. Xa funciona.",
-        "en": "The status line appears under the prompt, and /gvterm opens the panel with the subagent table. This already works."
+        "es": "La línea de estado aparece bajo el prompt, y /gvterm abre el panel con la tabla del trabajo en segundo plano. Ya funciona.",
+        "gl": "A liña de estado aparece baixo o prompt, e /gvterm abre o panel coa táboa do traballo en segundo plano. Xa funciona.",
+        "en": "The status line appears under the prompt, and /gvterm opens the panel with the background-work table. This already works."
       }
     },
     {
@@ -247,9 +260,9 @@
         "en": "What the mod shows"
       },
       "intro": {
-        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda tras la versión 0.1.0.",
-        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda tras a versión 0.1.0.",
-        "en": "What shows up today in your Claude Code session, as it stands after version 0.1.0."
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda tras la versión 0.3.0.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda tras a versión 0.3.0.",
+        "en": "What shows up today in your Claude Code session, as it stands after version 0.3.0."
       },
       "items": [
         {
@@ -271,9 +284,9 @@
             "en": "/gvterm panel"
           },
           "texto": {
-            "es": "El estado completo en una pantalla, con la tabla de subagentes incluida.",
-            "gl": "O estado completo nunha pantalla, coa táboa de subagentes incluída.",
-            "en": "The full status on one screen, subagent table included."
+            "es": "El estado completo en una pantalla, con la tabla del trabajo en segundo plano incluida. Con /gvterm full, a ventana entera; con /gvterm mini, un resumen de una fila sobre el prompt.",
+            "gl": "O estado completo nunha pantalla, coa táboa do traballo en segundo plano incluída. Con /gvterm full, a ventá enteira; con /gvterm mini, un resumo dunha fila sobre o prompt.",
+            "en": "The full status on one screen, background-work table included. With /gvterm full, full-window; with /gvterm mini, a one-row summary above the prompt."
           }
         },
         {
@@ -298,6 +311,42 @@
             "es": "Una etiqueta de color delante de cada herramienta, y confirmaciones y preguntas recuadradas.",
             "gl": "Unha etiqueta de cor diante de cada ferramenta, e confirmacións e preguntas recadradas.",
             "en": "A coloured label in front of each tool, and boxed confirmations and questions."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Qué espera la sesión",
+            "gl": "Que espera a sesión",
+            "en": "What the session awaits"
+          },
+          "texto": {
+            "es": "Un permiso con su herramienta, una pregunta, un diálogo, el límite de uso con la hora a la que vuelve, o el trabajo en segundo plano que sigue en marcha.",
+            "gl": "Un permiso coa súa ferramenta, unha pregunta, un diálogo, o límite de uso coa hora á que volve, ou o traballo en segundo plano que segue en marcha.",
+            "en": "A permission with its tool, a question, a dialog, the usage limit with the time it returns, or the background work still running."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Flujo",
+            "gl": "Fluxo",
+            "en": "Workflow"
+          },
+          "texto": {
+            "es": "En un repositorio con Galivelop-workflow: el siguiente paso, las preguntas abiertas, las compactaciones frente a su presupuesto y las líneas desde la última revisión.",
+            "gl": "Nun repositorio con Galivelop-workflow: o seguinte paso, as preguntas abertas, as compactacións fronte ao seu orzamento e as liñas desde a última revisión.",
+            "en": "In a repository with Galivelop-workflow: the next step, open questions, compactions against their budget and lines since the last review."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Modelos de IA locales",
+            "gl": "Modelos de IA locais",
+            "en": "Local AI models"
+          },
+          "texto": {
+            "es": "Los cargados en Ollama, llama.cpp o LM Studio, con su modelo y, si la sesión los usó desde un shell, lo que hacen. Aún por ver con un Ollama real.",
+            "gl": "Os cargados en Ollama, llama.cpp ou LM Studio, co seu modelo e, se a sesión os usou desde un shell, o que fan. Aínda por ver cun Ollama real.",
+            "en": "Those loaded in Ollama, llama.cpp or LM Studio, with their model and, if the session used them from a shell, what they do. Still to see with a real Ollama."
           }
         }
       ]
@@ -341,9 +390,9 @@
         },
         {
           "nombre": {
-            "es": "Amarillo ◌",
-            "gl": "Amarelo ◌",
-            "en": "Yellow ◌"
+            "es": "Ámbar ◌",
+            "gl": "Ámbar ◌",
+            "en": "Amber ◌"
           },
           "texto": {
             "es": "En espera, en cola o pide tu atención.",
@@ -353,9 +402,9 @@
         },
         {
           "nombre": {
-            "es": "Rojo ✗",
-            "gl": "Vermello ✗",
-            "en": "Red ✗"
+            "es": "Magenta ✗",
+            "gl": "Maxenta ✗",
+            "en": "Magenta ✗"
           },
           "texto": {
             "es": "Fallo, detenido o peligro.",
@@ -536,11 +585,11 @@
         "gl": "Linguaxe e marca no mod",
         "en": "Language and brand in the mod"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "El mod hablará el lenguaje del glosario y vestirá la paleta Galivelop en estados, niveles, títulos y modelo.",
-        "gl": "O mod falará a linguaxe do glosario e vestirá a paleta Galivelop en estados, niveis, títulos e modelo.",
-        "en": "The mod will speak the glossary’s language and wear the Galivelop palette in statuses, levels, titles and model."
+        "es": "El mod habla el lenguaje del glosario y viste la paleta Galivelop en estados, niveles, títulos y modelo, con un icono en cada estado.",
+        "gl": "O mod fala a linguaxe do glosario e viste a paleta Galivelop en estados, niveis, títulos e modelo, cunha icona en cada estado.",
+        "en": "The mod speaks the glossary’s language and wears the Galivelop palette in statuses, levels, titles and model, with an icon on every status."
       }
     },
     {
@@ -550,11 +599,11 @@
         "gl": "Saber que se espera",
         "en": "Knowing what is awaited"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "Una tabla del trabajo en segundo plano, la espera en la línea de estado y una columna de flujo en el panel.",
-        "gl": "Unha táboa do traballo en segundo plano, a espera na liña de estado e unha columna de fluxo no panel.",
-        "en": "A table of background work, waiting shown in the status line and a workflow column in the panel."
+        "es": "Una tabla de todo el trabajo en segundo plano, la espera en la línea de estado, el panel a ventana entera o en un resumen de una fila, una columna de flujo y los modelos de IA locales cargados. Falta verlo en pantalla con un Ollama real.",
+        "gl": "Unha táboa de todo o traballo en segundo plano, a espera na liña de estado, o panel a ventá enteira ou nun resumo dunha fila, unha columna de fluxo e os modelos de IA locais cargados. Falta velo en pantalla cun Ollama real.",
+        "en": "A table of all background work, waiting shown in the status line, the panel full-window or as a one-row summary, a workflow column and the loaded local AI models. Still to see on screen with a real Ollama."
       }
     },
     {
@@ -573,6 +622,38 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Publicada la versión 0.3.0: el panel recoge todo el trabajo en segundo plano, la línea de estado dice qué espera la sesión y el panel muestra el flujo de trabajo.",
+        "gl": "Publicada a versión 0.3.0: o panel recolle todo o traballo en segundo plano, a liña de estado di que espera a sesión e o panel mostra o fluxo de traballo.",
+        "en": "Version 0.3.0 published: the panel gathers all background work, the status line says what the session is waiting for and the panel shows the workflow."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "El panel se abre a ventana entera con /gvterm full, o en un resumen de una fila sobre el prompt con /gvterm mini.",
+        "gl": "O panel ábrese a ventá enteira con /gvterm full, ou nun resumo dunha fila sobre o prompt con /gvterm mini.",
+        "en": "The panel opens full-window with /gvterm full, or as a one-row summary above the prompt with /gvterm mini."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "El panel muestra los modelos de IA locales cargados en Ollama, llama.cpp o LM Studio, y lo que hacen cuando los lanzó la sesión. Aún por ver con un Ollama real.",
+        "gl": "O panel mostra os modelos de IA locais cargados en Ollama, llama.cpp ou LM Studio, e o que fan cando os lanzou a sesión. Aínda por ver cun Ollama real.",
+        "en": "The panel shows the local AI models loaded in Ollama, llama.cpp or LM Studio, and what they do when the session launched them. Still to see with a real Ollama."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "texto": {
+        "es": "Publicada la versión 0.2.0: el mod habla como el glosario y viste la paleta Galivelop, con un icono en cada estado.",
+        "gl": "Publicada a versión 0.2.0: o mod fala como o glosario e viste a paleta Galivelop, cunha icona en cada estado.",
+        "en": "Version 0.2.0 published: the mod speaks like the glossary and wears the Galivelop palette, with an icon on every status."
+      }
+    },
     {
       "fecha": "2026-12-04",
       "texto": {
@@ -632,7 +713,7 @@
       }
     },
     {
-      "valor": "2 / 5",
+      "valor": "4 / 5",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",
@@ -696,9 +777,9 @@
         "en": "Its own record of background work"
       },
       "texto": {
-        "es": "Para la tabla de trabajo en segundo plano, que aún no existe, está decidido que el mod lleve su propio registro en vez de depender de lo que Claude Code deja ver.",
-        "gl": "Para a táboa de traballo en segundo plano, que aínda non existe, está decidido que o mod leve o seu propio rexistro en vez de depender do que Claude Code deixa ver.",
-        "en": "For the background-work table, which does not exist yet, it is decided that the mod keeps its own record instead of depending on what Claude Code lets it see."
+        "es": "Para la tabla de trabajo en segundo plano está decidido, y hecho, que el mod lleve su propio registro en vez de depender de lo que Claude Code deja ver.",
+        "gl": "Para a táboa de traballo en segundo plano está decidido, e feito, que o mod leve o seu propio rexistro en vez de depender do que Claude Code deixa ver.",
+        "en": "For the background-work table it is decided, and done, that the mod keeps its own record instead of depending on what Claude Code lets you see."
       }
     }
   ],

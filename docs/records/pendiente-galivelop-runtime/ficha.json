@@ -5,7 +5,7 @@
   "colaboracion": "abierta",
   "estado": "desarrollo",
   "acento": "#e3a008",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-05",
   "categoria": {
     "es": "Núcleo de ejecución local",
     "gl": "Núcleo de execución local",
@@ -29,9 +29,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.3.0 · próxima: el turno compartido de Ollama",
-    "gl": "En desenvolvemento · v0.3.0 · próxima: a quenda compartida de Ollama",
-    "en": "In development · v0.3.0 · next: the shared Ollama turn"
+    "es": "En desarrollo · v0.3.0 · próxima: coordinar toda la máquina",
+    "gl": "En desenvolvemento · v0.3.0 · próxima: coordinar toda a máquina",
+    "en": "In development · v0.3.0 · next: coordinating the whole machine"
   },
   "etiquetas": [
     {
@@ -578,11 +578,11 @@
         "gl": "Quenda de Ollama",
         "en": "Ollama turn"
       },
-      "estado": "curso",
+      "estado": "hecho",
       "detalle": {
-        "es": "El protocolo del candado está publicado; falta la prueba de imagen, voz y texto a la vez en una Steam Deck.",
-        "gl": "O protocolo do cadeado está publicado; falta a proba de imaxe, voz e texto á vez nunha Steam Deck.",
-        "en": "The lock protocol is published; the test of image, voice and text at once on a Steam Deck is still missing."
+        "es": "El turno compartido de Ollama está hecho y el protocolo del candado, publicado; falta la prueba de imagen, voz y texto a la vez en una Steam Deck.",
+        "gl": "A quenda compartida de Ollama está feita e o protocolo do cadeado, publicado; falta a proba de imaxe, voz e texto á vez nunha Steam Deck.",
+        "en": "The shared Ollama turn is done and the lock protocol is published; the test of image, voice and text at once on a Steam Deck is still missing."
       }
     },
     {
@@ -597,6 +597,34 @@
         "es": "El protocolo del resumen de ejecución está publicado; espera a que Galivelop Evaluator lo lea.",
         "gl": "O protocolo do resumo de execución está publicado; agarda a que Galivelop Evaluator o lea.",
         "en": "The run-summary protocol is published; it waits for Galivelop Evaluator to read it."
+      }
+    },
+    {
+      "version": "0.6",
+      "nombre": {
+        "es": "Máquina",
+        "gl": "Máquina",
+        "en": "Machine"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "Que coordine todo lo que corre en la máquina, empezando por la GPU en todas las aplicaciones. El diseño está hecho; el código, aún no.",
+        "gl": "Que coordine todo o que corre na máquina, comezando pola GPU en todas as aplicacións. O deseño está feito; o código, aínda non.",
+        "en": "Coordinating everything that runs on the machine, starting with the GPU across all applications. The design is done; the code is not yet."
+      }
+    },
+    {
+      "version": "0.7",
+      "nombre": {
+        "es": "Cuotas",
+        "gl": "Cuotas",
+        "en": "Quotas"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Un contador de cuotas de las APIs externas, para que las herramientas no se pasen del límite de cada proveedor.",
+        "gl": "Un contador de cuotas das APIs externas, para que as ferramentas non pasen do límite de cada provedor.",
+        "en": "A counter for external API quotas, so tools do not exceed each provider’s limit."
       }
     },
     {
@@ -615,6 +643,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Diseñado el siguiente paso: que Runtime coordine todo lo que corre en la máquina, empezando por la GPU. Es diseño; aún no hay código.",
+        "gl": "Deseñado o seguinte paso: que Runtime coordine todo o que corre na máquina, comezando pola GPU. É deseño; aínda non hai código.",
+        "en": "The next step is designed: Runtime coordinating everything that runs on the machine, starting with the GPU. It is design; there is no code yet."
+      }
+    },
     {
       "fecha": "2026-12-03",
       "texto": {
@@ -682,7 +718,7 @@
       }
     },
     {
-      "valor": "4 / 7",
+      "valor": "5 / 9",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

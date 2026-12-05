@@ -16,8 +16,8 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. Hay tres versiones etiquetadas, hasta la cero punto tres. Lo siguiente es el turno compartido de Ollama. Y falta algo importante, y lo contamos igual: probar de verdad, en una Steam Deck, una imagen, una voz y un texto a la vez. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. Hai tres versións etiquetadas, ata a cero punto tres. O seguinte é a quenda compartida de Ollama. E falta algo importante, e contámolo igual: probar de verdade, nunha Steam Deck, unha imaxe, unha voz e un texto á vez. O último que cambiou tenso nas novidades, máis abaixo.",
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. Hay tres versiones etiquetadas, hasta la cero punto tres. El turno compartido de Ollama ya está hecho. Lo siguiente es coordinar toda la máquina, que de momento solo está diseñado. Y falta algo importante, y lo contamos igual: probar de verdad, en una Steam Deck, una imagen, una voz y un texto a la vez. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. Hai tres versións etiquetadas, ata a cero punto tres. A quenda compartida de Ollama xa está feita. O seguinte é coordinar toda a máquina, que polo momento só está deseñado. E falta algo importante, e contámolo igual: probar de verdade, nunha Steam Deck, unha imaxe, unha voz e un texto á vez. O último que cambiou tenso nas novidades, máis abaixo.",
       "en": "Where does it stand? It is in development, with the code open. There are three tagged versions, up to zero point three. Next comes the shared Ollama turn. And something important is missing, and we say so: really testing, on a Steam Deck, an image, a voice and a text at once. The latest changes are in the news, further down."
     },
     {
@@ -118,9 +118,9 @@
     },
     {
       "seccion": "avance",
-      "es": "¿Y lo que viene? El diseño y las tres primeras versiones están hechas. Falta el turno de Ollama, con su prueba en la Steam Deck, y la lectura de los resúmenes por Evaluator. La última es la versión uno punto cero, cuando la interfaz ya no necesite cambiar.",
-      "gl": "E o que vén? O deseño e as tres primeiras versións están feitas. Falta a quenda de Ollama, coa súa proba na Steam Deck, e a lectura dos resumos por Evaluator. A última é a versión un punto cero, cando a interface xa non precise cambiar.",
-      "en": "And what comes next? The design and the first three versions are done. Still to come are the Ollama turn, with its test on the Steam Deck, and Evaluator reading the summaries. The last is version one point zero, when the interface no longer needs to change.",
+      "es": "¿Y lo que viene? El diseño, las tres primeras versiones y el turno de Ollama están hechos. Falta su prueba en la Steam Deck, la lectura de los resúmenes por Evaluator. La última es la versión uno punto cero, cuando la interfaz ya no necesite cambiar.",
+      "gl": "E o que vén? O deseño, as tres primeiras versións e a quenda de Ollama están feitos. Falta a súa proba na Steam Deck, a lectura dos resumos por Evaluator. A última é a versión un punto cero, cando a interface xa non precise cambiar.",
+      "en": "And what comes next? The design, the first three versions and the Ollama turn are done. Still to come are its test on the Steam Deck and Evaluator reading the summaries. The last is version one point zero, when the interface no longer needs to change.",
       "enfoques": [
         {
           "frase": "las tres primeras versiones están hechas",
