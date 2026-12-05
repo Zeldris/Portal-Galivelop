@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { NOMBRES_ICONOS } from '../components/Icono';
 import { proximos } from './proximamente';
 import { proyectos } from './proyectos';
+import { TIPOS } from './tipos';
 import { textosIncompletos } from './textosIncompletos';
 
 describe('próximamente', () => {
@@ -21,6 +22,10 @@ describe('próximamente', () => {
         expect(
           textosIncompletos({ lema: p.lema ?? {}, siguiente: p.siguiente ?? {} }, p.slug),
         ).toEqual([]);
+      });
+
+      it('lleva un tipo válido', () => {
+        expect(TIPOS, `tipo «${p.tipo}»`).toContain(p.tipo);
       });
 
       it('usa un icono que existe y un color hex', () => {

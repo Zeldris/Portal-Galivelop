@@ -11,6 +11,7 @@ export const CAMPOS_RESUMEN = [
   'nombre',
   'orden',
   'estado',
+  'tipo',
   'acento',
   'icono',
   'colaboracion',

@@ -1,6 +1,7 @@
 [
   {
     "slug": "galivelop-voice-generator",
+    "tipo": "servicio",
     "nombre": "Galivelop Voice Generator",
     "acento": "#D9467A",
     "icono": "audio",
@@ -23,6 +24,7 @@
   },
   {
     "slug": "galivelop-forge",
+    "tipo": "componente",
     "nombre": "Galivelop Forge",
     "acento": "#dc4a2c",
     "iconoPropio": "proyectos/galivelop-forge/icono.svg",
@@ -45,6 +47,7 @@
   },
   {
     "slug": "galivelop-runtime",
+    "tipo": "componente",
     "nombre": "Galivelop Runtime",
     "acento": "#e3a008",
     "iconoPropio": "proyectos/galivelop-runtime/icono.svg",
@@ -67,6 +70,7 @@
   },
   {
     "slug": "galivelop-worlds",
+    "tipo": "juego",
     "nombre": "Galivelop Worlds",
     "acento": "#5aa832",
     "icono": "globe",
@@ -89,6 +93,7 @@
   },
   {
     "slug": "galivelop-models",
+    "tipo": "componente",
     "nombre": "Model Atlas",
     "acento": "#b455c8",
     "iconoPropio": "proyectos/galivelop-models/icono.svg",
@@ -111,6 +116,7 @@
   },
   {
     "slug": "galivelop-artifacts",
+    "tipo": "componente",
     "nombre": "Galivelop Artifacts",
     "acento": "#b0683a",
     "icono": "code",
@@ -133,6 +139,7 @@
   },
   {
     "slug": "galivelop-watch",
+    "tipo": "herramienta",
     "nombre": "Galivelop Watch",
     "acento": "#e8801a",
     "icono": "gauge",
@@ -155,6 +162,7 @@
   },
   {
     "slug": "galivelop-ade",
+    "tipo": "herramienta",
     "nombre": "Galivelop ADE",
     "acento": "#0097ac",
     "icono": "code",

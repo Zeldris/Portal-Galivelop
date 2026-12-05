@@ -8,6 +8,15 @@ export type Idioma = (typeof IDIOMAS)[number];
 export type Texto = Record<Idioma, string>;
 
 export type EstadoProyecto = 'publicado' | 'desarrollo' | 'diseno';
+
+/**
+ * Tipo de un proyecto: una sola categoría por proyecto, para agrupar y filtrar las listas (portada, menú, /proyectos).
+ * El orden de la lista es el orden en que salen los grupos. Los nombres visibles viven en src/i18n/textos.ts
+ * (`tipo.<tipo>` en plural y `tipo.<tipo>.uno` en singular).
+ */
+export const TIPOS = ['juego', 'aplicacion', 'servicio', 'herramienta', 'componente'] as const;
+export type TipoProyecto = (typeof TIPOS)[number];
+
 export type EstadoHito = 'hecho' | 'curso' | 'pendiente';
 
 export interface Imagen {
@@ -37,6 +46,8 @@ export interface Proyecto {
   /** Orden de alta: el siguiente número libre. En el portal sale primero el mayor (el último añadido). */
   orden: number;
   estado: EstadoProyecto;
+  /** Categoría por tipo, una por proyecto (juego, aplicación, servicio, herramienta o componente). */
+  tipo: TipoProyecto;
   /** Color de acento propio del proyecto (hex). */
   acento: string;
   /** Icono o logo del proyecto (ruta en public/), opcional. */
