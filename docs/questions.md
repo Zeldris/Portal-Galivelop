@@ -669,10 +669,12 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-76
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-05
 - Question: Categorías: ¿usamos las líneas de trabajo o una categoría nueva, y cuáles?
 - Recommendation: a) un campo nuevo «familia» con UNA por proyecto (las líneas se solapan: ia-local y producto están en 3 de 4 fichas); propuesta: Juegos y mundos · IA en tu equipo · Información verificable · Método y herramientas del taller
+- Answer: por tipo (Herramientas, Juegos, Servicios…); una por proyecto; la lista concreta, en Q-78
+- Answered: 2026-12-05
 
 ## Q-77
 - Refs:
@@ -680,3 +682,10 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Asked: 2026-12-05
 - Question: Con 30+ proyectos, ¿página /proyectos con todo (cambia la recomendación de Q-74)?
 - Recommendation: a) sí, ahora que se esperan 30+: portada con destacados por familia (3 por familia + «ver los N de esta familia») y /proyectos con todo, filtrable por familia y estado; el menú agrupa por familia
+
+## Q-78
+- Refs:
+- Status: open
+- Asked: 2026-12-05
+- Question: ¿Valen estos cinco tipos y este reparto de los repos?
+- Recommendation: a) cinco tipos: Juegos (Tarkor, Worlds) · Aplicaciones (toVeriAI, Client Catcher, Log Detective) · Servicios (Image Generator, Voice Generator) · Herramientas (Workflow, Terminal, ADE, Watch; Developer y Evaluator si pasan a ficha) · Componentes (Runtime, Artifacts, Models, Forge, Shared Dealer); gl Xogos/Aplicacións/Servizos/Ferramentas/Compoñentes, en Games/Apps/Services/Tools/Components
