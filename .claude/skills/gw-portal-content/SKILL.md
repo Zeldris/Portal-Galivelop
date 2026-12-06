@@ -39,7 +39,9 @@ Sin indicación, **pendientes**.
      720×405, y `-movil` con `node scripts/miniatura-webp.mjs <webp>` (también PIL: si falla, `cwebp -resize 960 0`).
    - Icono: SVG de una tinta en `public/proyectos/<slug>/icono.svg` (pasado por `brand trace` en el generador).
    - OG: base en `tools/og/fuentes/<slug>/og-base.png`, luego `node tools/og/traducir.mjs <slug>` (gl y en) y
-     `tools/og/generar.py` para los `og*.jpg`.
+     `tools/og/generar.py` para los `og*.jpg`. En la Deck no hay Pillow: `python3 -m venv <carpeta> && <carpeta>/bin/pip
+     install pillow` y se lanza `generar.py` con ese Python. Una base sin texto se copia como `og-fuente.png`,
+     `og-fuente-gl.png` y `og-fuente-en.png` (sin `traducir.mjs`).
    - Enlazar: `imagen` en `src/data/proximamente.json` o la portada de la ficha; anotar «entregado (q…)» en la fila de
      `docs/marca.md`.
 5. **Integrar voces.** WAV a MP3 de 48 kbps mono con `ffmpeg`, a `public/audio/<idioma>/<slug>/<nn>-<seccion>.mp3`;

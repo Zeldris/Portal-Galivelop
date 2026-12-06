@@ -98,7 +98,8 @@ página de ese miembro (`colabora`), en una banda discreta de Participa, en «C�
      (`TIPOS` de [`src/data/tipos.ts`](../src/data/tipos.ts); su nombre en los tres idiomas está en `tipo.*` de
      `src/i18n/textos.ts`). Agrupa el proyecto en la portada, en el menú y en `/proyectos`. Lo mismo vale para cada
      entrada de `src/data/proximamente.json` y para las fichas preparadas de `docs/records/pendiente-*/ficha.json`;
-     un test falla si falta o no es uno de los cinco.
+     un test falla si falta o no es uno de los cinco. Al publicar un borrador (moverlo a `src/data/`), comprueba
+     los tests que leen `pendiente-*`: no deben exigir que quede alguno.
    - `colaboracion`: `abierta` (se puede participar) o `privada` (solo se aceptan propuestas e
      interesados; hoy, solo toVeriAI).
    - `cabecera`: `"captura"` si la portada es una captura de web o app (se enmarca en una ventana);

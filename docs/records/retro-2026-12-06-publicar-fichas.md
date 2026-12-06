@@ -1,15 +1,13 @@
 # Retro 2026-12-06 — publicación partida (`claude/publicar-fichas`)
 
-**Estado:** pendiente de la decisión de la persona (nada aplicado todavía).
+**Estado:** decidida por la persona (seguir las recomendaciones): 2, 3 y 5 aplicadas; 1 retirada (diagnóstico erróneo); 4 aplazada al flujo (queda en «For Galivelop-workflow»); 6 aplazada.
 
 Revisado: los commits de la rama y la bitácora. Medida de gasto (`gw-opt-tokens`, desde la compactación): 34 llamadas,
 contexto medio 85k, 97 % en caché; la revisión de código, un subagente de 29 llamadas, 3,2M de entrada y 34k de arranque.
 
 ## Propuestas (de más a menos útil)
 
-1. **El check no avisa de que `dist/` está viejo** (proyecto). `estatico.test.ts` lee `dist/`; falló sin decir que faltaba
-   `npm run build`, y costó tres llamadas. Propuesta: que ese test diga «ejecuta `npm run build`» cuando `dist/` no existe
-   o es anterior a `src/data/`. Riesgo: ninguno.
+1. **(Retirada al aplicar.)** El rojo de `estatico.test.ts` no era un `dist/` viejo: el test usa su propio `dist` temporal y daba por hecho que el menú lleva miniaturas, y con 8 o más fichas es compacto. Ya está corregido; no hay nada que añadir.
 2. **Un test exigía borradores que ya no existen** (proyecto). `porTipo.test.ts` pedía fichas en `docs/records/pendiente-*`;
    al publicarlas, el `pre-push` se puso rojo y se perdió una subida. Propuesta: en `docs/desarrollo.md`, pasos de «añadir
    un proyecto», una línea: «al publicar un borrador, comprueba los tests que leen `pendiente-*`». La revisión ya apuntó el
