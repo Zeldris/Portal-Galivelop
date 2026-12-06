@@ -477,43 +477,56 @@
 
 .rejilla-proximos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: var(--espacio-16);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--espacio-12);
 }
 
-/* Atenuada y sin hover: no se puede abrir. El texto mantiene su contraste. */
+/* Compacta, atenuada y sin hover: no se puede abrir. Icono, nombre y lema arriba; tipo y avance de fases abajo. */
 .tarjeta-proxima {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-10);
-  padding: var(--espacio-20);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'icono texto'
+    'avance avance';
+  align-items: center;
+  gap: var(--espacio-8) var(--espacio-12);
+  padding: var(--espacio-14) var(--espacio-16);
   border: 1px dashed var(--borde);
   background: color-mix(in srgb, var(--superficie) 55%, transparent);
   cursor: default;
 }
 
-/* Ilustración a sangre arriba de la tarjeta, atenuada como el resto. */
-.proxima-imagen {
-  display: block;
-  width: calc(100% + 40px);
-  max-width: none;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  margin: var(--espacio-neg-20) var(--espacio-neg-20) var(--espacio-4);
-  filter: saturate(0.75);
+.tarjeta-proxima .proxima-icono {
+  grid-area: icono;
+  width: 34px;
+  height: 34px;
 }
 
-.proxima-imagen-vacia {
-  overflow: hidden;
-  background: var(--celeste-hondo);
+.proxima-texto {
+  grid-area: texto;
+  min-width: 0;
 }
 
-.proxima-imagen-vacia img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left bottom;
+.tarjeta-proxima .etiqueta-tipo {
+  flex: none;
+}
+
+.proxima-avance {
+  grid-area: avance;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-10);
+}
+
+.proxima-avance .barra {
+  flex: 1;
+}
+
+.proxima-cifra {
+  font: var(--datos);
+  font-size: var(--letra-70);
+  letter-spacing: var(--datos-espaciado);
+  color: var(--texto-2);
 }
 
 .proxima-cabeza {
@@ -544,25 +557,88 @@
 
 .tarjeta-proxima h4 {
   font-family: var(--fuente-titulos);
-  font-size: var(--letra-125);
+  font-size: var(--letra-100);
   line-height: 1.1;
   color: var(--texto-2);
 }
 
 .proxima-lema {
+  margin-top: var(--espacio-2);
   color: var(--texto-2);
-  font-size: var(--letra-90);
-}
-
-.tarjeta-proxima .tarjeta-fase {
-  flex: none;
-  margin-top: auto;
-  padding-top: var(--espacio-12);
-  border-top: 1px solid var(--borde);
   font-size: var(--letra-80);
+  /* Dos líneas como mucho: el resto, con «…» (el texto entero va en `title` y lo lee el lector de pantalla). */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 .tarjeta-proxima .barra > span {
   filter: saturate(0.6);
 }
 
+/* ---------- Tipo de proyecto, filtros y pliegues de las listas largas ---------- */
+
+.etiqueta-tipo {
+  display: inline-block;
+  padding: var(--espacio-2) var(--espacio-8);
+  border: 1px solid var(--borde);
+  font: var(--datos);
+  font-size: var(--letra-70);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+
+.proyectos-ver-todos {
+  margin-top: var(--espacio-24);
+}
+
+/* Lo que sobra de una lista larga: un `<details>` nativo (el lector lo abre antes de leer lo que contiene). */
+.pliegue {
+  margin-top: var(--espacio-24);
+}
+
+.pliegue > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-8);
+  min-height: 44px;
+  padding: var(--espacio-8) var(--espacio-16);
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
+  font: var(--datos);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+  transition:
+    border-color var(--transicion),
+    color var(--transicion);
+}
+
+.pliegue > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pliegue > summary::after {
+  content: '+';
+  font-size: var(--letra-125);
+  line-height: 1;
+  color: var(--acento-texto, var(--enlace));
+}
+
+.pliegue[open] > summary::after {
+  content: '−';
+}
+
+.pliegue > summary:hover {
+  border-color: var(--celeste);
+}
+
+.pliegue > :not(summary) {
+  margin-top: var(--espacio-24);
+}

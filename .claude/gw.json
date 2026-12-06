@@ -55,6 +55,12 @@
         "subagentModel": "light"
       },
       {
+        "case": "Ha llegado (o falta) lo pedido a los generadores de imágenes o de voces: recogerlo, comprobarlo e integrarlo en el portal",
+        "skill": "gw-portal-content",
+        "sessionModel": "medium",
+        "subagentModel": "light"
+      },
+      {
         "case": "Contenido de un proyecto (textos, imágenes, novedades) a partir de su repo, que solo se lee (un subagente ligero lo lee y resume con rutas)",
         "skill": "orchestrate-dealer",
         "sessionModel": "medium",

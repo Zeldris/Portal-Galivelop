@@ -27,6 +27,12 @@
     },
     "secciones": 4
   },
+  "galivelop-artifacts": {
+    "pagina": "/proyectos/galivelop-artifacts",
+    "audio": [],
+    "duracion": {},
+    "secciones": 7
+  },
   "galivelop-developer": {
     "pagina": "/productos/galivelop-developer",
     "audio": [
@@ -69,6 +75,46 @@
     },
     "secciones": 8
   },
+  "galivelop-models": {
+    "pagina": "/proyectos/galivelop-models",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 197,
+      "gl": 196,
+      "en": 209
+    },
+    "secciones": 7
+  },
+  "galivelop-runtime": {
+    "pagina": "/proyectos/galivelop-runtime",
+    "audio": [],
+    "duracion": {},
+    "secciones": 7
+  },
+  "galivelop-terminal": {
+    "pagina": "/proyectos/galivelop-terminal",
+    "audio": [],
+    "duracion": {},
+    "secciones": 7
+  },
+  "galivelop-voice-generator": {
+    "pagina": "/proyectos/galivelop-voice-generator",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 169,
+      "gl": 179,
+      "en": 174
+    },
+    "secciones": 7
+  },
   "galivelop-workflow": {
     "pagina": "/proyectos/galivelop-workflow",
     "audio": [
@@ -82,6 +128,12 @@
       "en": 244
     },
     "secciones": 8
+  },
+  "galivelop-worlds": {
+    "pagina": "/proyectos/galivelop-worlds",
+    "audio": [],
+    "duracion": {},
+    "secciones": 7
   },
   "inicio": {
     "pagina": "/",

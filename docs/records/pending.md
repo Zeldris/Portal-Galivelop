@@ -163,3 +163,10 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   (8) Con el lector abierto y en pausa, pulsar la invitación no reanuda. (9) El nombre accesible de `.lector-invita` es largo (mejor `aria-label` y `aria-describedby`). (10) En el hero de inicio, el icono no cambia con hover.
 - **Invitación del lector cortada en escritorio bajo (2026-12-01)**: en el inicio a 1440×900 la invitación de la cabecera queda cortada por abajo sin bajar la vista (se vio al hacer la tarjeta de LinkedIn); revisar alto del hero o subir la invitación.
 - **Sin tests de DOM del lector (2026-12-01)**: el orden «clic en la invitación con el lector ya montado» se comprobó con un script Playwright de un solo uso (mismo `Audio` para el silencio y el MP3; falla sin el arreglo). Si se añade jsdom o un e2e, convertirlo en test.
+- **Leves de la revisión de `claude/publicar-fichas` (2026-12-06)**, no se vuelven a revisar:
+  (1) `inicio.json` trozo 02-proyectos dice «siete proyectos debajo» (regrabar con las voces).
+  (2) `MENU_COMPACTO_DESDE` y `agruparPorTipo` duplicados en `scripts/paginas-estaticas.mjs` y `src/data/porTipo.ts`.
+  (3) `porTipo.test.ts` y el test del menú aceptan el caso vacío/compacto.
+  (4) `Proyecto.tsx` «Todos los proyectos» va a `/#proyectos` y el menú a `/proyectos`.
+  (5) `filtro.vacio` sin uso en `textos.ts`.
+  (6) `TarjetaProxima` ya no pinta `imagen`: quitar el campo, `proxima*.webp` y su pedido.

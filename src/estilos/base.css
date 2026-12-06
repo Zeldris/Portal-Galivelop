@@ -302,8 +302,7 @@ button {
 .hero,
 .cabecera-captura,
 .cabecera-color,
-.diario-cabecera,
-.proxima-imagen-vacia {
+.diario-cabecera {
   --foco: var(--blanco);
 }
 

@@ -84,7 +84,7 @@ Acentos de los proyectos nuevos (**confirmados por la persona**, 2026-11-27; el 
 oscura los calcula `estiloAcento` y, si el vivo no da 4,5:1 sobre el papel, se ajusta): **Forge** `#DC4A2C`,
 **Runtime** `#E3A008`, **Worlds** `#5aa832` (antes `#2F8F4E`; confirmado por la persona, 2026-11-29), **Watch** `#e8801a` (confirmado por la persona, 2026-11-29) y **Model Atlas** `#B455C8`. Forge, Runtime y Model Atlas cambiaron el
 2026-11-28 en el generador (aprobados por la persona, con sus iconos; antes `#D9532B`, `#5A6C80` y `#8A6A3B`), junto
-con **Artifacts** `#B0683A` y **Client Catcher** `#159A5C`. Lo que haya en
+con **Artifacts** `#B0683A` (monograma GVA) y **Client Catcher** `#159A5C`. Lo que haya en
 `src/data/proximamente.json` y en la ficha de `galivelop-models` manda sobre esta línea.
 
 ## Tokens
@@ -506,7 +506,7 @@ puede servir de partida.
 
 | #   | Recurso                                     | Medidas y forma                                                                 | Dónde va                                                                                             | Hasta entonces             | Motivo (registro)                                                                                                                                   |
 | --- | ------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 38  | **Portada de Model Atlas**                  | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#8A6A3B` | `public/proyectos/galivelop-models/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | Ninguna                    | Un atlas de cartas encuadernado, abierto y flotando en el agua, con dos boyas pequeñas que marcan páginas; una, con banderín en el acento (grabado) |
+| 38  | **Portada de Model Atlas**                  | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#b455c8` | `public/proyectos/galivelop-models/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | Ninguna                    | Un atlas de cartas encuadernado, abierto y flotando en el agua, con dos boyas pequeñas que marcan páginas; una, con banderín en el acento (grabado) |
 | 39  | **OG de Model Atlas**                       | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-models/og-base.png` y `node tools/og/traducir.mjs galivelop-models --es` | La portada                 | El mismo atlas abierto a la derecha (grabado)                                                                                                       |
 | 40  | **Icono de Model Atlas**                    | SVG 512, línea simple, `#8A6A3B`                                                | `public/proyectos/galivelop-models/icono.svg`                                                        | Icono de lucide            | Libro abierto con una marca de página                                                                                                               |
 | 41  | **Icono de Forge**                          | SVG 512, línea simple, `#D9532B`                                                | `public/proyectos/galivelop-forge/icono.svg` e `iconoPropio` de su entrada                           | Icono de lucide            | Yunque con un lingote encima                                                                                                                        |
@@ -521,6 +521,43 @@ puede servir de partida.
 | 50  | **OG de Runtime** (cuando tenga ficha)      | Igual que la 48                                                                 | `tools/og/fuentes/galivelop-runtime/og-base.png`                                                     | La portada                 | Las tres boyas y el cabo, a la derecha (grabado)                                                                                                    |
 | 51  | **Portada de Worlds** (cuando tenga ficha)  | Igual que la 47                                                                 | `public/proyectos/galivelop-worlds/portada.webp` y `-mini`                                           | La tarjeta (46)            | La isla con la esfera armilar                                                                                                                       |
 | 52  | **OG de Worlds** (cuando tenga ficha)       | Igual que la 48                                                                 | `tools/og/fuentes/galivelop-worlds/og-base.png`                                                      | La portada                 | La esfera armilar, a la derecha (grabado)                                                                                                           |
+| 57  | **Portada de Galivelop Terminal**           | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#6C5CE7`, banda en su hondo `#5341c9` | `public/proyectos/galivelop-terminal/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | Ninguna                    | Una terminal de papel flotando en el mar grabado, con una banda en el hondo del acento y un barco de papel en la línea de estado (grabado)           |
+| 58  | **OG de Galivelop Terminal**                | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-terminal/og-base.png` y `node tools/og/traducir.mjs galivelop-terminal --es` | La portada                 | La terminal de papel con su barco en la línea de estado, a la derecha (grabado)                                                                     |
+| 59  | **Icono de Galivelop Terminal**             | SVG 512, línea simple, `#6C5CE7`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-terminal/icono.svg` e `iconoPropio`                                      | Icono de lucide            | Monograma GVT de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                          |
+| 60  | **Portada de Galivelop Voice Generator**    | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#D9467A` | `public/proyectos/galivelop-voice-generator/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | La tarjeta (15v)           | Una boya de campana con ondas de sonido en el agua y un banderín en el acento (rosa), grabada sobre el mar                                          |
+| 61  | **OG de Galivelop Voice Generator**         | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-voice-generator/og-base.png` y `node tools/og/traducir.mjs galivelop-voice-generator --es` | La portada                 | La boya de campana con sus ondas, a la derecha (grabado)                                                                                            |
+| 62  | **Icono de Galivelop ADE**                  | SVG 512, línea simple, `#0097ac`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-ade/icono.svg` e `iconoPropio`                                           | Icono de lucide (`code`)   | Monograma GVADE de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                                     |
+| 63  | **Tarjeta de Galivelop ADE**                | Igual que la 42; acento `#0097ac` (petróleo)                                    | `public/proyectos/galivelop-ade/proxima.webp` e `imagen` de su entrada                               | Celeste plano con isobatas | Una baliza cuadrada flotando, con la esquina de arriba a la derecha cortada a 45°, unida por cabos a tres boyas pequeñas; banderín en el acento (grabado) |
+| 64  | **Portada de Galivelop Artifacts**          | Igual que la 47; acento `#b0683a`                                               | `public/proyectos/galivelop-artifacts/portada.webp`, `-mini` y `-movil`                              | Celeste plano con isobatas | La botella tumbada con tapón de cobre de su tarjeta (53), más grande, flotando en el mar grabado q1670; sin texto. Pedido: `docs/records/pedido-generador-2026-12-06.md` |
+
+Filas 57-61 (2026-12-04): Galivelop Terminal y Galivelop Voice Generator pasan a ficha. Pedido:
+`docs/records/pedido-generador-2026-12-04.md`, que repite las filas 38-39 de Model Atlas con su acento actual
+(`#b455c8`). El acento de Terminal (`#6C5CE7`, hondo `#5341c9`) y su monograma GVT salen de la marca de su repo
+(`docs/marca.md` de Terminal; Q-68, 2026-12-04).
+
+Filas 62-63 (2026-12-04): Galivelop ADE entra en próximamente (Q-63). Acento petróleo `#0097ac` (hondo `#008094`) y
+monograma GVADE, de la marca de su repo (privado: sin enlace al código); su chaflán de 45° arriba a la derecha es el
+rasgo de la tarjeta. Pedido: `docs/records/pedido-generador-2026-12-04.md`. El monograma GVA es de Galivelop
+Artifacts (acento `#B0683A`), no del ADE (corregido el 2026-12-05); el icono actual de Artifacts
+(`public/proyectos/galivelop-artifacts/icono.svg`) se queda mientras no se decida. Los dos SVG los entrega el generador
+(el GVADE, pendiente).
+
+Fila 64 (2026-12-06): Galivelop Artifacts pasa a ficha (borrador en `docs/records/pendiente-galivelop-artifacts/`); le falta
+la portada. Su OG (`24-og-artifacts.png`, 1200×630) ya está en `src/img/` y se mira antes de usarla. Con Terminal,
+Runtime y Worlds también pasando a ficha (2026-12-06), siguen pendientes las filas 57-59 (Terminal), 60-61 (Voice), 49 y 51
+(portadas de Runtime y Worlds) y 62-63 (ADE, aún en «Próximamente»). **Ya entregadas, sin integrar** (en `src/img/`):
+38 y 39 (Models), 50 (OG Runtime), 52 (OG Worlds) y 48 (OG Forge); los iconos 40, 43 y 45 ya llevan el acento nuevo en
+`public/proyectos/` y se dan por entregados. Pedido: `docs/records/pedido-generador-2026-12-06.md`.
+
+**Recogidas el 2026-12-06** (`gw-portal-content`, del generador `piloto/portal-marca/portal-web-final/`; miradas con `Read`: sin texto, acento
+en su sitio, agua tranquila): portadas `portada.webp` 1600×900, `-mini` 720×405 y `-movil` 960×540 (WebP con `ffmpeg`
+`-quality 82`, sin `cwebp` en la Deck) en `public/proyectos/<slug>/` de **38** Models (q1995, sustituye a la q1913 de tres
+boyas), **49** Runtime (q2006), **51** Worlds (q2003, nota 7,5: el reflejo de la isla sale invertido), **57** Terminal (q1992),
+**60** Voice Generator (q1997) y **64** Artifacts (q2004). Bases de OG copiadas a `tools/og/fuentes/<slug>/og-base.png`:
+**39** Models (recorte de q1995), **58** Terminal (q1999) y **61** Voice (`24-og-voz`, q1153). **Falta:** las plantillas
+`tools/og/<slug>-og.html` (no existen para Models, Terminal ni Voice) y, con ellas, `traducir.mjs` y `generar.py` para los
+`og*.jpg`; las fichas siguen en `docs/records/pendiente-*` hasta publicarlas con sus audios. 48, 50 y 52 (OG de Forge,
+Runtime y Worlds) siguen sin integrar hasta que tengan ficha; 62-63 (ADE) y la 59 (cubierta por el monograma GVT), sin cambio.
 
 ### I. Portadas de Tarkor y toVeriAI (2026-11-29)
 
@@ -532,6 +569,18 @@ previa en redes (24e, q1438, y 24, q935). La persona pide una portada propia en 
 | --- | ------------------------ | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | 53  | **Portada de Tarkor**    | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#E0703A` | `public/proyectos/tarkor/portada.webp`, `-mini` y `-movil`; `portada` de la ficha con `alt` es/gl/en       | Los Pilares Rotos (arte del juego) | Los dos colmillos de marfil atados con cordón y cuenta en el acento (los de la q1438), a la deriva en el mar grabado |
 | 54  | **Portada de toVeriAI**  | Igual que la 53; acento `#2F7A55`                                               | `public/proyectos/toveriai/portada.webp`, `-mini` y `-movil`; `portada` y `cabecera: "ilustracion"`     | La captura de su web               | La boya de medida con esfera y aguja en el acento (la de la q935), con aros en el agua                              |
+
+### J. Monogramas de los proyectos (2026-12-06)
+
+Todos empiezan por **GV** (Galivelop), salvo Workflow, que es **GW** a secas (la persona, 2026-12-06). Misma forma que el
+logo: cuadrado de 128 con chaflán de 28 arriba a la derecha, acento del proyecto de fondo y trazo blanco redondeado.
+Con más de dos letras, `GV` arriba y el resto debajo, más pequeño. Los dibuja `python3 scripts/monogramas.py`
+(letras trazadas en el script, sin fuentes) en `public/marca/monogramas/<slug>.svg`, con la hoja `hoja.svg`.
+Códigos: GVIG Image Generator, GVVG Voice Generator, GVMA Model Atlas, GVF Forge, GVR Runtime, GVWD Worlds, GVWH Watch,
+GVT Terminal, GVA Artifacts, GVADE ADE, GVTK Tarkor, GVAI toVeriAI, y los privados GVD Developer, GVE Evaluator,
+GVCC Client Catcher, GVCE Client Center y GVSD Shared Dealer. **Pendiente de confirmar:** el acento de Client Center y
+de Shared Dealer (puesto el celeste de la casa) y el blanco sobre el lima de Evaluator (contraste bajo). No sustituyen
+a los iconos de línea de las tarjetas: son la marca de cada repo.
 
 ## Pasos para aplicarlo
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="Monograma GVWD de Galivelop Worlds">
+  <path d="M0 0H100L128 28V128H0Z" fill="#5AA832"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M31.4 72 L40.1 100 L48.9 79 L57.6 100 L66.4 72"/>
+    <path d="M74.8 72 H83.5 A13.1 14 0 0 1 83.5 100 H74.8 Z"/>
+  </g>
+</svg>

@@ -4,6 +4,7 @@
   "orden": 3,
   "colaboracion": "abierta",
   "estado": "desarrollo",
+  "tipo": "herramienta",
   "acento": "#3D6FD9",
   "icono": "proyectos/galivelop-workflow/icono.svg",
   "cabecera": "color",

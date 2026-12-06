@@ -19,6 +19,7 @@ const CARGADORES = {
   Productos: () => import('./pages/Productos').then((m) => m.Productos),
   Proponer: () => import('./pages/Proponer').then((m) => m.Proponer),
   Proyecto: () => import('./pages/Proyecto').then((m) => m.Proyecto),
+  Proyectos: () => import('./pages/Proyectos').then((m) => m.Proyectos),
   Unirse: () => import('./pages/Unirse').then((m) => m.Unirse),
 } satisfies Record<string, () => Promise<ComponentType<any>>>;
 
@@ -90,6 +91,7 @@ export const Producto = perezosa('Producto');
 export const Productos = perezosa('Productos');
 export const Proponer = perezosa('Proponer');
 export const Proyecto = perezosa('Proyecto');
+export const Proyectos = perezosa('Proyectos');
 export const Unirse = perezosa('Unirse');
 
 /** Partes de la ruta sin la base de Vite ni el prefijo de idioma (`/gl`, `/en`). */

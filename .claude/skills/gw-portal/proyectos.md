@@ -34,7 +34,7 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 - git fetch origin --tags. Versión publicada = la etiqueta vX.Y.Z más alta. Si hay una etiqueta nueva (el informe la marca «NUEVA»: mayor que la más alta de «Versiones publicadas»), lee SOLO su entrada «### ES» de CHANGELOG.md (git show vX.Y.Z:CHANGELOG.md) y actualiza la versión allí donde la ficha la nombre (lema, resumen, fase, ficha, cifras, hitos) y, si ninguna novedad la cuenta ya, añade una con lo que gana quien usa el flujo.
 - VERSIONES PUBLICADAS (con etiqueta nueva): añade al principio de los items del apartado «versiones-publicadas» uno nuevo: valor "X.Y.Z · AAAA-MM-DD" (la fecha de su entrada del CHANGELOG), nombre corto (p. ej. «Parche de arreglos»), texto de 2-3 frases y "detalle" (lista de 4-8 puntos, uno por cambio que note quien usa el flujo), todo en es/gl/en con lo que cambia para quien usa el flujo, sin nombres de scripts ni de proyectos privados (nada de «VeriNews P3»: di qué se arregla). El repo es público: no enlaces cada versión a su release; solo el enlace de la última versión publicada, en `enlaces` de la ficha (decisión de la persona, 2026-11-14).
 - Commits para NOVEDADES: los de la rama por defecto (origin/HEAD) y la cabecera de su bitácora (docs/handoff.md, o docs/traspaso.md si aún no se ha migrado) para la fase en curso (actualiza "fase" e "hitos" si cambiaron).
-- CIFRA DE PRUEBAS (con etiqueta nueva): cuéntalas en la etiqueta (no se estiman): d=$(mktemp -d) && git archive vX.Y.Z | tar -x -C $d && (cd $d && for x in tests skills/_/scripts; do python3 -c "import unittest,sys;print(unittest.TestLoader().discover(sys.argv[1],pattern='test__.py',top_level_dir=sys.argv[1]).countTestCases())" $x; done | awk '{s+=$1} END{print s}'); rm -rf $d . Pon ese número exacto en la cifra «pruebas automáticas» (la v0.4.1 da 1043).
+- CIFRA DE PRUEBAS (con etiqueta nueva): cuéntalas en la etiqueta (no se estiman): `d=$(mktemp -d) && git archive vX.Y.Z | tar -x -C $d && (cd $d && for x in tests skills/*/scripts; do python3 -c "import unittest,sys;print(unittest.TestLoader().discover(sys.argv[1],pattern='test_*.py',top_level_dir=sys.argv[1]).countTestCases())" $x; done | awk '{s+=$1} END{print s}'); rm -rf $d` . Pon ese número exacto en la cifra «pruebas automáticas» (la v0.4.1 da 1043).
 - GANCHOS Y SKILLS (con etiqueta nueva): si el CHANGELOG añade o quita un gancho de Git o de Claude Code, recógelo en los apartados «Qué se impone y qué se aconseja» y «Ganchos y scripts propios» (es/gl/en). El número de skills sale de git ls-tree --name-only vX.Y.Z skills/ | wc -l.
 - DIAGRAMAS (todas las semanas): grep -noE 'v[0-9]+\.[0-9]+\.[0-9]+|[0-9]+\.[0-9]+\.[0-9]+ ·|>\+[0-9]+<' docs/diagramas/*.svg (el número de skills va solo, «>+20<», en gw-arquitectura.svg). Si la versión o el número de skills (redondeado a decenas: «+20») no coinciden con los de la etiqueta, cambia solo ese texto en el .svg (si se alarga, ensancha su caja a ojo: unos 11 px por carácter en la mono de 18) y regenera sus webp: node scripts/diagramas-webp.mjs <nombres> (arquitectura, versiones…; «flujo» es galivelop-workflow.svg, el esquema de la galería (la portada de la ficha es una imagen del generador); sin nombres, los siete). Los diagramas ya no llevan la cifra de pruebas (cambia cada semana): esa va solo en la ficha. Siguen la hoja de estilos docs/marca.md (fondo papel con retícula de 24, cajas blancas con chaflán, Big Shoulders Display en títulos, JetBrains Mono en etiquetas, colores de la paleta y nada más): un cambio de aspecto se hace en los siete a la vez. Mira el -mini de cada uno antes de subirlo, renderizado después del último cambio del SVG; si lo cambió un subagente, la sesión principal hace grep de los nombres viejos (scripts, rutas, opciones) en los SVG antes de subir. Si el cambio es de estructura (un gancho o una pieza nueva), no redibujes: apúntalo en «Para la próxima publicación» de docs/handoff.md (la bitácora del portal) y dilo en la respuesta.
 - Sin imágenes nuevas salvo que el usuario las pida.
@@ -58,16 +58,47 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 - Galivelop Evaluator se puede nombrar (tiene página de producto), sin enlazar ni contar su código; galivelop-developer no se nombra. El repo es público: su enlace está en `enlaces`.
 - Sin imágenes nuevas salvo que el usuario las pida.
 
-## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-voice-generator, Zeldris/galivelop-forge, Zeldris/galivelop-runtime, Zeldris/galivelop-worlds, Zeldris/galivelop-artifacts y Zeldris/galivelop-watch; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
+## GALIVELOP-TERMINAL (repo Zeldris/galivelop-terminal; ficha preparada en docs/records/pendiente-galivelop-terminal/, aún sin publicar)
+
+- Hasta que su ficha esté publicada en src/data/proyectos/, no es una ficha: este encabezado no lleva «(galivelop-terminal.json;» y la skill no la actualiza. Al publicarla, se añade al encabezado, `src/data/proyectos/galivelop-terminal.json` y su guion, y el test compara la ficha con esta sección.
+- git fetch origin --tags. Versión publicada = la etiqueta vX.Y.Z más alta (hoy v1.0.0; la 0.3.0 fue preliminar). Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md (git show vX.Y.Z:CHANGELOG.md) y actualiza la versión donde la ficha la nombre (fase, descripcion, hitos) y, si ninguna novedad la cuenta ya, añade una con lo que gana quien usa el mod o el instalador. El repo es público: su enlace y el de la última versión van en `enlaces` (tipo `otro`).
+- Commits para NOVEDADES: los de la rama por defecto (origin/HEAD) y, ojo, el trabajo de una versión vive en `version/X.Y.0` hasta su PR a main (cuenta como hecho solo lo que está en main o etiquetado). Para "fase" e "hitos", la cabecera de su bitácora, docs/handoff.md (filas «Fase / tarea» y «Siguiente paso»), y las tablas de docs/roadmap.md.
+- HITOS: uno por versión de docs/roadmap.md (0.0 a 1.0 y 1.1; "version" es ese número); una versión es «hecho» cuando todas sus tareas lo están, «curso» si alguna lo está y «pendiente» si ninguna. «fases hechas» es «<hitos en hecho> / <hitos>», en el mismo cambio que los hitos.
+- Particularidades: lo que se ve en pantalla (Instalador, Panel, temas, paleta) lo comprueba la persona en su máquina: sin esa prueba se dice «falta verlo en pantalla»; el código de Windows no se prueba aquí. Las novedades, en lenguaje de quien usa Claude Code con el mod (línea de estado, panel, temas, instalador), sin identificadores internos (T25, Q-138…), sin nombres de otros repos privados y sin jerga de flujo (PR, CI, tests). Los nombres del vocabulario (Mod, Instalador, Máquina, Estado) se escriben como en su GLOSSARY.md.
+- Sin imágenes nuevas salvo que el usuario las pida.
+
+## GALIVELOP-VOICE-GENERATOR (galivelop-voice-generator.json; repo Zeldris/galivelop-voice-generator)
+
+- git fetch origin --tags. Versión publicada = la etiqueta vX.Y.Z más alta. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md (git show vX.Y.Z:CHANGELOG.md) y actualiza la versión donde la ficha la nombre y, si ninguna novedad la cuenta ya, añade una con lo que gana quien usa el generador de voces.
+- Commits para NOVEDADES: los de la rama por defecto (origin/HEAD) y la cabecera de su bitácora, docs/handoff.md (filas «Fase / tarea» y «Siguiente paso»), para "fase". HITOS: uno por versión de docs/plan.md; hecho = fusionada en main. «fases hechas» es «<hitos en hecho> / <hitos>», en el mismo cambio que los hitos.
+- Es la voz del propio portal (`lectora-es`, `lectora-gl`, `lectora-en`): el audio de sus páginas no cambia por una versión nueva del repo.
+- Sin imágenes nuevas salvo que el usuario las pida.
+
+## GALIVELOP-RUNTIME (galivelop-runtime.json; repo Zeldris/galivelop-runtime)
+
+- git fetch origin --tags. Versión publicada = la etiqueta vX.Y.Z más alta. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md y actualiza la versión donde la ficha la nombre; añade una novedad si ninguna la cuenta ya.
+- Commits para NOVEDADES: los de la rama por defecto (origin/HEAD) y la cabecera de su bitácora, docs/handoff.md. HITOS: la tabla «Versión | Hito» de docs/roadmap.md: el diseño, la 0.1 a la 0.7 y la 1.0 (9; la fila «en gimg» es de otro repo y no cuenta); una versión está hecha cuando todos los pasos de su sección lo están y tiene su etiqueta vX.Y.0. «fases hechas» es «<hitos en hecho> / <hitos>».
+- Sin imágenes nuevas salvo que el usuario las pida.
+
+## GALIVELOP-WORLDS (galivelop-worlds.json; repo Zeldris/galivelop-worlds)
+
+- Lee en su rama por defecto (origin/HEAD) la tabla «Versión | Hito» de docs/plan.md, de 0.0 a 1.0 (7); hecha = fusionada en main (la bitácora, docs/handoff.md, lo dice; aún sin etiquetas). Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md.
+- Actualiza "fase", hitos y «fases hechas» en el mismo cambio, y una novedad si ninguna cuenta ya lo nuevo. Sin lugares reales en lo que se escriba (la isla es imaginaria).
+- Sin imágenes nuevas salvo que el usuario las pida.
+
+## GALIVELOP-ARTIFACTS (galivelop-artifacts.json; repo Zeldris/galivelop-artifacts)
+
+- Lee en su rama por defecto (origin/HEAD) la «Escalera de hitos» (§7) de docs/records/ddd-galivelop-artifacts.md, gart-H1 a H12 (12); hechas = hitos fusionados en main (hoy H1, H2 y H9), y las filas «Fase / tarea» y «Siguiente paso» de docs/handoff.md. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md.
+- Actualiza "fase", hitos y «fases hechas» en el mismo cambio, y una novedad si ninguna cuenta ya lo nuevo.
+- Sin imágenes nuevas salvo que el usuario las pida.
+
+## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-forge, Zeldris/galivelop-watch y Zeldris/galivelop-ade; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
 
 - Son los proyectos sin ficha que salen atenuados al final del inicio. De cada uno lee SOLO, en su rama por defecto (origin/HEAD), la tabla de fases de docs/plan.md y las filas «Fase / tarea» y «Siguiente paso» de su bitácora, docs/handoff.md o docs/traspaso.md (git show origin/HEAD:<ruta>). Actualiza "fases" (hechas = fases cerradas en main; total = fases del plan) y "siguiente" (el paso que viene, en pocas palabras, sin identificadores internos, en es/gl/en). No toques nombre, lema, icono ni acento, y no escribas novedades: no tienen ficha.
 - Dónde está la tabla de cada uno (el informe la trae en «roadmap» si `fuentes.json` la declara) y cómo se cuentan sus fases; la bitácora de los tres nuevos es docs/handoff.md:
-  · galivelop-voice-generator: docs/plan.md.
   · galivelop-forge: la tabla «Versión | Hito | … | Estado» de docs/roadmap.md, de 0.0.1 a 1.0.0 (8); hechas = filas con «hecho». Sus etiquetas pueden ser de prelanzamiento (v0.1.0-pre.1): no cierran una fase.
-  · galivelop-runtime: la tabla «Versión | Hito» de docs/roadmap.md: el diseño y las versiones 0.1 a 0.5 y 1.0 (7; la fila «en gimg» es de otro repo y no cuenta); una versión está hecha cuando todos los pasos de su sección lo están y tiene su etiqueta vX.Y.0.
-  · galivelop-artifacts: la «Escalera de hitos» (§7) de docs/records/ddd-galivelop-artifacts.md, gart-H1 a H12 (12); hechas = hitos fusionados en main (hoy H1, H2 y H9).
   · galivelop-watch: la tabla de hitos (§7) de docs/ddd.md, gvwatch-H1 a H7 (7); hechas = hitos fusionados en main (hoy ninguno, solo diseño).
-  · galivelop-worlds: la tabla «Versión | Hito» de docs/plan.md, de 0.0 a 1.0 (7); hecha = fusionada en main (la bitácora lo dice; aún sin etiquetas).
+  · galivelop-ade: las versiones de docs/roadmap.md, 0.0 a 0.5 (6); hecha = fusionada en main (la 0.0, diseño y spike, está cerrada en su rama p0-close y espera su PR a main). Repo privado: no se enlaza.
 - Si un repo tiene ya ficha en src/data/proyectos/, quita su entrada de proximamente.json. Un proyecto nuevo no se añade aquí: lo añade a mano una sesión de trabajo.
 
 ## Proyecto nuevo: lo que necesita

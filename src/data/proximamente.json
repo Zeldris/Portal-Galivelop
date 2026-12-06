@@ -1,28 +1,7 @@
 [
   {
-    "slug": "galivelop-voice-generator",
-    "nombre": "Galivelop Voice Generator",
-    "acento": "#D9467A",
-    "icono": "audio",
-    "iconoPropio": "proyectos/galivelop-voice-generator/icono.svg",
-    "imagen": "proyectos/galivelop-voice-generator/proxima.webp",
-    "lema": {
-      "es": "Voces generadas con IA local para los proyectos del taller.",
-      "gl": "Voces xeradas con IA local para os proxectos do obradoiro.",
-      "en": "Voices generated with local AI for the workshop’s projects."
-    },
-    "fases": {
-      "hechas": 2,
-      "total": 8
-    },
-    "siguiente": {
-      "es": "el motor real de voz",
-      "gl": "o motor real de voz",
-      "en": "the real voice engine"
-    }
-  },
-  {
     "slug": "galivelop-forge",
+    "tipo": "componente",
     "nombre": "Galivelop Forge",
     "acento": "#dc4a2c",
     "iconoPropio": "proyectos/galivelop-forge/icono.svg",
@@ -44,95 +23,8 @@
     "imagen": "proyectos/galivelop-forge/proxima.webp"
   },
   {
-    "slug": "galivelop-runtime",
-    "nombre": "Galivelop Runtime",
-    "acento": "#e3a008",
-    "iconoPropio": "proyectos/galivelop-runtime/icono.svg",
-    "icono": "cpu",
-    "lema": {
-      "es": "El núcleo común de los generadores locales: cola, turnos y un candado de máquina compartido.",
-      "gl": "O núcleo común dos xeradores locais: cola, quendas e un cadeado de máquina compartido.",
-      "en": "The shared core of the local generators: queue, turns and a shared machine lock."
-    },
-    "fases": {
-      "hechas": 4,
-      "total": 7
-    },
-    "siguiente": {
-      "es": "el turno compartido de Ollama",
-      "gl": "a quenda compartida de Ollama",
-      "en": "the shared Ollama turn"
-    },
-    "imagen": "proyectos/galivelop-runtime/proxima.webp"
-  },
-  {
-    "slug": "galivelop-worlds",
-    "nombre": "Galivelop Worlds",
-    "acento": "#5aa832",
-    "icono": "globe",
-    "lema": {
-      "es": "Un kit para crear mundos de ficción vivos con IA local.",
-      "gl": "Un kit para crear mundos de ficción vivos con IA local.",
-      "en": "A kit for making living fictional worlds with local AI."
-    },
-    "fases": {
-      "hechas": 3,
-      "total": 7
-    },
-    "siguiente": {
-      "es": "la recuperación de textos del canon (RAG)",
-      "gl": "a recuperación de textos do canon (RAG)",
-      "en": "retrieval over the canon’s text (RAG)"
-    },
-    "iconoPropio": "proyectos/galivelop-worlds/icono.svg",
-    "imagen": "proyectos/galivelop-worlds/proxima.webp"
-  },
-  {
-    "slug": "galivelop-models",
-    "nombre": "Model Atlas",
-    "acento": "#b455c8",
-    "iconoPropio": "proyectos/galivelop-models/icono.svg",
-    "icono": "chart",
-    "lema": {
-      "es": "Qué modelo cabe en qué máquina.",
-      "gl": "Que modelo cabe en que máquina.",
-      "en": "Which model fits on which machine."
-    },
-    "fases": {
-      "hechas": 2,
-      "total": 5
-    },
-    "siguiente": {
-      "es": "los esquemas y el encaje",
-      "gl": "os esquemas e o encaixe",
-      "en": "the schemas and the fit"
-    },
-    "imagen": "proyectos/galivelop-models/proxima.webp"
-  },
-  {
-    "slug": "galivelop-artifacts",
-    "nombre": "Galivelop Artifacts",
-    "acento": "#b0683a",
-    "icono": "code",
-    "iconoPropio": "proyectos/galivelop-artifacts/icono.svg",
-    "lema": {
-      "es": "Un formato común y un validador para los archivos que se pasan entre los proyectos del taller.",
-      "gl": "Un formato común e un validador para os ficheiros que se pasan entre os proxectos do obradoiro.",
-      "en": "A shared format and a validator for the files the workshop’s projects pass to each other."
-    },
-    "fases": {
-      "hechas": 3,
-      "total": 12
-    },
-    "siguiente": {
-      "es": "unificar las cuatro copias del validador",
-      "gl": "unificar as catro copias do validador",
-      "en": "merging the four copies of the validator"
-    },
-    "imagen": "proyectos/galivelop-artifacts/proxima.webp"
-  },
-  {
     "slug": "galivelop-watch",
+    "tipo": "herramienta",
     "nombre": "Galivelop Watch",
     "acento": "#e8801a",
     "icono": "gauge",
@@ -152,5 +44,26 @@
     },
     "iconoPropio": "proyectos/galivelop-watch/icono.svg",
     "imagen": "proyectos/galivelop-watch/proxima.webp"
+  },
+  {
+    "slug": "galivelop-ade",
+    "tipo": "herramienta",
+    "nombre": "Galivelop ADE",
+    "acento": "#0097ac",
+    "icono": "code",
+    "lema": {
+      "es": "Un entorno de desarrollo local para trabajar con agentes sobre tus repos: el estado del flujo, los cambios y las aprobaciones, en una sola ventana.",
+      "gl": "Un contorno de desenvolvemento local para traballar con axentes sobre os teus repos: o estado do fluxo, os cambios e as aprobacións, nunha soa xanela.",
+      "en": "A local development environment for working with agents on your repos: the workflow status, the changes and the approvals, in a single window."
+    },
+    "fases": {
+      "hechas": 0,
+      "total": 6
+    },
+    "siguiente": {
+      "es": "el armazón: abrir un repo y una sesión de Claude Code",
+      "gl": "o armazón: abrir un repo e unha sesión de Claude Code",
+      "en": "the shell: opening a repo and a Claude Code session"
+    }
   }
 ]
