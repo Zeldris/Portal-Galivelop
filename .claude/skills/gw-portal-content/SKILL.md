@@ -34,8 +34,9 @@ Sin indicación, **pendientes**.
    - Voz: el texto del pedido coincide con el guion actual del portal (`src/data/guiones/<página>.json`; un trozo
      reescrito después del pedido se vuelve a pedir) y están los tres idiomas pedidos.
 4. **Integrar imágenes.**
-   - Portada y tarjeta: a su ruta de `public/proyectos/<slug>/` en WebP, con la receta de `scripts/diagramas-webp.mjs`
-     (PIL, LANCZOS, calidad 82); `-mini` 720×405, y `-movil` con `node scripts/miniatura-webp.mjs <webp>`.
+   - Portada y tarjeta: a su ruta de `public/proyectos/<slug>/` en WebP, calidad 82 (la receta de
+     `scripts/diagramas-webp.mjs` usa PIL, que en la Deck no está: allí, `cwebp -q 82 -resize <ancho> <alto>`); `-mini`
+     720×405, y `-movil` con `node scripts/miniatura-webp.mjs <webp>` (también PIL: si falla, `cwebp -resize 960 0`).
    - Icono: SVG de una tinta en `public/proyectos/<slug>/icono.svg` (pasado por `brand trace` en el generador).
    - OG: base en `tools/og/fuentes/<slug>/og-base.png`, luego `node tools/og/traducir.mjs <slug>` (gl y en) y
      `tools/og/generar.py` para los `og*.jpg`.
