@@ -7,7 +7,7 @@
   "tipo": "servicio",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-06",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.8.0 · próxima: nota y descarte",
-    "gl": "En desenvolvemento · v0.8.0 · próxima: nota e descarte",
-    "en": "In development · v0.8.0 · next: note and discard"
+    "es": "En desarrollo · v0.8.1 · próxima: nota y descarte",
+    "gl": "En desenvolvemento · v0.8.1 · próxima: nota e descarte",
+    "en": "In development · v0.8.1 · next: note and discard"
   },
   "etiquetas": [
     {
@@ -77,11 +77,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.8.0",
+      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.8.1",
       "etiqueta": {
-        "es": "Ver la versión 0.8.0",
-        "gl": "Ver a versión 0.8.0",
-        "en": "View version 0.8.0"
+        "es": "Ver la versión 0.8.1",
+        "gl": "Ver a versión 0.8.1",
+        "en": "View version 0.8.1"
       }
     }
   ],
@@ -1180,6 +1180,22 @@
   ],
   "novedades": [
     {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Se trabaja en la nota de cada intento y en el descarte, la próxima versión.",
+        "gl": "Trabállase na nota de cada intento e no descarte, a próxima versión.",
+        "en": "Work is under way on the note for each attempt and on discard, the next version."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Versión 0.8.1, de arreglos: la interfaz de marca y la galería responden mejor, y pasar a imagen libre se ve al momento. Se añaden herramientas de marca: encajar un motivo en una zona, superponer SVG, dibujar una rosa de los vientos y quedarse solo con la tinta.",
+        "gl": "Versión 0.8.1, de arranxos: a interface de marca e a galería responden mellor, e pasar a imaxe libre vese ao momento. Engádense ferramentas de marca: encaixar un motivo nunha zona, superpoñer SVG, debuxar unha rosa dos ventos e quedar só coa tinta.",
+        "en": "Version 0.8.1, a fix release: the brand interface and the gallery respond better, and switching to free image shows up right away. Brand tools are added: fitting a motif into a zone, overlaying SVG, drawing a compass rose and keeping only the ink."
+      }
+    },
+    {
       "fecha": "2026-12-03",
       "texto": {
         "es": "Puesta al día de la forma de trabajar del proyecto y de su documentación. El servicio no cambia.",
@@ -1274,27 +1290,11 @@
         "gl": "Versión 0.5.0: pódese exportar unha imaxe a WebP, ICO e BMP, con recorte e ancoraxe declarados; hai unha orde para facer o cadrado de marca co símbolo e outra para medir as cores por familia; a cola pódese pausar e retomar, tamén desde a interface; a interface, redeseñada, adáptase a pantallas estreitas.",
         "en": "Version 0.5.0: an image can be exported to WebP, ICO and BMP, with declared crop and anchor; there is a command to make the brand square from the symbol and another to measure colours by family; the queue can be paused and resumed, also from the interface; the redesigned interface adapts to narrow screens."
       }
-    },
-    {
-      "fecha": "2026-11-12",
-      "texto": {
-        "es": "La web de Galivelop ya usa imágenes e iconos del generador (portadas, iconos del inicio, ilustraciones y marcos), pedidos con la hoja de marca del portal.",
-        "gl": "A web de Galivelop xa usa imaxes e iconas do xerador (portadas, iconas do inicio, ilustracións e marcos), pedidas coa folla de marca do portal.",
-        "en": "The Galivelop website now uses images and icons from the generator (covers, home-page icons, illustrations and frames), requested with the portal’s brand sheet."
-      }
-    },
-    {
-      "fecha": "2026-11-06",
-      "texto": {
-        "es": "Versión 0.4.1, de arreglos: al abrir la interfaz se usa siempre la versión más reciente del generador, aunque quede uno antiguo en marcha, y dos arranques a la vez ya no dejan funcionando el viejo.",
-        "gl": "Versión 0.4.1, de arranxos: ao abrir a interface úsase sempre a versión máis recente do xerador, aínda que quede un antigo en marcha, e dous arranques á vez xa non deixan funcionando o vello.",
-        "en": "Version 0.4.1, a fixes release: opening the interface always uses the latest version of the generator, even if an older one is still running, and two starts at once no longer leave the old one in place."
-      }
     }
   ],
   "cifras": [
     {
-      "valor": "1951",
+      "valor": "2182",
       "etiqueta": {
         "es": "tests automáticos",
         "gl": "tests automáticos",

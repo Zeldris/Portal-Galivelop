@@ -3,7 +3,7 @@
   "audio": ["es", "gl", "en"],
   "duracion": { "es": 215, "gl": 230, "en": 240 },
   "secciones": 8,
-  "narra": "2026-11-15",
+  "narra": "2026-12-06",
   "notas": [
     "Pronunciación: «toVeriAI» como «tu-veri-ei-ai»; «VeriAI» como «veri-ei-ai»; «NewsGuard» a la inglesa (niús-gard); «Ollama» como «o-la-ma»; «Premium» a la inglesa. El índice se llama IMI en la ficha, pero el guion dice solo «el índice».",
     "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la fase y lo que está en curso, no la última novedad (cambia cada semana); las novedades se invitan a leer, no se narran.",
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? toVeriAI ya está en producción, y puedes usarlo hoy en su web. Ahora mismo toca pulir: el móvil, los textos en los cinco idiomas, las cuentas y la accesibilidad. Y aún falta algo, y lo contamos tal cual: el análisis de capturas está en pausa mientras se arregla. Después llegará volver a analizarlas de forma estable y poner al día las herramientas sobre las que funciona la web. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? toVeriAI xa está en produción, e podes usalo hoxe na súa web. Agora toca pulir: o móbil, os textos nos cinco idiomas, as contas e a accesibilidade. E aínda falta algo, e contámolo tal cal: a análise de capturas está en pausa mentres se arranxa. Despois chegará volver analizalas de forma estable e poñer ao día as ferramentas sobre as que funciona a web. O último que cambiou tesno nas novidades, máis abaixo.",
-      "en": "Where does it stand? toVeriAI is already in production, and you can use it today on its website. Right now it is time to polish: mobile, the texts in the five languages, accounts and accessibility. And something is still missing, and we say so plainly: screenshot analysis is paused while it gets fixed. Next will come analysing them again in a stable way and updating the tools the website runs on. The latest changes are in the What's new section, further down."
+      "es": "¿En qué punto está? toVeriAI ya está en producción, y puedes usarlo hoy en su web. Ahora mismo toca pulir: los textos en los cinco idiomas, las cuentas y la accesibilidad. Y aún falta algo, y lo contamos tal cual: el análisis de capturas está en pausa mientras se arregla. Después llegará volver a analizarlas de forma estable y poner al día las herramientas sobre las que funciona la web. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? toVeriAI xa está en produción, e podes usalo hoxe na súa web. Agora toca pulir: os textos nos cinco idiomas, as contas e a accesibilidade. E aínda falta algo, e contámolo tal cal: a análise de capturas está en pausa mentres se arranxa. Despois chegará volver analizalas de forma estable e poñer ao día as ferramentas sobre as que funciona a web. O último que cambiou tesno nas novidades, máis abaixo.",
+      "en": "Where does it stand? toVeriAI is already in production, and you can use it today on its website. Right now it is time to polish: the texts in the five languages, accounts and accessibility. And something is still missing, and we say so plainly: screenshot analysis is paused while it gets fixed. Next will come analysing them again in a stable way and updating the tools the website runs on. The latest changes are in the What's new section, further down."
     },
     {
       "seccion": "resumen",

@@ -1,11 +1,11 @@
 {
   "pagina": "/proyectos/galivelop-runtime",
   "audio": [],
-  "narra": "2026-12-04",
+  "narra": "2026-12-06",
   "notas": [
     "Pronunciación: «Galivelop» como ga-li-ve-LOP; «Runtime» a la inglesa (rántaim); «grun» como «grán»; «Ollama» (olama); «Steam Deck» a la inglesa (estim dek); «Python» a la inglesa (páizon); «Linux» (línux); «Windows» a la inglesa (uíndous); «Evaluator» a la inglesa (evaliuéitor); «Forge» a la inglesa (forch); «Tarkor» (tarkór).",
     "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran.",
-    "Envejece con cada versión (hoy la cero punto tres etiquetada; lo siguiente, el turno de Ollama), con la prueba real pendiente en una Steam Deck y con el momento en que cada herramienta use el núcleo."
+    "Envejece con cada versión (hoy la cero punto tres etiquetada; lo siguiente, la política de Ollama y etiquetar la cero punto seis), con la prueba real pendiente en una Steam Deck y con el momento en que cada herramienta use el núcleo."
   ],
   "trozos": [
     {
@@ -16,15 +16,15 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. Hay tres versiones etiquetadas, hasta la cero punto tres. El turno compartido de Ollama ya está hecho. Lo siguiente es coordinar toda la máquina, que de momento solo está diseñado. Y falta algo importante, y lo contamos igual: probar de verdad, en una Steam Deck, una imagen, una voz y un texto a la vez. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. Hai tres versións etiquetadas, ata a cero punto tres. A quenda compartida de Ollama xa está feita. O seguinte é coordinar toda a máquina, que polo momento só está deseñado. E falta algo importante, e contámolo igual: probar de verdade, nunha Steam Deck, unha imaxe, unha voz e un texto á vez. O último que cambiou tenso nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with the code open. There are three tagged versions, up to zero point three. Next comes the shared Ollama turn. And something important is missing, and we say so: really testing, on a Steam Deck, an image, a voice and a text at once. The latest changes are in the news, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. Hay tres versiones etiquetadas, hasta la cero punto tres. En el código principal hay ya más: reservar la GPU para cualquier programa y ver el estado de la máquina, aún sin versión etiquetada. Lo siguiente es la política de Ollama. Y falta algo importante, y lo contamos igual: probar de verdad, en una Steam Deck, una imagen, una voz y un texto a la vez. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. Hai tres versións etiquetadas, ata a cero punto tres. No código principal hai xa máis: reservar a GPU para calquera programa e ver o estado da máquina, aínda sen versión etiquetada. O seguinte é a política de Ollama. E falta algo importante, e contámolo igual: probar de verdade, nunha Steam Deck, unha imaxe, unha voz e un texto á vez. O último que cambiou tenso nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with the code open. There are three tagged versions, up to zero point three. The main code already has more: reserving the GPU for any program and seeing the state of the machine, not yet in a tagged version. Next comes the Ollama policy. And something important is missing, and we say so: really testing, on a Steam Deck, an image, a voice and a text at once. The latest changes are in the news, further down."
     },
     {
       "seccion": "resumen",
-      "es": "Es una pieza que va por debajo, no una aplicación. Hace seis cosas. Una cola para todos, donde los trabajos esperan y se pueden pausar o cancelar. Un candado de máquina, para que solo uno use la memoria a la vez. Un worker que saca cada trabajo y lo ejecuta con el motor de cada herramienta. Un turno de Ollama, para que respete ese candado. Un doctor que dice quién espera a quién. Y se copia dentro de cada herramienta, sin instalar nada aparte.",
-      "gl": "É unha peza que vai por debaixo, non unha aplicación. Fai seis cousas. Unha cola para todos, onde os traballos agardan e se poden pausar ou cancelar. Un cadeado de máquina, para que só un use a memoria á vez. Un worker que saca cada traballo e o executa co motor de cada ferramenta. Unha quenda de Ollama, para que respecte ese cadeado. Un doutor que di quen agarda por quen. E cópiase dentro de cada ferramenta, sen instalar nada á parte.",
-      "en": "It is a piece that runs underneath, not an application. It does six things. One queue for everyone, where jobs wait and can be paused or cancelled. A machine lock, so only one uses the memory at a time. A worker that takes each job and runs it with each tool's engine. An Ollama turn, so it respects that lock. A doctor that says who is waiting for whom. And it is copied inside each tool, with nothing extra to install.",
+      "es": "Es una pieza que va por debajo, no una aplicación. Hace ocho cosas. Una cola para todos, donde los trabajos esperan y se pueden pausar o cancelar. Un candado de máquina, para que solo uno use la memoria a la vez. Un worker que saca cada trabajo y lo ejecuta con el motor de cada herramienta. Un turno de Ollama, para que respete ese candado. Un doctor que dice quién espera a quién. Y se copia dentro de cada herramienta, sin instalar nada aparte. Y en el código principal, otras dos: reservar la GPU para cualquier programa y mostrar el estado de la máquina.",
+      "gl": "É unha peza que vai por debaixo, non unha aplicación. Fai oito cousas. Unha cola para todos, onde os traballos agardan e se poden pausar ou cancelar. Un cadeado de máquina, para que só un use a memoria á vez. Un worker que saca cada traballo e o executa co motor de cada ferramenta. Unha quenda de Ollama, para que respecte ese cadeado. Un doutor que di quen agarda por quen. E cópiase dentro de cada ferramenta, sen instalar nada á parte. E no código principal, outras dúas: reservar a GPU para calquera programa e amosar o estado da máquina.",
+      "en": "It is a piece that runs underneath, not an application. It does eight things. One queue for everyone, where jobs wait and can be paused or cancelled. A machine lock, so only one uses the memory at a time. A worker that takes each job and runs it with each tool's engine. An Ollama turn, so it respects that lock. A doctor that says who is waiting for whom. And it is copied inside each tool, with nothing extra to install. And in the main code, two more: reserving the GPU for any program and showing the state of the machine.",
       "enfoques": [
         {
           "frase": "Una cola para todos",
@@ -61,6 +61,18 @@
           "gl": "cópiase dentro de cada ferramenta",
           "en": "it is copied inside each tool",
           "ver": "caracteristica-se-copia-dentro-de-cada-herramienta"
+        },
+        {
+          "frase": "reservar la GPU para cualquier programa",
+          "gl": "reservar a GPU para calquera programa",
+          "en": "reserving the GPU for any program",
+          "ver": "caracteristica-reservar-la-gpu-para-cualquier-programa"
+        },
+        {
+          "frase": "mostrar el estado de la máquina",
+          "gl": "amosar o estado da máquina",
+          "en": "showing the state of the machine",
+          "ver": "caracteristica-el-estado-de-la-maquina"
         }
       ]
     },
@@ -118,9 +130,9 @@
     },
     {
       "seccion": "avance",
-      "es": "¿Y lo que viene? El diseño, las tres primeras versiones y el turno de Ollama están hechos. Falta su prueba en la Steam Deck, la lectura de los resúmenes por Evaluator. La última es la versión uno punto cero, cuando la interfaz ya no necesite cambiar.",
-      "gl": "E o que vén? O deseño, as tres primeiras versións e a quenda de Ollama están feitos. Falta a súa proba na Steam Deck, a lectura dos resumos por Evaluator. A última é a versión un punto cero, cando a interface xa non precise cambiar.",
-      "en": "And what comes next? The design, the first three versions and the Ollama turn are done. Still to come are its test on the Steam Deck and Evaluator reading the summaries. The last is version one point zero, when the interface no longer needs to change.",
+      "es": "¿Y lo que viene? El diseño y las tres primeras versiones están hechas. El turno de Ollama y la coordinación de la máquina están en curso: falta la política de Ollama y su prueba en la Steam Deck, además de la lectura de los resúmenes por Evaluator. La última es la versión uno punto cero, cuando la interfaz ya no necesite cambiar.",
+      "gl": "E o que vén? O deseño e as tres primeiras versións están feitas. A quenda de Ollama e a coordinación da máquina están en curso: falta a política de Ollama e a súa proba na Steam Deck, ademais da lectura dos resumos por Evaluator. A última é a versión un punto cero, cando a interface xa non precise cambiar.",
+      "en": "And what comes next? The design and the first three versions are done. The Ollama turn and the coordination of the machine are under way: still to come are the Ollama policy and its test on the Steam Deck, plus Evaluator reading the summaries. The last is version one point zero, when the interface no longer needs to change.",
       "enfoques": [
         {
           "frase": "las tres primeras versiones están hechas",
@@ -129,9 +141,9 @@
           "ver": "hito-0-3-servidor-y-lanzador"
         },
         {
-          "frase": "el turno de Ollama",
-          "gl": "a quenda de Ollama",
-          "en": "the Ollama turn",
+          "frase": "El turno de Ollama",
+          "gl": "A quenda de Ollama",
+          "en": "The Ollama turn",
           "ver": "hito-0-4-turno-de-ollama"
         },
         {

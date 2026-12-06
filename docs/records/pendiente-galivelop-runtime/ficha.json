@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#e3a008",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-06",
   "categoria": {
     "es": "Núcleo de ejecución local",
     "gl": "Núcleo de execución local",
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.3.0 · próxima: coordinar toda la máquina",
-    "gl": "En desenvolvemento · v0.3.0 · próxima: coordinar toda a máquina",
-    "en": "In development · v0.3.0 · next: coordinating the whole machine"
+    "es": "En desarrollo · v0.3.0 · próxima: la política de Ollama",
+    "gl": "En desenvolvemento · v0.3.0 · próxima: a política de Ollama",
+    "en": "In development · v0.3.0 · next: the Ollama policy"
   },
   "etiquetas": [
     {
@@ -73,6 +73,15 @@
         "gl": "Ver o código en GitHub",
         "en": "See the code on GitHub"
       }
+    },
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-runtime/releases/tag/v0.3.0",
+      "etiqueta": {
+        "es": "Ver la versión 0.3.0",
+        "gl": "Ver a versión 0.3.0",
+        "en": "View version 0.3.0"
+      }
     }
   ],
   "galeria": [],
@@ -94,9 +103,9 @@
       "en": "It is not an application you open: it is the piece that runs underneath. The workshop tools (the image and voice generators, and whatever comes next) plug in their own engine and their own parts, and save writing it again."
     },
     {
-      "es": "Está en desarrollo, con el código abierto. Funciona hoy como paquete de Python; que cada herramienta lo use en su día a día y la prueba real en una Steam Deck siguen pendientes.",
-      "gl": "Está en desenvolvemento, co código aberto. Funciona hoxe como paquete de Python; que cada ferramenta o use no seu día a día e a proba real nunha Steam Deck seguen pendentes.",
-      "en": "It is in development, with the code open. Today it works as a Python package; each tool using it day to day, and the real test on a Steam Deck, are still pending."
+      "es": "Está en desarrollo, con el código abierto. Funciona hoy como paquete de Python; la última versión etiquetada es la cero punto tres, y en el código principal ya hay más: reservar la GPU para cualquier programa y ver el estado de la máquina. Que cada herramienta lo use en su día a día y la prueba real en una Steam Deck siguen pendientes.",
+      "gl": "Está en desenvolvemento, co código aberto. Funciona hoxe como paquete de Python; a última versión etiquetada é a cero punto tres, e no código principal xa hai máis: reservar a GPU para calquera programa e ver o estado da máquina. Que cada ferramenta o use no seu día a día e a proba real nunha Steam Deck seguen pendentes.",
+      "en": "It is in development, with the code open. Today it works as a Python package; the latest tagged version is zero point three, and the main code already has more: reserving the GPU for any program and seeing the state of the machine. Each tool using it day to day, and the real test on a Steam Deck, are still pending."
     }
   ],
   "lineas": [
@@ -197,6 +206,32 @@
         "gl": "Cada ferramenta leva unha copia do paquete coa súa versión e unha pegada que se pode comprobar, sen instalar nada á parte. Só usa a biblioteca estándar de Python.",
         "en": "Each tool carries a copy of the package with its version and a fingerprint that can be checked, with nothing extra to install. It uses only Python's standard library."
       }
+    },
+    {
+      "icono": "shield",
+      "titulo": {
+        "es": "Reservar la GPU para cualquier programa",
+        "gl": "Reservar a GPU para calquera programa",
+        "en": "Reserve the GPU for any program"
+      },
+      "texto": {
+        "es": "Con una orden, «grun hold gpu», cualquier programa corre con la máquina reservada y espera su turno si está ocupada, aunque no esté escrito en Python. Ya está en el código principal, aún sin versión etiquetada.",
+        "gl": "Cunha orde, «grun hold gpu», calquera programa corre coa máquina reservada e agarda a súa quenda se está ocupada, aínda que non estea escrito en Python. Xa está no código principal, aínda sen versión etiquetada.",
+        "en": "With one command, «grun hold gpu», any program runs with the machine reserved and waits its turn if it is busy, even if it is not written in Python. It is already in the main code, not yet in a tagged version."
+      }
+    },
+    {
+      "icono": "chart",
+      "titulo": {
+        "es": "El estado de la máquina",
+        "gl": "O estado da máquina",
+        "en": "The state of the machine"
+      },
+      "texto": {
+        "es": "«grun status» enseña qué aplicaciones hay registradas, quién espera a quién y qué plazas de cada recurso están ocupadas, de la GPU y de la CPU. «grun doctor» avisa de registros muertos y de puertos repetidos. En el código principal, aún sin versión etiquetada.",
+        "gl": "«grun status» ensina que aplicacións hai rexistradas, quen agarda por quen e que prazas de cada recurso están ocupadas, da GPU e da CPU. «grun doctor» avisa de rexistros mortos e de portos repetidos. No código principal, aínda sen versión etiquetada.",
+        "en": "«grun status» shows which applications are registered, who is waiting for whom and which slots of each resource are taken, for the GPU and the CPU. «grun doctor» warns about dead records and repeated ports. In the main code, not yet in a tagged version."
+      }
     }
   ],
   "pasos": [
@@ -282,11 +317,11 @@
             "gl": "Protocolos",
             "en": "Protocols"
           },
-          "valor": "2",
+          "valor": "3",
           "texto": {
-            "es": "El del candado, para clientes que no son de Python, y el del resumen de cada ejecución, para quien lee las medidas.",
-            "gl": "O do cadeado, para clientes que non son de Python, e o do resumo de cada execución, para quen le as medidas.",
-            "en": "The lock one, for clients that are not Python, and the one for each run's summary, for whoever reads the measurements."
+            "es": "El del candado, para clientes que no son de Python; el del resumen de cada ejecución, para quien lee las medidas; y el de las plazas de cada recurso, este último en el código principal y aún sin versión etiquetada.",
+            "gl": "O do cadeado, para clientes que non son de Python; o do resumo de cada execución, para quen le as medidas; e o das prazas de cada recurso, este último no código principal e aínda sen versión etiquetada.",
+            "en": "The lock one, for clients that are not Python; the one for each run's summary, for whoever reads the measurements; and the one for each resource's slots, the last in the main code and not yet in a tagged version."
           }
         },
         {
@@ -457,7 +492,8 @@
           "es": "Candado de máquina (flock)",
           "gl": "Cadeado de máquina (flock)",
           "en": "Machine lock (flock)"
-        }
+        },
+        "Reserva de recursos con «grun hold»"
       ]
     },
     {
@@ -488,6 +524,7 @@
       "tecnologias": [
         "grun.lock/1",
         "grun.run/1",
+        "grun.slot/1",
         {
           "es": "Esquemas JSON",
           "gl": "Esquemas JSON",
@@ -579,11 +616,11 @@
         "gl": "Quenda de Ollama",
         "en": "Ollama turn"
       },
-      "estado": "hecho",
+      "estado": "curso",
       "detalle": {
-        "es": "El turno compartido de Ollama está hecho y el protocolo del candado, publicado; falta la prueba de imagen, voz y texto a la vez en una Steam Deck.",
-        "gl": "A quenda compartida de Ollama está feita e o protocolo do cadeado, publicado; falta a proba de imaxe, voz e texto á vez nunha Steam Deck.",
-        "en": "The shared Ollama turn is done and the lock protocol is published; the test of image, voice and text at once on a Steam Deck is still missing."
+        "es": "El protocolo del candado está publicado y el turno compartido de Ollama está hecho en este repositorio. Falta que Tarkor lo use y la prueba de imagen, voz y texto a la vez en una Steam Deck, que hace la persona.",
+        "gl": "O protocolo do cadeado está publicado e a quenda compartida de Ollama está feita neste repositorio. Falta que Tarkor a use e a proba de imaxe, voz e texto á vez nunha Steam Deck, que fai a persoa.",
+        "en": "The lock protocol is published and the shared Ollama turn is done in this repository. Still missing: Tarkor using it, and the test of image, voice and text at once on a Steam Deck, which the person does."
       }
     },
     {
@@ -609,9 +646,9 @@
       },
       "estado": "curso",
       "detalle": {
-        "es": "Que coordine todo lo que corre en la máquina, empezando por la GPU en todas las aplicaciones. El diseño está hecho; el código, aún no.",
-        "gl": "Que coordine todo o que corre na máquina, comezando pola GPU en todas as aplicacións. O deseño está feito; o código, aínda non.",
-        "en": "Coordinating everything that runs on the machine, starting with the GPU across all applications. The design is done; the code is not yet."
+        "es": "Ya en el código principal: reservar la GPU con una orden, el registro de aplicaciones con su estado y las plazas por recurso. Falta la política de Ollama y la prueba en la Steam Deck con varias herramientas a la vez; sin versión etiquetada todavía.",
+        "gl": "Xa no código principal: reservar a GPU cunha orde, o rexistro de aplicacións co seu estado e as prazas por recurso. Falta a política de Ollama e a proba na Steam Deck con varias ferramentas á vez; sen versión etiquetada aínda.",
+        "en": "Already in the main code: reserving the GPU with one command, the registry of applications with its status, and slots per resource. Still missing: the Ollama policy and the test on the Steam Deck with several tools at once; no tagged version yet."
       }
     },
     {
@@ -647,9 +684,25 @@
     {
       "fecha": "2026-12-05",
       "texto": {
-        "es": "Diseñado el siguiente paso: que Runtime coordine todo lo que corre en la máquina, empezando por la GPU. Es diseño; aún no hay código.",
-        "gl": "Deseñado o seguinte paso: que Runtime coordine todo o que corre na máquina, comezando pola GPU. É deseño; aínda non hai código.",
-        "en": "The next step is designed: Runtime coordinating everything that runs on the machine, starting with the GPU. It is design; there is no code yet."
+        "es": "Las plazas de cada recurso: además de la GPU, la CPU tiene la suya, y una orden puede tomar varios recursos en un orden fijo. «grun status» y «grun doctor» muestran las plazas ocupadas. En el código principal, sin versión etiquetada aún.",
+        "gl": "As prazas de cada recurso: ademais da GPU, a CPU ten a súa, e unha orde pode tomar varios recursos nunha orde fixa. «grun status» e «grun doctor» amosan as prazas ocupadas. No código principal, sen versión etiquetada aínda.",
+        "en": "Slots for each resource: besides the GPU, the CPU has its own, and one command can take several resources in a fixed order. «grun status» and «grun doctor» show the slots in use. In the main code, no tagged version yet."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Nuevo «grun status»: de un vistazo, qué aplicaciones hay registradas y quién espera a quién. «grun doctor» avisa además de registros muertos y de puertos repetidos.",
+        "gl": "Novo «grun status»: dunha ollada, que aplicacións hai rexistradas e quen agarda por quen. «grun doctor» avisa ademais de rexistros mortos e de portos repetidos.",
+        "en": "New «grun status»: at a glance, which applications are registered and who is waiting for whom. «grun doctor» also warns about dead records and repeated ports."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Nueva orden «grun hold gpu»: cualquier programa, escrito en el lenguaje que sea, puede correr con la GPU reservada y esperar su turno, con un plazo máximo y la opción de descargar antes los modelos de Ollama.",
+        "gl": "Nova orde «grun hold gpu»: calquera programa, escrito na linguaxe que sexa, pode correr coa GPU reservada e agardar a súa quenda, cun prazo máximo e a opción de descargar antes os modelos de Ollama.",
+        "en": "New «grun hold gpu» command: any program, in whatever language, can run with the GPU reserved and wait its turn, with a maximum wait and the option of unloading Ollama's models first."
       }
     },
     {
@@ -703,7 +756,7 @@
       }
     },
     {
-      "valor": "2",
+      "valor": "3",
       "etiqueta": {
         "es": "protocolos publicados",
         "gl": "protocolos publicados",
@@ -719,7 +772,15 @@
       }
     },
     {
-      "valor": "5 / 9",
+      "valor": "701",
+      "etiqueta": {
+        "es": "pruebas automáticas",
+        "gl": "probas automáticas",
+        "en": "automated tests"
+      }
+    },
+    {
+      "valor": "4 / 9",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

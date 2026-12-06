@@ -528,6 +528,7 @@ puede servir de partida.
 | 61  | **OG de Galivelop Voice Generator**         | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-voice-generator/og-base.png` y `node tools/og/traducir.mjs galivelop-voice-generator --es` | La portada                 | La boya de campana con sus ondas, a la derecha (grabado)                                                                                            |
 | 62  | **Icono de Galivelop ADE**                  | SVG 512, línea simple, `#0097ac`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-ade/icono.svg` e `iconoPropio`                                           | Icono de lucide (`code`)   | Monograma GVADE de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                                     |
 | 63  | **Tarjeta de Galivelop ADE**                | Igual que la 42; acento `#0097ac` (petróleo)                                    | `public/proyectos/galivelop-ade/proxima.webp` e `imagen` de su entrada                               | Celeste plano con isobatas | Una baliza cuadrada flotando, con la esquina de arriba a la derecha cortada a 45°, unida por cabos a tres boyas pequeñas; banderín en el acento (grabado) |
+| 64  | **Portada de Galivelop Artifacts**          | Igual que la 47; acento `#b0683a`                                               | `public/proyectos/galivelop-artifacts/portada.webp`, `-mini` y `-movil`                              | Celeste plano con isobatas | La botella tumbada con tapón de cobre de su tarjeta (53), más grande, flotando en el mar grabado q1670; sin texto. Pedido: `docs/records/pedido-generador-2026-12-06.md` |
 
 Filas 57-61 (2026-12-04): Galivelop Terminal y Galivelop Voice Generator pasan a ficha. Pedido:
 `docs/records/pedido-generador-2026-12-04.md`, que repite las filas 38-39 de Model Atlas con su acento actual
@@ -540,6 +541,13 @@ rasgo de la tarjeta. Pedido: `docs/records/pedido-generador-2026-12-04.md`. El m
 Artifacts (acento `#B0683A`), no del ADE (corregido el 2026-12-05); el icono actual de Artifacts
 (`public/proyectos/galivelop-artifacts/icono.svg`) se queda mientras no se decida. Los dos SVG los entrega el generador
 (el GVADE, pendiente).
+
+Fila 64 (2026-12-06): Galivelop Artifacts pasa a ficha (borrador en `docs/records/pendiente-galivelop-artifacts/`); le falta
+la portada. Su OG (`24-og-artifacts.png`, 1200×630) ya está en `src/img/` y se mira antes de usarla. Con Terminal,
+Runtime y Worlds también pasando a ficha (2026-12-06), siguen pendientes las filas 57-59 (Terminal), 60-61 (Voice), 49 y 51
+(portadas de Runtime y Worlds) y 62-63 (ADE, aún en «Próximamente»). **Ya entregadas, sin integrar** (en `src/img/`):
+38 y 39 (Models), 50 (OG Runtime), 52 (OG Worlds) y 48 (OG Forge); los iconos 40, 43 y 45 ya llevan el acento nuevo en
+`public/proyectos/` y se dan por entregados. Pedido: `docs/records/pedido-generador-2026-12-06.md`.
 
 ### I. Portadas de Tarkor y toVeriAI (2026-11-29)
 

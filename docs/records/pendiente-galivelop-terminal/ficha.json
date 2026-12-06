@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "herramienta",
   "acento": "#6C5CE7",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-06",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -30,20 +30,15 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.3.0 · próxima: pruebas reales y 1.0",
-    "gl": "En desenvolvemento · v0.3.0 · próxima: probas reais e 1.0",
-    "en": "In development · v0.3.0 · next: real tests and 1.0"
+    "es": "En desarrollo · v1.0.0 · próxima: barrido del instalador",
+    "gl": "En desenvolvemento · v1.0.0 · próxima: varrido do instalador",
+    "en": "In development · v1.0.0 · next: installer clean-up"
   },
   "etiquetas": [
-    {
-      "es": "Claude Code",
-      "gl": "Claude Code",
-      "en": "Claude Code"
-    },
-    "Tauri",
+    "Claude Code",
     "Rust",
+    "Freya",
     "TypeScript",
-    "React",
     "Linux",
     "Windows",
     "CLI"
@@ -68,6 +63,15 @@
         "gl": "Ver o código en GitHub",
         "en": "View the code on GitHub"
       }
+    },
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.0",
+      "etiqueta": {
+        "es": "Ver la versión 1.0.0",
+        "gl": "Ver a versión 1.0.0",
+        "en": "View version 1.0.0"
+      }
     }
   ],
   "galeria": [],
@@ -84,14 +88,14 @@
       "en": "GVTerm is a mod: code that runs inside your Claude Code session and draws a status line under the prompt, a panel with /gvterm and a background-work table. The panel opens full-window or as a one-row summary, and in a repository with Galivelop-workflow it shows the workflow. It speaks Spanish or English, depending on the system language."
     },
     {
-      "es": "Con la versión 0.1.0 el repositorio se parte en tres piezas: el mod, un instalador de escritorio para Linux y Windows que lo instala y lo actualiza, y unos temas de color para seis emuladores de terminal. Como un mod no puede cambiar los colores del emulador, los temas van aparte y los aplica el instalador, o tú a mano.",
-      "gl": "Coa versión 0.1.0 o repositorio pártese en tres pezas: o mod, un instalador de escritorio para Linux e Windows que o instala e o actualiza, e uns temas de cor para seis emuladores de terminal. Como un mod non pode cambiar as cores do emulador, os temas van á parte e aplícaos o instalador, ou ti a man.",
-      "en": "With version 0.1.0 the repository splits into three pieces: the mod, a desktop installer for Linux and Windows that installs and updates it, and colour themes for six terminal emulators. Since a mod cannot change the emulator’s colours, the themes live apart and the installer applies them, or you do it by hand."
+      "es": "El repositorio tiene tres piezas: el mod, un instalador de escritorio para Linux y Windows que lo instala y lo actualiza, y unos temas de color para seis emuladores de terminal. Como un mod no puede cambiar los colores del emulador, los temas van aparte y los aplica el instalador, o tú a mano.",
+      "gl": "O repositorio ten tres pezas: o mod, un instalador de escritorio para Linux e Windows que o instala e o actualiza, e uns temas de cor para seis emuladores de terminal. Como un mod non pode cambiar as cores do emulador, os temas van á parte e aplícaos o instalador, ou ti a man.",
+      "en": "The repository has three pieces: the mod, a desktop installer for Linux and Windows that installs and updates it, and colour themes for six terminal emulators. Since a mod cannot change the emulator’s colours, the themes go apart and the installer applies them, or you do it by hand."
     },
     {
-      "es": "Es un mod de terceros: corre código dentro de tu sesión, así que su README pide leer antes lo que registra. Lo que aún falta, la prueba en máquinas reales y ver los modelos de IA locales con un Ollama real, está en el avance y se cuenta como en camino.",
-      "gl": "É un mod de terceiros: corre código dentro da túa sesión, así que o seu README pide ler antes o que rexistra. O que aínda falta, a proba en máquinas reais e ver os modelos de IA locais cun Ollama real, está no avance e cóntase como en camiño.",
-      "en": "It is a third-party mod: it runs code inside your session, so its README asks you to read what it registers first. What is still missing, testing on real machines and seeing the local AI models with a real Ollama, is in the roadmap and is told as on its way."
+      "es": "Con la versión 1.0.0, publicada el 6 de diciembre de 2026, el MVP está cerrado: el instalador, los temas y el mod se han probado a mano en Linux y Windows reales, y hay descargas para ambos. Es un mod de terceros: corre código dentro de tu sesión, así que su README pide leer antes lo que registra. Lo que aún no hemos visto en pantalla, como los modelos de IA locales con un Ollama real, se cuenta como en camino.",
+      "gl": "Coa versión 1.0.0, publicada o 6 de decembro de 2026, o MVP está pechado: o instalador, os temas e o mod probáronse a man en Linux e Windows reais, e hai descargas para ambos. É un mod de terceiros: corre código dentro da túa sesión, así que o seu README pide ler antes o que rexistra. O que aínda non vimos en pantalla, como os modelos de IA locais cun Ollama real, cóntase como en camiño.",
+      "en": "With version 1.0.0, published on 6 December 2026, the MVP is closed: the installer, the themes and the mod have been tested by hand on real Linux and Windows machines, and there are downloads for both. It is a third-party mod: it runs code inside your session, so its README asks you to read what it records first. What we have not yet seen on screen, such as local AI models with a real Ollama, is told as on its way."
     }
   ],
   "lineas": [
@@ -183,9 +187,9 @@
         "en": "Terminal themes"
       },
       "texto": {
-        "es": "Los colores Galivelop, en oscuro y en claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal y Windows Terminal, generados desde una sola paleta. Aún sin probar en pantalla.",
-        "gl": "As cores Galivelop, en escuro e en claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal e Windows Terminal, xeradas desde unha soa paleta. Aínda sen probar en pantalla.",
-        "en": "The Galivelop colours, dark and light, for Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal and Windows Terminal, generated from a single palette. Not yet tested on screen."
+        "es": "Los colores Galivelop, en oscuro y en claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal y Windows Terminal, generados desde una sola paleta. Probados a mano en Linux y Windows reales.",
+        "gl": "As cores Galivelop, en escuro e en claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal e Windows Terminal, xeradas desde unha soa paleta. Probados a man en Linux e Windows reais.",
+        "en": "The Galivelop colours, dark and light, for Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal and Windows Terminal, generated from a single palette. Tested by hand on real Linux and Windows machines."
       }
     },
     {
@@ -196,9 +200,9 @@
         "en": "Desktop installer"
       },
       "texto": {
-        "es": "Una aplicación para Linux y Windows que detecta tus emuladores, instala y actualiza el mod y aplica o quita los temas que marques. Sus paquetes se generan al publicar una versión; el icono es provisional.",
-        "gl": "Unha aplicación para Linux e Windows que detecta os teus emuladores, instala e actualiza o mod e aplica ou quita os temas que marques. Os seus paquetes xéranse ao publicar unha versión; a icona é provisional.",
-        "en": "An app for Linux and Windows that detects your emulators, installs and updates the mod and applies or removes the themes you tick. Its packages are built when a version is published; the icon is provisional."
+        "es": "Una aplicación para Linux y Windows que detecta tus emuladores, instala y actualiza el mod y aplica o quita los temas que marques. Sigue el tema claro u oscuro del sistema y se descarga como AppImage, .deb o .exe; el icono es provisional.",
+        "gl": "Unha aplicación para Linux e Windows que detecta os teus emuladores, instala e actualiza o mod e aplica ou quita os temas que marques. Segue o tema claro ou escuro do sistema e descárgase como AppImage, .deb ou .exe; a icona é provisional.",
+        "en": "An app for Linux and Windows that detects your emulators, installs and updates the mod and applies or removes the themes you tick. It follows the system’s light or dark theme and is downloaded as an AppImage, .deb or .exe; the icon is provisional."
       }
     }
   ],
@@ -210,9 +214,9 @@
         "en": "Install the mod"
       },
       "texto": {
-        "es": "Se añade el repositorio como marketplace de Claude Code y se instala el mod con dos órdenes; el instalador de escritorio hace lo mismo. Ya funciona.",
-        "gl": "Engádese o repositorio como marketplace de Claude Code e instálase o mod con dúas ordes; o instalador de escritorio fai o mesmo. Xa funciona.",
-        "en": "The repository is added as a Claude Code marketplace and the mod installed with two commands; the desktop installer does the same. This already works."
+        "es": "Se descarga el instalador de la release, o se añade el repositorio como marketplace de Claude Code y se instala el mod con dos órdenes. Ya funciona.",
+        "gl": "Descárgase o instalador da release, ou engádese o repositorio como marketplace de Claude Code e instálase o mod con dúas ordes. Xa funciona.",
+        "en": "You download the installer from the release, or add the repository as a Claude Code marketplace and install the mod with two commands. It already works."
       }
     },
     {
@@ -246,9 +250,9 @@
         "en": "Apply a theme"
       },
       "texto": {
-        "es": "Se copia el tema de tu emulador a mano, con los pasos del repositorio, o lo aplica el instalador. Los temas aún no se han probado en pantalla.",
-        "gl": "Cópiase o tema do teu emulador a man, cos pasos do repositorio, ou aplícao o instalador. Os temas aínda non se probaron en pantalla.",
-        "en": "You copy your emulator’s theme by hand, following the repository’s steps, or the installer applies it. The themes have not yet been tested on screen."
+        "es": "Se copia el tema de tu emulador a mano, con los pasos del repositorio, o lo aplica el instalador. Ya funciona.",
+        "gl": "Cópiase o tema do teu emulador a man, cos pasos do repositorio, ou aplícao o instalador. Xa funciona.",
+        "en": "You copy your emulator’s theme by hand, following the repository’s steps, or the installer applies it. It already works."
       }
     }
   ],
@@ -261,9 +265,9 @@
         "en": "What the mod shows"
       },
       "intro": {
-        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda tras la versión 0.3.0.",
-        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda tras a versión 0.3.0.",
-        "en": "What shows up today in your Claude Code session, as it stands after version 0.3.0."
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.0.0.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.0.0.",
+        "en": "What shows up today in your Claude Code session, as it stands in version 1.0.0."
       },
       "items": [
         {
@@ -466,14 +470,14 @@
         },
         {
           "nombre": {
-            "es": "Pendiente de probar",
-            "gl": "Pendente de probar",
-            "en": "Still to test"
+            "es": "Probados en máquinas reales",
+            "gl": "Probados en máquinas reais",
+            "en": "Tested on real machines"
           },
           "texto": {
-            "es": "Los temas no se han visto aún en pantalla, y faltan GNOME Terminal con su configuración real y Windows Terminal en Windows.",
-            "gl": "Os temas non se viron aínda en pantalla, e faltan GNOME Terminal coa súa configuración real e Windows Terminal en Windows.",
-            "en": "The themes have not been seen on screen yet, and GNOME Terminal with its real settings and Windows Terminal on Windows are still missing."
+            "es": "Los temas, el mod y el instalador se han probado a mano en Linux y Windows reales.",
+            "gl": "Os temas, o mod e o instalador probáronse a man en Linux e Windows reais.",
+            "en": "The themes, the mod and the installer have been tested by hand on real Linux and Windows machines."
           }
         }
       ]
@@ -574,9 +578,9 @@
       },
       "estado": "hecho",
       "detalle": {
-        "es": "El repositorio partido en mod, instalador y temas; los temas para seis emuladores, la temperatura también con otros sensores y el instalador de escritorio con su interfaz. Falta la prueba real en pantalla, y el icono es provisional.",
-        "gl": "O repositorio partido en mod, instalador e temas; os temas para seis emuladores, a temperatura tamén con outros sensores e o instalador de escritorio coa súa interface. Falta a proba real en pantalla, e a icona é provisional.",
-        "en": "The repository split into mod, installer and themes; themes for six emulators, temperature also from other sensors and the desktop installer with its interface. The real test on screen is still to do, and the icon is provisional."
+        "es": "El repositorio partido en mod, instalador y temas; los temas para seis emuladores, la temperatura también con otros sensores y el primer instalador de escritorio. Más tarde se rehízo en Rust, en la 1.0.",
+        "gl": "O repositorio partido en mod, instalador e temas; os temas para seis emuladores, a temperatura tamén con outros sensores e o primeiro instalador de escritorio. Máis tarde refíxose en Rust, na 1.0.",
+        "en": "The repository split into mod, installer and themes; themes for six emulators, temperature also from other sensors and the first desktop installer. It was later rebuilt in Rust, in 1.0."
       }
     },
     {
@@ -603,8 +607,8 @@
       "estado": "hecho",
       "detalle": {
         "es": "Una tabla de todo el trabajo en segundo plano, la espera en la línea de estado, el panel a ventana entera o en un resumen de una fila, una columna de flujo y los modelos de IA locales cargados. Falta verlo en pantalla con un Ollama real.",
-        "gl": "Unha táboa de todo o traballo en segundo plano, a espera na liña de estado, o panel a ventá enteira ou nun resumo dunha fila, unha columna de fluxo e os modelos de IA locais cargados. Falta velo en pantalla cun Ollama real.",
-        "en": "A table of all background work, waiting shown in the status line, the panel full-window or as a one-row summary, a workflow column and the loaded local AI models. Still to see on screen with a real Ollama."
+        "gl": "Unha táboa de todo o traballo en segundo plano, a espera na liña de estado, o panel a xanela enteira ou nun resumo dunha fila, unha columna de fluxo e os modelos de IA locais cargados. Falta velo en pantalla cun Ollama real.",
+        "en": "A table of all background work, the wait shown in the status line, the panel in full window or as a one-row summary, a workflow column and the loaded local AI models. Seeing it on screen with a real Ollama is still to do."
       }
     },
     {
@@ -614,15 +618,53 @@
         "gl": "Probas reais e publicación",
         "en": "Real tests and release"
       },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Publicada el 6 de diciembre de 2026: el instalador rehecho en Rust con Freya, que sigue el tema del sistema; el instalador, los temas y el mod probados a mano en Linux y Windows reales; y descargas en AppImage, .deb y .exe con sus sumas de comprobación.",
+        "gl": "Publicada o 6 de decembro de 2026: o instalador refeito en Rust con Freya, que segue o tema do sistema; o instalador, os temas e o mod probados a man en Linux e Windows reais; e descargas en AppImage, .deb e .exe coas súas sumas de comprobación.",
+        "en": "Published on 6 December 2026: the installer rebuilt in Rust with Freya, following the system theme; the installer, the themes and the mod tested by hand on real Linux and Windows machines; and downloads as AppImage, .deb and .exe with their checksums."
+      }
+    },
+    {
+      "version": "1.1",
+      "nombre": {
+        "es": "Barrido del instalador",
+        "gl": "Varrido do instalador",
+        "en": "Installer clean-up"
+      },
       "estado": "pendiente",
       "detalle": {
-        "es": "Probar el instalador, los temas y el mod en Linux y Windows reales, y publicar con enlaces de descarga.",
-        "gl": "Probar o instalador, os temas e o mod en Linux e Windows reais, e publicar con ligazóns de descarga.",
-        "en": "Test the installer, the themes and the mod on real Linux and Windows machines, and publish with download links."
+        "es": "Repasar y arreglar detalles menores del instalador, los que elija la persona que lo cuida.",
+        "gl": "Repasar e arranxar detalles menores do instalador, os que escolla a persoa que o coida.",
+        "en": "Go over and fix minor details of the installer, the ones chosen by the person who looks after it."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "Publicada la versión 1.0.0, el MVP: el instalador, los temas y el mod, probados a mano en Linux y Windows reales, con descargas en AppImage, .deb y .exe.",
+        "gl": "Publicada a versión 1.0.0, o MVP: o instalador, os temas e o mod, probados a man en Linux e Windows reais, con descargas en AppImage, .deb e .exe.",
+        "en": "Version 1.0.0 published, the MVP: the installer, the themes and the mod, tested by hand on real Linux and Windows machines, with downloads as AppImage, .deb and .exe."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "El instalador se rehace en Rust con Freya, sin Node ni navegador incrustado, y sigue el tema claro u oscuro del sistema también en Linux.",
+        "gl": "O instalador refaise en Rust con Freya, sen Node nin navegador incrustado, e segue o tema claro ou escuro do sistema tamén en Linux.",
+        "en": "The installer is rebuilt in Rust with Freya, with no Node or embedded browser, and follows the system’s light or dark theme on Linux too."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "Los modelos de IA locales se reconocen en más formas de lanzarlos y la tabla aguanta un sondeo fallido sin perder filas.",
+        "gl": "Os modelos de IA locais recoñécense en máis formas de lanzalos e a táboa aguanta un sondeo fallido sen perder filas.",
+        "en": "Local AI models are recognised in more ways of launching them, and the table copes with a failed check without losing rows."
+      }
+    },
     {
       "fecha": "2026-12-05",
       "texto": {
@@ -714,7 +756,15 @@
       }
     },
     {
-      "valor": "4 / 5",
+      "valor": "3",
+      "etiqueta": {
+        "es": "paquetes de descarga: AppImage, .deb y .exe",
+        "gl": "paquetes de descarga: AppImage, .deb e .exe",
+        "en": "download packages: AppImage, .deb and .exe"
+      }
+    },
+    {
+      "valor": "5 / 6",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",
@@ -749,14 +799,14 @@
     },
     {
       "titulo": {
-        "es": "Instalador de escritorio con Tauri",
-        "gl": "Instalador de escritorio con Tauri",
-        "en": "Desktop installer with Tauri"
+        "es": "Instalador de escritorio en Rust con Freya",
+        "gl": "Instalador de escritorio en Rust con Freya",
+        "en": "Desktop installer in Rust with Freya"
       },
       "texto": {
-        "es": "Solo una aplicación de escritorio puede usar las tipografías de la marca. El mod lo instala y actualiza la propia herramienta de Claude Code; el instalador lanza la orden y compara la versión instalada con la publicada.",
-        "gl": "Só unha aplicación de escritorio pode usar as tipografías da marca. O mod instálao e actualízao a propia ferramenta de Claude Code; o instalador lanza a orde e compara a versión instalada coa publicada.",
-        "en": "Only a desktop app can use the brand typefaces. Claude Code’s own tool installs and updates the mod; the installer runs the command and compares the installed version with the published one."
+        "es": "Solo una aplicación de escritorio puede usar las tipografías de la marca. Empezó con Tauri y en la 1.0 se rehízo en Rust con Freya, sin Node ni navegador incrustado. El mod lo instala y actualiza la propia herramienta de Claude Code; el instalador lanza la orden y compara la versión instalada con la publicada.",
+        "gl": "Só unha aplicación de escritorio pode usar as tipografías da marca. Comezou con Tauri e na 1.0 refíxose en Rust con Freya, sen Node nin navegador incrustado. O mod instálao e actualízao a propia ferramenta de Claude Code; o instalador lanza a orde e compara a versión instalada coa publicada.",
+        "en": "Only a desktop app can use the brand’s typefaces. It started with Tauri and in 1.0 it was rebuilt in Rust with Freya, with no Node or embedded browser. The mod is installed and updated by Claude Code’s own tool; the installer runs the command and compares the installed version with the published one."
       }
     },
     {

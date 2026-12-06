@@ -9,7 +9,7 @@
   "cabecera": "captura",
   "icono": "proyectos/toveriai/icono.png",
   "contacto": "web.admin.toveriai@gmail.com",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-06",
   "categoria": {
     "es": "Plataforma web · Verificación de noticias con IA",
     "gl": "Plataforma web · Verificación de novas con IA",
@@ -528,9 +528,9 @@
       },
       "tecnologias": [
         {
-          "es": "Rotación de proveedores: Cerebras, Gemini, Mistral, SambaNova, Cloudflare",
-          "gl": "Rotación de provedores: Cerebras, Gemini, Mistral, SambaNova, Cloudflare",
-          "en": "Provider rotation: Cerebras, Gemini, Mistral, SambaNova, Cloudflare"
+          "es": "Rotación de proveedores: Gemini, Mistral, SambaNova, Cloudflare",
+          "gl": "Rotación de provedores: Gemini, Mistral, SambaNova, Cloudflare",
+          "en": "Provider rotation: Gemini, Mistral, SambaNova, Cloudflare"
         },
         {
           "es": "Groq para la lectura de imágenes",
@@ -814,7 +814,7 @@
       }
     },
     {
-      "valor": "5",
+      "valor": "4",
       "etiqueta": {
         "es": "proveedores de IA en rotación",
         "gl": "provedores de IA en rotación",

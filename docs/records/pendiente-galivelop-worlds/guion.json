@@ -1,0 +1,124 @@
+{
+  "pagina": "/proyectos/galivelop-worlds",
+  "audio": [],
+  "narra": "2026-12-06",
+  "notas": [
+    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «Worlds» a la inglesa (uérlds); «gworld» como «yi-uérld»; «Tarkor» (tarkór); «Ollama» (olama); «Azgaar» (ásgar); «SQLite» (es-kiu-lait); «Python» a la inglesa (páizon); «Runtime» (rántaim); «Evaluator» (evaliuéitor); «bge-m3» no se lee: se dice «un modelo de embeddings».",
+    "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran.",
+    "Envejece con cada versión (hoy la cero punto dos etiquetada y la cero punto cuatro en el código principal sin etiqueta), con el comprobador, que espera al evaluador, y con el momento en que Tarkor use el kit."
+  ],
+  "trozos": [
+    {
+      "seccion": "cabecera",
+      "es": "¿Y si un mundo de ficción pudiera recordar su propio canon? Galivelop Worlds es un kit para crear mundos vivos con inteligencia artificial local. Saca de Tarkor lo que no es de Tarkor, para que otros mundos lo usen.",
+      "gl": "E se un mundo de ficción puidese lembrar o seu propio canon? Galivelop Worlds é un kit para crear mundos vivos con intelixencia artificial local. Saca de Tarkor o que non é de Tarkor, para que outros mundos o usen.",
+      "en": "What if a fictional world could remember its own canon? Galivelop Worlds is a kit for making living worlds with local artificial intelligence. It takes out of Tarkor what is not Tarkor, so other worlds can use it."
+    },
+    {
+      "seccion": "vistazo",
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. Hay dos versiones etiquetadas, la cero punto uno y la cero punto dos. La de recuperar hechos del canon ya está en el código principal, aunque aún sin etiqueta. Falta lo más vivo: el comprobador de canon, el mundo por turnos y el narrador. Hoy son solo diseño, y lo contamos igual. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. Hai dúas versións etiquetadas, a cero punto un e a cero punto dous. A de recuperar feitos do canon xa está no código principal, aínda que sen etiqueta. Falta o máis vivo: o comprobador de canon, o mundo por quendas e o narrador. Hoxe son só deseño, e contámolo igual. O último que cambiou tenso nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with the code open. There are two tagged versions, zero point one and zero point two. The one that retrieves facts from the canon is already in the main code, though not tagged. The liveliest parts are missing: the canon checker, the turn-based world and the narrator. Today they are only design, and we say so. The latest changes are in the news, further down."
+    },
+    {
+      "seccion": "resumen",
+      "es": "Es una pieza que va por debajo, no una aplicación. Hace seis cosas. Carga un mundo como un paquete, con su canon y su licencia. Lee el canon sin escribir nunca en él. Importa y comprueba un mapa. Recupera los hechos que responden a una consulta. Respeta la memoria de la máquina. Y no necesita instalar nada de Python aparte.",
+      "gl": "É unha peza que vai por debaixo, non unha aplicación. Fai seis cousas. Carga un mundo como un paquete, co seu canon e a súa licenza. Le o canon sen escribir nunca nel. Importa e comproba un mapa. Recupera os feitos que responden a unha consulta. Respecta a memoria da máquina. E non necesita instalar nada de Python á parte.",
+      "en": "It is a piece that runs underneath, not an application. It does six things. It loads a world as a pack, with its canon and its licence. It reads the canon without ever writing to it. It imports and checks a map. It retrieves the facts that answer a query. It respects the machine's memory. And it needs nothing extra from Python.",
+      "enfoques": [
+        {
+          "frase": "Carga un mundo como un paquete",
+          "gl": "Carga un mundo como un paquete",
+          "en": "It loads a world as a pack",
+          "ver": "caracteristica-paquetes-de-mundo"
+        },
+        {
+          "frase": "Lee el canon sin escribir nunca en él",
+          "gl": "Le o canon sen escribir nunca nel",
+          "en": "It reads the canon without ever writing to it",
+          "ver": "caracteristica-un-canon-que-solo-se-lee"
+        },
+        {
+          "frase": "Importa y comprueba un mapa",
+          "gl": "Importa e comproba un mapa",
+          "en": "It imports and checks a map",
+          "ver": "caracteristica-mapas-importados-y-comprobados"
+        },
+        {
+          "frase": "Recupera los hechos que responden a una consulta",
+          "gl": "Recupera os feitos que responden a unha consulta",
+          "en": "It retrieves the facts that answer a query",
+          "ver": "caracteristica-recuperar-hechos-del-canon"
+        },
+        {
+          "frase": "Respeta la memoria de la máquina",
+          "gl": "Respecta a memoria da máquina",
+          "en": "It respects the machine's memory",
+          "ver": "caracteristica-respeta-la-maquina"
+        },
+        {
+          "frase": "no necesita instalar nada de Python aparte",
+          "gl": "non necesita instalar nada de Python á parte",
+          "en": "it needs nothing extra from Python",
+          "ver": "caracteristica-pequeno-sin-dependencias-y-abierto"
+        }
+      ]
+    },
+    {
+      "seccion": "afondo",
+      "es": "Hay tres apartados para ir más a fondo. El primero cuenta qué hay publicado. El segundo, cómo se prueba con Tarkor, con una aclaración: la prueba con su canon solo se ha comprobado en una máquina local. Y el tercero dice dónde acaba: no inventa lore, importa un solo generador de mapas y aún no tiene comprobador ni narrador.",
+      "gl": "Hai tres apartados para ir máis a fondo. O primeiro conta que hai publicado. O segundo, como se proba con Tarkor, cunha aclaración: a proba co seu canon só se comprobou nunha máquina local. E o terceiro di onde remata: non inventa lore, importa un só xerador de mapas e aínda non ten comprobador nin narrador.",
+      "en": "There are three sections to go deeper. The first says what is published. The second, how it is tested with Tarkor, with one caveat: the test with its canon has only been checked on a local machine. And the third says where it ends: it does not invent lore, it imports one map generator only, and it has no checker or narrator yet."
+    },
+    {
+      "seccion": "tecnica",
+      "es": "Para quien quiera la parte técnica. El canon se trocea por encabezados, y cada hecho recibe un identificador calculado al leerlo, para que el mismo canon dé siempre los mismos. El índice de búsqueda guarda con qué modelo se hizo, y consultarlo con otro falla y pide rehacerlo. Y los contratos llevan un cero en su nombre: pueden cambiar hasta la versión uno punto cero.",
+      "gl": "Para quen queira a parte técnica. O canon trocéase por encabezados, e cada feito recibe un identificador calculado ao lelo, para que o mesmo canon dea sempre os mesmos. O índice de busca garda con que modelo se fixo, e consultalo con outro falla e pide refacelo. E os contratos levan un cero no seu nome: poden cambiar ata a versión un punto cero.",
+      "en": "For those who want the technical side. The canon is split by headings, and each fact gets an identifier computed as it is read, so the same canon always gives the same ones. The search index records which model made it, and querying it with another one fails and asks for a rebuild. And the contracts carry a zero in their name: they may change until version one point zero."
+    },
+    {
+      "seccion": "avance",
+      "es": "¿Y lo que viene? El diseño y las dos primeras versiones están hechos. La recuperación del canon está en curso: ya está en el código principal, pero falta publicarla y explicar por qué acierta menos que la medida de Tarkor. El comprobador espera a una batería de pruebas del evaluador. El mundo vivo espera a que Tarkor termine una fase de cambios. Y la última es el narrador, la versión uno punto cero.",
+      "gl": "E o que vén? O deseño e as dúas primeiras versións están feitos. A recuperación do canon está en curso: xa está no código principal, pero falta publicala e explicar por que acerta menos que a medida de Tarkor. O comprobador agarda por unha batería de probas do avaliador. O mundo vivo agarda a que Tarkor remate unha fase de cambios. E a última é o narrador, a versión un punto cero.",
+      "en": "And what comes next? The design and the first two versions are done. Canon retrieval is under way: it is already in the main code, but it still has to be released and to explain why it scores lower than Tarkor's own measurement. The checker waits for a test battery from the evaluator. The living world waits for Tarkor to finish a phase of changes. And the last is the narrator, version one point zero.",
+      "enfoques": [
+        {
+          "frase": "El diseño y las dos primeras versiones están hechos",
+          "gl": "O deseño e as dúas primeiras versións están feitos",
+          "en": "The design and the first two versions are done",
+          "ver": "hito-0-2-mapas"
+        },
+        {
+          "frase": "La recuperación del canon está en curso",
+          "gl": "A recuperación do canon está en curso",
+          "en": "Canon retrieval is under way",
+          "ver": "hito-0-4-recuperacion-del-canon"
+        },
+        {
+          "frase": "El comprobador espera",
+          "gl": "O comprobador agarda",
+          "en": "The checker waits",
+          "ver": "hito-0-3-comprobador"
+        },
+        {
+          "frase": "El mundo vivo espera",
+          "gl": "O mundo vivo agarda",
+          "en": "The living world waits",
+          "ver": "hito-0-5-mundo-vivo"
+        },
+        {
+          "frase": "el narrador",
+          "gl": "o narrador",
+          "en": "the narrator",
+          "ver": "hito-1-0-narrador"
+        }
+      ]
+    },
+    {
+      "seccion": "participar",
+      "es": "Galivelop Worlds está abierto a colaboración, y el código es público. Si quieres aportar, aprender o simplemente saber más, escríbenos y te contamos cómo. Gracias por escuchar.",
+      "gl": "Galivelop Worlds está aberto a colaboración, e o código é público. Se queres achegar, aprender ou só saber máis, escríbenos e contámosche como. Grazas por escoitar.",
+      "en": "Galivelop Worlds is open to collaboration, and the code is public. If you want to contribute, learn, or simply find out more, write to us and we will tell you how. Thanks for listening."
+    }
+  ]
+}

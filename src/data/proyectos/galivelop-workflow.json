@@ -8,7 +8,7 @@
   "acento": "#3D6FD9",
   "icono": "proyectos/galivelop-workflow/icono.svg",
   "cabecera": "color",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-06",
   "categoria": {
     "es": "Herramienta · Flujo de trabajo para agentes de IA",
     "gl": "Ferramenta · Fluxo de traballo para axentes de IA",
@@ -3369,6 +3369,20 @@
         "es": "Publicada el 29 de noviembre: revisión de la seguridad, de la anonimización y de la documentación, y más valores configurables.",
         "gl": "Publicada o 29 de novembro: revisión da seguridade, da anonimización e da documentación, e máis valores configurables.",
         "en": "Released on 29 November: a review of security, of anonymization and of the documentation, and more configurable values."
+      }
+    },
+    {
+      "version": "0.10.1",
+      "nombre": {
+        "es": "Reparto y avisos",
+        "gl": "Reparto e avisos",
+        "en": "Sharing and warnings"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Publicada el 2 de diciembre.",
+        "gl": "Publicada o 2 de decembro.",
+        "en": "Released on 2 December."
       }
     },
     {

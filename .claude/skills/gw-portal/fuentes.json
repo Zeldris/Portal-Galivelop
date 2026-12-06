@@ -79,7 +79,16 @@
       "roadmap": { "ruta": "docs/ddd.md", "seccion": "## 7. Hitos" },
       "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño (7 hitos, ninguno hecho)"
     },
+    "Zeldris/galivelop-terminal": {
+      "destino": "ficha",
+      "slug": "galivelop-terminal",
+      "bitacora": "docs/handoff.md",
+      "roadmap": { "ruta": "docs/roadmap.md", "seccion": "# Roadmap" },
+      "etiquetas": true
+    },
     "Zeldris/galivelop-developer": { "destino": "ignorar", "motivo": "producto privado, ADR 0005, se mantiene a mano" },
+    "Zeldris/galivelop-ade-private": { "destino": "ignorar", "motivo": "copia privada de trabajo de ADE; el proyecto público es galivelop-ade" },
+    "Zeldris/gvsd-data": { "destino": "ignorar", "motivo": "repo de datos de GVSDealer; solo lo escribe su CLI, no es un proyecto" },
     "Zeldris/galivelop-shared-dealer": { "destino": "ignorar", "motivo": "En diseño, sin código (2026-12-05): entra en próximamente cuando tenga su primera pieza." },
     "Zeldris/Portal-Galivelop": { "destino": "ignorar", "motivo": "es este portal" },
     "Zeldris/Zeldris": { "destino": "ignorar", "motivo": "README del perfil de GitHub" },

@@ -7,7 +7,7 @@
   "tipo": "juego",
   "acento": "#E0703A",
   "icono": "proyectos/tarkor/icono.svg",
-  "actualizado": "2026-11-29",
+  "actualizado": "2026-12-06",
   "categoria": {
     "es": "Videojuego · RPG narrativo con IA local",
     "gl": "Videoxogo · RPG narrativo con IA local",
@@ -3893,9 +3893,9 @@
         "en": "Stable Plains"
       },
       "detalle": {
-        "es": "Casi cerrado: falta medir el rendimiento en la Steam Deck y la pasada de juego final.",
-        "gl": "Case pechado: falta medir o rendemento na Steam Deck e a pasada de xogo final.",
-        "en": "Almost done: Steam Deck performance measurements and the final playthrough remain."
+        "es": "Cerrado salvo lo que espera a Álvaro (preguntas 1, 11 y 13)",
+        "gl": "Pechado salvo o que agarda por Álvaro (preguntas 1, 11 e 13)",
+        "en": "Closed except for what is waiting on Álvaro (questions 1, 11 and 13)"
       }
     },
     {
@@ -4002,6 +4002,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-03",
+      "texto": {
+        "es": "Esta semana el instalador se ha repasado a fondo: su documentación y el flujo de trabajo del proyecto, al día.",
+        "gl": "Esta semana o instalador repasouse a fondo: a súa documentación e o fluxo de traballo do proxecto, ao día.",
+        "en": "This week the installer was reviewed in depth: its documentation and the project's workflow, brought up to date."
+      }
+    },
     {
       "fecha": "2026-11-29",
       "texto": {

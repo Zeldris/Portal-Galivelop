@@ -104,13 +104,13 @@
       "en": "Which model fits on which machine."
     },
     "fases": {
-      "hechas": 2,
+      "hechas": 3,
       "total": 5
     },
     "siguiente": {
-      "es": "los esquemas y el encaje",
-      "gl": "os esquemas e o encaixe",
-      "en": "the schemas and the fit"
+      "es": "las medidas reales",
+      "gl": "as medidas reais",
+      "en": "the real measurements"
     },
     "imagen": "proyectos/galivelop-models/proxima.webp"
   },
@@ -172,7 +172,7 @@
       "en": "A local development environment for working with agents on your repos: the workflow status, the changes and the approvals, in a single window."
     },
     "fases": {
-      "hechas": 1,
+      "hechas": 0,
       "total": 6
     },
     "siguiente": {

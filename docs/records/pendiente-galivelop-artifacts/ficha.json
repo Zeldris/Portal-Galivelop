@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#b0683a",
-  "actualizado": "2026-12-03",
+  "actualizado": "2026-12-06",
   "categoria": {
     "es": "Formato común y validador de archivos entre proyectos",
     "gl": "Formato común e validador de ficheiros entre proxectos",
@@ -452,19 +452,43 @@
       },
       "estado": "pendiente",
       "detalle": {
-        "es": "Sustituir las cuatro copias antiguas del validador por esta, empezando por un proyecto y siguiendo con el resto, sin cambiar sus tests.",
-        "gl": "Substituír as catro copias antigas do validador por esta, comezando por un proxecto e seguindo co resto, sen cambiar os seus tests.",
-        "en": "Replace the four old copies of the validator with this one, starting with one project and moving on to the rest, without changing their tests."
+        "es": "Sustituir las cuatro copias antiguas del validador por esta, empezando por un proyecto y siguiendo con el resto, sin cambiar sus tests. Este paso se hace en los otros proyectos, no en este.",
+        "gl": "Substituír as catro copias antigas do validador por esta, comezando por un proxecto e seguindo co resto, sen cambiar os seus tests. Este paso faise nos outros proxectos, non neste.",
+        "en": "Replace the four old copies of the validator with this one, starting with one project and moving on to the rest, without changing their tests. This step is done in the other projects, not in this one."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-03",
+      "texto": {
+        "es": "La versión 0.1.0 llega a la rama principal y queda etiquetada, con su release pública y la tabla de comprobación de la copia.",
+        "gl": "A versión 0.1.0 chega á rama principal e queda etiquetada, coa súa release pública e a táboa de comprobación da copia.",
+        "en": "Version 0.1.0 lands on the main branch and gets its tag, with its public release and the copy’s check table."
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "texto": {
+        "es": "Los espacios de nombres de los proyectos del taller apuntan ya a sus repositorios reales, y cada uno solo puede publicar los suyos.",
+        "gl": "Os espazos de nomes dos proxectos do obradoiro apuntan xa aos seus repositorios reais, e cada un só pode publicar os seus.",
+        "en": "The workshop projects’ namespaces now point to their real repositories, and each one can only publish its own."
+      }
+    },
     {
       "fecha": "2026-12-02",
       "texto": {
         "es": "Publicada la versión 0.1.0: validador, migraciones, huella estable, línea de órdenes y kit de copia para los proyectos que lo usen.",
         "gl": "Publicada a versión 0.1.0: validador, migracións, pegada estable, liña de ordes e kit de copia para os proxectos que o usen.",
         "en": "Version 0.1.0 is out: validator, migrations, stable fingerprint, command line and a copy kit for the projects that will use it."
+      }
+    },
+    {
+      "fecha": "2026-12-01",
+      "texto": {
+        "es": "El kit de copia y el registro de formatos, más fiables: un repaso a fondo arregla casos raros, como referencias dentro de valores fijos o enlaces simbólicos.",
+        "gl": "O kit de copia e o rexistro de formatos, máis fiables: un repaso a fondo arranxa casos raros, como referencias dentro de valores fixos ou ligazóns simbólicas.",
+        "en": "The copy kit and the format registry, more reliable: a thorough pass fixes odd cases, such as references inside fixed values or symbolic links."
       }
     },
     {
@@ -507,6 +531,14 @@
         "es": "tests automáticos",
         "gl": "tests automáticos",
         "en": "automated tests"
+      }
+    },
+    {
+      "valor": "12 / 15",
+      "etiqueta": {
+        "es": "pasos del plan hechos; dos esperan a otros proyectos",
+        "gl": "pasos do plan feitos; dous agardan por outros proxectos",
+        "en": "plan steps done; two wait for other projects"
       }
     },
     {

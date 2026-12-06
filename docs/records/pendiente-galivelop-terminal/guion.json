@@ -1,11 +1,11 @@
 {
   "pagina": "/proyectos/galivelop-terminal",
   "audio": [],
-  "narra": "2026-12-05",
+  "narra": "2026-12-06",
   "notas": [
-    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «GVTerm» letra a letra y luego «term», «ge-uve-term»; «Terminal» a la inglesa en «Galivelop Terminal» (tárminal); «Claude Code» a la inglesa (clod koud); «Tauri» (táuri); «Linux» (línux); «Windows» a la inglesa (uíndous); «CI» letra a letra, «si-ai»; «mod» a la inglesa (mod). «MIT» no se lee.",
+    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «GVTerm» letra a letra y luego «term», «ge-uve-term»; «Terminal» a la inglesa en «Galivelop Terminal» (tárminal); «Claude Code» a la inglesa (clod koud); «Rust» a la inglesa (rast); «Freya» (fréi-a); «Linux» (línux); «Windows» a la inglesa (uíndous); «CI» letra a letra, «si-ai»; «mod» a la inglesa (mod). «MIT» no se lee.",
     "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran.",
-    "Envejece con cada versión (hoy la cero punto tres publicada, saber qué se espera; lo siguiente, las pruebas reales y la uno punto cero) y con la prueba real pendiente en Linux y Windows. Sin número de tests ni de emuladores contados con cifra de la semana."
+    "Envejece con cada versión (hoy la uno punto cero publicada, con las pruebas reales hechas; lo siguiente, un barrido del instalador). Sin número de tests ni de emuladores contados con cifra de la semana."
   ],
   "trozos": [
     {
@@ -16,9 +16,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto tres, saber qué se espera. Lo siguiente es la uno punto cero. Y falta algo importante, y lo contamos igual: probar el instalador, los temas y el mod en máquinas reales, con Linux y con Windows. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto tres, saber que se espera. O seguinte é a un punto cero. E falta algo importante, e contámolo igual: probar o instalador, os temas e o mod en máquinas reais, con Linux e con Windows. O último que cambiou telo nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with open code. The latest published version is zero point three, knowing what is awaited. Next is one point zero. And something important is still missing, and we tell you anyway: testing the installer, the themes and the mod on real machines, with Linux and with Windows. What changed most recently is in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto cero, del seis de diciembre, la primera versión completa. El instalador, los temas y el mod están probados en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente es un barrido de detalles del instalador. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto cero, do seis de decembro, a primeira versión completa. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte é un varrido de detalles do instalador. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The latest published version is one point zero, from the sixth of December, the first complete version. The installer, the themes and the mod are tested on real machines, with Linux and with Windows, and can be downloaded. Next is a clean-up of installer details. What changed most recently is in the What's new section, further down."
     },
     {
       "seccion": "resumen",
@@ -34,7 +34,7 @@
         },
         {
           "frase": "tabla de subagentes",
-          "gl": "táboa de subagentes",
+          "gl": "táboa de subaxentes",
           "en": "subagent table",
           "ver": "caracteristica-tabla-de-subagentes"
         },
@@ -90,9 +90,9 @@
     },
     {
       "seccion": "afondo",
-      "es": "Si quieres ir a fondo, hay tres apartados. El primero cuenta qué enseña el mod hoy en tu sesión. El segundo explica los colores y lo que significan. Y el tercero lista los temas de terminal, y dice lo que aún falta por probar.",
-      "gl": "Se queres ir a fondo, hai tres apartados. O primeiro conta que ensina o mod hoxe na túa sesión. O segundo explica as cores e o que significan. E o terceiro lista os temas de terminal, e di o que aínda falta por probar.",
-      "en": "If you want to go deeper, there are three sections. The first tells what the mod shows in your session today. The second explains the colours and what they mean. And the third lists the terminal themes, and says what is still to be tested.",
+      "es": "Si quieres ir a fondo, hay tres apartados. El primero cuenta qué enseña el mod hoy en tu sesión. El segundo explica los colores y lo que significan. Y el tercero lista los temas de terminal, y dice dónde se han probado.",
+      "gl": "Se queres ir a fondo, hai tres apartados. O primeiro conta que ensina o mod hoxe na túa sesión. O segundo explica as cores e o que significan. E o terceiro lista os temas de terminal, e di onde se probaron.",
+      "en": "If you want to go deeper, there are three sections. The first tells what the mod shows in your session today. The second explains the colours and what they mean. And the third lists the terminal themes, and says where they were tested.",
       "enfoques": [
         {
           "frase": "El primero cuenta qué enseña",
@@ -116,9 +116,9 @@
     },
     {
       "seccion": "tecnica",
-      "es": "¿Y cómo está hecho? Mod, instalador y temas viven en un mismo repositorio, pero en carpetas separadas, y instalar el mod no copia lo demás. Un mod no puede cambiar los colores de tu emulador, y por eso los temas van aparte, y el instalador elige emuladores. El instalador es una aplicación de escritorio hecha con Tauri, para Linux y Windows. Las versiones empiezan en la cero punto cero, una por rama. Y la tabla de trabajo en segundo plano tiene su propio registro. Por el camino aprendimos que un mod no sabe en qué emulador corre. Y que una versión cerrada puede olvidar tareas hechas.",
-      "gl": "E como está feito? Mod, instalador e temas viven nun mesmo repositorio, pero en cartafoles separados, e instalar o mod non copia o demais. Un mod non pode cambiar as cores do teu emulador, e por iso os temas van á parte, e o instalador elixe emuladores. O instalador é unha aplicación de escritorio feita con Tauri, para Linux e Windows. As versións comezan na cero punto cero, unha por rama. E a táboa de traballo en segundo plano ten o seu propio rexistro. Polo camiño aprendemos que un mod non sabe en que emulador corre. E que unha versión pechada pode esquecer tarefas feitas.",
-      "en": "And how is it made? Mod, installer and themes live in one repository, but in separate folders, and installing the mod does not copy the rest. A mod cannot change your emulator's colours, so the themes go apart, and the installer picks emulators. The installer is a desktop app made with Tauri, for Linux and Windows. Versions start at zero point zero, one per branch. And the background-work table has its own record. Along the way we learned that a mod does not know which emulator it runs in. And that a closed version can forget finished tasks.",
+      "es": "¿Y cómo está hecho? Mod, instalador y temas viven en un mismo repositorio, pero en carpetas separadas, y instalar el mod no copia lo demás. Un mod no puede cambiar los colores de tu emulador, y por eso los temas van aparte, y el instalador elige emuladores. El instalador es una aplicación de escritorio hecha en Rust, con Freya, sin Node ni navegador incrustado, para Linux y Windows. Empezó con otra herramienta y la rehicimos. Las versiones empiezan en la cero punto cero, una por rama. Y la tabla de trabajo en segundo plano tiene su propio registro. Por el camino aprendimos que un mod no sabe en qué emulador corre. Y que una versión cerrada puede olvidar tareas hechas.",
+      "gl": "E como está feito? Mod, instalador e temas viven nun mesmo repositorio, pero en cartafoles separados, e instalar o mod non copia o demais. Un mod non pode cambiar as cores do teu emulador, e por iso os temas van á parte, e o instalador elixe emuladores. O instalador é unha aplicación de escritorio feita en Rust, con Freya, sen Node nin navegador incrustado, para Linux e Windows. Comezou con outra ferramenta e refixémolo. As versións comezan na cero punto cero, unha por rama. E a táboa de traballo en segundo plano ten o seu propio rexistro. Polo camiño aprendemos que un mod non sabe en que emulador corre. E que unha versión pechada pode esquecer tarefas feitas.",
+      "en": "And how is it made? Mod, installer and themes live in one repository, but in separate folders, and installing the mod does not copy the rest. A mod cannot change your emulator's colours, so the themes go apart, and the installer picks emulators. The installer is a desktop app made in Rust, with Freya, with no Node or embedded browser, for Linux and Windows. It started with another tool and we rebuilt it. Versions start at zero point zero, one per branch. And the background-work table has its own record. Along the way we learned that a mod does not know which emulator it runs in. And that a closed version can forget finished tasks.",
       "enfoques": [
         {
           "frase": "viven en un mismo repositorio",
@@ -133,9 +133,9 @@
           "ver": "decision-2"
         },
         {
-          "frase": "hecha con Tauri",
-          "gl": "feita con Tauri",
-          "en": "made with Tauri",
+          "frase": "hecha en Rust, con Freya",
+          "gl": "feita en Rust, con Freya",
+          "en": "made in Rust, with Freya",
           "ver": "decision-3"
         },
         {
@@ -154,9 +154,9 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Ya están hechos el diseño, el instalador, el lenguaje y la marca dentro del mod, y saber qué se espera: el trabajo en segundo plano y la espera en la línea de estado. Y al final, las pruebas reales y la publicación. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. Xa están feitos o deseño, o instalador, a linguaxe e a marca dentro do mod, e saber que se espera: o traballo en segundo plano e a espera na liña de estado. E ao final, as probas reais e a publicación. Debaixo están as novidades, semana a semana.",
-      "en": "In the roadmap you see the path. The design, the installer, the language and the brand inside the mod, and knowing what is awaited, background work and waiting shown in the status line, are already done. And at the end, the real tests and the release. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Está hecho todo lo previsto: el diseño, el instalador, el lenguaje y la marca dentro del mod, saber qué se espera, y las pruebas reales con la publicación de la uno punto cero. Lo que viene es un barrido del instalador. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Está feito todo o previsto: o deseño, o instalador, a linguaxe e a marca dentro do mod, saber que se espera, e as probas reais coa publicación da un punto cero. O que vén é un varrido do instalador. Debaixo están as novidades, semana a semana.",
+      "en": "In the roadmap you see the path. Everything planned is done. The design, the installer, the language and the brand inside the mod, knowing what is awaited, and the real tests with the release of one point zero. What comes next is an installer clean-up. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "el diseño, el instalador",
