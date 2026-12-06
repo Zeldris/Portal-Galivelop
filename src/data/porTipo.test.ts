@@ -42,12 +42,11 @@ describe('fichas pendientes (docs/records/pendiente-*/ficha.json)', () => {
       }
     });
 
-  it('hay fichas que comprobar', () => {
-    expect(fichas.length).toBeGreaterThan(0);
-  });
-
-  it.each(fichas.map((f) => [f.split('/').at(-2)!, f]))('%s lleva un tipo válido', (_, f) => {
-    const { tipo } = JSON.parse(readFileSync(f, 'utf8')) as { tipo?: string };
-    expect(TIPOS as readonly (string | undefined)[]).toContain(tipo);
+  // Puede no haber ninguna: las fichas publicadas ya viven en src/data/proyectos/.
+  it('cada una lleva un tipo válido', () => {
+    for (const f of fichas) {
+      const { tipo } = JSON.parse(readFileSync(f, 'utf8')) as { tipo?: string };
+      expect(TIPOS as readonly (string | undefined)[], f).toContain(tipo);
+    }
   });
 });
