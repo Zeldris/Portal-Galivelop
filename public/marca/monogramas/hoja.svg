@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="680" font-family="sans-serif" font-size="11"><rect width="100%" height="100%" fill="#f4efe4"/><g transform="translate(11 8) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#1aa6df"/>
+  <g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M56.5 48.6 A24 24 0 1 0 62.1 64 H39.3"/>
+    <path d="M76.5 40 L95.2 88 L113.9 40"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GV · galivelop</text></g><g transform="translate(161 8) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#3D6FD9"/>
+  <g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48.3 51.1 A20 20 0 1 0 53 64 H34"/>
+    <path d="M65 44 L77.5 84 L90 54 L102.5 84 L115 44"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GW · workflow</text></g><g transform="translate(311 8) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#7C5CD6"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M45.8 72 V100"/>
+    <path d="M78.9 77 A14 14 0 1 0 82.2 86 H68.9"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVIG · image-generator</text></g><g transform="translate(461 8) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#D9467A"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M34.9 72 L45.8 100 L56.7 72"/>
+    <path d="M89.8 77 A14 14 0 1 0 93.1 86 H79.8"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVVG · voice-generator</text></g><g transform="translate(611 8) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#B455C8"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M38 100 V72 L48.9 89.4 L59.8 72 V100"/>
+    <path d="M68.2 100 L79.1 72 L90 100 M72.6 91 H85.7"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVMA · models</text></g><g transform="translate(11 178) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#DC4A2C"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M74.9 72 H53.1 V100 M53.1 86 H70.6"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVF · forge</text></g><g transform="translate(161 178) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#E3A008"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M53.1 100 V72 H62.9 A12 7 0 0 1 62.9 86 H53.1 M62.9 86 L74.9 100"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVR · runtime</text></g><g transform="translate(311 178) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#5AA832"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M31.4 72 L40.1 100 L48.9 79 L57.6 100 L66.4 72"/>
+    <path d="M74.8 72 H83.5 A13.1 14 0 0 1 83.5 100 H74.8 Z"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVWD · worlds</text></g><g transform="translate(461 178) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#E8801A"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M31.4 72 L40.1 100 L48.9 79 L57.6 100 L66.4 72"/>
+    <path d="M74.8 72 V100 M96.6 72 V100 M74.8 86 H96.6"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVWH · watch</text></g><g transform="translate(611 178) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#6C5CE7"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M53.1 72 H74.9 M64 72 V100"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVT · terminal</text></g><g transform="translate(11 348) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#B0683A"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M53.1 100 L64 72 L74.9 100 M57.4 91 H70.6"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVA · artifacts</text></g><g transform="translate(161 348) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#0097AC"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M22.8 100 L33.8 72 L44.7 100 M27.2 91 H40.3"/>
+    <path d="M53.1 72 H61.8 A13.1 14 0 0 1 61.8 100 H53.1 Z"/>
+    <path d="M105.2 72 H83.3 V100 H105.2 M83.3 86 H100.8"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVADE · ade</text></g><g transform="translate(311 348) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#E0703A"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M38 72 H59.8 M48.9 72 V100"/>
+    <path d="M68.2 72 V100 M90 72 L68.2 89.4 M74.3 83.8 L90 100"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVTK · tarkor</text></g><g transform="translate(461 348) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#2F7A55"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M48.9 100 L59.8 72 L70.7 100 M53.2 91 H66.4"/>
+    <path d="M79.1 72 V100"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVAI · toveriai</text></g><g transform="translate(611 348) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#0E9A93"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M53.1 72 H61.8 A13.1 14 0 0 1 61.8 100 H53.1 Z"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVD · developer</text></g><g transform="translate(11 518) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#B4C424"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M74.9 72 H53.1 V100 H74.9 M53.1 86 H70.6"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVE · evaluator</text></g><g transform="translate(161 518) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#159A5C"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M56.6 76.1 A10.9 14 0 1 0 56.6 95.9"/>
+    <path d="M86.8 76.1 A10.9 14 0 1 0 86.8 95.9"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVCC · client-catcher</text></g><g transform="translate(311 518) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#1aa6df"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M56.6 76.1 A10.9 14 0 1 0 56.6 95.9"/>
+    <path d="M90 72 H68.2 V100 H90 M68.2 86 H85.7"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVCE · client-center</text></g><g transform="translate(461 518) scale(1)"><svg width="128" height="128" viewBox="0 0 128 128">  <path d="M0 0H100L128 28V128H0Z" fill="#1aa6df"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M58.7 77.6 C55.4 72 39.1 72 39.1 79.6 C39.1 86 58.7 86 58.7 92.4 C58.7 100 42.3 100 39.1 94.4"/>
+    <path d="M68.2 72 H76.9 A13.1 14 0 0 1 76.9 100 H68.2 Z"/>
+  </g>
+</svg><text x='0' y='146' fill='#10202d'>GVSD · shared-dealer</text></g></svg>

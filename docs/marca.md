@@ -552,6 +552,18 @@ previa en redes (24e, q1438, y 24, q935). La persona pide una portada propia en 
 | 53  | **Portada de Tarkor**    | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#E0703A` | `public/proyectos/tarkor/portada.webp`, `-mini` y `-movil`; `portada` de la ficha con `alt` es/gl/en       | Los Pilares Rotos (arte del juego) | Los dos colmillos de marfil atados con cordón y cuenta en el acento (los de la q1438), a la deriva en el mar grabado |
 | 54  | **Portada de toVeriAI**  | Igual que la 53; acento `#2F7A55`                                               | `public/proyectos/toveriai/portada.webp`, `-mini` y `-movil`; `portada` y `cabecera: "ilustracion"`     | La captura de su web               | La boya de medida con esfera y aguja en el acento (la de la q935), con aros en el agua                              |
 
+### J. Monogramas de los proyectos (2026-12-06)
+
+Todos empiezan por **GV** (Galivelop), salvo Workflow, que es **GW** a secas (la persona, 2026-12-06). Misma forma que el
+logo: cuadrado de 128 con chaflán de 28 arriba a la derecha, acento del proyecto de fondo y trazo blanco redondeado.
+Con más de dos letras, `GV` arriba y el resto debajo, más pequeño. Los dibuja `python3 scripts/monogramas.py`
+(letras trazadas en el script, sin fuentes) en `public/marca/monogramas/<slug>.svg`, con la hoja `hoja.svg`.
+Códigos: GVIG Image Generator, GVVG Voice Generator, GVMA Model Atlas, GVF Forge, GVR Runtime, GVWD Worlds, GVWH Watch,
+GVT Terminal, GVA Artifacts, GVADE ADE, GVTK Tarkor, GVAI toVeriAI, y los privados GVD Developer, GVE Evaluator,
+GVCC Client Catcher, GVCE Client Center y GVSD Shared Dealer. **Pendiente de confirmar:** el acento de Client Center y
+de Shared Dealer (puesto el celeste de la casa) y el blanco sobre el lima de Evaluator (contraste bajo). No sustituyen
+a los iconos de línea de las tarjetas: son la marca de cada repo.
+
 ## Pasos para aplicarlo
 
 1. Elegir la tipografía (persona). Instalar los tres paquetes `@fontsource` y quitar Inter y Sora.
