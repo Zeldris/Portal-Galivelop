@@ -59,9 +59,9 @@
     "ancho": 1600,
     "alto": 900,
     "alt": {
-      "es": "Portada de Galivelop Runtime: una esclusa de agua con tres boyas en fila esperando turno, unidas por un cabo; la primera lleva un banderín ámbar.",
-      "gl": "Portada de Galivelop Runtime: unha esclusa de auga con tres boias en fila agardando quenda, unidas por un cabo; a primeira leva unha bandeirola ámbar.",
-      "en": "Galivelop Runtime cover: a water lock with three buoys in a row waiting their turn, joined by a rope; the first carries an amber pennant."
+      "es": "Portada de Galivelop Runtime: una esclusa de agua con tres boyas en fila esperando turno, unidas por un cabo; la última, ámbar, es la que está en marcha.",
+      "gl": "Portada de Galivelop Runtime: unha esclusa de auga con tres boias en fila agardando quenda, unidas por un cabo; a última, ámbar, é a que está en marcha.",
+      "en": "Galivelop Runtime cover: a water lock with three buoys in a row waiting their turn, joined by a rope; the last one, amber, is the one running."
     }
   },
   "enlaces": [

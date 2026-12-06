@@ -549,6 +549,16 @@ Runtime y Worlds también pasando a ficha (2026-12-06), siguen pendientes las fi
 38 y 39 (Models), 50 (OG Runtime), 52 (OG Worlds) y 48 (OG Forge); los iconos 40, 43 y 45 ya llevan el acento nuevo en
 `public/proyectos/` y se dan por entregados. Pedido: `docs/records/pedido-generador-2026-12-06.md`.
 
+**Recogidas el 2026-12-06** (`gw-portal-content`, del generador `piloto/portal-marca/portal-web-final/`; miradas con `Read`: sin texto, acento
+en su sitio, agua tranquila): portadas `portada.webp` 1600×900, `-mini` 720×405 y `-movil` 960×540 (WebP con `ffmpeg`
+`-quality 82`, sin `cwebp` en la Deck) en `public/proyectos/<slug>/` de **38** Models (q1995, sustituye a la q1913 de tres
+boyas), **49** Runtime (q2006), **51** Worlds (q2003, nota 7,5: el reflejo de la isla sale invertido), **57** Terminal (q1992),
+**60** Voice Generator (q1997) y **64** Artifacts (q2004). Bases de OG copiadas a `tools/og/fuentes/<slug>/og-base.png`:
+**39** Models (recorte de q1995), **58** Terminal (q1999) y **61** Voice (`24-og-voz`, q1153). **Falta:** las plantillas
+`tools/og/<slug>-og.html` (no existen para Models, Terminal ni Voice) y, con ellas, `traducir.mjs` y `generar.py` para los
+`og*.jpg`; las fichas siguen en `docs/records/pendiente-*` hasta publicarlas con sus audios. 48, 50 y 52 (OG de Forge,
+Runtime y Worlds) siguen sin integrar hasta que tengan ficha; 62-63 (ADE) y la 59 (cubierta por el monograma GVT), sin cambio.
+
 ### I. Portadas de Tarkor y toVeriAI (2026-11-29)
 
 Sus portadas no salieron del generador (Tarkor, arte del juego; toVeriAI, captura de su web): solo tienen la vista
