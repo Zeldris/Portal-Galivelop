@@ -1,21 +1,13 @@
 {
   "pagina": "/proyectos/galivelop-workflow",
-  "audio": [
-    "es",
-    "gl",
-    "en"
-  ],
-  "duracion": {
-    "es": 230,
-    "gl": 247,
-    "en": 244
-  },
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 230, "gl": 247, "en": 244 },
   "secciones": 8,
-  "narra": "2026-12-06",
+  "narra": "2026-11-29",
   "notas": [
     "Pronunciación: «Galivelop» como ga-li-ve-LOP; «workflow» a la inglesa (uórk-flou); «Matt Pocock» a la inglesa (mat po-cok); «Dex Horthy» a la inglesa; «Claude» a la francesa (clod); «GitHub» a la inglesa (guit-jab); «Management Center» a la inglesa (ma-nach-ment sen-ter). Los nombres de skills y archivos (gw-selector, AGENTS.md, bitácora) no se leen: se describen con palabras.",
     "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión en curso y la siguiente, no la última novedad (cambia cada semana); las novedades se invitan a leer, no se narran.",
-    "Envejece con cada versión publicada (hoy la cero punto diez punto uno, próxima la uno punto cero, el Management Center) y con la hoja de ruta. Sin número de tests ni de pruebas."
+    "Envejece con cada versión publicada (hoy la cero punto diez, próxima la uno punto cero, el Management Center) y con la hoja de ruta. Sin número de tests ni de pruebas."
   ],
   "trozos": [
     {
@@ -26,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, en la versión cero punto diez punto uno, «Reparto y avisos»: pule la cero punto diez con avisos y un reparto del trabajo más cómodo. La próxima es la uno punto cero, con el Management Center. Falta todavía, y lo decimos claro: un instalador que lo ponga sin inteligencia artificial, un panel para ver y configurar los proyectos, y esa versión uno punto cero. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, na versión cero punto dez punto un, «Reparto e avisos»: pule a cero punto dez con avisos e un reparto do traballo máis cómodo. A próxima é a un punto cero, co Management Center. Falta aínda, e dicímolo claro: un instalador que o poña sen intelixencia artificial, un panel para ver e configurar os proxectos, e esa versión un punto cero. O último que cambiou tenolo nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, at version zero point ten point one, «Sharing and warnings»: it polishes zero point ten with warnings and easier sharing of work. The next one is version one point zero, with the Management Center. Work remains, and we say so plainly: an installer that sets it up without artificial intelligence, a panel to view and configure projects, and that version one point zero. What changed most recently is in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, en la versión cero punto diez, que se llama «Estable»: solo correcciones y revisiones. La próxima es la uno punto cero, con el Management Center. Falta todavía, y lo decimos claro: un instalador que lo ponga sin inteligencia artificial, un panel para ver y configurar los proyectos, y esa versión uno punto cero. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, na versión cero punto dez, que se chama «Estable»: só correccións e revisións. A próxima é a un punto cero, co Management Center. Falta aínda, e dicímolo claro: un instalador que o poña sen intelixencia artificial, un panel para ver e configurar os proxectos, e esa versión un punto cero. O último que cambiou tenolo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, at version zero point ten, called «Stable»: fixes and reviews only. The next one is version one point zero, with the Management Center. Work remains, and we say so plainly: an installer that sets it up without artificial intelligence, a panel to view and configure projects, and that version one point zero. What changed most recently is in the What's new section, further down."
     },
     {
       "seccion": "resumen",
@@ -200,9 +192,9 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Las primeras versiones y los pilotos ya están hechos, y también las que añadieron la base, la medida del gasto, las preguntas con otros agentes, la interfaz y, la última, la versión cero punto diez punto uno, «Reparto y avisos», que pule la estable con avisos del estado de las comprobaciones y el reparto del trabajo a otros agentes. Lo que falta: la uno punto cero, que llegará con un panel local, el Management Center, para consultar y configurar. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. As primeiras versións e os pilotos xa están feitos, e tamén as que engadiron a base, a medida do gasto, as preguntas con outros axentes, a interface e, a última, a versión cero punto dez punto un, «Reparto e avisos», que pule a estable con avisos do estado das comprobacións e o reparto do traballo a outros axentes. O que falta: a un punto cero, que chegará cun panel local, o Management Center, para consultar e configurar. Debaixo están as novidades, semana a semana.",
-      "en": "In the progress section you see the road. The first versions and the pilots are done, and so are the ones that added the foundation, the spending measurement and the questions with other agents, the interface and, the latest, version zero point ten point one, «Sharing and warnings», which polishes the stable one with warnings about the state of the checks and sharing work with other agents. What is missing: version one point zero, which will arrive with a local panel, the Management Center, to browse and configure. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Las primeras versiones y los pilotos ya están hechos, y también las que añadieron la base, la medida del gasto, las preguntas con otros agentes, la interfaz y, la última, la versión cero punto diez, una versión estable, con un repaso de la documentación, la seguridad y los datos privados. Lo que falta: la uno punto cero, que llegará con un panel local, el Management Center, para consultar y configurar. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. As primeiras versións e os pilotos xa están feitos, e tamén as que engadiron a base, a medida do gasto, as preguntas con outros axentes, a interface e, a última, a versión cero punto dez, unha versión estable, cunha revisión da documentación, da seguridade e dos datos privados. O que falta: a un punto cero, que chegará cun panel local, o Management Center, para consultar e configurar. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. The first versions and the pilots are done, and so are the ones that added the foundation, the spending measurement and the questions with other agents, the interface and, the latest, version zero point ten, a stable version, with a review of the documentation, security and private data. What is missing: version one point zero, which will arrive with a local panel, the Management Center, to browse and configure. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "Las primeras versiones y los pilotos",
@@ -235,10 +227,10 @@
           "ver": "hito-0-9-front"
         },
         {
-          "frase": "la última, la versión cero punto diez punto uno",
-          "gl": "a última, a versión cero punto dez punto un",
-          "en": "the latest, version zero point ten point one",
-          "ver": "hito-0-10-1-reparto-y-avisos"
+          "frase": "la última, la versión cero punto diez",
+          "gl": "a última, a versión cero punto dez",
+          "en": "the latest, version zero point ten",
+          "ver": "hito-0-10-estable"
         },
         {
           "frase": "la uno punto cero, que llegará",

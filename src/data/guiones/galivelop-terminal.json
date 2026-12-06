@@ -1,0 +1,196 @@
+{
+  "pagina": "/proyectos/galivelop-terminal",
+  "audio": [],
+  "duracion": {},
+  "secciones": 7,
+  "narra": "2026-12-06",
+  "notas": [
+    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «GVTerm» letra a letra y luego «term», «ge-uve-term»; «Terminal» a la inglesa en «Galivelop Terminal» (tárminal); «Claude Code» a la inglesa (clod koud); «Rust» a la inglesa (rast); «Freya» (fréi-a); «Linux» (línux); «Windows» a la inglesa (uíndous); «CI» letra a letra, «si-ai»; «mod» a la inglesa (mod). «MIT» no se lee.",
+    "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran.",
+    "Envejece con cada versión (hoy la uno punto cero publicada, con las pruebas reales hechas; lo siguiente, un barrido del instalador). Sin número de tests ni de emuladores contados con cifra de la semana."
+  ],
+  "trozos": [
+    {
+      "seccion": "cabecera",
+      "es": "¿Y si tu terminal te dijera, sin preguntarle, qué pasa dentro de Claude Code? Eso es Galivelop Terminal, o GVTerm: un mod con línea de estado, un instalador de escritorio y unos temas de color para tu terminal. Es código abierto.",
+      "gl": "E se o teu terminal che dixese, sen preguntarlle, que pasa dentro de Claude Code? Iso é Galivelop Terminal, ou GVTerm: un mod con liña de estado, un instalador de escritorio e uns temas de cor para o teu terminal. É código aberto.",
+      "en": "What if your terminal told you, without asking, what is going on inside Claude Code? That is Galivelop Terminal, or GVTerm: a mod with a status line, a desktop installer and colour themes for your terminal. It is open source."
+    },
+    {
+      "seccion": "vistazo",
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto cero, del seis de diciembre, la primera versión completa. El instalador, los temas y el mod están probados en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente es un barrido de detalles del instalador. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto cero, do seis de decembro, a primeira versión completa. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte é un varrido de detalles do instalador. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The latest published version is one point zero, from the sixth of December, the first complete version. The installer, the themes and the mod are tested on real machines, with Linux and with Windows, and can be downloaded. Next is a clean-up of installer details. What changed most recently is in the What's new section, further down."
+    },
+    {
+      "seccion": "resumen",
+      "es": "Trabajar con Claude Code en la terminal deja muchas cosas por saber a simple vista. Cuánto contexto queda, qué modelo responde, qué hacen los subagentes, si el CI está en verde. GVTerm lo pone a la vista, dentro de tu sesión. Bajo el prompt hay una línea de estado con el proyecto, la rama, el modelo y los límites. Hay una tabla de subagentes, con su tiempo y su gasto. Muestra la tarea en curso y el estado del CI de la rama. Y usa colores con sentido: el verde, el celeste, el ámbar y el magenta dicen cómo está algo, siempre con su icono. Además hay temas de color para seis emuladores de terminal, y un instalador de escritorio que instala el mod y aplica los temas. Se usa así. Instalas el mod. Abres una sesión nueva. Eliges el idioma. Y aplicas un tema.",
+      "gl": "Traballar con Claude Code no terminal deixa moitas cousas por saber a simple vista. Canto contexto queda, que modelo responde, que fan os subaxentes, se o CI está en verde. GVTerm pono á vista, dentro da túa sesión. Baixo o prompt hai unha liña de estado co proxecto, a rama, o modelo e os límites. Hai unha táboa de subaxentes, co seu tempo e o seu gasto. Mostra a tarefa en curso e o estado do CI da rama. E usa cores con sentido: o verde, o celeste, o ámbar e o maxenta din como está algo, sempre coa súa icona. Ademais hai temas de cor para seis emuladores de terminal, e un instalador de escritorio que instala o mod e aplica os temas. Úsase así. Instalas o mod. Abres unha sesión nova. Elixes o idioma. E aplicas un tema.",
+      "en": "Working with Claude Code in the terminal leaves many things you cannot see at a glance. How much context is left, which model is answering, what the subagents are doing, whether the CI is green. GVTerm puts it in view, inside your session. Under the prompt there is a status line with the project, the branch, the model and the limits. There is a subagent table, with their time and cost. It shows the current task and the branch's CI status. And it uses colours that mean something: green, light blue, amber and magenta say how something is, always with its icon. There are also colour themes for six terminal emulators, and a desktop installer that installs the mod and applies the themes. This is how you use it. You install the mod. You open a new session. You choose the language. And you apply a theme.",
+      "enfoques": [
+        {
+          "frase": "línea de estado",
+          "gl": "liña de estado",
+          "en": "status line",
+          "ver": "caracteristica-linea-de-estado"
+        },
+        {
+          "frase": "tabla de subagentes",
+          "gl": "táboa de subaxentes",
+          "en": "subagent table",
+          "ver": "caracteristica-tabla-de-subagentes"
+        },
+        {
+          "frase": "la tarea en curso",
+          "gl": "a tarefa en curso",
+          "en": "the current task",
+          "ver": "caracteristica-tarea-en-curso-y-ci"
+        },
+        {
+          "frase": "colores con sentido",
+          "gl": "cores con sentido",
+          "en": "colours that mean something",
+          "ver": "caracteristica-colores-con-sentido"
+        },
+        {
+          "frase": "temas de color",
+          "gl": "temas de cor",
+          "en": "colour themes",
+          "ver": "caracteristica-temas-de-terminal"
+        },
+        {
+          "frase": "instalador de escritorio",
+          "gl": "instalador de escritorio",
+          "en": "desktop installer",
+          "ver": "caracteristica-instalador-de-escritorio"
+        },
+        {
+          "frase": "Instalas el mod",
+          "gl": "Instalas o mod",
+          "en": "You install the mod",
+          "ver": "paso-1"
+        },
+        {
+          "frase": "Abres una sesión nueva",
+          "gl": "Abres unha sesión nova",
+          "en": "You open a new session",
+          "ver": "paso-2"
+        },
+        {
+          "frase": "Eliges el idioma",
+          "gl": "Elixes o idioma",
+          "en": "You choose the language",
+          "ver": "paso-3"
+        },
+        {
+          "frase": "aplicas un tema",
+          "gl": "aplicas un tema",
+          "en": "you apply a theme",
+          "ver": "paso-4"
+        }
+      ]
+    },
+    {
+      "seccion": "afondo",
+      "es": "Si quieres ir a fondo, hay tres apartados. El primero cuenta qué enseña el mod hoy en tu sesión. El segundo explica los colores y lo que significan. Y el tercero lista los temas de terminal, y dice dónde se han probado.",
+      "gl": "Se queres ir a fondo, hai tres apartados. O primeiro conta que ensina o mod hoxe na túa sesión. O segundo explica as cores e o que significan. E o terceiro lista os temas de terminal, e di onde se probaron.",
+      "en": "If you want to go deeper, there are three sections. The first tells what the mod shows in your session today. The second explains the colours and what they mean. And the third lists the terminal themes, and says where they were tested.",
+      "enfoques": [
+        {
+          "frase": "El primero cuenta qué enseña",
+          "gl": "O primeiro conta que ensina",
+          "en": "The first tells what the mod shows",
+          "ver": "ap-mod"
+        },
+        {
+          "frase": "El segundo explica los colores",
+          "gl": "O segundo explica as cores",
+          "en": "The second explains the colours",
+          "ver": "ap-colores"
+        },
+        {
+          "frase": "el tercero lista los temas",
+          "gl": "o terceiro lista os temas",
+          "en": "the third lists the terminal themes",
+          "ver": "ap-temas"
+        }
+      ]
+    },
+    {
+      "seccion": "tecnica",
+      "es": "¿Y cómo está hecho? Mod, instalador y temas viven en un mismo repositorio, pero en carpetas separadas, y instalar el mod no copia lo demás. Un mod no puede cambiar los colores de tu emulador, y por eso los temas van aparte, y el instalador elige emuladores. El instalador es una aplicación de escritorio hecha en Rust, con Freya, sin Node ni navegador incrustado, para Linux y Windows. Empezó con otra herramienta y la rehicimos. Las versiones empiezan en la cero punto cero, una por rama. Y la tabla de trabajo en segundo plano tiene su propio registro. Por el camino aprendimos que un mod no sabe en qué emulador corre. Y que una versión cerrada puede olvidar tareas hechas.",
+      "gl": "E como está feito? Mod, instalador e temas viven nun mesmo repositorio, pero en cartafoles separados, e instalar o mod non copia o demais. Un mod non pode cambiar as cores do teu emulador, e por iso os temas van á parte, e o instalador elixe emuladores. O instalador é unha aplicación de escritorio feita en Rust, con Freya, sen Node nin navegador incrustado, para Linux e Windows. Comezou con outra ferramenta e refixémolo. As versións comezan na cero punto cero, unha por rama. E a táboa de traballo en segundo plano ten o seu propio rexistro. Polo camiño aprendemos que un mod non sabe en que emulador corre. E que unha versión pechada pode esquecer tarefas feitas.",
+      "en": "And how is it made? Mod, installer and themes live in one repository, but in separate folders, and installing the mod does not copy the rest. A mod cannot change your emulator's colours, so the themes go apart, and the installer picks emulators. The installer is a desktop app made in Rust, with Freya, with no Node or embedded browser, for Linux and Windows. It started with another tool and we rebuilt it. Versions start at zero point zero, one per branch. And the background-work table has its own record. Along the way we learned that a mod does not know which emulator it runs in. And that a closed version can forget finished tasks.",
+      "enfoques": [
+        {
+          "frase": "viven en un mismo repositorio",
+          "gl": "viven nun mesmo repositorio",
+          "en": "live in one repository",
+          "ver": "decision-1"
+        },
+        {
+          "frase": "Un mod no puede cambiar los colores",
+          "gl": "Un mod non pode cambiar as cores",
+          "en": "A mod cannot change your emulator's colours",
+          "ver": "decision-2"
+        },
+        {
+          "frase": "hecha en Rust, con Freya",
+          "gl": "feita en Rust, con Freya",
+          "en": "made in Rust, with Freya",
+          "ver": "decision-3"
+        },
+        {
+          "frase": "Las versiones empiezan",
+          "gl": "As versións comezan",
+          "en": "Versions start",
+          "ver": "decision-4"
+        },
+        {
+          "frase": "su propio registro",
+          "gl": "o seu propio rexistro",
+          "en": "its own record",
+          "ver": "decision-5"
+        }
+      ]
+    },
+    {
+      "seccion": "avance",
+      "es": "En el avance ves el camino. Está hecho todo lo previsto: el diseño, el instalador, el lenguaje y la marca dentro del mod, saber qué se espera, y las pruebas reales con la publicación de la uno punto cero. Lo que viene es un barrido del instalador. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Está feito todo o previsto: o deseño, o instalador, a linguaxe e a marca dentro do mod, saber que se espera, e as probas reais coa publicación da un punto cero. O que vén é un varrido do instalador. Debaixo están as novidades, semana a semana.",
+      "en": "In the roadmap you see the path. Everything planned is done. The design, the installer, the language and the brand inside the mod, knowing what is awaited, and the real tests with the release of one point zero. What comes next is an installer clean-up. Below is the news, week by week.",
+      "enfoques": [
+        {
+          "frase": "el diseño, el instalador",
+          "gl": "o deseño, o instalador",
+          "en": "The design, the installer",
+          "ver": "hito-0-1-instalador"
+        },
+        {
+          "frase": "el lenguaje y la marca",
+          "gl": "a linguaxe e a marca",
+          "en": "the language and the brand",
+          "ver": "hito-0-2-lenguaje-y-marca-en-el-mod"
+        },
+        {
+          "frase": "saber qué se espera",
+          "gl": "saber que se espera",
+          "en": "knowing what is awaited",
+          "ver": "hito-0-3-saber-que-se-espera"
+        },
+        {
+          "frase": "las pruebas reales",
+          "gl": "as probas reais",
+          "en": "the real tests",
+          "ver": "hito-1-0-pruebas-reales-y-publicacion"
+        }
+      ]
+    },
+    {
+      "seccion": "participar",
+      "es": "Galivelop Terminal está abierto a colaboración, y el código es público. Si quieres aportar, aprender o simplemente saber más, escríbenos y te contamos cómo. Gracias por escuchar.",
+      "gl": "Galivelop Terminal está aberto á colaboración, e o código é público. Se queres achegar, aprender ou simplemente saber máis, escríbenos e contámosche como. Grazas por escoitar.",
+      "en": "Galivelop Terminal is open to collaboration, and the code is public. If you want to contribute, learn, or simply find out more, write to us and we will tell you how. Thanks for listening."
+    }
+  ]
+}

@@ -1,28 +1,5 @@
 [
   {
-    "slug": "galivelop-voice-generator",
-    "tipo": "servicio",
-    "nombre": "Galivelop Voice Generator",
-    "acento": "#D9467A",
-    "icono": "audio",
-    "iconoPropio": "proyectos/galivelop-voice-generator/icono.svg",
-    "imagen": "proyectos/galivelop-voice-generator/proxima.webp",
-    "lema": {
-      "es": "Voces generadas con IA local para los proyectos del taller.",
-      "gl": "Voces xeradas con IA local para os proxectos do obradoiro.",
-      "en": "Voices generated with local AI for the workshop’s projects."
-    },
-    "fases": {
-      "hechas": 2,
-      "total": 8
-    },
-    "siguiente": {
-      "es": "el motor real de voz",
-      "gl": "o motor real de voz",
-      "en": "the real voice engine"
-    }
-  },
-  {
     "slug": "galivelop-forge",
     "tipo": "componente",
     "nombre": "Galivelop Forge",
@@ -44,98 +21,6 @@
       "en": "the training data"
     },
     "imagen": "proyectos/galivelop-forge/proxima.webp"
-  },
-  {
-    "slug": "galivelop-runtime",
-    "tipo": "componente",
-    "nombre": "Galivelop Runtime",
-    "acento": "#e3a008",
-    "iconoPropio": "proyectos/galivelop-runtime/icono.svg",
-    "icono": "cpu",
-    "lema": {
-      "es": "El núcleo común de los generadores locales: cola, turnos y un candado de máquina compartido.",
-      "gl": "O núcleo común dos xeradores locais: cola, quendas e un cadeado de máquina compartido.",
-      "en": "The shared core of the local generators: queue, turns and a shared machine lock."
-    },
-    "fases": {
-      "hechas": 4,
-      "total": 8
-    },
-    "siguiente": {
-      "es": "coordinar toda la máquina",
-      "gl": "coordinar toda a máquina",
-      "en": "coordinating the whole machine"
-    },
-    "imagen": "proyectos/galivelop-runtime/proxima.webp"
-  },
-  {
-    "slug": "galivelop-worlds",
-    "tipo": "juego",
-    "nombre": "Galivelop Worlds",
-    "acento": "#5aa832",
-    "icono": "globe",
-    "lema": {
-      "es": "Un kit para crear mundos de ficción vivos con IA local.",
-      "gl": "Un kit para crear mundos de ficción vivos con IA local.",
-      "en": "A kit for making living fictional worlds with local AI."
-    },
-    "fases": {
-      "hechas": 3,
-      "total": 7
-    },
-    "siguiente": {
-      "es": "la recuperación de textos del canon (RAG)",
-      "gl": "a recuperación de textos do canon (RAG)",
-      "en": "retrieval over the canon’s text (RAG)"
-    },
-    "iconoPropio": "proyectos/galivelop-worlds/icono.svg",
-    "imagen": "proyectos/galivelop-worlds/proxima.webp"
-  },
-  {
-    "slug": "galivelop-models",
-    "tipo": "componente",
-    "nombre": "Model Atlas",
-    "acento": "#b455c8",
-    "iconoPropio": "proyectos/galivelop-models/icono.svg",
-    "icono": "chart",
-    "lema": {
-      "es": "Qué modelo cabe en qué máquina.",
-      "gl": "Que modelo cabe en que máquina.",
-      "en": "Which model fits on which machine."
-    },
-    "fases": {
-      "hechas": 3,
-      "total": 5
-    },
-    "siguiente": {
-      "es": "las medidas reales",
-      "gl": "as medidas reais",
-      "en": "the real measurements"
-    },
-    "imagen": "proyectos/galivelop-models/proxima.webp"
-  },
-  {
-    "slug": "galivelop-artifacts",
-    "tipo": "componente",
-    "nombre": "Galivelop Artifacts",
-    "acento": "#b0683a",
-    "icono": "code",
-    "iconoPropio": "proyectos/galivelop-artifacts/icono.svg",
-    "lema": {
-      "es": "Un formato común y un validador para los archivos que se pasan entre los proyectos del taller.",
-      "gl": "Un formato común e un validador para os ficheiros que se pasan entre os proxectos do obradoiro.",
-      "en": "A shared format and a validator for the files the workshop’s projects pass to each other."
-    },
-    "fases": {
-      "hechas": 13,
-      "total": 15
-    },
-    "siguiente": {
-      "es": "llevarlo a los proyectos que lo usan",
-      "gl": "levalo aos proxectos que o usan",
-      "en": "bringing it to the projects that use it"
-    },
-    "imagen": "proyectos/galivelop-artifacts/proxima.webp"
   },
   {
     "slug": "galivelop-watch",

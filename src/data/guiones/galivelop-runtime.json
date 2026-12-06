@@ -1,0 +1,172 @@
+{
+  "pagina": "/proyectos/galivelop-runtime",
+  "audio": [],
+  "duracion": {},
+  "secciones": 7,
+  "narra": "2026-12-06",
+  "notas": [
+    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «Runtime» a la inglesa (rántaim); «grun» como «grán»; «Ollama» (olama); «Steam Deck» a la inglesa (estim dek); «Python» a la inglesa (páizon); «Linux» (línux); «Windows» a la inglesa (uíndous); «Evaluator» a la inglesa (evaliuéitor); «Forge» a la inglesa (forch); «Tarkor» (tarkór).",
+    "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran.",
+    "Envejece con cada versión (hoy la cero punto tres etiquetada; lo siguiente, la política de Ollama y etiquetar la cero punto seis), con la prueba real pendiente en una Steam Deck y con el momento en que cada herramienta use el núcleo."
+  ],
+  "trozos": [
+    {
+      "seccion": "cabecera",
+      "es": "¿Qué pasa cuando dos programas de inteligencia artificial piden la misma máquina a la vez? Galivelop Runtime es el núcleo que lo resuelve. Una cola, turnos y un candado de máquina compartido, para los generadores locales del taller.",
+      "gl": "Que pasa cando dous programas de intelixencia artificial piden a mesma máquina á vez? Galivelop Runtime é o núcleo que o resolve. Unha cola, quendas e un cadeado de máquina compartido, para os xeradores locais do obradoiro.",
+      "en": "What happens when two artificial intelligence programs ask for the same machine at once? Galivelop Runtime is the core that solves it. A queue, turns and a shared machine lock, for the workshop's local generators."
+    },
+    {
+      "seccion": "vistazo",
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. Hay tres versiones etiquetadas, hasta la cero punto tres. En el código principal hay ya más: reservar la GPU para cualquier programa y ver el estado de la máquina, aún sin versión etiquetada. Lo siguiente es la política de Ollama. Y falta algo importante, y lo contamos igual: probar de verdad, en una Steam Deck, una imagen, una voz y un texto a la vez. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. Hai tres versións etiquetadas, ata a cero punto tres. No código principal hai xa máis: reservar a GPU para calquera programa e ver o estado da máquina, aínda sen versión etiquetada. O seguinte é a política de Ollama. E falta algo importante, e contámolo igual: probar de verdade, nunha Steam Deck, unha imaxe, unha voz e un texto á vez. O último que cambiou tenso nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with the code open. There are three tagged versions, up to zero point three. The main code already has more: reserving the GPU for any program and seeing the state of the machine, not yet in a tagged version. Next comes the Ollama policy. And something important is missing, and we say so: really testing, on a Steam Deck, an image, a voice and a text at once. The latest changes are in the news, further down."
+    },
+    {
+      "seccion": "resumen",
+      "es": "Es una pieza que va por debajo, no una aplicación. Hace ocho cosas. Una cola para todos, donde los trabajos esperan y se pueden pausar o cancelar. Un candado de máquina, para que solo uno use la memoria a la vez. Un worker que saca cada trabajo y lo ejecuta con el motor de cada herramienta. Un turno de Ollama, para que respete ese candado. Un doctor que dice quién espera a quién. Y se copia dentro de cada herramienta, sin instalar nada aparte. Y en el código principal, otras dos: reservar la GPU para cualquier programa y mostrar el estado de la máquina.",
+      "gl": "É unha peza que vai por debaixo, non unha aplicación. Fai oito cousas. Unha cola para todos, onde os traballos agardan e se poden pausar ou cancelar. Un cadeado de máquina, para que só un use a memoria á vez. Un worker que saca cada traballo e o executa co motor de cada ferramenta. Unha quenda de Ollama, para que respecte ese cadeado. Un doutor que di quen agarda por quen. E cópiase dentro de cada ferramenta, sen instalar nada á parte. E no código principal, outras dúas: reservar a GPU para calquera programa e amosar o estado da máquina.",
+      "en": "It is a piece that runs underneath, not an application. It does eight things. One queue for everyone, where jobs wait and can be paused or cancelled. A machine lock, so only one uses the memory at a time. A worker that takes each job and runs it with each tool's engine. An Ollama turn, so it respects that lock. A doctor that says who is waiting for whom. And it is copied inside each tool, with nothing extra to install. And in the main code, two more: reserving the GPU for any program and showing the state of the machine.",
+      "enfoques": [
+        {
+          "frase": "Una cola para todos",
+          "gl": "Unha cola para todos",
+          "en": "One queue for everyone",
+          "ver": "caracteristica-una-cola-para-todos"
+        },
+        {
+          "frase": "Un candado de máquina",
+          "gl": "Un cadeado de máquina",
+          "en": "A machine lock",
+          "ver": "caracteristica-candado-de-maquina"
+        },
+        {
+          "frase": "Un worker que saca cada trabajo",
+          "gl": "Un worker que saca cada traballo",
+          "en": "A worker that takes each job",
+          "ver": "caracteristica-un-worker-con-motor-a-elegir"
+        },
+        {
+          "frase": "Un turno de Ollama",
+          "gl": "Unha quenda de Ollama",
+          "en": "An Ollama turn",
+          "ver": "caracteristica-turno-de-ollama"
+        },
+        {
+          "frase": "Un doctor que dice",
+          "gl": "Un doutor que di",
+          "en": "A doctor that says",
+          "ver": "caracteristica-un-doctor-que-lo-dice"
+        },
+        {
+          "frase": "se copia dentro de cada herramienta",
+          "gl": "cópiase dentro de cada ferramenta",
+          "en": "it is copied inside each tool",
+          "ver": "caracteristica-se-copia-dentro-de-cada-herramienta"
+        },
+        {
+          "frase": "reservar la GPU para cualquier programa",
+          "gl": "reservar a GPU para calquera programa",
+          "en": "reserving the GPU for any program",
+          "ver": "caracteristica-reservar-la-gpu-para-cualquier-programa"
+        },
+        {
+          "frase": "mostrar el estado de la máquina",
+          "gl": "amosar o estado da máquina",
+          "en": "showing the state of the machine",
+          "ver": "caracteristica-el-estado-de-la-maquina"
+        }
+      ]
+    },
+    {
+      "seccion": "afondo",
+      "es": "Hay tres apartados para ir más a fondo. El primero cuenta qué hay publicado. El segundo dice quién lo usa. Y el tercero dice dónde acaba: no genera nada, solo funciona en sistemas tipo Unix, no sale de la máquina y no decide prioridades.",
+      "gl": "Hai tres apartados para ir máis ao fondo. O primeiro conta que hai publicado. O segundo di quen o usa. E o terceiro di onde remata: non xera nada, só funciona en sistemas tipo Unix, non sae da máquina e non decide prioridades.",
+      "en": "There are three sections to go deeper. The first tells what is published. The second says who uses it. And the third says where it ends: it generates nothing, only works on Unix-style systems, never leaves the machine and sets no priorities.",
+      "enfoques": [
+        {
+          "frase": "El primero cuenta qué hay publicado",
+          "gl": "O primeiro conta que hai publicado",
+          "en": "The first tells what is published",
+          "ver": "ap-publicado"
+        },
+        {
+          "frase": "El segundo dice quién lo usa",
+          "gl": "O segundo di quen o usa",
+          "en": "The second says who uses it",
+          "ver": "ap-quien"
+        },
+        {
+          "frase": "Y el tercero dice dónde acaba",
+          "gl": "E o terceiro di onde remata",
+          "en": "And the third says where it ends",
+          "ver": "ap-limites"
+        }
+      ]
+    },
+    {
+      "seccion": "tecnica",
+      "es": "Para quien quiera la parte técnica. El candado es un candado sobre un archivo, y su protocolo está escrito, para que un programa en otro lenguaje lo respete. Lo publicado no se cambia: si hace falta otro formato, sale con otro número. Y el motor llega de fuera, así que el núcleo sirve para imagen, voz o texto.",
+      "gl": "Para quen queira a parte técnica. O cadeado é un cadeado sobre un ficheiro, e o seu protocolo está escrito, para que un programa noutra linguaxe o respecte. O publicado non se cambia: se fai falta outro formato, sae con outro número. E o motor chega de fóra, así que o núcleo serve para imaxe, voz ou texto.",
+      "en": "For those who want the technical side. The lock is a lock on a file, and its protocol is written down, so a program in another language can respect it. What is published does not change: if another format is needed, it comes out with a new number. And the engine comes from outside, so the core serves image, voice or text.",
+      "enfoques": [
+        {
+          "frase": "El candado es un candado sobre un archivo",
+          "gl": "O cadeado é un cadeado sobre un ficheiro",
+          "en": "The lock is a lock on a file",
+          "ver": "decision-2"
+        },
+        {
+          "frase": "Lo publicado no se cambia",
+          "gl": "O publicado non se cambia",
+          "en": "What is published does not change",
+          "ver": "decision-4"
+        },
+        {
+          "frase": "el motor llega de fuera",
+          "gl": "o motor chega de fóra",
+          "en": "the engine comes from outside",
+          "ver": "decision-3"
+        }
+      ]
+    },
+    {
+      "seccion": "avance",
+      "es": "¿Y lo que viene? El diseño y las tres primeras versiones están hechas. El turno de Ollama y la coordinación de la máquina están en curso: falta la política de Ollama y su prueba en la Steam Deck, además de la lectura de los resúmenes por Evaluator. La última es la versión uno punto cero, cuando la interfaz ya no necesite cambiar.",
+      "gl": "E o que vén? O deseño e as tres primeiras versións están feitas. A quenda de Ollama e a coordinación da máquina están en curso: falta a política de Ollama e a súa proba na Steam Deck, ademais da lectura dos resumos por Evaluator. A última é a versión un punto cero, cando a interface xa non precise cambiar.",
+      "en": "And what comes next? The design and the first three versions are done. The Ollama turn and the coordination of the machine are under way: still to come are the Ollama policy and its test on the Steam Deck, plus Evaluator reading the summaries. The last is version one point zero, when the interface no longer needs to change.",
+      "enfoques": [
+        {
+          "frase": "las tres primeras versiones están hechas",
+          "gl": "as tres primeiras versións están feitas",
+          "en": "the first three versions are done",
+          "ver": "hito-0-3-servidor-y-lanzador"
+        },
+        {
+          "frase": "El turno de Ollama",
+          "gl": "A quenda de Ollama",
+          "en": "The Ollama turn",
+          "ver": "hito-0-4-turno-de-ollama"
+        },
+        {
+          "frase": "la lectura de los resúmenes por Evaluator",
+          "gl": "a lectura dos resumos por Evaluator",
+          "en": "Evaluator reading the summaries",
+          "ver": "hito-0-5-evaluator"
+        },
+        {
+          "frase": "la versión uno punto cero",
+          "gl": "a versión un punto cero",
+          "en": "version one point zero",
+          "ver": "hito-1-0-interfaz-estable"
+        }
+      ]
+    },
+    {
+      "seccion": "participar",
+      "es": "Galivelop Runtime está abierto a colaboración, y el código es público. Si quieres aportar, aprender o simplemente saber más, escríbenos y te contamos cómo. Gracias por escuchar.",
+      "gl": "Galivelop Runtime está aberto a colaboración, e o código é público. Se queres achegar, aprender ou só saber máis, escríbenos e cóntámosche como. Grazas por escoitar.",
+      "en": "Galivelop Runtime is open to collaboration, and the code is public. If you want to contribute, learn, or simply find out more, write to us and we will tell you how. Thanks for listening."
+    }
+  ]
+}

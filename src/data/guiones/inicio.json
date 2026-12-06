@@ -55,7 +55,7 @@
           "frase": "un generador de voces",
           "gl": "un xerador de voces",
           "en": "a voice generator",
-          "ver": "proxima-galivelop-voice-generator"
+          "ver": "proyecto-galivelop-voice-generator"
         },
         {
           "frase": "una fábrica de datos",
@@ -67,25 +67,25 @@
           "frase": "un núcleo común",
           "gl": "un núcleo común",
           "en": "a shared core",
-          "ver": "proxima-galivelop-runtime"
+          "ver": "proyecto-galivelop-runtime"
         },
         {
           "frase": "un kit para crear mundos",
           "gl": "un kit para crear mundos",
           "en": "a kit for making living",
-          "ver": "proxima-galivelop-worlds"
+          "ver": "proyecto-galivelop-worlds"
         },
         {
           "frase": "una guía de qué modelo",
           "gl": "unha guía de que modelo",
           "en": "a guide to which model",
-          "ver": "proxima-galivelop-models"
+          "ver": "proyecto-galivelop-models"
         },
         {
           "frase": "un formato común",
           "gl": "un formato común",
           "en": "a shared format",
-          "ver": "proxima-galivelop-artifacts"
+          "ver": "proyecto-galivelop-artifacts"
         },
         {
           "frase": "un informe de cómo aguanta",

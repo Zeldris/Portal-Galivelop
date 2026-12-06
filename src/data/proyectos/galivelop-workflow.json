@@ -8,7 +8,7 @@
   "acento": "#3D6FD9",
   "icono": "proyectos/galivelop-workflow/icono.svg",
   "cabecera": "color",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-11-29",
   "categoria": {
     "es": "Herramienta · Flujo de trabajo para agentes de IA",
     "gl": "Ferramenta · Fluxo de traballo para axentes de IA",
@@ -37,9 +37,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.10.1 · próxima la 1.0 (Management Center)",
-    "gl": "En desenvolvemento · v0.10.1 · próxima a 1.0 (Management Center)",
-    "en": "In development · v0.10.1 · next up: 1.0 (Management Center)"
+    "es": "En desarrollo · v0.10.0 · próxima la 1.0 (Management Center)",
+    "gl": "En desenvolvemento · v0.10.0 · próxima a 1.0 (Management Center)",
+    "en": "In development · v0.10.0 · next up: 1.0 (Management Center)"
   },
   "etiquetas": ["Claude Code", "AGENTS.md", "Agent Skills", "Bash", "Python", "Git hooks"],
   "ogAlt": {
@@ -70,11 +70,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.10.1",
+      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.10.0",
       "etiqueta": {
-        "es": "Ver la versión 0.10.1",
-        "gl": "Ver a versión 0.10.1",
-        "en": "View version 0.10.1"
+        "es": "Ver la versión 0.10.0",
+        "gl": "Ver a versión 0.10.0",
+        "en": "View version 0.10.0"
       }
     }
   ],
@@ -126,9 +126,9 @@
       "en": "Galivelop-workflow extracts that method from Tarkor, this portal and other workshop projects, where it already works, and turns it into a versioned repository: rules in AGENTS.md (an open standard any agent understands), plus skills, scripts, hooks and templates in one place. An improvement is made once and reaches every project, and each one declares its own details in a small config file."
     },
     {
-      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.10.1, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará con el Management Center, tras la serie 0.x.",
-      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.10.1, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará co Management Center, tras a serie 0.x.",
-      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.10.1, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive with the Management Center, after the 0.x series."
+      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.10.0, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará con el Management Center, tras la serie 0.x.",
+      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.10.0, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará co Management Center, tras a serie 0.x.",
+      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.10.0, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive with the Management Center, after the 0.x series."
     },
     {
       "es": "Lo propio y lo que reutilizamos, separados. Es desarrollo del taller el método (relevos, bitácora, tres fases antes de publicar), las catorce skills propias, los ganchos y scripts que hacen cumplir las reglas, las plantillas y la forma de aplicarlo y actualizarlo. Para pensar antes de programar (interrogar un plan, investigar, prototipar, diagnosticar, diseñar módulos, hacer la retro) incluye quince skills de Matt Pocock, sin cambios en lo que hacen y con su licencia: de ellas aprendimos a trabajar así.",
@@ -2119,56 +2119,6 @@
       "items": [
         {
           "nombre": {
-            "es": "Reparto y avisos",
-            "gl": "Reparto e avisos",
-            "en": "Sharing and warnings"
-          },
-          "valor": "0.10.1 · 2026-12-02",
-          "texto": {
-            "es": "Pule la 0.10: el flujo espera a un CI pendiente, muestra su estado tras cada subida y avisa pronto de lo que falta antes de llegar a la rama protegida. La revisión es más exigente y el trabajo se reparte a subagentes de serie.",
-            "gl": "Pule a 0.10: o fluxo agarda por un CI pendente, amosa o seu estado tras cada subida e avisa cedo do que falta antes de chegar á rama protexida. A revisión é máis esixente e o traballo repártese a subaxentes de serie.",
-            "en": "Polishes 0.10: the workflow waits for a pending CI, shows its state after each push and warns early about what is missing before reaching the protected branch. Review is stricter and work is shared with subagents by default."
-          },
-          "detalle": [
-            {
-              "es": "Espera a un CI pendiente: con una espera configurable, termina con su resultado y la corta en cuanto algo falla.",
-              "gl": "Agarda por un CI pendente: cunha espera configurable, remata co seu resultado e córtaa en canto algo falla.",
-              "en": "Waits for a pending CI: with a configurable wait, it ends with its result and stops as soon as something fails."
-            },
-            {
-              "es": "Tras cada subida correcta, muestra el estado del CI de la anterior, para que un rojo no pase varias subidas sin verse.",
-              "gl": "Tras cada subida correcta, amosa o estado do CI da anterior, para que un vermello non pase varias subidas sen verse.",
-              "en": "After each successful push, it shows the CI state of the previous one, so a red does not go unseen for several pushes."
-            },
-            {
-              "es": "Avisa antes del primer envío a la rama protegida si falta la lista local de nombres privados, y puede crearla con los nombres que parecen privados.",
-              "gl": "Avisa antes do primeiro envío á rama protexida se falta a lista local de nomes privados, e pode críala cos nomes que parecen privados.",
-              "en": "Warns before the first push to the protected branch if the local list of private names is missing, and can create it with the names that look private."
-            },
-            {
-              "es": "Revisión más exigente: se rechaza un repaso que propone un barrido sin listar sus puntos leves, y el revisor no lanza subagentes anidados.",
-              "gl": "Revisión máis esixente: rexéitase un repaso que propón un varrido sen listar os seus puntos leves, e o revisor non lanza subaxentes aniñados.",
-              "en": "Stricter review: a pass that proposes a sweep without listing its minor points is refused, and the reviewer launches no nested subagents."
-            },
-            {
-              "es": "La plantilla de instrucciones queda más corta, de 154 a 145 líneas.",
-              "gl": "O modelo de instrucións queda máis curto, de 154 a 145 liñas.",
-              "en": "The instructions template gets shorter, from 154 to 145 lines."
-            },
-            {
-              "es": "El reparto de trabajo a subagentes viene activado de serie: la sesión principal planea, revisa y hace el commit.",
-              "gl": "O reparto de traballo a subaxentes ven activado de serie: a sesión principal planea, revisa e fai o commit.",
-              "en": "Work sharing with subagents is on by default: the main session plans, reviews and commits."
-            },
-            {
-              "es": "Más pulido: la actualización trae mejor la etiqueta, los avisos de lo abierto de todas las versiones son más claros y el CI de macOS solo corre en pull requests y etiquetas.",
-              "gl": "Máis pulido: a actualización trae mellor a etiqueta, os avisos do aberto de todas as versións son máis claros e o CI de macOS só corre en pull requests e etiquetas.",
-              "en": "More polish: updating fetches the tag better, notices about what is open across all versions are clearer and the macOS CI only runs on pull requests and tags."
-            }
-          ]
-        },
-        {
-          "nombre": {
             "es": "Estable",
             "gl": "Estable",
             "en": "Stable"
@@ -3372,20 +3322,6 @@
       }
     },
     {
-      "version": "0.10.1",
-      "nombre": {
-        "es": "Reparto y avisos",
-        "gl": "Reparto e avisos",
-        "en": "Sharing and warnings"
-      },
-      "estado": "hecho",
-      "detalle": {
-        "es": "Publicada el 2 de diciembre.",
-        "gl": "Publicada o 2 de decembro.",
-        "en": "Released on 2 December."
-      }
-    },
-    {
       "version": "1.0",
       "nombre": {
         "es": "Management Center: consulta",
@@ -3437,14 +3373,6 @@
     }
   ],
   "novedades": [
-    {
-      "fecha": "2026-12-02",
-      "texto": {
-        "es": "Publicada la 0.10.1: espera a un CI pendiente y avisa de su estado tras cada subida, avisa antes del primer envío a la rama protegida si falta la lista local de nombres privados, un repaso de revisión más exigente, una plantilla de instrucciones más corta y el reparto de trabajo a subagentes activado de serie.",
-        "gl": "Publicada a 0.10.1: agarda por un CI pendente e avisa do seu estado tras cada subida, avisa antes do primeiro envío á rama protexida se falta a lista local de nomes privados, un repaso de revisión máis esixente, un modelo de instrucións máis curto e o reparto de traballo a subaxentes activado de serie.",
-        "en": "Version 0.10.1 is out: it waits for a pending CI and reports its state after each push, warns before the first push to the protected branch if the local list of private names is missing, a stricter review pass, a shorter instructions template and work sharing with subagents on by default."
-      }
-    },
     {
       "fecha": "2026-11-29",
       "texto": {
@@ -3548,6 +3476,14 @@
         "gl": "Publicada a 0.5.2, de arranxos: o arranque avisa dun contexto demasiado grande ou dun bucle de compactacións, a bitácora arquívase por versións e o cadeado do check deixa de bloquear en falso.",
         "en": "Version 0.5.2 is out, with fixes: startup warns about an oversized context or a compaction loop, the log is archived by version and the check’s lock stops blocking by mistake."
       }
+    },
+    {
+      "fecha": "2026-11-05",
+      "texto": {
+        "es": "Publicada la 0.5.1, de arreglos: el check no se repite cuando un commit solo añade la marca de revisión, la actualización respeta los pasos propios del CI de cada proyecto y ya no borra scripts que algo sigue usando, y los subagentes que escriben trabajan siempre en su propia copia del repositorio.",
+        "gl": "Publicada a 0.5.1, de arranxos: o check non se repite cando un commit só engade a marca de revisión, a actualización respecta os pasos propios do CI de cada proxecto e xa non borra scripts que algo segue a usar, e os subaxentes que escriben traballan sempre na súa propia copia do repositorio.",
+        "en": "Version 0.5.1 is out, with fixes: the check no longer reruns when a commit only adds the review mark, updating keeps each project’s own CI steps and no longer deletes scripts that something still uses, and subagents that write always work in their own copy of the repository."
+      }
     }
   ],
   "cifras": [
@@ -3568,7 +3504,7 @@
       }
     },
     {
-      "valor": "4264",
+      "valor": "4189",
       "etiqueta": {
         "es": "pruebas automáticas",
         "gl": "probas automáticas",

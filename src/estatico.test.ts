@@ -240,7 +240,10 @@ describe('páginas estáticas', () => {
       const miniaturas = [
         ...leer(`${prefijo}equipo`).matchAll(/<img src="[^"]*portada-mini\.webp"[^>]*>/g),
       ];
-      expect(miniaturas.length).toBeGreaterThan(0);
+      // Con muchas fichas el menú es compacto (sin miniaturas); si las hay, llevan medidas.
+      const compacto = leer(`${prefijo}equipo`).includes('submenu-panel compacto');
+      if (compacto) expect(miniaturas).toHaveLength(0);
+      else expect(miniaturas.length).toBeGreaterThan(0);
       for (const [img] of miniaturas) expect(img).toContain('width="56" height="40"');
     }
   });

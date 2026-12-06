@@ -1,0 +1,847 @@
+{
+  "slug": "galivelop-terminal",
+  "nombre": "Galivelop Terminal",
+  "orden": 7,
+  "colaboracion": "abierta",
+  "estado": "desarrollo",
+  "tipo": "herramienta",
+  "acento": "#6C5CE7",
+  "actualizado": "2026-12-06",
+  "categoria": {
+    "es": "Mod, instalador y temas para Claude Code en la terminal",
+    "gl": "Mod, instalador e temas para Claude Code no terminal",
+    "en": "Mod, installer and themes for Claude Code in the terminal"
+  },
+  "lema": {
+    "es": "Tu terminal, a la vista.",
+    "gl": "O teu terminal, á vista.",
+    "en": "Your terminal, at a glance."
+  },
+  "resumen": {
+    "es": "GVTerm (Galivelop Terminal) pone a la vista, dentro de Claude Code, lo que antes había que preguntar: en qué proyecto y rama estás, qué modelo trabaja, cuánto contexto queda, qué hacen los subagentes y cómo va el CI. Son un mod, un instalador de escritorio y unos temas de color para tu terminal.",
+    "gl": "GVTerm (Galivelop Terminal) pon á vista, dentro de Claude Code, o que antes había que preguntar: en que proxecto e rama estás, que modelo traballa, canto contexto queda, que fan os subagentes e como vai o CI. Son un mod, un instalador de escritorio e uns temas de cor para o teu terminal.",
+    "en": "GVTerm (Galivelop Terminal) puts in view, inside Claude Code, what you used to have to ask: which project and branch you are on, which model is working, how much context is left, what the subagents are doing and how the CI is going. It is a mod, a desktop installer and colour themes for your terminal."
+  },
+  "seo": {
+    "descripcion": {
+      "es": "Mod para Claude Code con línea de estado, tabla de subagentes y estado del CI, más un instalador de escritorio y temas de terminal. Código abierto.",
+      "gl": "Mod para Claude Code con liña de estado, táboa de subagentes e estado do CI, máis un instalador de escritorio e temas de terminal. Código aberto.",
+      "en": "A Claude Code mod with a status line, a subagent table and CI status, plus a desktop installer and terminal themes. Open source."
+    }
+  },
+  "fase": {
+    "es": "En desarrollo · v1.0.0 · próxima: barrido del instalador",
+    "gl": "En desenvolvemento · v1.0.0 · próxima: varrido do instalador",
+    "en": "In development · v1.0.0 · next: installer clean-up"
+  },
+  "etiquetas": [
+    "Claude Code",
+    "Rust",
+    "Freya",
+    "TypeScript",
+    "Linux",
+    "Windows",
+    "CLI"
+  ],
+  "portada": {
+    "src": "proyectos/galivelop-terminal/portada.webp",
+    "mini": "proyectos/galivelop-terminal/portada-mini.webp",
+    "ancho": 1600,
+    "alto": 900,
+    "alt": {
+      "es": "Portada de Galivelop Terminal: una terminal de papel flotando en el mar grabado, con una banda índigo y un barco de papel en la línea de estado.",
+      "gl": "Portada de Galivelop Terminal: un terminal de papel flotando no mar gravado, cunha banda índigo e un barco de papel na liña de estado.",
+      "en": "Cover of Galivelop Terminal: a paper terminal floating on the engraved sea, with an indigo band and a paper boat on the status line."
+    }
+  },
+  "enlaces": [
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-terminal",
+      "etiqueta": {
+        "es": "Ver el código en GitHub",
+        "gl": "Ver o código en GitHub",
+        "en": "View the code on GitHub"
+      }
+    },
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.0",
+      "etiqueta": {
+        "es": "Ver la versión 1.0.0",
+        "gl": "Ver a versión 1.0.0",
+        "en": "View version 1.0.0"
+      }
+    }
+  ],
+  "galeria": [],
+  "capturas": [],
+  "descripcion": [
+    {
+      "es": "Trabajar con Claude Code en la terminal deja muchas cosas por saber a simple vista: cuánto contexto queda, qué modelo está respondiendo, qué hacen los subagentes, cuánto llevan gastado o si el CI de la rama está en verde. Para saberlo había que preguntar o ir a mirar a otro sitio.",
+      "gl": "Traballar con Claude Code no terminal deixa moitas cousas por saber a simple vista: canto contexto queda, que modelo está a responder, que fan os subagentes, canto levan gastado ou se o CI da rama está en verde. Para sabelo había que preguntar ou ir mirar a outro sitio.",
+      "en": "Working with Claude Code in the terminal leaves many things you cannot see at a glance: how much context is left, which model is answering, what the subagents are doing, how much they have spent, or whether the branch’s CI is green. To find out, you had to ask or go and look somewhere else."
+    },
+    {
+      "es": "GVTerm es un mod: código que corre dentro de tu sesión de Claude Code y dibuja una línea de estado bajo el prompt, un panel con /gvterm y una tabla del trabajo en segundo plano. El panel se abre a ventana entera o en un resumen de una fila, y en un repositorio con Galivelop-workflow enseña el flujo. Está en castellano o en inglés, según el idioma del sistema.",
+      "gl": "GVTerm é un mod: código que corre dentro da túa sesión de Claude Code e debuxa unha liña de estado baixo o prompt, un panel con /gvterm e unha táboa do traballo en segundo plano. O panel ábrese a ventá enteira ou nun resumo dunha fila, e nun repositorio con Galivelop-workflow ensina o fluxo. Está en castelán ou en inglés, segundo o idioma do sistema.",
+      "en": "GVTerm is a mod: code that runs inside your Claude Code session and draws a status line under the prompt, a panel with /gvterm and a background-work table. The panel opens full-window or as a one-row summary, and in a repository with Galivelop-workflow it shows the workflow. It speaks Spanish or English, depending on the system language."
+    },
+    {
+      "es": "El repositorio tiene tres piezas: el mod, un instalador de escritorio para Linux y Windows que lo instala y lo actualiza, y unos temas de color para seis emuladores de terminal. Como un mod no puede cambiar los colores del emulador, los temas van aparte y los aplica el instalador, o tú a mano.",
+      "gl": "O repositorio ten tres pezas: o mod, un instalador de escritorio para Linux e Windows que o instala e o actualiza, e uns temas de cor para seis emuladores de terminal. Como un mod non pode cambiar as cores do emulador, os temas van á parte e aplícaos o instalador, ou ti a man.",
+      "en": "The repository has three pieces: the mod, a desktop installer for Linux and Windows that installs and updates it, and colour themes for six terminal emulators. Since a mod cannot change the emulator’s colours, the themes go apart and the installer applies them, or you do it by hand."
+    },
+    {
+      "es": "Con la versión 1.0.0, publicada el 6 de diciembre de 2026, el MVP está cerrado: el instalador, los temas y el mod se han probado a mano en Linux y Windows reales, y hay descargas para ambos. Es un mod de terceros: corre código dentro de tu sesión, así que su README pide leer antes lo que registra. Lo que aún no hemos visto en pantalla, como los modelos de IA locales con un Ollama real, se cuenta como en camino.",
+      "gl": "Coa versión 1.0.0, publicada o 6 de decembro de 2026, o MVP está pechado: o instalador, os temas e o mod probáronse a man en Linux e Windows reais, e hai descargas para ambos. É un mod de terceiros: corre código dentro da túa sesión, así que o seu README pide ler antes o que rexistra. O que aínda non vimos en pantalla, como os modelos de IA locais cun Ollama real, cóntase como en camiño.",
+      "en": "With version 1.0.0, published on 6 December 2026, the MVP is closed: the installer, the themes and the mod have been tested by hand on real Linux and Windows machines, and there are downloads for both. It is a third-party mod: it runs code inside your session, so its README asks you to read what it records first. What we have not yet seen on screen, such as local AI models with a real Ollama, is told as on its way."
+    }
+  ],
+  "lineas": [
+    "producto"
+  ],
+  "aprendizajes": [
+    {
+      "es": "Un mod no sabe en qué emulador corre ni puede cambiar sus colores: solo pinta lo que dibuja. Por eso los temas son una pieza aparte y el instalador elige emuladores, no versiones de Claude Code.",
+      "gl": "Un mod non sabe en que emulador corre nin pode cambiar as súas cores: só pinta o que debuxa. Por iso os temas son unha peza á parte e o instalador elixe emuladores, non versións de Claude Code.",
+      "en": "A mod does not know which emulator it runs in and cannot change its colours: it only paints what it draws. That is why the themes are a separate piece and the installer picks emulators, not Claude Code versions."
+    },
+    {
+      "es": "Una versión cerrada puede olvidar tareas hechas: el check del registro de cambios pasó a exigir que cada tarea hecha de la versión salga nombrada.",
+      "gl": "Unha versión pechada pode esquecer tarefas feitas: o check do rexistro de cambios pasou a esixir que cada tarefa feita da versión saia nomeada.",
+      "en": "A closed version can forget finished tasks: the changelog check now requires every finished task of the version to be named."
+    }
+  ],
+  "caracteristicas": [
+    {
+      "icono": "gauge",
+      "titulo": {
+        "es": "Línea de estado",
+        "gl": "Liña de estado",
+        "en": "Status line"
+      },
+      "texto": {
+        "es": "Bajo el prompt: proyecto, rama, modelo, contexto, límites, temperaturas y commits sin subir. Las temperaturas salen solo con ciertos sensores de Linux; en otros equipos no salen y el resto funciona.",
+        "gl": "Baixo o prompt: proxecto, rama, modelo, contexto, límites, temperaturas e commits sen subir. As temperaturas saen só con certos sensores de Linux; noutros equipos non saen e o resto funciona.",
+        "en": "Under the prompt: project, branch, model, context, limits, temperatures and unpushed commits. Temperatures show only with certain Linux sensors; on other machines they do not and the rest works."
+      }
+    },
+    {
+      "icono": "chart",
+      "titulo": {
+        "es": "Tabla de subagentes",
+        "gl": "Táboa de subagentes",
+        "en": "Subagent table"
+      },
+      "texto": {
+        "es": "Subagentes, shells, monitores, workflows y tareas programadas: su estado, tiempo y gasto, con aviso al acabar o fallar. Los terminados siguen dos minutos.",
+        "gl": "Subaxentes, shells, monitores, workflows e tarefas programadas: o seu estado, tempo e gasto, con aviso ao rematar ou fallar. Os terminados seguen dous minutos.",
+        "en": "Subagents, shells, monitors, workflows and scheduled tasks: their status, time and cost, with a notice when they finish or fail. Finished ones stay for two minutes."
+      }
+    },
+    {
+      "icono": "code",
+      "titulo": {
+        "es": "Tarea en curso y CI",
+        "gl": "Tarefa en curso e CI",
+        "en": "Current task and CI"
+      },
+      "texto": {
+        "es": "Muestra la tarea en la que trabajas, sacada de la rama o del último commit, y el estado del CI de la rama, que consulta cada cinco minutos si tienes gh con sesión iniciada.",
+        "gl": "Mostra a tarefa na que traballas, sacada da rama ou do último commit, e o estado do CI da rama, que consulta cada cinco minutos se tes gh con sesión iniciada.",
+        "en": "Shows the task you are on, taken from the branch or the last commit, and the branch’s CI status, checked every five minutes if you have gh signed in."
+      }
+    },
+    {
+      "icono": "chart",
+      "titulo": {
+        "es": "Espera, flujo y modelos locales",
+        "gl": "Espera, fluxo e modelos locais",
+        "en": "Waiting, workflow and local models"
+      },
+      "texto": {
+        "es": "La línea de estado dice qué espera la sesión: un permiso, una pregunta o el límite de uso. El panel enseña el siguiente paso del flujo y los modelos de IA locales cargados.",
+        "gl": "A liña de estado di que espera a sesión: un permiso, unha pregunta ou o límite de uso. O panel ensina o seguinte paso do fluxo e os modelos de IA locais cargados.",
+        "en": "The status line says what the session is waiting for: a permission, a question or the usage limit. The panel shows the workflow’s next step and the loaded local AI models."
+      }
+    },
+    {
+      "icono": "highlighter",
+      "titulo": {
+        "es": "Colores con sentido",
+        "gl": "Cores con sentido",
+        "en": "Colours that mean something"
+      },
+      "texto": {
+        "es": "Verde, celeste, ámbar y magenta dicen siempre cómo está algo, y siempre con su icono, sobre la paleta Galivelop, oscura o clara según tu tema. Azul, morado, claro y gris son títulos, modelo, datos y etiquetas: no indican estado.",
+        "gl": "Verde, celeste, ámbar e maxenta din sempre como está algo, e sempre coa súa icona, sobre a paleta Galivelop, escura ou clara segundo o teu tema. Azul, morado, claro e gris son títulos, modelo, datos e etiquetas: non indican estado.",
+        "en": "Green, light blue, amber and magenta always say how something is, always with its icon, on the Galivelop palette, dark or light to match your theme. Blue, purple, light and grey are titles, model, data and labels: they do not indicate status."
+      }
+    },
+    {
+      "icono": "sparkles",
+      "titulo": {
+        "es": "Temas de terminal",
+        "gl": "Temas de terminal",
+        "en": "Terminal themes"
+      },
+      "texto": {
+        "es": "Los colores Galivelop, en oscuro y en claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal y Windows Terminal, generados desde una sola paleta. Probados a mano en Linux y Windows reales.",
+        "gl": "As cores Galivelop, en escuro e en claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal e Windows Terminal, xeradas desde unha soa paleta. Probados a man en Linux e Windows reais.",
+        "en": "The Galivelop colours, dark and light, for Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal and Windows Terminal, generated from a single palette. Tested by hand on real Linux and Windows machines."
+      }
+    },
+    {
+      "icono": "cpu",
+      "titulo": {
+        "es": "Instalador de escritorio",
+        "gl": "Instalador de escritorio",
+        "en": "Desktop installer"
+      },
+      "texto": {
+        "es": "Una aplicación para Linux y Windows que detecta tus emuladores, instala y actualiza el mod y aplica o quita los temas que marques. Sigue el tema claro u oscuro del sistema y se descarga como AppImage, .deb o .exe; el icono es provisional.",
+        "gl": "Unha aplicación para Linux e Windows que detecta os teus emuladores, instala e actualiza o mod e aplica ou quita os temas que marques. Segue o tema claro ou escuro do sistema e descárgase como AppImage, .deb ou .exe; a icona é provisional.",
+        "en": "An app for Linux and Windows that detects your emulators, installs and updates the mod and applies or removes the themes you tick. It follows the system’s light or dark theme and is downloaded as an AppImage, .deb or .exe; the icon is provisional."
+      }
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": {
+        "es": "Instalar el mod",
+        "gl": "Instalar o mod",
+        "en": "Install the mod"
+      },
+      "texto": {
+        "es": "Se descarga el instalador de la release, o se añade el repositorio como marketplace de Claude Code y se instala el mod con dos órdenes. Ya funciona.",
+        "gl": "Descárgase o instalador da release, ou engádese o repositorio como marketplace de Claude Code e instálase o mod con dúas ordes. Xa funciona.",
+        "en": "You download the installer from the release, or add the repository as a Claude Code marketplace and install the mod with two commands. It already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Abrir una sesión nueva",
+        "gl": "Abrir unha sesión nova",
+        "en": "Open a new session"
+      },
+      "texto": {
+        "es": "La línea de estado aparece bajo el prompt, y /gvterm abre el panel con la tabla del trabajo en segundo plano. Ya funciona.",
+        "gl": "A liña de estado aparece baixo o prompt, e /gvterm abre o panel coa táboa do traballo en segundo plano. Xa funciona.",
+        "en": "The status line appears under the prompt, and /gvterm opens the panel with the background-work table. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Elegir idioma",
+        "gl": "Elixir idioma",
+        "en": "Choose a language"
+      },
+      "texto": {
+        "es": "Sigue el idioma del sistema; /gvterm-lang cambia entre castellano e inglés. Ya funciona.",
+        "gl": "Segue o idioma do sistema; /gvterm-lang cambia entre castelán e inglés. Xa funciona.",
+        "en": "It follows the system language; /gvterm-lang switches between Spanish and English. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Aplicar un tema",
+        "gl": "Aplicar un tema",
+        "en": "Apply a theme"
+      },
+      "texto": {
+        "es": "Se copia el tema de tu emulador a mano, con los pasos del repositorio, o lo aplica el instalador. Ya funciona.",
+        "gl": "Cópiase o tema do teu emulador a man, cos pasos do repositorio, ou aplícao o instalador. Xa funciona.",
+        "en": "You copy your emulator’s theme by hand, following the repository’s steps, or the installer applies it. It already works."
+      }
+    }
+  ],
+  "apartados": [
+    {
+      "id": "mod",
+      "titulo": {
+        "es": "Qué enseña el mod",
+        "gl": "Que ensina o mod",
+        "en": "What the mod shows"
+      },
+      "intro": {
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.0.0.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.0.0.",
+        "en": "What shows up today in your Claude Code session, as it stands in version 1.0.0."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "Línea de estado",
+            "gl": "Liña de estado",
+            "en": "Status line"
+          },
+          "texto": {
+            "es": "Proyecto, rama, modelo, contexto, límites, temperaturas y commits sin subir.",
+            "gl": "Proxecto, rama, modelo, contexto, límites, temperaturas e commits sen subir.",
+            "en": "Project, branch, model, context, limits, temperatures and unpushed commits."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Panel /gvterm",
+            "gl": "Panel /gvterm",
+            "en": "/gvterm panel"
+          },
+          "texto": {
+            "es": "El estado completo en una pantalla, con la tabla del trabajo en segundo plano incluida. Con /gvterm full, a ventana entera; con /gvterm mini, un resumen de una fila sobre el prompt.",
+            "gl": "O estado completo nunha pantalla, coa táboa do traballo en segundo plano incluída. Con /gvterm full, a ventá enteira; con /gvterm mini, un resumo dunha fila sobre o prompt.",
+            "en": "The full status on one screen, background-work table included. With /gvterm full, full-window; with /gvterm mini, a one-row summary above the prompt."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Subagentes",
+            "gl": "Subagentes",
+            "en": "Subagents"
+          },
+          "texto": {
+            "es": "Con menos de 96 columnas se oculta el tipo y el estado queda en icono.",
+            "gl": "Con menos de 96 columnas ocúltase o tipo e o estado queda en icona.",
+            "en": "With fewer than 96 columns the type is hidden and the status becomes an icon."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Etiquetas y recuadros",
+            "gl": "Etiquetas e recadros",
+            "en": "Labels and boxes"
+          },
+          "texto": {
+            "es": "Una etiqueta de color delante de cada herramienta, y confirmaciones y preguntas recuadradas.",
+            "gl": "Unha etiqueta de cor diante de cada ferramenta, e confirmacións e preguntas recadradas.",
+            "en": "A coloured label in front of each tool, and boxed confirmations and questions."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Qué espera la sesión",
+            "gl": "Que espera a sesión",
+            "en": "What the session awaits"
+          },
+          "texto": {
+            "es": "Un permiso con su herramienta, una pregunta, un diálogo, el límite de uso con la hora a la que vuelve, o el trabajo en segundo plano que sigue en marcha.",
+            "gl": "Un permiso coa súa ferramenta, unha pregunta, un diálogo, o límite de uso coa hora á que volve, ou o traballo en segundo plano que segue en marcha.",
+            "en": "A permission with its tool, a question, a dialog, the usage limit with the time it returns, or the background work still running."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Flujo",
+            "gl": "Fluxo",
+            "en": "Workflow"
+          },
+          "texto": {
+            "es": "En un repositorio con Galivelop-workflow: el siguiente paso, las preguntas abiertas, las compactaciones frente a su presupuesto y las líneas desde la última revisión.",
+            "gl": "Nun repositorio con Galivelop-workflow: o seguinte paso, as preguntas abertas, as compactacións fronte ao seu orzamento e as liñas desde a última revisión.",
+            "en": "In a repository with Galivelop-workflow: the next step, open questions, compactions against their budget and lines since the last review."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Modelos de IA locales",
+            "gl": "Modelos de IA locais",
+            "en": "Local AI models"
+          },
+          "texto": {
+            "es": "Los cargados en Ollama, llama.cpp o LM Studio, con su modelo y, si la sesión los usó desde un shell, lo que hacen. Aún por ver con un Ollama real.",
+            "gl": "Os cargados en Ollama, llama.cpp ou LM Studio, co seu modelo e, se a sesión os usou desde un shell, o que fan. Aínda por ver cun Ollama real.",
+            "en": "Those loaded in Ollama, llama.cpp or LM Studio, with their model and, if the session used them from a shell, what they do. Still to see with a real Ollama."
+          }
+        }
+      ]
+    },
+    {
+      "id": "colores",
+      "titulo": {
+        "es": "Los colores y lo que significan",
+        "gl": "As cores e o que significan",
+        "en": "The colours and what they mean"
+      },
+      "intro": {
+        "es": "El color dice cómo está algo, y el icono lo repite para quien no distingue colores.",
+        "gl": "A cor di como está algo, e a icona repíteo para quen non distingue cores.",
+        "en": "Colour says how something is, and the icon repeats it for anyone who cannot tell colours apart."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "Verde ✓",
+            "gl": "Verde ✓",
+            "en": "Green ✓"
+          },
+          "texto": {
+            "es": "Bien o terminado.",
+            "gl": "Ben ou terminado.",
+            "en": "Fine or finished."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Celeste ●",
+            "gl": "Celeste ●",
+            "en": "Light blue ●"
+          },
+          "texto": {
+            "es": "En marcha.",
+            "gl": "En marcha.",
+            "en": "Running."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Ámbar ◌",
+            "gl": "Ámbar ◌",
+            "en": "Amber ◌"
+          },
+          "texto": {
+            "es": "En espera, en cola o pide tu atención.",
+            "gl": "En espera, en cola ou pide a túa atención.",
+            "en": "Waiting, queued or needing your attention."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Magenta ✗",
+            "gl": "Maxenta ✗",
+            "en": "Magenta ✗"
+          },
+          "texto": {
+            "es": "Fallo, detenido o peligro.",
+            "gl": "Fallo, detido ou perigo.",
+            "en": "Failure, stopped or danger."
+          }
+        }
+      ]
+    },
+    {
+      "id": "temas",
+      "titulo": {
+        "es": "Temas de terminal",
+        "gl": "Temas de terminal",
+        "en": "Terminal themes"
+      },
+      "intro": {
+        "es": "Seis emuladores, cada uno con su versión oscura y su versión clara; el oscuro es el de por defecto.",
+        "gl": "Seis emuladores, cada un coa súa versión escura e a súa versión clara; o escuro é o de por defecto.",
+        "en": "Six emulators, each with a dark and a light version; dark is the default."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "En Linux",
+            "gl": "En Linux",
+            "en": "On Linux"
+          },
+          "texto": {
+            "es": "Konsole, Kitty, Alacritty, Ghostty y GNOME Terminal.",
+            "gl": "Konsole, Kitty, Alacritty, Ghostty e GNOME Terminal.",
+            "en": "Konsole, Kitty, Alacritty, Ghostty and GNOME Terminal."
+          }
+        },
+        {
+          "nombre": {
+            "es": "En Windows",
+            "gl": "En Windows",
+            "en": "On Windows"
+          },
+          "texto": {
+            "es": "Windows Terminal.",
+            "gl": "Windows Terminal.",
+            "en": "Windows Terminal."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Tipografía",
+            "gl": "Tipografía",
+            "en": "Typeface"
+          },
+          "texto": {
+            "es": "Ningún tema cambia tu tipografía; se recomienda JetBrains Mono.",
+            "gl": "Ningún tema cambia a túa tipografía; recomendase JetBrains Mono.",
+            "en": "No theme changes your typeface; JetBrains Mono is recommended."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Probados en máquinas reales",
+            "gl": "Probados en máquinas reais",
+            "en": "Tested on real machines"
+          },
+          "texto": {
+            "es": "Los temas, el mod y el instalador se han probado a mano en Linux y Windows reales.",
+            "gl": "Os temas, o mod e o instalador probáronse a man en Linux e Windows reais.",
+            "en": "The themes, the mod and the installer have been tested by hand on real Linux and Windows machines."
+          }
+        }
+      ]
+    }
+  ],
+  "ficha": [
+    {
+      "capa": {
+        "es": "Mod",
+        "gl": "Mod",
+        "en": "Mod"
+      },
+      "tecnologias": [
+        {
+          "es": "Plugin de Claude Code, sin dependencias de servidor",
+          "gl": "Plugin de Claude Code, sen dependencias de servidor",
+          "en": "Claude Code plugin, no server dependencies"
+        },
+        {
+          "es": "Distribuido como marketplace de GitHub",
+          "gl": "Distribuído como marketplace de GitHub",
+          "en": "Distributed as a GitHub marketplace"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Instalador",
+        "gl": "Instalador",
+        "en": "Installer"
+      },
+      "tecnologias": [
+        "Tauri v2",
+        "Rust",
+        {
+          "es": "Interfaz con React y Vite",
+          "gl": "Interface con React e Vite",
+          "en": "Interface with React and Vite"
+        },
+        {
+          "es": "Linux y Windows",
+          "gl": "Linux e Windows",
+          "en": "Linux and Windows"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Temas",
+        "gl": "Temas",
+        "en": "Themes"
+      },
+      "tecnologias": [
+        {
+          "es": "Generados desde una sola paleta",
+          "gl": "Xerados desde unha soa paleta",
+          "en": "Generated from a single palette"
+        },
+        {
+          "es": "Seis emuladores, oscuro y claro",
+          "gl": "Seis emuladores, escuro e claro",
+          "en": "Six emulators, dark and light"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Licencia",
+        "gl": "Licenza",
+        "en": "Licence"
+      },
+      "tecnologias": [
+        "MIT"
+      ]
+    }
+  ],
+  "hitos": [
+    {
+      "version": "0.0",
+      "nombre": {
+        "es": "Diseño",
+        "gl": "Deseño",
+        "en": "Design"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "El flujo de trabajo, el glosario, las decisiones y la marca. No se publica y no lleva código.",
+        "gl": "O fluxo de traballo, o glosario, as decisións e a marca. Non se publica e non leva código.",
+        "en": "The workflow, the glossary, the decisions and the brand. It is not published and carries no code."
+      }
+    },
+    {
+      "version": "0.1",
+      "nombre": {
+        "es": "Instalador",
+        "gl": "Instalador",
+        "en": "Installer"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "El repositorio partido en mod, instalador y temas; los temas para seis emuladores, la temperatura también con otros sensores y el primer instalador de escritorio. Más tarde se rehízo en Rust, en la 1.0.",
+        "gl": "O repositorio partido en mod, instalador e temas; os temas para seis emuladores, a temperatura tamén con outros sensores e o primeiro instalador de escritorio. Máis tarde refíxose en Rust, na 1.0.",
+        "en": "The repository split into mod, installer and themes; themes for six emulators, temperature also from other sensors and the first desktop installer. It was later rebuilt in Rust, in 1.0."
+      }
+    },
+    {
+      "version": "0.2",
+      "nombre": {
+        "es": "Lenguaje y marca en el mod",
+        "gl": "Linguaxe e marca no mod",
+        "en": "Language and brand in the mod"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "El mod habla el lenguaje del glosario y viste la paleta Galivelop en estados, niveles, títulos y modelo, con un icono en cada estado.",
+        "gl": "O mod fala a linguaxe do glosario e viste a paleta Galivelop en estados, niveis, títulos e modelo, cunha icona en cada estado.",
+        "en": "The mod speaks the glossary’s language and wears the Galivelop palette in statuses, levels, titles and model, with an icon on every status."
+      }
+    },
+    {
+      "version": "0.3",
+      "nombre": {
+        "es": "Saber qué se espera",
+        "gl": "Saber que se espera",
+        "en": "Knowing what is awaited"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Una tabla de todo el trabajo en segundo plano, la espera en la línea de estado, el panel a ventana entera o en un resumen de una fila, una columna de flujo y los modelos de IA locales cargados. Falta verlo en pantalla con un Ollama real.",
+        "gl": "Unha táboa de todo o traballo en segundo plano, a espera na liña de estado, o panel a xanela enteira ou nun resumo dunha fila, unha columna de fluxo e os modelos de IA locais cargados. Falta velo en pantalla cun Ollama real.",
+        "en": "A table of all background work, the wait shown in the status line, the panel in full window or as a one-row summary, a workflow column and the loaded local AI models. Seeing it on screen with a real Ollama is still to do."
+      }
+    },
+    {
+      "version": "1.0",
+      "nombre": {
+        "es": "Pruebas reales y publicación",
+        "gl": "Probas reais e publicación",
+        "en": "Real tests and release"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Publicada el 6 de diciembre de 2026: el instalador rehecho en Rust con Freya, que sigue el tema del sistema; el instalador, los temas y el mod probados a mano en Linux y Windows reales; y descargas en AppImage, .deb y .exe con sus sumas de comprobación.",
+        "gl": "Publicada o 6 de decembro de 2026: o instalador refeito en Rust con Freya, que segue o tema do sistema; o instalador, os temas e o mod probados a man en Linux e Windows reais; e descargas en AppImage, .deb e .exe coas súas sumas de comprobación.",
+        "en": "Published on 6 December 2026: the installer rebuilt in Rust with Freya, following the system theme; the installer, the themes and the mod tested by hand on real Linux and Windows machines; and downloads as AppImage, .deb and .exe with their checksums."
+      }
+    },
+    {
+      "version": "1.1",
+      "nombre": {
+        "es": "Barrido del instalador",
+        "gl": "Varrido do instalador",
+        "en": "Installer clean-up"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Repasar y arreglar detalles menores del instalador, los que elija la persona que lo cuida.",
+        "gl": "Repasar e arranxar detalles menores do instalador, os que escolla a persoa que o coida.",
+        "en": "Go over and fix minor details of the installer, the ones chosen by the person who looks after it."
+      }
+    }
+  ],
+  "novedades": [
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "Publicada la versión 1.0.0, el MVP: el instalador, los temas y el mod, probados a mano en Linux y Windows reales, con descargas en AppImage, .deb y .exe.",
+        "gl": "Publicada a versión 1.0.0, o MVP: o instalador, os temas e o mod, probados a man en Linux e Windows reais, con descargas en AppImage, .deb e .exe.",
+        "en": "Version 1.0.0 published, the MVP: the installer, the themes and the mod, tested by hand on real Linux and Windows machines, with downloads as AppImage, .deb and .exe."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "El instalador se rehace en Rust con Freya, sin Node ni navegador incrustado, y sigue el tema claro u oscuro del sistema también en Linux.",
+        "gl": "O instalador refaise en Rust con Freya, sen Node nin navegador incrustado, e segue o tema claro ou escuro do sistema tamén en Linux.",
+        "en": "The installer is rebuilt in Rust with Freya, with no Node or embedded browser, and follows the system’s light or dark theme on Linux too."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "Los modelos de IA locales se reconocen en más formas de lanzarlos y la tabla aguanta un sondeo fallido sin perder filas.",
+        "gl": "Os modelos de IA locais recoñécense en máis formas de lanzalos e a táboa aguanta un sondeo fallido sen perder filas.",
+        "en": "Local AI models are recognised in more ways of launching them, and the table copes with a failed check without losing rows."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Publicada la versión 0.3.0: el panel recoge todo el trabajo en segundo plano, la línea de estado dice qué espera la sesión y el panel muestra el flujo de trabajo.",
+        "gl": "Publicada a versión 0.3.0: o panel recolle todo o traballo en segundo plano, a liña de estado di que espera a sesión e o panel mostra o fluxo de traballo.",
+        "en": "Version 0.3.0 published: the panel gathers all background work, the status line says what the session is waiting for and the panel shows the workflow."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "El panel se abre a ventana entera con /gvterm full, o en un resumen de una fila sobre el prompt con /gvterm mini.",
+        "gl": "O panel ábrese a ventá enteira con /gvterm full, ou nun resumo dunha fila sobre o prompt con /gvterm mini.",
+        "en": "The panel opens full-window with /gvterm full, or as a one-row summary above the prompt with /gvterm mini."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "El panel muestra los modelos de IA locales cargados en Ollama, llama.cpp o LM Studio, y lo que hacen cuando los lanzó la sesión. Aún por ver con un Ollama real.",
+        "gl": "O panel mostra os modelos de IA locais cargados en Ollama, llama.cpp ou LM Studio, e o que fan cando os lanzou a sesión. Aínda por ver cun Ollama real.",
+        "en": "The panel shows the local AI models loaded in Ollama, llama.cpp or LM Studio, and what they do when the session launched them. Still to see with a real Ollama."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "texto": {
+        "es": "Publicada la versión 0.2.0: el mod habla como el glosario y viste la paleta Galivelop, con un icono en cada estado.",
+        "gl": "Publicada a versión 0.2.0: o mod fala como o glosario e viste a paleta Galivelop, cunha icona en cada estado.",
+        "en": "Version 0.2.0 published: the mod speaks like the glossary and wears the Galivelop palette, with an icon on every status."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "texto": {
+        "es": "Publicada la versión 0.1.0: el repositorio se parte en mod, instalador y temas, y llega el instalador de escritorio para Linux y Windows.",
+        "gl": "Publicada a versión 0.1.0: o repositorio pártese en mod, instalador e temas, e chega o instalador de escritorio para Linux e Windows.",
+        "en": "Version 0.1.0 published: the repository splits into mod, installer and themes, and the desktop installer for Linux and Windows arrives."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "texto": {
+        "es": "Temas de terminal Galivelop, oscuro y claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal y Windows Terminal.",
+        "gl": "Temas de terminal Galivelop, escuro e claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal e Windows Terminal.",
+        "en": "Galivelop terminal themes, dark and light, for Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal and Windows Terminal."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "texto": {
+        "es": "La temperatura de la máquina también sale con CPU Intel y con GPU AMD antiguas.",
+        "gl": "A temperatura da máquina tamén sae con CPU Intel e con GPU AMD antigas.",
+        "en": "Machine temperature now also shows with Intel CPUs and older AMD GPUs."
+      }
+    },
+    {
+      "fecha": "2026-12-04",
+      "texto": {
+        "es": "El instalador estrena interfaz con la marca Galivelop, en castellano e inglés.",
+        "gl": "O instalador estrea interface coa marca Galivelop, en castelán e inglés.",
+        "en": "The installer gets an interface with the Galivelop brand, in Spanish and English."
+      }
+    }
+  ],
+  "cifras": [
+    {
+      "valor": "6",
+      "etiqueta": {
+        "es": "emuladores de terminal con tema",
+        "gl": "emuladores de terminal con tema",
+        "en": "terminal emulators with a theme"
+      }
+    },
+    {
+      "valor": "2",
+      "etiqueta": {
+        "es": "versiones de cada tema: oscuro y claro",
+        "gl": "versións de cada tema: escuro e claro",
+        "en": "versions of each theme: dark and light"
+      }
+    },
+    {
+      "valor": "2",
+      "etiqueta": {
+        "es": "sistemas en el instalador: Linux y Windows",
+        "gl": "sistemas no instalador: Linux e Windows",
+        "en": "systems in the installer: Linux and Windows"
+      }
+    },
+    {
+      "valor": "3",
+      "etiqueta": {
+        "es": "paquetes de descarga: AppImage, .deb y .exe",
+        "gl": "paquetes de descarga: AppImage, .deb e .exe",
+        "en": "download packages: AppImage, .deb and .exe"
+      }
+    },
+    {
+      "valor": "5 / 6",
+      "etiqueta": {
+        "es": "fases hechas",
+        "gl": "fases feitas",
+        "en": "phases done"
+      }
+    }
+  ],
+  "decisiones": [
+    {
+      "titulo": {
+        "es": "Un repositorio, tres piezas",
+        "gl": "Un repositorio, tres pezas",
+        "en": "One repository, three pieces"
+      },
+      "texto": {
+        "es": "Mod, instalador y temas viven en carpetas separadas y el marketplace apunta solo al mod: instalarlo no copia el instalador ni el resto del repositorio.",
+        "gl": "Mod, instalador e temas viven en cartafoles separados e o marketplace apunta só ao mod: instalalo non copia o instalador nin o resto do repositorio.",
+        "en": "Mod, installer and themes live in separate folders and the marketplace points only to the mod: installing it does not copy the installer or the rest of the repository."
+      }
+    },
+    {
+      "titulo": {
+        "es": "«Terminal» es el emulador",
+        "gl": "«Terminal» é o emulador",
+        "en": "“Terminal” means the emulator"
+      },
+      "texto": {
+        "es": "El mod se instala una sola vez y no puede cambiar los colores de tu emulador. Por eso el instalador deja elegir emuladores para aplicarles un tema, no versiones de Claude Code.",
+        "gl": "O mod instálase unha soa vez e non pode cambiar as cores do teu emulador. Por iso o instalador deixa elixir emuladores para aplicarlles un tema, non versións de Claude Code.",
+        "en": "The mod is installed once and cannot change your emulator’s colours. That is why the installer lets you pick emulators to apply a theme to, not Claude Code versions."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Instalador de escritorio en Rust con Freya",
+        "gl": "Instalador de escritorio en Rust con Freya",
+        "en": "Desktop installer in Rust with Freya"
+      },
+      "texto": {
+        "es": "Solo una aplicación de escritorio puede usar las tipografías de la marca. Empezó con Tauri y en la 1.0 se rehízo en Rust con Freya, sin Node ni navegador incrustado. El mod lo instala y actualiza la propia herramienta de Claude Code; el instalador lanza la orden y compara la versión instalada con la publicada.",
+        "gl": "Só unha aplicación de escritorio pode usar as tipografías da marca. Comezou con Tauri e na 1.0 refíxose en Rust con Freya, sen Node nin navegador incrustado. O mod instálao e actualízao a propia ferramenta de Claude Code; o instalador lanza a orde e compara a versión instalada coa publicada.",
+        "en": "Only a desktop app can use the brand’s typefaces. It started with Tauri and in 1.0 it was rebuilt in Rust with Freya, with no Node or embedded browser. The mod is installed and updated by Claude Code’s own tool; the installer runs the command and compares the installed version with the published one."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Versiones desde cero",
+        "gl": "Versións desde cero",
+        "en": "Versions from zero"
+      },
+      "texto": {
+        "es": "La numeración empieza en 0.0.0, con una versión por rama y por pull request, y la etiqueta sobre la fusión en main. La 0.0.0 es solo diseño y no se publica.",
+        "gl": "A numeración comeza en 0.0.0, cunha versión por rama e por pull request, e a etiqueta sobre a fusión en main. A 0.0.0 é só deseño e non se publica.",
+        "en": "Numbering starts at 0.0.0, with one branch and one pull request per version, and the tag on the merge into main. 0.0.0 is design only and is not published."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Un registro propio del trabajo en segundo plano",
+        "gl": "Un rexistro propio do traballo en segundo plano",
+        "en": "Its own record of background work"
+      },
+      "texto": {
+        "es": "Para la tabla de trabajo en segundo plano está decidido, y hecho, que el mod lleve su propio registro en vez de depender de lo que Claude Code deja ver.",
+        "gl": "Para a táboa de traballo en segundo plano está decidido, e feito, que o mod leve o seu propio rexistro en vez de depender do que Claude Code deixa ver.",
+        "en": "For the background-work table it is decided, and done, that the mod keeps its own record instead of depending on what Claude Code lets you see."
+      }
+    }
+  ],
+  "equipo": [
+    {
+      "nombre": "Álvaro García Graña",
+      "rol": {
+        "es": "Creador",
+        "gl": "Creador",
+        "en": "Creator"
+      }
+    }
+  ]
+}

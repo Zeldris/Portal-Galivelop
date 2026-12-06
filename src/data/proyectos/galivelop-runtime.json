@@ -1,0 +1,863 @@
+{
+  "slug": "galivelop-runtime",
+  "nombre": "Galivelop Runtime",
+  "orden": 8,
+  "colaboracion": "abierta",
+  "estado": "desarrollo",
+  "tipo": "componente",
+  "acento": "#e3a008",
+  "actualizado": "2026-12-06",
+  "categoria": {
+    "es": "Núcleo de ejecución local",
+    "gl": "Núcleo de execución local",
+    "en": "Local execution core"
+  },
+  "lema": {
+    "es": "El núcleo común de los generadores locales: cola, turnos y un candado de máquina compartido.",
+    "gl": "O núcleo común dos xeradores locais: cola, quendas e un cadeado de máquina compartido.",
+    "en": "The shared core of the local generators: queue, turns and a shared machine lock."
+  },
+  "resumen": {
+    "es": "Un paquete pequeño, sin dependencias, que resuelve una vez lo que todo generador de IA local necesita: poner los trabajos en cola, esperar a que la máquina esté libre, ejecutarlos de uno en uno y dejar constancia. Se conoce por su paquete, grun.",
+    "gl": "Un paquete pequeno, sen dependencias, que resolve unha vez o que todo xerador de IA local necesita: poñer os traballos en cola, agardar a que a máquina estea libre, executalos dun en un e deixar constancia. Coñécese polo seu paquete, grun.",
+    "en": "A small package with no dependencies that solves once what every local AI generator needs: queueing jobs, waiting for the machine to be free, running them one at a time and keeping a record. It is known by its package name, grun."
+  },
+  "seo": {
+    "descripcion": {
+      "es": "Núcleo común de los generadores de IA local de Galivelop: cola de trabajos, worker, candado de máquina compartido y turno de Ollama. Código abierto.",
+      "gl": "Núcleo común dos xeradores de IA local de Galivelop: cola de traballos, worker, cadeado de máquina compartido e quenda de Ollama. Código aberto.",
+      "en": "Shared core of Galivelop's local AI generators: job queue, worker, shared machine lock and Ollama turn. Open source."
+    }
+  },
+  "fase": {
+    "es": "En desarrollo · v0.3.0 · próxima: la política de Ollama",
+    "gl": "En desenvolvemento · v0.3.0 · próxima: a política de Ollama",
+    "en": "In development · v0.3.0 · next: the Ollama policy"
+  },
+  "etiquetas": [
+    {
+      "es": "IA local",
+      "gl": "IA local",
+      "en": "Local AI"
+    },
+    {
+      "es": "Cola de trabajos",
+      "gl": "Cola de traballos",
+      "en": "Job queue"
+    },
+    {
+      "es": "Candado de máquina",
+      "gl": "Cadeado de máquina",
+      "en": "Machine lock"
+    },
+    "Python",
+    "Ollama"
+  ],
+  "portada": {
+    "src": "proyectos/galivelop-runtime/portada.webp",
+    "mini": "proyectos/galivelop-runtime/portada-mini.webp",
+    "ancho": 1600,
+    "alto": 900,
+    "alt": {
+      "es": "Portada de Galivelop Runtime: una esclusa de agua con tres boyas en fila esperando turno, unidas por un cabo; la última, ámbar, es la que está en marcha.",
+      "gl": "Portada de Galivelop Runtime: unha esclusa de auga con tres boias en fila agardando quenda, unidas por un cabo; a última, ámbar, é a que está en marcha.",
+      "en": "Galivelop Runtime cover: a water lock with three buoys in a row waiting their turn, joined by a rope; the last one, amber, is the one running."
+    }
+  },
+  "enlaces": [
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-runtime",
+      "etiqueta": {
+        "es": "Ver el código en GitHub",
+        "gl": "Ver o código en GitHub",
+        "en": "See the code on GitHub"
+      }
+    },
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-runtime/releases/tag/v0.3.0",
+      "etiqueta": {
+        "es": "Ver la versión 0.3.0",
+        "gl": "Ver a versión 0.3.0",
+        "en": "View version 0.3.0"
+      }
+    }
+  ],
+  "galeria": [],
+  "capturas": [],
+  "descripcion": [
+    {
+      "es": "Generar una imagen, una voz o un texto con IA local pesa mucho en la memoria de una máquina modesta. Si dos herramientas lo piden a la vez, una de las dos falla. Y cada herramienta del taller había resuelto esa espera por su cuenta, con copias de la misma cola que con el tiempo dejaron de parecerse.",
+      "gl": "Xerar unha imaxe, unha voz ou un texto con IA local pesa moito na memoria dunha máquina modesta. Se dúas ferramentas o piden á vez, unha das dúas falla. E cada ferramenta do obradoiro resolvera esa espera pola súa conta, con copias da mesma cola que co tempo deixaron de parecerse.",
+      "en": "Generating an image, a voice or a text with local AI weighs heavily on the memory of a modest machine. If two tools ask at once, one of them fails. And each workshop tool had solved that wait by itself, with copies of the same queue that drifted apart over time."
+    },
+    {
+      "es": "Galivelop Runtime reúne ese núcleo en un solo sitio. Una cola para los trabajos, un worker que los va sacando, un candado de máquina para que solo uno use la memoria a la vez, un turno para que Ollama respete ese candado y un diagnóstico que dice quién espera a quién.",
+      "gl": "Galivelop Runtime xunta ese núcleo nun só sitio. Unha cola para os traballos, un worker que os vai sacando, un cadeado de máquina para que só un use a memoria á vez, unha quenda para que Ollama respecte ese cadeado e un diagnóstico que di quen agarda por quen.",
+      "en": "Galivelop Runtime brings that core together in one place. A queue for the jobs, a worker that takes them out one by one, a machine lock so only one uses the memory at a time, a turn so Ollama respects that lock, and a diagnostic that says who is waiting for whom."
+    },
+    {
+      "es": "No es una aplicación que se abra: es la pieza que va por debajo. Las herramientas del taller (los generadores de imágenes y de voces, y las que vengan) se la conectan con su propio motor y lo suyo, y se ahorran escribirla de nuevo.",
+      "gl": "Non é unha aplicación que se abra: é a peza que vai por debaixo. As ferramentas do obradoiro (os xeradores de imaxes e de voces, e os que veñan) conéctanlle o seu propio motor e o seu, e aforran escribila de novo.",
+      "en": "It is not an application you open: it is the piece that runs underneath. The workshop tools (the image and voice generators, and whatever comes next) plug in their own engine and their own parts, and save writing it again."
+    },
+    {
+      "es": "Está en desarrollo, con el código abierto. Funciona hoy como paquete de Python; la última versión etiquetada es la cero punto tres, y en el código principal ya hay más: reservar la GPU para cualquier programa y ver el estado de la máquina. Que cada herramienta lo use en su día a día y la prueba real en una Steam Deck siguen pendientes.",
+      "gl": "Está en desenvolvemento, co código aberto. Funciona hoxe como paquete de Python; a última versión etiquetada é a cero punto tres, e no código principal xa hai máis: reservar a GPU para calquera programa e ver o estado da máquina. Que cada ferramenta o use no seu día a día e a proba real nunha Steam Deck seguen pendentes.",
+      "en": "It is in development, with the code open. Today it works as a Python package; the latest tagged version is zero point three, and the main code already has more: reserving the GPU for any program and seeing the state of the machine. Each tool using it day to day, and the real test on a Steam Deck, are still pending."
+    }
+  ],
+  "lineas": [
+    "ia-local"
+  ],
+  "aprendizajes": [
+    {
+      "es": "Dos copias de lo mismo acaban siendo dos programas distintos. Antes de unificar se comprobó qué había cambiado en cada una, y por eso el núcleo común nace de las dos y no de una.",
+      "gl": "Dúas copias do mesmo acaban sendo dous programas distintos. Antes de unificar comprobouse que cambiara en cada unha, e por iso o núcleo común nace das dúas e non dunha.",
+      "en": "Two copies of the same thing end up as two different programs. Before unifying, what had changed in each was checked, which is why the common core comes from both and not from one."
+    },
+    {
+      "es": "Un candado entre programas de lenguajes distintos solo funciona si está escrito: por eso el protocolo se publicó como documento, para que un cliente que no es Python pueda respetarlo sin leer el código.",
+      "gl": "Un cadeado entre programas de linguaxes distintas só funciona se está escrito: por iso o protocolo publicouse como documento, para que un cliente que non é Python poida respectalo sen ler o código.",
+      "en": "A lock between programs in different languages only works if it is written down: that is why the protocol was published as a document, so a client that is not Python can respect it without reading the code."
+    },
+    {
+      "es": "Las pasadas de revisión de lo pequeño (carreras entre dos lecturas, rutas con caracteres raros, fallos con su motivo) cuestan poco y evitan los fallos que solo salen con la máquina ocupada.",
+      "gl": "As pasadas de revisión do pequeno (carreiras entre dúas lecturas, rutas con caracteres raros, fallos co seu motivo) custan pouco e evitan os fallos que só saen coa máquina ocupada.",
+      "en": "Review passes over small things (races between two reads, paths with odd characters, failures with their reason) are cheap and prevent the failures that only show up when the machine is busy."
+    }
+  ],
+  "caracteristicas": [
+    {
+      "icono": "book",
+      "titulo": {
+        "es": "Una cola para todos",
+        "gl": "Unha cola para todos",
+        "en": "One queue for everyone"
+      },
+      "texto": {
+        "es": "Los trabajos se ponen en cola, en lotes si hace falta, y se pueden pausar, mover y cancelar. Si el programa se corta a medias, al volver los trabajos huérfanos se recuperan en vez de perderse.",
+        "gl": "Os traballos pónense en cola, en lotes se fai falta, e pódense pausar, mover e cancelar. Se o programa se corta a medias, ao volver os traballos orfos recupéranse en vez de perderse.",
+        "en": "Jobs go into a queue, in batches if needed, and can be paused, moved and cancelled. If the program is cut off midway, orphaned jobs are recovered on return instead of being lost."
+      }
+    },
+    {
+      "icono": "shield",
+      "titulo": {
+        "es": "Candado de máquina",
+        "gl": "Cadeado de máquina",
+        "en": "Machine lock"
+      },
+      "texto": {
+        "es": "Un solo generador a la vez usa la memoria de la máquina. Quien espera el turno puede cancelar, y el candado dice quién lo tiene.",
+        "gl": "Un só xerador á vez usa a memoria da máquina. Quen agarda a quenda pode cancelar, e o cadeado di quen o ten.",
+        "en": "Only one generator at a time uses the machine's memory. Whoever waits for a turn can cancel, and the lock says who holds it."
+      }
+    },
+    {
+      "icono": "cpu",
+      "titulo": {
+        "es": "Un worker con motor a elegir",
+        "gl": "Un worker con motor a escoller",
+        "en": "A worker with a pluggable engine"
+      },
+      "texto": {
+        "es": "Saca el siguiente trabajo, espera el candado y la memoria libre, lo ejecuta con el motor que le conecte cada herramienta, informa del progreso y lo cierra sin dejar caer el proceso.",
+        "gl": "Saca o seguinte traballo, agarda o cadeado e a memoria libre, execútao co motor que lle conecte cada ferramenta, informa do progreso e péchao sen deixar caer o proceso.",
+        "en": "It takes the next job, waits for the lock and for free memory, runs it with whichever engine each tool plugs in, reports progress and closes it without bringing the process down."
+      }
+    },
+    {
+      "icono": "gauge",
+      "titulo": {
+        "es": "Turno de Ollama",
+        "gl": "Quenda de Ollama",
+        "en": "Ollama turn"
+      },
+      "texto": {
+        "es": "Al tomar el candado, saca de la memoria los modelos de Ollama para dejar sitio. Para programas que no son de Python hay un protocolo escrito del candado; su prueba conjunta en una Steam Deck sigue pendiente.",
+        "gl": "Ao tomar o cadeado, saca da memoria os modelos de Ollama para deixar sitio. Para programas que non son de Python hai un protocolo escrito do cadeado; a súa proba conxunta nunha Steam Deck segue pendente.",
+        "en": "On taking the lock, it clears Ollama's models out of memory to make room. For programs that are not Python there is a written lock protocol; testing them together on a Steam Deck is still pending."
+      }
+    },
+    {
+      "icono": "chart",
+      "titulo": {
+        "es": "Un doctor que lo dice",
+        "gl": "Un doutor que o di",
+        "en": "A doctor that tells you"
+      },
+      "texto": {
+        "es": "Con una orden, «grun doctor», se ve quién tiene el candado, qué espera, qué trabajos huérfanos hay y si algo está estropeado, con el motivo.",
+        "gl": "Cunha orde, «grun doctor», vese quen ten o cadeado, que agarda, que traballos orfos hai e se algo está estragado, co motivo.",
+        "en": "With one command, “grun doctor”, you see who holds the lock, what is waiting, which orphaned jobs there are and whether anything is broken, with the reason."
+      }
+    },
+    {
+      "icono": "code",
+      "titulo": {
+        "es": "Se copia dentro de cada herramienta",
+        "gl": "Cópiase dentro de cada ferramenta",
+        "en": "Copied into each tool"
+      },
+      "texto": {
+        "es": "Cada herramienta lleva una copia del paquete con su versión y una huella que se puede comprobar, sin instalar nada aparte. Solo usa la biblioteca estándar de Python.",
+        "gl": "Cada ferramenta leva unha copia do paquete coa súa versión e unha pegada que se pode comprobar, sen instalar nada á parte. Só usa a biblioteca estándar de Python.",
+        "en": "Each tool carries a copy of the package with its version and a fingerprint that can be checked, with nothing extra to install. It uses only Python's standard library."
+      }
+    },
+    {
+      "icono": "shield",
+      "titulo": {
+        "es": "Reservar la GPU para cualquier programa",
+        "gl": "Reservar a GPU para calquera programa",
+        "en": "Reserve the GPU for any program"
+      },
+      "texto": {
+        "es": "Con una orden, «grun hold gpu», cualquier programa corre con la máquina reservada y espera su turno si está ocupada, aunque no esté escrito en Python. Ya está en el código principal, aún sin versión etiquetada.",
+        "gl": "Cunha orde, «grun hold gpu», calquera programa corre coa máquina reservada e agarda a súa quenda se está ocupada, aínda que non estea escrito en Python. Xa está no código principal, aínda sen versión etiquetada.",
+        "en": "With one command, «grun hold gpu», any program runs with the machine reserved and waits its turn if it is busy, even if it is not written in Python. It is already in the main code, not yet in a tagged version."
+      }
+    },
+    {
+      "icono": "chart",
+      "titulo": {
+        "es": "El estado de la máquina",
+        "gl": "O estado da máquina",
+        "en": "The state of the machine"
+      },
+      "texto": {
+        "es": "«grun status» enseña qué aplicaciones hay registradas, quién espera a quién y qué plazas de cada recurso están ocupadas, de la GPU y de la CPU. «grun doctor» avisa de registros muertos y de puertos repetidos. En el código principal, aún sin versión etiquetada.",
+        "gl": "«grun status» ensina que aplicacións hai rexistradas, quen agarda por quen e que prazas de cada recurso están ocupadas, da GPU e da CPU. «grun doctor» avisa de rexistros mortos e de portos repetidos. No código principal, aínda sen versión etiquetada.",
+        "en": "«grun status» shows which applications are registered, who is waiting for whom and which slots of each resource are taken, for the GPU and the CPU. «grun doctor» warns about dead records and repeated ports. In the main code, not yet in a tagged version."
+      }
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": {
+        "es": "Encolar",
+        "gl": "Poñer en cola",
+        "en": "Queue"
+      },
+      "texto": {
+        "es": "Una herramienta pone su trabajo en la cola, con sus comprobaciones antes de aceptarlo. Ya funciona.",
+        "gl": "Unha ferramenta pon o seu traballo na cola, coas súas comprobacións antes de aceptalo. Xa funciona.",
+        "en": "A tool puts its job in the queue, with its own checks before accepting it. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Esperar el turno",
+        "gl": "Agardar a quenda",
+        "en": "Wait for a turn"
+      },
+      "texto": {
+        "es": "El worker espera el candado de la máquina y a que haya memoria libre; se puede cancelar mientras espera. Ya funciona.",
+        "gl": "O worker agarda o cadeado da máquina e a que haxa memoria libre; pódese cancelar mentres agarda. Xa funciona.",
+        "en": "The worker waits for the machine lock and for free memory; you can cancel while it waits. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Ejecutar",
+        "gl": "Executar",
+        "en": "Run"
+      },
+      "texto": {
+        "es": "Con el candado tomado, corre el motor de la herramienta y se informa del progreso. Ya funciona.",
+        "gl": "Co cadeado tomado, corre o motor da ferramenta e infórmase do progreso. Xa funciona.",
+        "en": "With the lock held, the tool's engine runs and progress is reported. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Dejar constancia",
+        "gl": "Deixar constancia",
+        "en": "Keep a record"
+      },
+      "texto": {
+        "es": "Al cerrar cada trabajo se añade al registro un resumen (cómo acabó, cuánto esperó y cuánto tardó), que otras herramientas pueden leer. El protocolo está publicado.",
+        "gl": "Ao pechar cada traballo engádese ao rexistro un resumo (como acabou, canto agardou e canto tardou), que outras ferramentas poden ler. O protocolo está publicado.",
+        "en": "On closing each job, a summary is added to the log (how it ended, how long it waited and how long it took), which other tools can read. The protocol is published."
+      }
+    }
+  ],
+  "apartados": [
+    {
+      "id": "publicado",
+      "titulo": {
+        "es": "Qué hay publicado",
+        "gl": "Que hai publicado",
+        "en": "What is published"
+      },
+      "intro": {
+        "es": "Lo que ya existe en el código abierto. Mientras la versión sea cero punto algo, cada versión menor puede cambiar la interfaz de Python; los protocolos publicados no cambian.",
+        "gl": "O que xa existe no código aberto. Mentres a versión sexa cero punto algo, cada versión menor pode cambiar a interface de Python; os protocolos publicados non cambian.",
+        "en": "What already exists in the open code. While the version is zero point something, each minor version may change the Python interface; published protocols do not change."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "Versiones",
+            "gl": "Versións",
+            "en": "Versions"
+          },
+          "valor": "3",
+          "texto": {
+            "es": "Etiquetadas: la cero punto uno, la cero punto dos y la cero punto tres.",
+            "gl": "Etiquetadas: a cero punto un, a cero punto dous e a cero punto tres.",
+            "en": "Tagged: zero point one, zero point two and zero point three."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Protocolos",
+            "gl": "Protocolos",
+            "en": "Protocols"
+          },
+          "valor": "3",
+          "texto": {
+            "es": "El del candado, para clientes que no son de Python; el del resumen de cada ejecución, para quien lee las medidas; y el de las plazas de cada recurso, este último en el código principal y aún sin versión etiquetada.",
+            "gl": "O do cadeado, para clientes que non son de Python; o do resumo de cada execución, para quen le as medidas; e o das prazas de cada recurso, este último no código principal e aínda sen versión etiquetada.",
+            "en": "The lock one, for clients that are not Python; the one for each run's summary, for whoever reads the measurements; and the one for each resource's slots, the last in the main code and not yet in a tagged version."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Dependencias",
+            "gl": "Dependencias",
+            "en": "Dependencies"
+          },
+          "valor": "0",
+          "texto": {
+            "es": "Solo la biblioteca estándar de Python, de la 3.10 en adelante.",
+            "gl": "Só a biblioteca estándar de Python, da 3.10 en diante.",
+            "en": "Only Python's standard library, from 3.10 onwards."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Servidor local",
+            "gl": "Servidor local",
+            "en": "Local server"
+          },
+          "texto": {
+            "es": "Una base para que cada herramienta ofrezca su cola por HTTP, solo en la propia máquina.",
+            "gl": "Unha base para que cada ferramenta ofreza a súa cola por HTTP, só na propia máquina.",
+            "en": "A base for each tool to offer its queue over HTTP, on the machine itself only."
+          }
+        }
+      ]
+    },
+    {
+      "id": "quien",
+      "titulo": {
+        "es": "Quién lo usa",
+        "gl": "Quen o usa",
+        "en": "Who uses it"
+      },
+      "intro": {
+        "es": "Las herramientas del taller que lo conectan o lo conectarán. Hoy es un diseño comprobado contra ellas; que cada una borre su copia y pase a usar este núcleo está en camino.",
+        "gl": "As ferramentas do obradoiro que o conectan ou o conectarán. Hoxe é un deseño comprobado contra elas; que cada unha borre a súa copia e pase a usar este núcleo está en camiño.",
+        "en": "The workshop tools that plug it in or will. Today it is a design checked against them; each one deleting its copy and moving to this core is under way."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "Generador de imágenes",
+            "gl": "Xerador de imaxes",
+            "en": "Image generator"
+          },
+          "texto": {
+            "es": "Es de donde viene la cola original.",
+            "gl": "É de onde vén a cola orixinal.",
+            "en": "Where the original queue comes from."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Generador de voces",
+            "gl": "Xerador de voces",
+            "en": "Voice generator"
+          },
+          "texto": {
+            "es": "Copió la cola del generador de imágenes y añadió el primer candado de máquina.",
+            "gl": "Copiou a cola do xerador de imaxes e engadiu o primeiro cadeado de máquina.",
+            "en": "It copied the image generator's queue and added the first machine lock."
+          }
+        },
+        {
+          "nombre": "Tarkor",
+          "texto": {
+            "es": "Su parte de texto con Ollama podrá respetar el candado mediante el protocolo publicado.",
+            "gl": "A súa parte de texto con Ollama poderá respectar o cadeado mediante o protocolo publicado.",
+            "en": "Its Ollama text part will be able to respect the lock through the published protocol."
+          }
+        },
+        {
+          "nombre": "Galivelop Evaluator",
+          "texto": {
+            "es": "Podrá leer los resúmenes de ejecución como medidas.",
+            "gl": "Poderá ler os resumos de execución como medidas.",
+            "en": "It will be able to read the run summaries as measurements."
+          }
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "titulo": {
+        "es": "Lo que no hace",
+        "gl": "O que non fai",
+        "en": "What it does not do"
+      },
+      "intro": {
+        "es": "Tan importante como lo que hace: dónde acaba.",
+        "gl": "Tan importante como o que fai: onde remata.",
+        "en": "As important as what it does: where it stops."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "No genera nada",
+            "gl": "Non xera nada",
+            "en": "It generates nothing"
+          },
+          "texto": {
+            "es": "El motor que crea la imagen, la voz o el texto lo pone cada herramienta; el núcleo solo organiza el turno.",
+            "gl": "O motor que crea a imaxe, a voz ou o texto póneo cada ferramenta; o núcleo só organiza a quenda.",
+            "en": "The engine that creates the image, voice or text is supplied by each tool; the core only organises the turn."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Solo Linux y similares",
+            "gl": "Só Linux e similares",
+            "en": "Linux and the like only"
+          },
+          "texto": {
+            "es": "Los candados son de los sistemas tipo Unix; Windows queda fuera.",
+            "gl": "Os cadeados son dos sistemas tipo Unix; Windows queda fóra.",
+            "en": "The locks are Unix-style; Windows is out."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Sin salir de la máquina",
+            "gl": "Sen saír da máquina",
+            "en": "It never leaves the machine"
+          },
+          "texto": {
+            "es": "No usa la red más que con la propia máquina.",
+            "gl": "Non usa a rede máis que coa propia máquina.",
+            "en": "It uses the network only with the machine itself."
+          }
+        },
+        {
+          "nombre": {
+            "es": "No decide prioridades",
+            "gl": "Non decide prioridades",
+            "en": "It sets no priorities"
+          },
+          "texto": {
+            "es": "Qué trabajo de qué herramienta pasa primero lo decidirá Galivelop Forge, que aún está por empezar.",
+            "gl": "Que traballo de que ferramenta pasa primeiro decidirao Galivelop Forge, que aínda está por comezar.",
+            "en": "Which job from which tool goes first will be decided by Galivelop Forge, which has yet to start."
+          }
+        }
+      ]
+    }
+  ],
+  "ficha": [
+    {
+      "capa": {
+        "es": "Núcleo",
+        "gl": "Núcleo",
+        "en": "Core"
+      },
+      "tecnologias": [
+        {
+          "es": "Cola de trabajos en archivo, con bloqueo",
+          "gl": "Cola de traballos en ficheiro, con bloqueo",
+          "en": "File-based job queue, with locking"
+        },
+        {
+          "es": "Worker con motor conectable",
+          "gl": "Worker con motor conectable",
+          "en": "Worker with a pluggable engine"
+        },
+        {
+          "es": "Candado de máquina (flock)",
+          "gl": "Cadeado de máquina (flock)",
+          "en": "Machine lock (flock)"
+        },
+        "Reserva de recursos con «grun hold»"
+      ]
+    },
+    {
+      "capa": {
+        "es": "Paquete",
+        "gl": "Paquete",
+        "en": "Package"
+      },
+      "tecnologias": [
+        {
+          "es": "Python 3.10 o superior (biblioteca estándar)",
+          "gl": "Python 3.10 ou superior (biblioteca estándar)",
+          "en": "Python 3.10 or later (standard library)"
+        },
+        {
+          "es": "Paquete grun, copiado en cada herramienta",
+          "gl": "Paquete grun, copiado en cada ferramenta",
+          "en": "grun package, copied into each tool"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Protocolos",
+        "gl": "Protocolos",
+        "en": "Protocols"
+      },
+      "tecnologias": [
+        "grun.lock/1",
+        "grun.run/1",
+        "grun.slot/1",
+        {
+          "es": "Esquemas JSON",
+          "gl": "Esquemas JSON",
+          "en": "JSON schemas"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Licencia",
+        "gl": "Licenza",
+        "en": "Licence"
+      },
+      "tecnologias": [
+        {
+          "es": "MIT (código)",
+          "gl": "MIT (código)",
+          "en": "MIT (code)"
+        },
+        {
+          "es": "CC BY-NC-SA 4.0 (contenido)",
+          "gl": "CC BY-NC-SA 4.0 (contido)",
+          "en": "CC BY-NC-SA 4.0 (content)"
+        }
+      ]
+    }
+  ],
+  "hitos": [
+    {
+      "version": "0.0",
+      "nombre": {
+        "es": "Diseño",
+        "gl": "Deseño",
+        "en": "Design"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "El diseño del núcleo, su vocabulario y lo que hoy está duplicado entre las herramientas.",
+        "gl": "O deseño do núcleo, o seu vocabulario e o que hoxe está duplicado entre as ferramentas.",
+        "en": "The design of the core, its vocabulary and what is duplicated today between the tools."
+      }
+    },
+    {
+      "version": "0.1",
+      "nombre": {
+        "es": "Paquete grun",
+        "gl": "Paquete grun",
+        "en": "The grun package"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "La cola, el worker, el candado de máquina, el diagnóstico y lo que los sostiene.",
+        "gl": "A cola, o worker, o cadeado de máquina, o diagnóstico e o que os sostén.",
+        "en": "The queue, the worker, the machine lock, the diagnostic and what supports them."
+      }
+    },
+    {
+      "version": "0.2",
+      "nombre": {
+        "es": "Vendorizado",
+        "gl": "Vendorizado",
+        "en": "Vendoring"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Copiar el paquete dentro de otra herramienta, con su huella para comprobar que no cambió.",
+        "gl": "Copiar o paquete dentro doutra ferramenta, coa súa pegada para comprobar que non cambiou.",
+        "en": "Copying the package into another tool, with its fingerprint to check it has not changed."
+      }
+    },
+    {
+      "version": "0.3",
+      "nombre": {
+        "es": "Servidor y lanzador",
+        "gl": "Servidor e lanzador",
+        "en": "Server and launcher"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "La base del servidor local, el lanzador opcional del worker y los ganchos de cola que necesita el generador de imágenes.",
+        "gl": "A base do servidor local, o lanzador opcional do worker e os ganchos de cola que precisa o xerador de imaxes.",
+        "en": "The base of the local server, the optional worker launcher and the queue hooks the image generator needs."
+      }
+    },
+    {
+      "version": "0.4",
+      "nombre": {
+        "es": "Turno de Ollama",
+        "gl": "Quenda de Ollama",
+        "en": "Ollama turn"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "El protocolo del candado está publicado y el turno compartido de Ollama está hecho en este repositorio. Falta que Tarkor lo use y la prueba de imagen, voz y texto a la vez en una Steam Deck, que hace la persona.",
+        "gl": "O protocolo do cadeado está publicado e a quenda compartida de Ollama está feita neste repositorio. Falta que Tarkor a use e a proba de imaxe, voz e texto á vez nunha Steam Deck, que fai a persoa.",
+        "en": "The lock protocol is published and the shared Ollama turn is done in this repository. Still missing: Tarkor using it, and the test of image, voice and text at once on a Steam Deck, which the person does."
+      }
+    },
+    {
+      "version": "0.5",
+      "nombre": {
+        "es": "Evaluator",
+        "gl": "Evaluator",
+        "en": "Evaluator"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "El protocolo del resumen de ejecución está publicado; espera a que Galivelop Evaluator lo lea.",
+        "gl": "O protocolo do resumo de execución está publicado; agarda a que Galivelop Evaluator o lea.",
+        "en": "The run-summary protocol is published; it waits for Galivelop Evaluator to read it."
+      }
+    },
+    {
+      "version": "0.6",
+      "nombre": {
+        "es": "Máquina",
+        "gl": "Máquina",
+        "en": "Machine"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "Ya en el código principal: reservar la GPU con una orden, el registro de aplicaciones con su estado y las plazas por recurso. Falta la política de Ollama y la prueba en la Steam Deck con varias herramientas a la vez; sin versión etiquetada todavía.",
+        "gl": "Xa no código principal: reservar a GPU cunha orde, o rexistro de aplicacións co seu estado e as prazas por recurso. Falta a política de Ollama e a proba na Steam Deck con varias ferramentas á vez; sen versión etiquetada aínda.",
+        "en": "Already in the main code: reserving the GPU with one command, the registry of applications with its status, and slots per resource. Still missing: the Ollama policy and the test on the Steam Deck with several tools at once; no tagged version yet."
+      }
+    },
+    {
+      "version": "0.7",
+      "nombre": {
+        "es": "Cuotas",
+        "gl": "Cuotas",
+        "en": "Quotas"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Un contador de cuotas de las APIs externas, para que las herramientas no se pasen del límite de cada proveedor.",
+        "gl": "Un contador de cuotas das APIs externas, para que as ferramentas non pasen do límite de cada provedor.",
+        "en": "A counter for external API quotas, so tools do not exceed each provider’s limit."
+      }
+    },
+    {
+      "version": "1.0",
+      "nombre": {
+        "es": "Interfaz estable",
+        "gl": "Interface estable",
+        "en": "Stable interface"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "La primera versión en la que ya no haga falta cambiar la interfaz de Python.",
+        "gl": "A primeira versión na que xa non faga falta cambiar a interface de Python.",
+        "en": "The first version in which the Python interface no longer needs to change."
+      }
+    }
+  ],
+  "novedades": [
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Las plazas de cada recurso: además de la GPU, la CPU tiene la suya, y una orden puede tomar varios recursos en un orden fijo. «grun status» y «grun doctor» muestran las plazas ocupadas. En el código principal, sin versión etiquetada aún.",
+        "gl": "As prazas de cada recurso: ademais da GPU, a CPU ten a súa, e unha orde pode tomar varios recursos nunha orde fixa. «grun status» e «grun doctor» amosan as prazas ocupadas. No código principal, sen versión etiquetada aínda.",
+        "en": "Slots for each resource: besides the GPU, the CPU has its own, and one command can take several resources in a fixed order. «grun status» and «grun doctor» show the slots in use. In the main code, no tagged version yet."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Nuevo «grun status»: de un vistazo, qué aplicaciones hay registradas y quién espera a quién. «grun doctor» avisa además de registros muertos y de puertos repetidos.",
+        "gl": "Novo «grun status»: dunha ollada, que aplicacións hai rexistradas e quen agarda por quen. «grun doctor» avisa ademais de rexistros mortos e de portos repetidos.",
+        "en": "New «grun status»: at a glance, which applications are registered and who is waiting for whom. «grun doctor» also warns about dead records and repeated ports."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Nueva orden «grun hold gpu»: cualquier programa, escrito en el lenguaje que sea, puede correr con la GPU reservada y esperar su turno, con un plazo máximo y la opción de descargar antes los modelos de Ollama.",
+        "gl": "Nova orde «grun hold gpu»: calquera programa, escrito na linguaxe que sexa, pode correr coa GPU reservada e agardar a súa quenda, cun prazo máximo e a opción de descargar antes os modelos de Ollama.",
+        "en": "New «grun hold gpu» command: any program, in whatever language, can run with the GPU reserved and wait its turn, with a maximum wait and the option of unloading Ollama's models first."
+      }
+    },
+    {
+      "fecha": "2026-12-03",
+      "texto": {
+        "es": "El diagnóstico es más fiable con el candado ocupado, y cuando algo falla al tomarlo, el aviso dice el motivo.",
+        "gl": "O diagnóstico é máis fiable co cadeado ocupado, e cando algo falla ao tomalo, o aviso di o motivo.",
+        "en": "The diagnostic is more reliable when the lock is busy, and when taking it fails, the message gives the reason."
+      }
+    },
+    {
+      "fecha": "2026-12-02",
+      "texto": {
+        "es": "Más robustez al lanzar el worker y al arrancar el trabajo, también cuando un proceso se queda huérfano.",
+        "gl": "Máis robustez ao lanzar o worker e ao arrancar o traballo, tamén cando un proceso se queda orfo.",
+        "en": "More robustness when launching the worker and starting a job, also when a process is left orphaned."
+      }
+    },
+    {
+      "fecha": "2026-11-29",
+      "texto": {
+        "es": "Copiar el paquete y diagnosticar son más seguros ante rutas y textos con caracteres raros.",
+        "gl": "Copiar o paquete e diagnosticar son máis seguros ante rutas e textos con caracteres raros.",
+        "en": "Copying the package and diagnosing are safer with paths and texts that contain odd characters."
+      }
+    },
+    {
+      "fecha": "2026-11-28",
+      "texto": {
+        "es": "Publicado el protocolo del resumen de cada ejecución, para que otras herramientas lean cómo acabó, cuánto esperó y cuánto tardó cada trabajo.",
+        "gl": "Publicado o protocolo do resumo de cada execución, para que outras ferramentas lean como acabou, canto agardou e canto tardou cada traballo.",
+        "en": "The protocol for each run's summary is published, so other tools can read how each job ended, how long it waited and how long it took."
+      }
+    },
+    {
+      "fecha": "2026-11-27",
+      "texto": {
+        "es": "Etiquetadas las versiones 0.1.0, 0.2.0 y 0.3.0, y publicado el protocolo del candado de máquina para programas que no son de Python.",
+        "gl": "Etiquetadas as versións 0.1.0, 0.2.0 e 0.3.0, e publicado o protocolo do cadeado de máquina para programas que non son de Python.",
+        "en": "Versions 0.1.0, 0.2.0 and 0.3.0 tagged, and the machine-lock protocol published for programs that are not Python."
+      }
+    }
+  ],
+  "cifras": [
+    {
+      "valor": "3",
+      "etiqueta": {
+        "es": "versiones etiquetadas",
+        "gl": "versións etiquetadas",
+        "en": "tagged versions"
+      }
+    },
+    {
+      "valor": "3",
+      "etiqueta": {
+        "es": "protocolos publicados",
+        "gl": "protocolos publicados",
+        "en": "published protocols"
+      }
+    },
+    {
+      "valor": "0",
+      "etiqueta": {
+        "es": "dependencias externas",
+        "gl": "dependencias externas",
+        "en": "external dependencies"
+      }
+    },
+    {
+      "valor": "701",
+      "etiqueta": {
+        "es": "pruebas automáticas",
+        "gl": "probas automáticas",
+        "en": "automated tests"
+      }
+    },
+    {
+      "valor": "4 / 9",
+      "etiqueta": {
+        "es": "fases hechas",
+        "gl": "fases feitas",
+        "en": "phases done"
+      }
+    }
+  ],
+  "decisiones": [
+    {
+      "titulo": {
+        "es": "Una copia dentro de cada herramienta",
+        "gl": "Unha copia dentro de cada ferramenta",
+        "en": "A copy inside each tool"
+      },
+      "texto": {
+        "es": "Cada herramienta lleva su copia del paquete con una huella que dice de qué versión sale. Sin instalar nada aparte y sin depender de un servidor.",
+        "gl": "Cada ferramenta leva a súa copia do paquete cunha pegada que di de que versión sae. Sen instalar nada á parte e sen depender dun servidor.",
+        "en": "Each tool carries its own copy of the package with a fingerprint that says which version it comes from. Nothing extra to install and no server to depend on."
+      }
+    },
+    {
+      "titulo": {
+        "es": "El candado está escrito",
+        "gl": "O cadeado está escrito",
+        "en": "The lock is written down"
+      },
+      "texto": {
+        "es": "Es un candado sobre un archivo, y su protocolo está publicado: un programa en otro lenguaje lo respeta sin necesidad de leer el código.",
+        "gl": "É un cadeado sobre un ficheiro, e o seu protocolo está publicado: un programa noutra linguaxe respéctao sen necesidade de ler o código.",
+        "en": "It is a lock on a file, and its protocol is published: a program in another language respects it without needing to read the code."
+      }
+    },
+    {
+      "titulo": {
+        "es": "El motor llega de fuera",
+        "gl": "O motor chega de fóra",
+        "en": "The engine comes from outside"
+      },
+      "texto": {
+        "es": "El núcleo no conoce ningún generador: cada herramienta le conecta el suyo. Así sirve para imagen, voz o texto sin cambiar.",
+        "gl": "O núcleo non coñece ningún xerador: cada ferramenta conéctalle o seu. Así serve para imaxe, voz ou texto sen cambiar.",
+        "en": "The core knows no generator: each tool plugs in its own. That is how it serves image, voice or text unchanged."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Lo publicado no se cambia",
+        "gl": "O publicado non se cambia",
+        "en": "What is published does not change"
+      },
+      "texto": {
+        "es": "Los formatos que se publican con su versión no se modifican después; si hace falta otro, sale con otro número.",
+        "gl": "Os formatos que se publican coa súa versión non se modifican despois; se fai falta outro, sae con outro número.",
+        "en": "Formats published with a version are not modified afterwards; if another is needed, it comes out with a new number."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Pequeño y sin red",
+        "gl": "Pequeno e sen rede",
+        "en": "Small and offline"
+      },
+      "texto": {
+        "es": "Solo la biblioteca estándar y solo en la propia máquina: pocas piezas que mantener y nada que salga de casa.",
+        "gl": "Só a biblioteca estándar e só na propia máquina: poucas pezas que manter e nada que saia da casa.",
+        "en": "Only the standard library and only on the machine itself: few parts to maintain and nothing that leaves the house."
+      }
+    }
+  ],
+  "equipo": [
+    {
+      "nombre": "Álvaro García Graña",
+      "rol": {
+        "es": "Creador",
+        "gl": "Creador",
+        "en": "Creator"
+      }
+    }
+  ]
+}

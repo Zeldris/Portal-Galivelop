@@ -7,7 +7,7 @@
   "tipo": "servicio",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-11-27",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.8.1 · próxima: nota y descarte",
-    "gl": "En desenvolvemento · v0.8.1 · próxima: nota e descarte",
-    "en": "In development · v0.8.1 · next: note and discard"
+    "es": "En desarrollo · v0.8.0 · próxima: nota y descarte",
+    "gl": "En desenvolvemento · v0.8.0 · próxima: nota e descarte",
+    "en": "In development · v0.8.0 · next: note and discard"
   },
   "etiquetas": [
     {
@@ -77,11 +77,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.8.1",
+      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.8.0",
       "etiqueta": {
-        "es": "Ver la versión 0.8.1",
-        "gl": "Ver a versión 0.8.1",
-        "en": "View version 0.8.1"
+        "es": "Ver la versión 0.8.0",
+        "gl": "Ver a versión 0.8.0",
+        "en": "View version 0.8.0"
       }
     }
   ],
@@ -1180,30 +1180,6 @@
   ],
   "novedades": [
     {
-      "fecha": "2026-12-05",
-      "texto": {
-        "es": "Se trabaja en la nota de cada intento y en el descarte, la próxima versión.",
-        "gl": "Trabállase na nota de cada intento e no descarte, a próxima versión.",
-        "en": "Work is under way on the note for each attempt and on discard, the next version."
-      }
-    },
-    {
-      "fecha": "2026-12-05",
-      "texto": {
-        "es": "Versión 0.8.1, de arreglos: la interfaz de marca y la galería responden mejor, y pasar a imagen libre se ve al momento. Se añaden herramientas de marca: encajar un motivo en una zona, superponer SVG, dibujar una rosa de los vientos y quedarse solo con la tinta.",
-        "gl": "Versión 0.8.1, de arranxos: a interface de marca e a galería responden mellor, e pasar a imaxe libre vese ao momento. Engádense ferramentas de marca: encaixar un motivo nunha zona, superpoñer SVG, debuxar unha rosa dos ventos e quedar só coa tinta.",
-        "en": "Version 0.8.1, a fix release: the brand interface and the gallery respond better, and switching to free image shows up right away. Brand tools are added: fitting a motif into a zone, overlaying SVG, drawing a compass rose and keeping only the ink."
-      }
-    },
-    {
-      "fecha": "2026-12-03",
-      "texto": {
-        "es": "Puesta al día de la forma de trabajar del proyecto y de su documentación. El servicio no cambia.",
-        "gl": "Posta ao día da forma de traballar do proxecto e da súa documentación. O servizo non cambia.",
-        "en": "The project’s way of working and its documentation were brought up to date. The service itself doesn’t change."
-      }
-    },
-    {
       "fecha": "2026-11-27",
       "texto": {
         "es": "Publicadas las versiones 0.7.0 y 0.8.0: la hoja de marca como datos y la pieza de marca ya se pueden descargar desde GitHub.",
@@ -1290,11 +1266,35 @@
         "gl": "Versión 0.5.0: pódese exportar unha imaxe a WebP, ICO e BMP, con recorte e ancoraxe declarados; hai unha orde para facer o cadrado de marca co símbolo e outra para medir as cores por familia; a cola pódese pausar e retomar, tamén desde a interface; a interface, redeseñada, adáptase a pantallas estreitas.",
         "en": "Version 0.5.0: an image can be exported to WebP, ICO and BMP, with declared crop and anchor; there is a command to make the brand square from the symbol and another to measure colours by family; the queue can be paused and resumed, also from the interface; the redesigned interface adapts to narrow screens."
       }
+    },
+    {
+      "fecha": "2026-11-12",
+      "texto": {
+        "es": "La web de Galivelop ya usa imágenes e iconos del generador (portadas, iconos del inicio, ilustraciones y marcos), pedidos con la hoja de marca del portal.",
+        "gl": "A web de Galivelop xa usa imaxes e iconas do xerador (portadas, iconas do inicio, ilustracións e marcos), pedidas coa folla de marca do portal.",
+        "en": "The Galivelop website now uses images and icons from the generator (covers, home-page icons, illustrations and frames), requested with the portal’s brand sheet."
+      }
+    },
+    {
+      "fecha": "2026-11-06",
+      "texto": {
+        "es": "Versión 0.4.1, de arreglos: al abrir la interfaz se usa siempre la versión más reciente del generador, aunque quede uno antiguo en marcha, y dos arranques a la vez ya no dejan funcionando el viejo.",
+        "gl": "Versión 0.4.1, de arranxos: ao abrir a interface úsase sempre a versión máis recente do xerador, aínda que quede un antigo en marcha, e dous arranques á vez xa non deixan funcionando o vello.",
+        "en": "Version 0.4.1, a fixes release: opening the interface always uses the latest version of the generator, even if an older one is still running, and two starts at once no longer leave the old one in place."
+      }
+    },
+    {
+      "fecha": "2026-11-05",
+      "texto": {
+        "es": "Versión 0.4.0: interfaz en el navegador, en castellano e inglés, con plantillas elegibles por pieza y un editor para mover y cambiar el tamaño del titular, el logo y los adornos, con el contraste medido en directo. El código pasa a ser abierto con licencia MIT.",
+        "gl": "Versión 0.4.0: interface no navegador, en castelán e inglés, con modelos de composición elixibles por peza e un editor para mover e cambiar o tamaño do titular, do logo e dos adornos, co contraste medido en directo. O código pasa a ser aberto con licenza MIT.",
+        "en": "Version 0.4.0: a browser interface, in Spanish and English, with selectable templates per piece and an editor to move and resize the headline, logo and ornaments, with contrast measured live. The code is now open under the MIT licence."
+      }
     }
   ],
   "cifras": [
     {
-      "valor": "2182",
+      "valor": "1951",
       "etiqueta": {
         "es": "tests automáticos",
         "gl": "tests automáticos",
