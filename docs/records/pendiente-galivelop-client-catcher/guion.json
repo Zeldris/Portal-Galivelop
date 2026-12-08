@@ -1,0 +1,83 @@
+{
+  "pagina": "/productos/galivelop-client-catcher",
+  "audio": [],
+  "secciones": 4,
+  "narra": "2026-12-08",
+  "notas": [
+    "Pronunciación: «Galivelop» como se escribe, con acento en la o final (ga-li-ve-LOP); «Client Catcher» a la inglesa (cláient cátcher); «GVCC» letra a letra («ye-ve-ce-ce» en castellano y gallego; «yi-vi-si-si» en inglés); «leads» a la inglesa (lids).",
+    "Sin audio todavía: se graba en es, gl y en cuando la persona dé el texto por bueno (pedido-voces-2026-12-08b.md).",
+    "No se lee el apartado técnico (va plegado). Sin nombres de clientes ni de socios comerciales (ADR 0007)."
+  ],
+  "trozos": [
+    {
+      "seccion": "cabecera",
+      "es": "Esto es Galivelop Client Catcher, también llamado GVCC. Parte de tu oferta y de tu cliente ideal, reúne pruebas de cada empresa con su procedencia y puntúa las oportunidades con un motor que explica cada nota. No busca leads ni recoge contactos. Todavía no está disponible: llegará próximamente.",
+      "gl": "Isto é Galivelop Client Catcher, tamén chamado GVCC. Parte da túa oferta e do teu cliente ideal, reúne probas de cada empresa coa súa procedencia e puntúa as oportunidades cun motor que explica cada nota. Non busca leads nin recolle contactos. Aínda non está dispoñible: chegará proximamente.",
+      "en": "This is Galivelop Client Catcher, also known as GVCC. It starts from your offer and your ideal customer, gathers evidence on each company with its source and scores the opportunities with an engine that explains every score. It does not hunt for leads or collect contacts. It is not available yet: it is coming soon."
+    },
+    {
+      "seccion": "como",
+      "es": "La idea cabe en cuatro pasos. Primero escribes tu oferta y cómo es tu cliente ideal. Después se reúnen pruebas de cada empresa, cada una con de dónde sale y cuándo se tomó. Luego un motor sin azar puntúa y explica qué criterios cumple, cuáles no y cuáles no se saben. Y por último recibes un informe que, si lo rehaces, da lo mismo.",
+      "gl": "A idea cabe en catro pasos. Primeiro escribes a túa oferta e como é o teu cliente ideal. Despois reúnense probas de cada empresa, cada unha con de onde sae e cando se tomou. Logo un motor sen azar puntúa e explica que criterios cumpre, cales non e cales non se saben. E por último recibes un informe que, se o refás, dá o mesmo.",
+      "en": "The idea fits in four steps. First you write down your offer and what your ideal customer looks like. Then evidence on each company is gathered, each piece with where it came from and when it was taken. Next an engine with no randomness scores and explains which criteria are met, which are not and which are unknown. And finally you get a report that gives the same result if you run it again.",
+      "enfoques": [
+        {
+          "frase": "Primero escribes",
+          "gl": "Primeiro escribes",
+          "en": "First you write",
+          "ver": "paso-1"
+        },
+        {
+          "frase": "Después se reúnen",
+          "gl": "Despois reúnense",
+          "en": "Then evidence",
+          "ver": "paso-2"
+        },
+        {
+          "frase": "Luego un motor",
+          "gl": "Logo un motor",
+          "en": "Next an engine",
+          "ver": "paso-3"
+        },
+        {
+          "frase": "Y por último",
+          "gl": "E por último",
+          "en": "And finally",
+          "ver": "paso-4"
+        }
+      ]
+    },
+    {
+      "seccion": "fiarse",
+      "es": "¿Por qué fiarse? Porque no recoge contactos: mira empresas, no personas. Porque cada nota tiene su porqué, con los criterios y las pruebas en que se apoya, y lo que no se sabe no cuenta como acierto. Y porque las pruebas caducan: lo que no se usa se borra pasado un plazo.",
+      "gl": "Por que fiarse? Porque non recolle contactos: mira empresas, non persoas. Porque cada nota ten o seu porqué, cos criterios e as probas nas que se apoia, e o que non se sabe non conta como acerto. E porque as probas caducan: o que non se usa bórrase pasado un prazo.",
+      "en": "Why trust it? Because it does not collect contacts: it looks at companies, not people. Because every score has its reason, with the criteria and evidence behind it, and what is not known never counts as a pass. And because evidence expires: what is not used is deleted after a set period.",
+      "enfoques": [
+        {
+          "frase": "Porque no recoge",
+          "gl": "Porque non recolle",
+          "en": "Because it does not collect",
+          "ver": "garantia-1"
+        },
+        {
+          "frase": "Porque cada nota",
+          "gl": "Porque cada nota",
+          "en": "Because every score",
+          "ver": "garantia-2"
+        },
+        {
+          "frase": "Y porque las pruebas",
+          "gl": "E porque as probas",
+          "en": "And because evidence",
+          "ver": "garantia-3"
+        }
+      ]
+    },
+    {
+      "seccion": "contacto",
+      "es": "Si te interesa, escríbele a Álvaro. No hay precios en la web ni formulario: todo se habla por correo. Cuéntale qué vendes y a qué empresas te gustaría llegar. El botón abre el mensaje ya preparado, y debajo tienes la dirección para copiarla. Gracias por escuchar.",
+      "gl": "Se che interesa, escríbelle a Álvaro. Non hai prezos na web nin formulario: todo se fala por correo. Cóntalle que vendes e a que empresas che gustaría chegar. O botón abre a mensaxe xa preparada, e debaixo tes o enderezo para copialo. Grazas por escoitar.",
+      "en": "If you are interested, write to Álvaro. There are no prices on the site and no form: everything is discussed by email. Tell him what you sell and which companies you would like to reach. The button opens the message ready to send, and below it you have the address to copy. Thanks for listening."
+    }
+  ]
+}

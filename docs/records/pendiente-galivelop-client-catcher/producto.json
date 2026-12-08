@@ -1,0 +1,202 @@
+{
+  "slug": "galivelop-client-catcher",
+  "nombre": "Galivelop Client Catcher",
+  "orden": 7,
+  "acento": "#159A5C",
+  "icono": "map",
+  "iconoPropio": "productos/galivelop-client-catcher/icono.svg",
+  "estado": "proximamente",
+  "queOfrece": {
+    "es": "Parte de tu oferta y de tu cliente ideal, reúne evidencias con su procedencia y puntúa oportunidades con un motor explicable. No busca leads ni extrae contactos.",
+    "gl": "Parte da túa oferta e do teu cliente ideal, reúne evidencias coa súa procedencia e puntúa oportunidades cun motor explicable. Non busca leads nin extrae contactos.",
+    "en": "It starts from your offer and your ideal customer, gathers evidence with its source and scores opportunities with an explainable engine. It does not hunt for leads or scrape contacts."
+  },
+  "servicios": [],
+  "responsable": "alvaro-garcia-grana",
+  "colaboradores": [],
+  "alias": "GVCC",
+  "pagina": {
+    "actualizado": "2026-12-08",
+    "seo": {
+      "titulo": {
+        "es": "Oportunidades con pruebas, no listas de contactos",
+        "gl": "Oportunidades con probas, non listas de contactos",
+        "en": "Opportunities backed by evidence, not contact lists"
+      },
+      "descripcion": {
+        "es": "Galivelop Client Catcher, alias GVCC: puntúa qué empresas encajan con tu oferta a partir de evidencias con su procedencia, y explica cada puntuación. Sin buscar leads ni extraer contactos. Próximamente.",
+        "gl": "Galivelop Client Catcher, alias GVCC: puntúa que empresas encaixan coa túa oferta a partir de evidencias coa súa procedencia, e explica cada puntuación. Sen buscar leads nin extraer contactos. Proximamente.",
+        "en": "Galivelop Client Catcher, also known as GVCC: it scores which companies fit your offer from evidence with its source, and explains every score. No lead hunting, no contact scraping. Coming soon."
+      }
+    },
+    "portada": {
+      "src": "productos/galivelop-client-catcher/portada.webp",
+      "mini": "productos/galivelop-client-catcher/portada-mini.webp",
+      "ancho": 1600,
+      "alto": 900,
+      "alt": {
+        "es": "Un catalejo de latón apoyado en una boya, apuntando a tres islas en el horizonte, una con un banderín verde, dibujado como un grabado de carta náutica.",
+        "gl": "Un catalexo de latón apoiado nunha boia, apuntando a tres illas no horizonte, unha cunha bandeiriña verde, debuxado coma un gravado de carta náutica.",
+        "en": "A brass spyglass resting on a buoy, pointing at three islands on the horizon, one with a green pennant, drawn like a nautical chart engraving."
+      }
+    },
+    "ogAlt": {
+      "es": "Vista previa de Galivelop Client Catcher (GVCC): el catalejo sobre su boya, a la derecha, apuntando a la isla del banderín verde, con el texto en el tercio izquierdo.",
+      "gl": "Vista previa de Galivelop Client Catcher (GVCC): o catalexo sobre a súa boia, á dereita, apuntando á illa da bandeiriña verde, co texto no terzo esquerdo.",
+      "en": "Galivelop Client Catcher (GVCC) preview: the spyglass on its buoy, on the right, pointing at the island with the green pennant, with the text in the left third."
+    },
+    "lema": [
+      { "es": "Menos listas,", "gl": "Menos listas,", "en": "Fewer lists," },
+      { "es": "más razones.", "gl": "máis razóns.", "en": "more reasons." }
+    ],
+    "entrada": {
+      "es": "Una lista enorme de empresas no te dice a cuál escribir. Galivelop Client Catcher parte de lo que vendes y de a quién le sirve, busca pruebas de que una empresa encaja y te explica, criterio a criterio, por qué merece la pena o por qué no.",
+      "gl": "Unha lista enorme de empresas non che di a cal escribir. Galivelop Client Catcher parte do que vendes e de a quen lle serve, busca probas de que unha empresa encaixa e explícache, criterio a criterio, por que paga a pena ou por que non.",
+      "en": "A huge list of companies does not tell you which one to write to. Galivelop Client Catcher starts from what you sell and who it helps, looks for evidence that a company fits and explains, criterion by criterion, why it is worth it or why not."
+    },
+    "pasosTitulo": {
+      "es": "La idea, en cuatro pasos",
+      "gl": "A idea, en catro pasos",
+      "en": "The idea, in four steps"
+    },
+    "pasos": [
+      {
+        "titulo": { "es": "Tu oferta y tu cliente ideal", "gl": "A túa oferta e o teu cliente ideal", "en": "Your offer and your ideal customer" },
+        "texto": {
+          "es": "Escribes qué ofreces y cómo es la empresa a la que le sirve: los criterios que tiene que cumplir y los que suman.",
+          "gl": "Escribes que ofreces e como é a empresa á que lle serve: os criterios que ten que cumprir e os que suman.",
+          "en": "You write down what you offer and what kind of company it helps: the criteria it must meet and the ones that add points."
+        }
+      },
+      {
+        "titulo": { "es": "Evidencias con procedencia", "gl": "Evidencias con procedencia", "en": "Evidence with its source" },
+        "texto": {
+          "es": "De cada empresa se guardan pruebas públicas, cada una con de dónde sale y cuándo se tomó.",
+          "gl": "De cada empresa gárdanse probas públicas, cada unha con de onde sae e cando se tomou.",
+          "en": "For each company, public evidence is kept, each piece with where it came from and when it was taken."
+        }
+      },
+      {
+        "titulo": { "es": "Una puntuación que se explica", "gl": "Unha puntuación que se explica", "en": "A score that explains itself" },
+        "texto": {
+          "es": "Un motor sin azar dice qué criterios cumple, cuáles no y cuáles no se saben, y con qué confianza.",
+          "gl": "Un motor sen azar di que criterios cumpre, cales non e cales non se saben, e con que confianza.",
+          "en": "An engine with no randomness says which criteria are met, which are not and which are unknown, and with what confidence."
+        }
+      },
+      {
+        "titulo": { "es": "Un informe que se repite", "gl": "Un informe que se repite", "en": "A report you can repeat" },
+        "texto": {
+          "es": "Por qué encaja cada empresa, qué destacar al hablar con ella y qué confirmar antes. Rehacerlo da el mismo resultado.",
+          "gl": "Por que encaixa cada empresa, que destacar ao falar con ela e que confirmar antes. Refacelo dá o mesmo resultado.",
+          "en": "Why each company fits, what to highlight when you talk to it and what to confirm first. Running it again gives the same result."
+        }
+      }
+    ],
+    "garantiasTitulo": {
+      "es": "Por qué fiarse",
+      "gl": "Por que fiarse",
+      "en": "Why you can trust it"
+    },
+    "garantias": [
+      {
+        "titulo": { "es": "No recoge contactos", "gl": "Non recolle contactos", "en": "It does not collect contacts" },
+        "texto": {
+          "es": "Mira empresas, no personas: no busca correos ni teléfonos ni arma listas para enviar en masa.",
+          "gl": "Mira empresas, non persoas: non busca correos nin teléfonos nin arma listas para enviar en masa.",
+          "en": "It looks at companies, not people: it does not hunt for emails or phone numbers or build lists for mass mailing."
+        }
+      },
+      {
+        "titulo": { "es": "Cada nota tiene su porqué", "gl": "Cada nota ten o seu porqué", "en": "Every score has its reason" },
+        "texto": {
+          "es": "Cada puntuación enseña los criterios y las pruebas en que se apoya. Lo que no se sabe cuenta como desconocido, no como acierto.",
+          "gl": "Cada puntuación mostra os criterios e as probas nas que se apoia. O que non se sabe conta como descoñecido, non como acerto.",
+          "en": "Every score shows the criteria and evidence behind it. What is not known counts as unknown, never as a pass."
+        }
+      },
+      {
+        "titulo": { "es": "Las pruebas caducan", "gl": "As probas caducan", "en": "Evidence expires" },
+        "texto": {
+          "es": "Lo que no se usa se borra pasado un plazo, y una prueba se puede borrar a petición sin romper los informes ya hechos.",
+          "gl": "O que non se usa bórrase pasado un prazo, e unha proba pódese borrar a petición sen romper os informes xa feitos.",
+          "en": "What is not used is deleted after a set period, and a piece of evidence can be deleted on request without breaking reports already made."
+        }
+      }
+    ],
+    "contacto": {
+      "titulo": {
+        "es": "¿Te interesa? Escríbele a Álvaro.",
+        "gl": "Interésache? Escríbelle a Álvaro.",
+        "en": "Interested? Write to Álvaro."
+      },
+      "texto": {
+        "es": "No hay precios en la web ni formulario: todo se habla por correo. Cuéntanos qué vendes y a qué empresas te gustaría llegar, y lo hablamos.",
+        "gl": "Non hai prezos na web nin formulario: todo se fala por correo. Conta que vendes e a que empresas che gustaría chegar, e falámolo.",
+        "en": "There are no prices on the site and no form: everything is discussed by email. Tell us what you sell and which companies you would like to reach, and we will talk it through."
+      }
+    },
+    "requisitos": {
+      "intro": {
+        "es": "Lo previsto para la primera versión; puede ajustarse antes de que salga.",
+        "gl": "O previsto para a primeira versión; pode axustarse antes de que saia.",
+        "en": "What the first version is planned to need; it may change before release."
+      },
+      "items": [
+        {
+          "etiqueta": { "es": "Software", "gl": "Software", "en": "Software" },
+          "valor": {
+            "es": "Python 3.10 o posterior, sin dependencias externas",
+            "gl": "Python 3.10 ou posterior, sen dependencias externas",
+            "en": "Python 3.10 or later, no external dependencies"
+          }
+        },
+        {
+          "etiqueta": { "es": "Uso", "gl": "Uso", "en": "Use" },
+          "valor": {
+            "es": "Por terminal o desde un agente de IA, con las mismas operaciones",
+            "gl": "Por terminal ou desde un axente de IA, coas mesmas operacións",
+            "en": "From the terminal or from an AI agent, with the same operations"
+          }
+        },
+        {
+          "etiqueta": { "es": "Cuentas", "gl": "Contas", "en": "Accounts" },
+          "valor": { "es": "Ninguna", "gl": "Ningunha", "en": "None" }
+        }
+      ]
+    },
+    "tecnico": {
+      "papelesTexto": {
+        "es": "El motor reúne y puntúa; la persona lee el informe, ajusta lo que haga falta diciendo por qué y decide a quién escribir.",
+        "gl": "O motor reúne e puntúa; a persoa le o informe, axusta o que faga falla dicindo por que e decide a quen escribir.",
+        "en": "The engine gathers and scores; a person reads the report, adjusts what is needed saying why, and decides who to write to."
+      },
+      "datos": [
+        {
+          "etiqueta": { "es": "Niveles", "gl": "Niveis", "en": "Levels" },
+          "valor": {
+            "es": "Ideal, fuerte, moderado, bajo o indeterminado",
+            "gl": "Ideal, forte, moderado, baixo ou indeterminado",
+            "en": "Ideal, strong, moderate, low or undetermined"
+          }
+        },
+        {
+          "etiqueta": { "es": "Informe", "gl": "Informe", "en": "Report" },
+          "valor": {
+            "es": "JSON y Markdown, en castellano o en inglés",
+            "gl": "JSON e Markdown, en castelán ou en inglés",
+            "en": "JSON and Markdown, in Spanish or English"
+          }
+        },
+        {
+          "etiqueta": { "es": "Código", "gl": "Código", "en": "Code" },
+          "valor": {
+            "es": "Privado. No se publica",
+            "gl": "Privado. Non se publica",
+            "en": "Private. It is not published"
+          }
+        }
+      ]
+    }
+  }
+}

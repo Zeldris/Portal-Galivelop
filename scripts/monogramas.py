@@ -11,7 +11,7 @@ import pathlib
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "public" / "marca" / "monogramas"
 
-# (slug, código, acento, nombre). Los acentos salen de docs/marca.md y de las fichas; los dos con `*` son provisionales.
+# (slug, código, acento, nombre). Los acentos salen de docs/marca.md y de las fichas; GVCE y GVSD, desde el 2026-12-08 (Q-88 a Q-91).
 PROYECTOS = [
     ("galivelop", "GV", "#1aa6df", "Galivelop"),
     ("galivelop-workflow", "GW", "#3D6FD9", "Galivelop Workflow"),
@@ -30,8 +30,8 @@ PROYECTOS = [
     ("galivelop-developer", "GVD", "#0E9A93", "Galivelop Developer"),
     ("galivelop-evaluator", "GVE", "#B4C424", "Galivelop Evaluator"),
     ("galivelop-client-catcher", "GVCC", "#159A5C", "Galivelop Client Catcher"),
-    ("galivelop-client-center", "GVCE", "#1aa6df", "Galivelop Client Center *"),
-    ("galivelop-shared-dealer", "GVSD", "#1aa6df", "Galivelop Shared Dealer *"),
+    ("galivelop-client-center", "GVCE", "#56708C", "Galivelop Client Center"),
+    ("galivelop-shared-dealer", "GVSD", "#4391d7", "Galivelop Share Dealer"),
 ]
 
 

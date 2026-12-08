@@ -156,8 +156,13 @@
       "motivo": "repo de datos de GVSDealer; solo lo escribe su CLI, no es un proyecto"
     },
     "Zeldris/galivelop-shared-dealer": {
-      "destino": "ignorar",
-      "motivo": "En diseño, sin código (2026-12-05): entra en próximamente cuando tenga su primera pieza."
+      "destino": "proximamente",
+      "slug": "galivelop-shared-dealer",
+      "roadmap": {
+        "ruta": "docs/design/ddd.md",
+        "seccion": "## 6. Roadmap de la v0.1"
+      },
+      "motivo": "la persona decide que entra en próximamente (Q-91, 2026-12-08); borrador en docs/records/pendiente-galivelop-shared-dealer/ hasta publicar"
     },
     "Zeldris/Portal-Galivelop": {
       "destino": "ignorar",
@@ -173,11 +178,11 @@
     },
     "Zeldris/galivelop-client-center": {
       "destino": "ignorar",
-      "motivo": "gestoría interna con datos de clientes; la persona decide que no entra (Q-64, 2026-12-04)"
+      "motivo": "producto privado de Álvaro (ADR 0007)"
     },
     "Zeldris/galivelop-client-catcher": {
       "destino": "ignorar",
-      "motivo": "inteligencia comercial B2B, en desarrollo (0.1.0); la persona lo quiere oculto por ahora, como el evaluator (2026-11-18)"
+      "motivo": "producto privado de Álvaro (ADR 0007)"
     }
   }
 }

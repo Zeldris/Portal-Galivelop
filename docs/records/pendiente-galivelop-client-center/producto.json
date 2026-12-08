@@ -1,0 +1,206 @@
+{
+  "slug": "galivelop-client-center",
+  "nombre": "Galivelop Client Center",
+  "orden": 6,
+  "acento": "#56708C",
+  "icono": "book",
+  "iconoPropio": "productos/galivelop-client-center/icono.svg",
+  "estado": "proximamente",
+  "queOfrece": {
+    "es": "La gestión administrativa y fiscal de un autónomo o de un equipo pequeño, en orden: contratos, facturas y lo que toca presentar cada trimestre y cada año, explicado paso a paso.",
+    "gl": "A xestión administrativa e fiscal dun autónomo ou dun equipo pequeno, en orde: contratos, facturas e o que toca presentar cada trimestre e cada ano, explicado paso a paso.",
+    "en": "The admin and tax side of a freelancer or a small team, in order: contracts, invoices and what has to be filed every quarter and every year, explained step by step."
+  },
+  "servicios": [],
+  "responsable": "alvaro-garcia-grana",
+  "colaboradores": [],
+  "alias": "GVCE",
+  "pagina": {
+    "actualizado": "2026-12-08",
+    "seo": {
+      "titulo": {
+        "es": "Tu gestión administrativa y fiscal, en orden",
+        "gl": "A túa xestión administrativa e fiscal, en orde",
+        "en": "Your admin and tax work, in order"
+      },
+      "descripcion": {
+        "es": "Galivelop Client Center, alias GVCE: contratos, facturas y obligaciones fiscales de autónomos y equipos pequeños, con cada paso explicado y sus fuentes oficiales. Próximamente.",
+        "gl": "Galivelop Client Center, alias GVCE: contratos, facturas e obrigas fiscais de autónomos e equipos pequenos, con cada paso explicado e as súas fontes oficiais. Proximamente.",
+        "en": "Galivelop Client Center, also known as GVCE: contracts, invoices and tax obligations for freelancers and small teams, with every step explained and its official sources. Coming soon."
+      }
+    },
+    "portada": {
+      "src": "productos/galivelop-client-center/portada.webp",
+      "mini": "productos/galivelop-client-center/portada-mini.webp",
+      "ancho": 1600,
+      "alto": 900,
+      "alt": {
+        "es": "Un cuaderno de bitácora cerrado con su cinta, sobre una pequeña balsa en el mar, con un banderín color pizarra, dibujado como un grabado de carta náutica.",
+        "gl": "Un caderno de bitácora pechado coa súa cinta, sobre unha pequena balsa no mar, cunha bandeiriña cor lousa, debuxado coma un gravado de carta náutica.",
+        "en": "A closed logbook tied with its ribbon, on a small raft at sea, with a slate-coloured pennant, drawn like a nautical chart engraving."
+      }
+    },
+    "ogAlt": {
+      "es": "Vista previa de Galivelop Client Center (GVCE): el cuaderno de bitácora sobre su balsa, a la derecha, con el banderín color pizarra y el texto en el tercio izquierdo.",
+      "gl": "Vista previa de Galivelop Client Center (GVCE): o caderno de bitácora sobre a súa balsa, á dereita, coa bandeiriña cor lousa e o texto no terzo esquerdo.",
+      "en": "Galivelop Client Center (GVCE) preview: the logbook on its raft, on the right, with the slate-coloured pennant and the text in the left third."
+    },
+    "lema": [
+      { "es": "Los papeles al día,", "gl": "Os papeis ao día,", "en": "Paperwork up to date," },
+      { "es": "y cada paso explicado.", "gl": "e cada paso explicado.", "en": "and every step explained." }
+    ],
+    "entrada": {
+      "es": "Empezar a facturar trae papeles: un contrato que se entienda, facturas bien hechas y unos plazos que no perdonan. Galivelop Client Center los pone en orden y te dice qué toca, cuándo, dónde se presenta y de dónde sale cada cifra.",
+      "gl": "Comezar a facturar trae papeis: un contrato que se entenda, facturas ben feitas e uns prazos que non perdoan. Galivelop Client Center ponos en orde e dicche que toca, cando, onde se presenta e de onde sae cada cifra.",
+      "en": "Starting to invoice brings paperwork: a contract people can understand, invoices done right and deadlines that do not forgive. Galivelop Client Center puts it in order and tells you what is due, when, where it is filed and where each figure comes from."
+    },
+    "pasosTitulo": {
+      "es": "La idea, en cuatro pasos",
+      "gl": "A idea, en catro pasos",
+      "en": "The idea, in four steps"
+    },
+    "pasos": [
+      {
+        "titulo": { "es": "Contratos claros", "gl": "Contratos claros", "en": "Clear contracts" },
+        "texto": {
+          "es": "Un contrato marco y sus encargos salen de plantillas, con la lista de lo que falta por rellenar y avisos si una condición se sale de lo que marca la ley.",
+          "gl": "Un contrato marco e os seus encargos saen de modelos, coa lista do que falta por encher e avisos se unha condición se sae do que marca a lei.",
+          "en": "A framework contract and its work orders come from templates, with a list of what is still missing and a warning if a term goes beyond what the law allows."
+        }
+      },
+      {
+        "titulo": { "es": "Facturas bien hechas", "gl": "Facturas ben feitas", "en": "Invoices done right" },
+        "texto": {
+          "es": "Cada factura con sus datos obligatorios, en Word y en PDF, y un aviso cuando un cobro se retrasa.",
+          "gl": "Cada factura cos seus datos obrigatorios, en Word e en PDF, e un aviso cando un cobro se atrasa.",
+          "en": "Every invoice with its required details, in Word and PDF, and a reminder when a payment is late."
+        }
+      },
+      {
+        "titulo": { "es": "El trimestre y el año", "gl": "O trimestre e o ano", "en": "The quarter and the year" },
+        "texto": {
+          "es": "El libro de ingresos y gastos da las cifras de cada declaración, y un manual por trámite dice qué revisar antes de presentarla.",
+          "gl": "O libro de ingresos e gastos dá as cifras de cada declaración, e un manual por trámite di que revisar antes de presentala.",
+          "en": "The income and expense ledger gives the figures for each return, and a guide for each filing says what to check before you submit it."
+        }
+      },
+      {
+        "titulo": { "es": "Decidir con datos", "gl": "Decidir con datos", "en": "Deciding with data" },
+        "texto": {
+          "es": "Cuándo darse de alta, gastar o crecer, con el porqué, la cuenta y la fuente oficial de cada recomendación.",
+          "gl": "Cando darse de alta, gastar ou medrar, co porqué, a conta e a fonte oficial de cada recomendación.",
+          "en": "When to register, spend or grow, with the reason, the numbers and the official source behind each recommendation."
+        }
+      }
+    ],
+    "garantiasTitulo": {
+      "es": "Por qué fiarse",
+      "gl": "Por que fiarse",
+      "en": "Why you can trust it"
+    },
+    "garantias": [
+      {
+        "titulo": { "es": "Tus datos se quedan contigo", "gl": "Os teus datos quedan contigo", "en": "Your data stays with you" },
+        "texto": {
+          "es": "Los datos personales y de clientes viven en tu equipo, aparte, y nunca van al código ni a una copia compartida.",
+          "gl": "Os datos persoais e de clientes viven no teu equipo, á parte, e nunca van ao código nin a unha copia compartida.",
+          "en": "Personal and client data live on your machine, kept apart, and never go into the code or a shared copy."
+        }
+      },
+      {
+        "titulo": { "es": "Cada norma, con su fuente", "gl": "Cada norma, coa súa fonte", "en": "Every rule, with its source" },
+        "texto": {
+          "es": "Cada plazo y cada regla citan la fuente oficial y la fecha en que se comprobó, y se avisa cuando una fuente cambia.",
+          "gl": "Cada prazo e cada regra citan a fonte oficial e a data en que se comprobou, e avísase cando unha fonte cambia.",
+          "en": "Every deadline and every rule cites the official source and the date it was checked, with a warning when a source changes."
+        }
+      },
+      {
+        "titulo": { "es": "Lo que falta, se dice", "gl": "O que falta, dise", "en": "What is missing is said" },
+        "texto": {
+          "es": "Si falta un dato en un contrato o una cifra en una declaración, se avisa antes de darlo por bueno. No se rellena a ciegas.",
+          "gl": "Se falta un dato nun contrato ou unha cifra nunha declaración, avísase antes de dalo por bo. Non se enche ás cegas.",
+          "en": "If a detail is missing from a contract or a figure from a return, you are told before it is accepted. Nothing is filled in blindly."
+        }
+      }
+    ],
+    "contacto": {
+      "titulo": {
+        "es": "¿Te interesa? Escríbele a Álvaro.",
+        "gl": "Interésache? Escríbelle a Álvaro.",
+        "en": "Interested? Write to Álvaro."
+      },
+      "texto": {
+        "es": "No hay precios en la web ni formulario: todo se habla por correo. Cuéntanos cómo llevas hoy tus papeles y qué te gustaría quitarte de encima, y lo hablamos.",
+        "gl": "Non hai prezos na web nin formulario: todo se fala por correo. Conta como levas hoxe os teus papeis e que che gustaría quitar de enriba, e falámolo.",
+        "en": "There are no prices on the site and no form: everything is discussed by email. Tell us how you handle your paperwork today and what you would like off your plate, and we will talk it through."
+      }
+    },
+    "requisitos": {
+      "intro": {
+        "es": "Lo previsto para la primera versión; puede ajustarse antes de que salga.",
+        "gl": "O previsto para a primeira versión; pode axustarse antes de que saia.",
+        "en": "What the first version is planned to need; it may change before release."
+      },
+      "items": [
+        {
+          "etiqueta": { "es": "Software", "gl": "Software", "en": "Software" },
+          "valor": {
+            "es": "Python 3; Word y PDF, con sus dependencias aparte",
+            "gl": "Python 3; Word e PDF, coas súas dependencias á parte",
+            "en": "Python 3; Word and PDF, with their dependencies installed separately"
+          }
+        },
+        {
+          "etiqueta": { "es": "Ámbito", "gl": "Ámbito", "en": "Scope" },
+          "valor": {
+            "es": "Normativa española: autónomos y equipos pequeños",
+            "gl": "Normativa española: autónomos e equipos pequenos",
+            "en": "Spanish regulations: freelancers and small teams"
+          }
+        },
+        {
+          "etiqueta": { "es": "Conexión", "gl": "Conexión", "en": "Connection" },
+          "valor": {
+            "es": "Ninguna para trabajar; solo para comprobar las fuentes oficiales",
+            "gl": "Ningunha para traballar; só para comprobar as fontes oficiais",
+            "en": "None to work; only to check the official sources"
+          }
+        },
+        {
+          "etiqueta": { "es": "Cuentas", "gl": "Contas", "en": "Accounts" },
+          "valor": { "es": "Ninguna", "gl": "Ningunha", "en": "None" }
+        }
+      ]
+    },
+    "tecnico": {
+      "papelesTexto": {
+        "es": "El programa prepara, calcula y avisa; la persona revisa y presenta.",
+        "gl": "O programa prepara, calcula e avisa; a persoa revisa e presenta.",
+        "en": "The program prepares, calculates and warns; a person reviews and files."
+      },
+      "datos": [
+        {
+          "etiqueta": { "es": "Documentos", "gl": "Documentos", "en": "Documents" },
+          "valor": {
+            "es": "Contratos, encargos y facturas en Markdown, Word y PDF",
+            "gl": "Contratos, encargos e facturas en Markdown, Word e PDF",
+            "en": "Contracts, work orders and invoices in Markdown, Word and PDF"
+          }
+        },
+        {
+          "etiqueta": { "es": "Idiomas", "gl": "Idiomas", "en": "Languages" },
+          "valor": { "es": "Castellano", "gl": "Castelán", "en": "Spanish" }
+        },
+        {
+          "etiqueta": { "es": "Código", "gl": "Código", "en": "Code" },
+          "valor": {
+            "es": "Privado. No se publica",
+            "gl": "Privado. Non se publica",
+            "en": "Private. It is not published"
+          }
+        }
+      ]
+    }
+  }
+}
