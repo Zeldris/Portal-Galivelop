@@ -134,3 +134,43 @@ test('cabecera: con el menú del móvil abierto, el lector no tapa Descargas', a
   expect(encima, 'algo tapa el botón Descargas del menú').toBe(true);
   await expect(page.locator('.lector-boton')).toBeHidden();
 });
+
+// Al pasar por encima, el icono de Descargas no puede quedar del color de su fondo (`.boton-icono:hover` lo pasaba a
+// la tinta) ni, en tema oscuro, el texto blanco sobre la tinta clara.
+for (const tema of ['claro', 'oscuro']) {
+  test(`cabecera: Descargas se lee al pasar por encima, tema ${tema}`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'chromium-movil', 'el icono fijo es del móvil');
+    await gotoStable(page, '');
+    await page.evaluate((t) => document.documentElement.setAttribute('data-tema', t), tema);
+    const icono = page.locator('.cabecera-ajustes .descargas-movil');
+    await icono.hover();
+    const [trazo, fondo] = await icono.evaluate((e) => [
+      getComputedStyle(e).color,
+      getComputedStyle(e).backgroundColor,
+    ]);
+    expect(trazo).toBe('rgb(255, 255, 255)');
+    expect(fondo, 'fondo del hover').not.toMatch(/rgb\((2[0-9]{2}), (2[0-9]{2}), (2[0-9]{2})\)/);
+  });
+}
+
+// Una tableta que gira con el menú abierto pasa a la barra de escritorio, sin botón para cerrarlo: el lector no puede
+// quedarse oculto ahí.
+test('cabecera: a ancho de escritorio, el menú abierto no oculta el lector', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'chromium-escritorio', 'fija su propio ancho: basta un proyecto');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await gotoStable(page, '');
+  await page.locator('.boton-menu').click();
+  await page.setViewportSize({ width: 1366, height: 1024 });
+  await expect(page.locator('.cabecera-nav')).toHaveClass(/abierta/);
+  // Abajo, para que la invitación a escuchar no esté a la vista (con ella, el botón flotante se oculta igualmente).
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight / 3, behavior: 'instant' }),
+  );
+  await expect(page.locator('html')).not.toHaveAttribute('data-lector-invita');
+  await expect(
+    page.locator('.lector-boton'),
+    'lector oculto con el menú abierto a 1366 px',
+  ).toBeVisible();
+});

@@ -77,8 +77,10 @@
   border-bottom-color: transparent;
 }
 
+/* Hover: el celeste hondo oscurecido con la noche (igual en los dos temas); con la tinta, en oscuro, el blanco
+   quedaba sobre casi blanco. */
 .cabecera-nav a.nav-descargas:hover {
-  background: var(--tinta);
+  background: color-mix(in srgb, var(--celeste-hondo) 65%, var(--noche));
   color: var(--blanco);
 }
 
@@ -90,9 +92,11 @@
   color: var(--blanco);
 }
 
+/* El color se repite: `.boton-icono:hover`, más abajo, lo pasaría a la tinta, el mismo que el fondo. */
 .cabecera-ajustes .descargas-movil:hover {
-  background: var(--tinta);
-  border-color: var(--tinta);
+  background: color-mix(in srgb, var(--celeste-hondo) 65%, var(--noche));
+  border-color: color-mix(in srgb, var(--celeste-hondo) 65%, var(--noche));
+  color: var(--blanco);
 }
 
 .cabecera-ajustes {

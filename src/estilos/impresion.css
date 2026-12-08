@@ -327,10 +327,13 @@ html[data-lector-invita] .lector-boton {
 }
 
 /* Con el menú del móvil abierto, el botón y la barra del lector se apartan: si no, tapan el final del menú
-   (Descargas). El audio sigue sonando; vuelven al cerrar el menú. */
-body:has(.cabecera-nav.abierta) .lector-boton,
-body:has(.cabecera-nav.abierta) .lector {
-  visibility: hidden;
+   (Descargas). El audio sigue sonando; vuelven al cerrar el menú. Solo a ancho de móvil: una tableta que gira con el
+   menú abierto pasa a la barra de escritorio sin botón para cerrarlo, y el lector se quedaría oculto. */
+@media (max-width: 68.75em) {
+  body:has(.cabecera-nav.abierta) .lector-boton,
+  body:has(.cabecera-nav.abierta) .lector {
+    visibility: hidden;
+  }
 }
 
 .lector {
