@@ -40,6 +40,28 @@ export interface Enlace {
   etiqueta: Texto;
 }
 
+export type SistemaDescarga = 'linux' | 'windows' | 'mac';
+
+/** Un instalador de un proyecto, para un sistema y en un formato. */
+export interface Descarga {
+  sistema: SistemaDescarga;
+  /** Formato del archivo (appimage, deb, exe, dmg…), en minúsculas. */
+  formato: string;
+  /** Enlace fijo al archivo de la release: `https://github.com/Zeldris/<repo>/releases/download/v<version>/<archivo>`. */
+  url: string;
+  /** Aviso honesto sobre este archivo (p. ej. que no está firmado), opcional. */
+  nota?: Texto;
+}
+
+/** Instaladores de un proyecto en una versión concreta (enlace fijo, nunca `releases/latest`). Ver «Descargas» en docs/desarrollo.md. */
+export interface Descargas {
+  /** Versión de la release, sin la «v» (p. ej. "1.0.5"). */
+  version: string;
+  /** URL del `SHA256SUMS` de esa misma release. */
+  sumas: string;
+  archivos: Descarga[];
+}
+
 export interface Proyecto {
   slug: string;
   nombre: string;
@@ -89,6 +111,8 @@ export interface Proyecto {
    */
   ogAlt?: Texto;
   enlaces: Enlace[];
+  /** Instaladores descargables, opcional: con ellos el proyecto sale en `/descargas` y su ficha lleva «Descargar». */
+  descargas?: Descargas;
   galeria: Imagen[];
   /** Capturas reales del producto (la interfaz del juego, de la web…), en su propia sección. */
   capturas: Imagen[];
