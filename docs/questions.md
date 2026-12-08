@@ -829,3 +829,39 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: Primero estos tres (lo que pides) y luego el resto del informe de gw-portal con un subagente por repo
 - Answer: ok
 - Answered: 2026-12-08
+
+## Q-93
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-08
+- Question: Runtime: ¿se publica ya la novedad de la política de Ollama (R12.5, en release/0.6 pero no en main)?
+- Recommendation: Esperar a la v0.6.0 en main
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-94
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-08
+- Question: Worlds: ¿la cifra pasa a 4/7 fases al fusionar la RAG o al etiquetar la v0.4.0?
+- Recommendation: Al etiquetar la v0.4.0
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-95
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-08
+- Question: P-j0ckw7 (Tarkor en oro #b8862b y Cinzel): ¿qué alcance?
+- Recommendation: Solo el acento #b8862b en tarkor.json y una línea en docs/marca.md con Cinzel (sin cargar la fuente en la web); icono, OG y monograma en oro como pedido aparte al generador
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-96
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Aplico los cambios del informe?
+- Recommendation: Sí: modo aplicar sobre una rama desde origin/claude/monogramas-gvade (toVeriAI, Image Generator 0.9.0, Terminal 1.0.6 con descargas, Workflow 0.10.2 y sin Management Center) y la cabecera de Terminal en proyectos.md
+- Answer: ok
+- Answered: 2026-12-08
