@@ -65,7 +65,7 @@ const css = `
 @font-face{font-family:'JetBrains Mono Variable';font-weight:100 800;src:url(${b64('jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')}) format('woff2')}
 ${simbolos('JetBrains Mono Variable', '100 800')}
 ${simbolos('Big Shoulders Display Variable')}
-${simbolos('Literata Variable')}
+${simbolos('Literata Variable', '200 900')}
 body{margin:0;background:#fbfcfd}`;
 
 const desconocidos = pedidos.filter((n) => !NOMBRES[n]);

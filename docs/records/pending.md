@@ -170,3 +170,4 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   (4) `Proyecto.tsx` «Todos los proyectos» va a `/#proyectos` y el menú a `/proyectos`.
   (5) `filtro.vacio` sin uso en `textos.ts`.
   (6) `TarjetaProxima` ya no pinta `imagen`: quitar el campo, `proxima*.webp` y su pedido.
+- **Diario, imagen por idioma (revisión 2026-12-08, `ccr-365f3b87-34eiag`; leve):** `scripts/paginas-estaticas.mjs` repite el sufijo de idioma de `srcDe` (`src/data/diario.ts`) sin test que compare las dos; la figura estática no lleva clases ni el enlace a la imagen entera (es el HTML sin JS). Unificar «subaxentes» en la ficha gallega de Terminal.

@@ -124,7 +124,12 @@ export function textosDe(entrada: EntradaDiario, idioma: Idioma): string[] {
           ...(b.enlace ? [b.enlace.texto[idioma]] : []),
         );
       else if (b.tipo === 'galeria')
-        textos.push(...b.imagenes.flatMap((i) => (i.pie ? [i.pie[idioma]] : [])));
+        textos.push(
+          ...b.imagenes.flatMap((i) => [
+            ...(i.pie ? [i.pie[idioma]] : []),
+            ...(i.enlace ? [i.enlace.texto[idioma]] : []),
+          ]),
+        );
       else textos.push(b.pie[idioma]);
     }
   }

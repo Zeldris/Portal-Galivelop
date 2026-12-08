@@ -231,6 +231,10 @@ describe('imágenes, portada y tipo', () => {
       envolver(<VistaEntrada entrada={conExtras} />, '/diario/entrada-de-prueba', i);
     expect(en('es')).toContain('src="/proyectos/p/una.webp"');
     expect(en('gl')).toContain('src="/proyectos/p/una-gl.webp"');
+    expect(en('gl')).toMatch(
+      /<figure class="diario-imagen diario-imagen-texto"><a href="\/proyectos\/p\/una-gl\.webp"><img /,
+    );
+    expect(vista).not.toContain('diario-imagen-texto');
     expect(en('en')).toContain('src="/proyectos/p/una-en.webp"');
     expect(en('gl')).toMatch(
       /<figcaption>Pie<\/figcaption><a class="enlace-flecha diario-imagen-enlace" href="https:\/\/example\.com\/x" target="_blank" rel="noreferrer">Ver máis<\/a><\/figure>/,

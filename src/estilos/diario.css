@@ -335,6 +335,12 @@
   border: 1px solid var(--borde);
 }
 
+/* Figuras con texto: a todo el ancho de la columna, para que su letra se lea. */
+.diario-imagen-texto img {
+  max-height: none;
+  width: 100%;
+}
+
 .diario-imagen figcaption,
 .diario-galeria-figura figcaption {
   margin-top: var(--espacio-8);

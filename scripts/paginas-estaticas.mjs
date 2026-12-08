@@ -134,7 +134,7 @@ const minutosLectura = (e, i) => {
       else if (b.tipo === 'decision') t.push(b.texto[i], b.cita[i]);
       else if (b.tipo === 'lista') t.push(b.titulo[i], ...b.items.map((x) => x[i]));
       else if (b.tipo === 'imagen') { if (b.pie) t.push(b.pie[i]); if (b.enlace) t.push(b.enlace.texto[i]); }
-      else if (b.tipo === 'galeria') { for (const g of b.imagenes) if (g.pie) t.push(g.pie[i]); }
+      else if (b.tipo === 'galeria') { for (const g of b.imagenes) { if (g.pie) t.push(g.pie[i]); if (g.enlace) t.push(g.enlace.texto[i]); } }
       else t.push(b.pie[i]);
     }
   }
