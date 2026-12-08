@@ -46,6 +46,13 @@ Es el script con más leves abiertos en `docs/records/pending.md` (11 menciones,
 `/descargas` y su descripción con «Linux y Windows» a mano). Propuesta: una tarea para la próxima versión que los
 limpie todos juntos; la persona elige cuáles entran. (El proyecto no tiene `plan`: el id se pone a mano.)
 
+### P6. `front.py run fast` antes de subir un cambio de CSS (proyecto; comprobaciones)
+
+Un `16px` suelto en `src/estilos/descargas.css` pasó `npm run check` y lo paró stylelint en el `pre-push`: tres
+subidas fallidas y ~10 llamadas. El encargo de un subagente que toque `src/estilos/` y la sesión que lo retoque
+corren `python3 .claude/gw/scripts/front.py run fast` antes del commit; o, mejor, `npm run check` incluye
+`stylelint` (rápido) y deja las pruebas de Playwright al `pre-push`. Riesgo: ninguno; el check tarda unos segundos más.
+
 ### Lo que funcionó
 
 - Plan cerrado en `docs/records/plan-descargas.md` antes de repartir: el `gw-worker` Sonnet hizo los tres pasos sin
