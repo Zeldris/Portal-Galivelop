@@ -1,4 +1,4 @@
-# Pedido de voces del 2026-12-08: cinco trozos cuyo guion cambió tras el pedido del 2026-12-06
+# Pedido de voces del 2026-12-08: seis trozos cuyo guion cambió tras el pedido del 2026-12-06
 
 Texto para que la persona lo pase al generador de voces. Voces `lectora-es`, `lectora-gl`, `lectora-en`. Los textos son, tal cual, los de `src/data/guiones/<slug>.json` en el commit de este pedido (el guion cambió en `aa215c5`, después del pedido del 2026-12-06, y por eso no se integraron esos MP3). **La numeración es por posición** (`02-vistazo`, `07-avance`), la que usa el generador; en el portal, los audios viejos siguen con su nombre de archivo.
 
@@ -7,8 +7,9 @@ Texto para que la persona lo pase al generador de voces. Voces `lectora-es`, `le
 | `toveriai` | `02-vistazo` | es, gl, en | 3 |
 | `galivelop-image-generator` | `02-vistazo`, `07-avance` | es, gl, en | 6 |
 | `galivelop-workflow` | `02-vistazo`, `07-avance` | es, gl, en | 6 |
+| `inicio` | `02-proyectos` (texto corregido, abajo) | es, gl, en | 3 |
 
-**15 audios (5 trozos × 3 idiomas).** `galivelop-terminal` no tiene ningún trozo pendiente: sus 7 trozos de es, gl y en coinciden palabra a palabra con el guion y ya están integrados.
+**18 audios (6 trozos × 3 idiomas).** `galivelop-terminal` no tiene ningún trozo pendiente: sus 7 trozos de es, gl y en coinciden palabra a palabra con el guion y ya están integrados.
 
 ## Avisos para la persona
 
@@ -76,3 +77,19 @@ No avance ves o camiño. As primeiras versións e os pilotos xa están feitos, e
 ### `galivelop-workflow` · `07-avance` · en
 
 In the progress section you see the road. The first versions and the pilots are done, and so are the ones that added the foundation, the spending measurement and the questions with other agents, the interface and, the latest, version zero point ten, a stable version, with a review of the documentation, security and private data. What is missing: version one point zero, which will arrive with a local panel, the Management Center, to browse and configure. Below is the news, week by week.
+
+## `inicio` · `02-proyectos` (texto corregido, 2026-12-08)
+
+El audio integrado el 2026-12-08 dice «cinco proyectos que están naciendo» y nombra a Voice Generator y Model Atlas entre ellos, pero ya tienen ficha: en «Próximamente» quedan tres (Forge, Watch y ADE). Al llegar este audio, el texto de abajo sustituye al `proyectos` de `src/data/guiones/inicio.json` (los `enfoques` siguen valiendo: ya apuntan a las fichas de Voice y Models). 3 audios más: **18 en total**.
+
+### `inicio` · `02-proyectos` · es
+
+Empezamos por los proyectos, cada uno tal y como está hoy: qué es, cómo está hecho, en qué punto se encuentra y qué viene después. Tarkor es un juego de rol por texto donde el mundo sigue adelante aunque tú te detengas. toVeriAI parte de una idea: la verdad no es binaria. Por eso da un índice que explica cuánto puedes fiarte de una noticia. Galivelop-workflow es nuestra forma de trabajar con inteligencia artificial, empaquetada para que la use cualquier proyecto. Galivelop IG es un servicio para generar imágenes en tu propio equipo: pides, pruebas y eliges. Galivelop Terminal pone una línea de estado y temas de color en tu terminal. Galivelop Artifacts es un formato común y un validador para los archivos que se pasan entre proyectos. Galivelop Runtime es el núcleo común de los generadores locales: cola, turnos y un candado de máquina compartido. Galivelop Worlds es un kit para crear mundos de ficción vivos con inteligencia artificial local. Galivelop Voice Generator crea voces con inteligencia artificial local para los proyectos del taller. Y Model Atlas te dice qué modelo cabe en qué máquina. Justo debajo hay tres proyectos que están naciendo: una fábrica de datos para afinar nuestros modelos, un informe de cómo aguanta la máquina cada trabajo y un entorno para trabajar con agentes sobre tus repositorios. Cada uno tendrá su ficha cuando haya algo que enseñar.
+
+### `inicio` · `02-proyectos` · gl
+
+Comezamos polos proxectos, cada un tal e como está hoxe: que é, como está feito, en que punto se atopa e que vén despois. Tarkor é un xogo de rol por texto onde o mundo segue adiante aínda que ti te deteñas. toVeriAI parte dunha idea: a verdade non é binaria. Por iso dá un índice que explica canto podes fiarte dunha noticia. Galivelop-workflow é a nosa forma de traballar con intelixencia artificial, empaquetada para que a use calquera proxecto. Galivelop IG é un servizo para xerar imaxes no teu propio equipo: pides, probas e escolles. Galivelop Terminal pon unha liña de estado e temas de cor no teu terminal. Galivelop Artifacts é un formato común e un validador para os ficheiros que se pasan entre proxectos. Galivelop Runtime é o núcleo común dos xeradores locais: cola, quendas e un cadeado de máquina compartido. Galivelop Worlds é un kit para crear mundos de ficción vivos con intelixencia artificial local. Galivelop Voice Generator crea voces con intelixencia artificial local para os proxectos do obradoiro. E Model Atlas dite que modelo cabe en que máquina. Xusto debaixo hai tres proxectos que están a nacer: unha fábrica de datos para afinar os nosos modelos, un informe de como aguanta a máquina cada traballo e un contorno para traballar con axentes sobre os teus repositorios. Cada un terá a súa ficha cando haxa algo que ensinar.
+
+### `inicio` · `02-proyectos` · en
+
+We start with the projects, each one just as it is today: what it is, how it is built, where it stands and what comes next. Tarkor is a text role-playing game where the world keeps moving even when you stop. toVeriAI starts from one idea: truth is not binary. So it gives an index that explains how far you can trust a piece of news. Galivelop-workflow is our way of working with artificial intelligence, packaged so any project can use it. Galivelop IG is a service for generating images on your own computer: you ask, you try and you choose. Galivelop Terminal puts a status line and color themes in your terminal. Galivelop Artifacts is a shared format and a validator for the files projects pass to each other. Galivelop Runtime is the shared core of the local generators: queue, turns and a shared machine lock. Galivelop Worlds is a kit for making living fictional worlds with local artificial intelligence. Galivelop Voice Generator creates voices with local artificial intelligence for the workshop's projects. And Model Atlas tells you which model fits on which machine. Right below are three projects that are being born: a data factory to fine-tune our models, a report on how the machine copes with each job and an environment for working with agents on your repositories. Each one will get its own page when there is something to show.
