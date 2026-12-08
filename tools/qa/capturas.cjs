@@ -42,15 +42,25 @@ async function hoja(navegador, rutas, carpeta, seccion) {
       await pagina.waitForTimeout(300);
       const escala = ANCHO_MINIATURA[v.ventana] / v.width;
       // La caja en coordenadas de la página (las de `clip` con fullPage), no de la ventana.
+      const rotulo = `/${r}${seccion ? ` ${seccion}` : ''} · ${v.ventana === 'movil' ? 'mov' : 'esc'} ${v.tema}`;
       const caja = seccion
-        ? await pagina.locator(seccion).first().evaluate((e) => {
-            const r = e.getBoundingClientRect();
-            return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
-          })
+        ? await pagina.evaluate((s) => {
+            const e = document.querySelector(s);
+            const r = e?.getBoundingClientRect();
+            return r && r.width > 0 && r.height > 0
+              ? { x: r.left + scrollX, y: r.top + scrollY, width: Math.min(r.width, innerWidth), height: r.height }
+              : null;
+          }, seccion)
         : { x: 0, y: 0, width: v.width, height: await pagina.evaluate(() => document.documentElement.scrollHeight) };
+      // Sin la sección en esa página o variante (no existe o no se ve), una celda que lo dice: la hoja sigue.
+      if (!caja) {
+        celdas.push({ ...v, ancho: ANCHO_MINIATURA[v.ventana], alto: 0, png: null, rotulo: `${rotulo} (no está)` });
+        await contexto.close();
+        continue;
+      }
       const recorte = Math.min(caja.height, Math.round(ALTO_MAX / escala));
       const png = await pagina.screenshot({ fullPage: true, clip: { ...caja, height: recorte } });
-      celdas.push({ ...v, ancho: Math.round(caja.width * escala), alto: Math.round(recorte * escala), png: png.toString('base64'), rotulo: `/${r}${seccion ? ` ${seccion}` : ''} · ${v.ventana === "movil" ? "mov" : "esc"} ${v.tema}` });
+      celdas.push({ ...v, ancho: Math.round(caja.width * escala), alto: Math.round(recorte * escala), png: png.toString('base64'), rotulo });
       await contexto.close();
     }
     filas.push(celdas);
@@ -65,7 +75,10 @@ async function hoja(navegador, rutas, carpeta, seccion) {
             .map(
               (c) =>
                 `<div style="width:${ANCHO_MINIATURA[c.ventana]}px"><div style="margin-bottom:3px;white-space:nowrap;overflow:hidden">${escapar(c.rotulo)}</div>` +
-                `<img src="data:image/png;base64,${c.png}" style="display:block;width:${c.ancho}px;height:${c.alto}px;border:1px solid #000"></div>`,
+                (c.png
+                  ? `<img src="data:image/png;base64,${c.png}" style="display:block;width:${c.ancho}px;height:${c.alto}px;border:1px solid #000">`
+                  : '') +
+                `</div>`,
             )
             .join('') +
           `</div>`,
