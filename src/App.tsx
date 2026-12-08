@@ -17,6 +17,7 @@ import {
   Novedades,
   Producto,
   Productos,
+  Descargas,
   Proponer,
   Proyecto,
   Proyectos,
@@ -74,6 +75,7 @@ function Rutas() {
       <Route path="/equipo/:id" element={<Miembro />} />
       <Route path="/productos" element={<Productos />} />
       <Route path="/productos/:slug" element={<Producto />} />
+      <Route path="/descargas" element={<Descargas />} />
       <Route path="/diario" element={<Diario />} />
       <Route path="/diario/:slug" element={<EntradaDiario />} />
       <Route path="/participa/proponer" element={<Proponer />} />

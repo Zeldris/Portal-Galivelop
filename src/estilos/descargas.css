@@ -1,0 +1,77 @@
+/* ---------- /descargas: un bloque por proyecto, con el botón de tu sistema primero ---------- */
+.descargas-lista {
+  display: grid;
+  gap: var(--espacio-18);
+  list-style: none;
+  padding: 0;
+  margin: var(--espacio-24) 0 0;
+}
+
+.descargas-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-12);
+  padding: var(--espacio-24);
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--acento-proyecto);
+  background: var(--superficie);
+  scroll-margin-top: var(--espacio-72);
+}
+
+.descargas-tarjeta :is(h2, h3) {
+  font-family: var(--fuente-titulos);
+  font-size: var(--letra-150);
+  line-height: 1.1;
+}
+
+.descargas-version {
+  font: var(--datos);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.descargas-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-12);
+}
+
+.descargas-nota {
+  color: var(--texto-3);
+  font-size: var(--letra-95);
+}
+
+.descargas-tu-sistema {
+  font: var(--datos);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  color: var(--acento-texto);
+}
+
+.descargas-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-18);
+}
+
+/* El bloque «Próximamente» de arriba: el marketplace aún no existe, así que va discreto y sin botón. */
+.descargas-proximo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-8);
+  margin-top: var(--espacio-24);
+  padding: var(--espacio-24);
+  border: 1px dashed var(--borde);
+  background: var(--superficie);
+}
+
+.descargas-proximo h2 {
+  font-family: var(--fuente-titulos);
+  font-size: var(--letra-150);
+  line-height: 1.1;
+}
+
+.descargas-proximo .proxima-etiqueta {
+  align-self: flex-start;
+}

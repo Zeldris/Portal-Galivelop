@@ -75,6 +75,9 @@ export function Pie() {
             <li>
               <Link to="/novedades">{t('sec.novedades')}</Link>
             </li>
+            <li>
+              <Link to="/descargas">{t('descargas.titulo')}</Link>
+            </li>
             {hayMuro && (
               <li>
                 <Link to="/muro">{t('nav.muro')}</Link>

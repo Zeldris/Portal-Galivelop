@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { estiloAcento } from '../src/data/tonos.ts';
 import { ANCHO_ESTADO, MARCA, MEDIA_CUADRADA, PORTADA_ESTADO, SIZES_CABECERA, SIZES_PORTADA_PRODUCTO, cuadradaDe, srcsetCabecera, srcsetPortadaProducto } from '../src/data/marca.ts';
 import { muroVisible } from '../src/data/muro-umbral.ts';
+import { etiquetaDescarga } from '../src/data/descargas.ts';
 import { TIPOS } from '../src/data/tipos.ts';
 import { textos } from '../src/i18n/textos.ts';
 import { agruparPorMes, delDiario } from '../src/data/diario-indice.ts';
@@ -181,6 +182,11 @@ const FIJAS = {
     gl: ['Produtos · Galivelop', 'O que fan pola súa conta quen forma o obradoiro de Galivelop: Galivelop Developer (GalivelopCode) e Galivelop Evaluator (GVE). O obradoiro non os vende; cada responsable atende os seus.'],
     en: ['Products · Galivelop', 'What the people who make up the Galivelop workshop do on their own: Galivelop Developer (GalivelopCode) and Galivelop Evaluator (GVE). The workshop does not sell them; each lead looks after theirs.'],
   },
+  descargas: {
+    es: ['Descargas · Galivelop', 'Instaladores de los proyectos de Galivelop para Linux y Windows, con su versión y sus sumas SHA256. Pronto, Galivelop Marketplace reunirá todos los instaladores.'],
+    gl: ['Descargas · Galivelop', 'Instaladores dos proxectos de Galivelop para Linux e Windows, coa súa versión e as súas sumas SHA256. Pronto, Galivelop Marketplace reunirá todos os instaladores.'],
+    en: ['Downloads · Galivelop', 'Installers for the Galivelop projects on Linux and Windows, with their version and SHA256 sums. Soon, Galivelop Marketplace will bring all the installers together.'],
+  },
   diario: {
     es: ['Diario del taller · Galivelop', 'El diario de Galivelop: cómo trabajamos, qué probamos en cada proyecto y alguna curiosidad, de un consejo de voz a un relato de Tarkor.'],
     gl: ['Diario do obradoiro · Galivelop', 'O diario de Galivelop: como traballamos, que probamos en cada proxecto e algunha curiosidade, dun consello de voz a un relato de Tarkor.'],
@@ -239,6 +245,7 @@ const FECHA_FIJA = {
   proyectos: masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`), ...proyectos.map((p) => p.actualizado)),
   equipo: fechaGit(`${D}equipo.json`, `${D}proyectos`),
   productos: masReciente(...productos.map((x) => x.pagina?.actualizado)),
+  descargas: masReciente(...proyectos.filter((p) => p.descargas).map((p) => p.actualizado)),
   diario: masReciente(...entradas.map((e) => e.fecha)),
   'participa/proponer': fechaGit(`${D}marca.ts`),
   'participa/unirse': fechaGit(`${D}marca.ts`, `${D}proyectos`),
@@ -422,6 +429,7 @@ function pie(i) {
       enlace(hrefDe(i, 'equipo'), T(i, 'nav.equipo')),
       enlace(`${hrefDe(i, '')}#sobre`, T(i, 'nav.sobre')),
       enlace(hrefDe(i, 'novedades'), T(i, 'sec.novedades')),
+      enlace(hrefDe(i, 'descargas'), T(i, 'descargas.titulo')),
       ...(hayMuro ? [enlace(hrefDe(i, 'muro'), T(i, 'nav.muro'))] : []),
     ])
     + columna('pie-participa', T(i, 'nav.contacto'), [enlace(hrefDe(i, 'participa/proponer'), T(i, 'prop.titulo')), enlace(hrefDe(i, 'participa/unirse'), T(i, 'unir.titulo'))])
@@ -440,6 +448,7 @@ const H1 = {
   proyectos: (i) => T(i, 'proyectos.titulo'),
   equipo: (i) => T(i, 'equipo.titulo'),
   productos: (i) => T(i, 'productos.titulo'),
+  descargas: (i) => T(i, 'descargas.titulo'),
   muro: (i) => T(i, 'muro.titulo'),
   'participa/proponer': (i) => T(i, 'prop.titulo'),
   'participa/unirse': (i) => T(i, 'unir.titulo'),
@@ -507,6 +516,15 @@ function cuerpo(pg) {
       return `<li><h2>${x.pagina ? `<a href="${urlDe(i, `productos/${x.slug}`)}">${esc(nombre)}</a>` : esc(nombre)}</h2>${x.estado === 'proximamente' ? `<p>${esc(PROXIMAMENTE[i])}</p>` : ''}<p>${esc(x.queOfrece[i])}</p>${r ? `<p>${esc(T(i, 'productos.responsable'))}: <a href="${urlDe(i, `equipo/${r.id}`)}">${esc(r.nombre)}</a></p>` : ''}</li>`;
     }).join('');
     return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'productos.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'productos.intro'))}</p><ul>${tarjetas}</ul><p>${esc(T(i, 'productos.nota'))}</p></main>`;
+  }
+  if (pg.ruta === 'descargas') {
+    const i = pg.idioma;
+    const bloques = proyectos.filter((x) => x.descargas).map((x) => {
+      const d = x.descargas;
+      const botones = d.archivos.map((a) => `<li><a href="${a.url}">${esc(etiquetaDescarga(a))}</a>${a.nota ? ` · ${esc(a.nota[i])}` : ''}</li>`).join('');
+      return `<article id="${x.slug}"><h2>${esc(x.nombre)}</h2><p>${esc(T(i, 'productos.version').replace('{version}', d.version))}</p><ul>${botones}</ul><p><a href="${d.sumas}">${esc(T(i, 'descargas.sumas'))}</a> · <a href="${urlDe(i, `proyectos/${x.slug}`)}">${esc(T(i, 'descargas.ficha').replace('{nombre}', x.nombre))}</a></p></article>`;
+    }).join('');
+    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'descargas.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'descargas.intro'))}</p><section><p>${esc(PROXIMAMENTE[i])}</p><h2>${esc(T(i, 'descargas.market.titulo'))}</h2><p>${esc(T(i, 'descargas.market.texto'))}</p></section>${bloques}<p>${esc(T(i, 'descargas.mas'))}</p></main>`;
   }
   if (pg.ruta === 'diario') {
     const i = pg.idioma;
@@ -636,6 +654,36 @@ function datos(pg, url) {
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: productos.filter((x) => x.pagina).map((x, n) => ({ '@type': 'ListItem', position: n + 1, name: x.nombre, url: urlDe(pg.idioma, `productos/${x.slug}`) })),
+      },
+    };
+  }
+  if (pg.ruta === 'descargas') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: pg.titulo,
+      description: pg.descripcion,
+      url,
+      inLanguage: pg.idioma,
+      ...(pg.fecha ? { dateModified: pg.fecha } : {}),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: proyectos.filter((x) => x.descargas).map((x, n) => ({
+          '@type': 'ListItem',
+          position: n + 1,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: x.nombre,
+            url: `${urlDe(pg.idioma, 'descargas')}#${x.slug}`,
+            description: x.resumen[pg.idioma],
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: [...new Set(x.descargas.archivos.map((a) => ({ linux: 'Linux', windows: 'Windows', mac: 'macOS' })[a.sistema]))].join(', '),
+            softwareVersion: x.descargas.version,
+            downloadUrl: x.descargas.archivos.map((a) => a.url),
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+            creator: ORG,
+          },
+        })),
       },
     };
   }
@@ -858,7 +906,7 @@ writeFileSync(
     .map((x) => `- [${x.nombre}](${urlDe('es', `productos/${x.slug}`)}): ${x.pagina.seo.descripcion.es}`)
     .join('\n')}\n\n## Diario\n\n${entradas
     .map((e) => `- [${e.titulo.es}](${urlDe('es', `diario/${e.slug}`)}): ${e.descripcion.es}`)
-    .join('\n')}\n\n## Más\n\n- [Proyectos](${urlDe('es', 'proyectos')}): todos los proyectos agrupados por tipo, con filtros por tipo y por estado\n${hayMuro ? `- [Muro](${urlDe('es', 'muro')}): publicaciones de los proyectos\n` : ''}- [Novedades](${urlDe('es', 'novedades')}): lo último de cada proyecto\n- [Productos](${urlDe('es', 'productos')}): lo que hacen por su cuenta quienes forman el taller, sin precios\n- [Equipo](${urlDe('es', 'equipo')}): las personas y, en su perfil, los productos que lleva cada una (Galivelop Developer y Galivelop Evaluator, privados, sin precios)\n- [Únete al taller](${urlDe('es', 'participa/unirse')})\n- [Propón un proyecto](${urlDe('es', 'participa/proponer')})\n- Versiones: [galego](${urlDe('gl', '')}), [English](${urlDe('en', '')})\n`,
+    .join('\n')}\n\n## Más\n\n- [Proyectos](${urlDe('es', 'proyectos')}): todos los proyectos agrupados por tipo, con filtros por tipo y por estado\n${hayMuro ? `- [Muro](${urlDe('es', 'muro')}): publicaciones de los proyectos\n` : ''}- [Novedades](${urlDe('es', 'novedades')}): lo último de cada proyecto\n- [Descargas](${urlDe('es', 'descargas')}): los instaladores de los proyectos, con su versión y sus sumas SHA256\n- [Productos](${urlDe('es', 'productos')}): lo que hacen por su cuenta quienes forman el taller, sin precios\n- [Equipo](${urlDe('es', 'equipo')}): las personas y, en su perfil, los productos que lleva cada una (Galivelop Developer y Galivelop Evaluator, privados, sin precios)\n- [Únete al taller](${urlDe('es', 'participa/unirse')})\n- [Propón un proyecto](${urlDe('es', 'participa/proponer')})\n- Versiones: [galego](${urlDe('gl', '')}), [English](${urlDe('en', '')})\n`,
 );
 // Feed Atom de /novedades por idioma, con lo mismo que la página y en su orden. Los `id` son URI `tag:` que no
 // dependen de la dirección del sitio (no cambian con un dominio propio) ni del orden: salen del contenido de cada

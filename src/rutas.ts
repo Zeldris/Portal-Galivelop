@@ -13,6 +13,7 @@ export type PaginaDeRuta =
   | 'Novedades'
   | 'Equipo'
   | 'Productos'
+  | 'Descargas'
   | 'Producto'
   | 'Diario'
   | 'EntradaDiario'
@@ -26,6 +27,7 @@ const PAGINA_DE_PRIMER_SEGMENTO: Record<string, PaginaDeRuta> = {
   novedades: 'Novedades',
   equipo: 'Equipo',
   productos: 'Productos',
+  descargas: 'Descargas',
   diario: 'Diario',
   'aviso-legal': 'Legal',
   privacidad: 'Legal',

@@ -364,6 +364,18 @@ const es = {
     'Lo que hacen por su cuenta quienes forman el taller. El taller no los vende; cada responsable los atiende.',
   'productos.nota': 'Sin precios. Para saber más, se escribe al responsable de cada producto.',
   'productos.verProducto': 'Ver producto',
+  'descargas.titulo': 'Descargas',
+  'descargas.intro':
+    'Los instaladores de lo que hacemos en el taller, uno por proyecto y sistema. Cada botón lleva a la versión exacta y, junto a ella, tienes las sumas SHA256 para comprobar que el archivo es el que publicamos.',
+  'descargas.mas':
+    'Hoy solo hay un instalador. Irán llegando más a medida que cada proyecto tenga el suyo.',
+  'descargas.market.titulo': 'Galivelop Marketplace',
+  'descargas.market.texto':
+    'Un instalador que reunirá todos los instaladores del taller, para elegirlos e instalarlos desde un solo sitio. Todavía no se puede descargar: cuando se pueda, saldrá aquí.',
+  'descargas.sumas': 'Sumas SHA256',
+  'descargas.ficha': 'Ver la ficha de {nombre}',
+  'descargas.tuSistema': 'Para tu sistema',
+  'descargas.boton': 'Descargar',
   'productos.banda.titulo': 'Productos de quienes forman el taller',
   'productos.banda.texto': 'Cada producto es de su responsable, no del taller.',
   'productos.banda.ver': 'Ver productos',
@@ -788,6 +800,18 @@ const gl: Record<Clave, string> = {
     'O que fan pola súa conta quen forma o obradoiro. O obradoiro non os vende; cada responsable atende os seus.',
   'productos.nota': 'Sen prezos. Para saber máis, escríbese ao responsable de cada produto.',
   'productos.verProducto': 'Ver produto',
+  'descargas.titulo': 'Descargas',
+  'descargas.intro':
+    'Os instaladores do que facemos no obradoiro, un por proxecto e sistema. Cada botón leva á versión exacta e, xunto a ela, tes as sumas SHA256 para comprobar que o arquivo é o que publicamos.',
+  'descargas.mas':
+    'Hoxe só hai un instalador. Irán chegando máis a medida que cada proxecto teña o seu.',
+  'descargas.market.titulo': 'Galivelop Marketplace',
+  'descargas.market.texto':
+    'Un instalador que reunirá todos os instaladores do obradoiro, para escollelos e instalalos desde un só sitio. Aínda non se pode descargar: cando se poida, aparecerá aquí.',
+  'descargas.sumas': 'Sumas SHA256',
+  'descargas.ficha': 'Ver a ficha de {nombre}',
+  'descargas.tuSistema': 'Para o teu sistema',
+  'descargas.boton': 'Descargar',
   'productos.banda.titulo': 'Produtos de quen forma o obradoiro',
   'productos.banda.texto': 'Cada produto é do seu responsable, non do obradoiro.',
   'productos.banda.ver': 'Ver produtos',
@@ -1213,6 +1237,18 @@ const en: Record<Clave, string> = {
     'What the people who make up the workshop do on their own. The workshop does not sell them; each lead looks after theirs.',
   'productos.nota': 'No prices. To find out more, write to the lead of each product.',
   'productos.verProducto': 'See product',
+  'descargas.titulo': 'Downloads',
+  'descargas.intro':
+    'The installers for what we build in the workshop, one per project and system. Each button points to the exact version and, next to it, you have the SHA256 sums to check that the file is the one we published.',
+  'descargas.mas':
+    'Right now there is only one installer. More will arrive as each project gets its own.',
+  'descargas.market.titulo': 'Galivelop Marketplace',
+  'descargas.market.texto':
+    'An installer that will bring together all the workshop installers, so you can pick and install them from one place. It cannot be downloaded yet: when it can, it will show up here.',
+  'descargas.sumas': 'SHA256 sums',
+  'descargas.ficha': 'See the {nombre} page',
+  'descargas.tuSistema': 'For your system',
+  'descargas.boton': 'Download',
   'productos.banda.titulo': 'Products by the people who make up the workshop',
   'productos.banda.texto': 'Each product belongs to its lead, not to the workshop.',
   'productos.banda.ver': 'See products',

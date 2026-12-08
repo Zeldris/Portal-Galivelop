@@ -7,6 +7,7 @@ import { leerAncla } from './utils/ancla';
 // el punto de entrada pueda esperarlos antes del primer render (src/main.tsx) y la página reutilice la misma carga.
 const CARGADORES = {
   Inicio: () => import('./pages/Inicio').then((m) => m.Inicio),
+  Descargas: () => import('./pages/Descargas').then((m) => m.Descargas),
   Diario: () => import('./pages/Diario').then((m) => m.Diario),
   EntradaDiario: () => import('./pages/EntradaDiario').then((m) => m.EntradaDiario),
   Equipo: () => import('./pages/Equipo').then((m) => m.Equipo),
@@ -79,6 +80,7 @@ function perezosa<N extends NombrePagina>(nombre: N) {
 }
 
 export const Inicio = perezosa('Inicio');
+export const Descargas = perezosa('Descargas');
 export const Diario = perezosa('Diario');
 export const EntradaDiario = perezosa('EntradaDiario');
 export const Equipo = perezosa('Equipo');
