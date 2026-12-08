@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="944" viewBox="0 0 1600 944" lang="es">
+<!-- Instalar Galivelop Terminal con el Instalador, en tres pasos. Idioma: es. Lo dibuja scripts/diagramas/diario-terminal.py: no se edita a mano. -->
+<defs><pattern id="rejilla" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#eef3f6" stroke-width="2"/></pattern></defs>
+<rect width="1600" height="944" fill="#fbfcfd"/>
+<rect width="1600" height="944" fill="url(#rejilla)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M96 72H1470L1504 106V296H130L96 262Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<path d="M96 72h152v190l-34 34h-118z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<text x="172" y="230.0" text-anchor="middle" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="128" font-weight="800" fill="#fff" stroke="none">1</text>
+<g transform="translate(368 184.0) scale(1.15)"><path d="M0 -56V14" stroke="#1aa6df" stroke-width="12" fill="none"/><path d="M-30 -14L0 18L30 -14" stroke="#1aa6df" stroke-width="12" fill="none"/><path d="M-58 22V54H58V22" stroke="#13212b" stroke-width="9" fill="none" stroke-linejoin="miter"/></g>
+<text x="496" y="176" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="72" font-weight="800" fill="#13212b" stroke="none">Descarga el instalador</text>
+<text x="496" y="238" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="36" font-weight="500" fill="#4a5c69" stroke="none">AppImage, .deb o .exe</text>
+<path d="M150 317.0L172 339.0L194 317.0" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M96 360H1470L1504 394V584H130L96 550Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<path d="M96 360h152v190l-34 34h-118z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<text x="172" y="518.0" text-anchor="middle" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="128" font-weight="800" fill="#fff" stroke="none">2</text>
+<g transform="translate(368 472.0) scale(1.15)"><path d="M-58 -50h26v26h-26z" fill="#ffffff" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/><path d="M-54 -38L-46 -29L-28 -52" stroke="#1aa6df" stroke-width="8" fill="none"/><path d="M-14 -37H56" stroke="#13212b" stroke-width="8" stroke-linecap="butt"/><path d="M-58 -12h26v26h-26z" fill="#ffffff" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/><path d="M-54 0L-46 9L-28 -14" stroke="#1aa6df" stroke-width="8" fill="none"/><path d="M-14 1H34" stroke="#13212b" stroke-width="8" stroke-linecap="butt"/><path d="M-58 26h26v26h-26z" fill="#ffffff" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/><path d="M-14 39H56" stroke="#13212b" stroke-width="8" stroke-linecap="butt"/></g>
+<text x="496" y="464" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="72" font-weight="800" fill="#13212b" stroke="none">Marca tus emuladores</text>
+<text x="496" y="526" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="36" font-weight="500" fill="#4a5c69" stroke="none">instala el mod y les aplica el tema</text>
+<path d="M150 605.0L172 627.0L194 605.0" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M96 648H1470L1504 682V872H130L96 838Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<path d="M96 648h152v190l-34 34h-118z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<text x="172" y="806.0" text-anchor="middle" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="128" font-weight="800" fill="#fff" stroke="none">3</text>
+<g transform="translate(368 760.0) scale(1.15)"><path d="M-62 -52H44L62 -34V52H-44L-62 34Z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/><path d="M-42 -30L-22 -12L-42 6" stroke="#fff" stroke-width="8" fill="none"/><path d="M-8 6H22" stroke="#fff" stroke-width="8" stroke-linecap="butt"/><path d="M-42 32H42" stroke="#1aa6df" stroke-width="9" stroke-linecap="butt"/></g>
+<text x="496" y="752" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="72" font-weight="800" fill="#13212b" stroke="none">Abre una sesión nueva</text>
+<text x="496" y="814" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="36" font-weight="500" fill="#4a5c69" stroke="none">de Claude Code y escribe /gvterm</text>
+</g>
+</svg>

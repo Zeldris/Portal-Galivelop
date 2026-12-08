@@ -26,13 +26,20 @@ const PRODUCTOS = {
   'gve-evaluacion-oscuro': 'galivelop-evaluator',
 };
 for (const n of Object.keys(PRODUCTOS)) NOMBRES[n] = n;
-// Figuras del diario, sin texto: el svg está en scripts/diagramas/ (lo dibuja scripts/diagramas/diario-proyectos.py) y
-// el webp va a public/marca/. El valor dice si lleva miniatura (solo la portada de la entrada).
+// Figuras del diario: el svg está en scripts/diagramas/ (lo dibuja scripts/diagramas/diario-proyectos.py, sin texto, o
+// diario-terminal.py, con texto y una versión por idioma: -gl y -en) y el webp va a public/marca/. El valor dice si
+// lleva miniatura (solo la portada de la entrada).
 const DIARIO = {
   'diario-proyectos': true,
   'diario-proyectos-ida-vuelta': false,
   'diario-proyectos-cinco-nombres': false,
   'diario-proyectos-banco': false,
+  'diario-terminal-datos': false,
+  'diario-terminal-datos-gl': false,
+  'diario-terminal-datos-en': false,
+  'diario-terminal-instalar': false,
+  'diario-terminal-instalar-gl': false,
+  'diario-terminal-instalar-en': false,
 };
 for (const n of Object.keys(DIARIO)) NOMBRES[n] = n;
 const origen = (n) => (n in DIARIO ? 'scripts/diagramas' : 'docs/diagramas');
@@ -47,14 +54,16 @@ const b64 = (r) => 'data:font/woff2;base64,' + readFileSync(`${fuentes}/${r}`).t
 // pyftsubset DejaVuSansMono.ttf --unicodes="U+2190-2193,U+2264,U+2265,U+2713,U+2717" --flavor=woff2
 // Declarado con el mismo nombre de familia y después de la fuente, el navegador lo usa solo para esos puntos de código.
 const SIMBOLOS = 'U+2190-2193,U+2264-2265,U+2713,U+2717';
-const simbolos = (familia) =>
-  `@font-face{font-family:'${familia}';font-weight:100 900;src:url(data:font/woff2;base64,${readFileSync('docs/diagramas/simbolos.woff2').toString('base64')}) format('woff2');unicode-range:${SIMBOLOS}}`;
+// El rango de pesos tiene que ser el mismo que el de la fuente: con otro (JetBrains Mono llega a 800), el navegador
+// elige una sola de las dos caras, la de los signos, y el resto del texto cae en la fuente del sistema.
+const simbolos = (familia, pesos = '100 900') =>
+  `@font-face{font-family:'${familia}';font-weight:${pesos};src:url(data:font/woff2;base64,${readFileSync('docs/diagramas/simbolos.woff2').toString('base64')}) format('woff2');unicode-range:${SIMBOLOS}}`;
 // Las fuentes van incrustadas: setContent no carga file://.
 const css = `
 @font-face{font-family:'Big Shoulders Display Variable';font-weight:100 900;src:url(${b64('big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2')}) format('woff2')}
 @font-face{font-family:'Literata Variable';font-weight:200 900;src:url(${b64('literata/files/literata-latin-wght-normal.woff2')}) format('woff2')}
 @font-face{font-family:'JetBrains Mono Variable';font-weight:100 800;src:url(${b64('jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')}) format('woff2')}
-${simbolos('JetBrains Mono Variable')}
+${simbolos('JetBrains Mono Variable', '100 800')}
 ${simbolos('Big Shoulders Display Variable')}
 ${simbolos('Literata Variable')}
 body{margin:0;background:#fbfcfd}`;
