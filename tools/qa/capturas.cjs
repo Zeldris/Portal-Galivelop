@@ -6,28 +6,26 @@
 //   npm run capturas -- '' --menu              (el menú del móvil abierto; con --menu no se admite selector)
 //   npm run capturas -- --hoja <ruta> [<ruta>…] (una sola imagen `hoja.png`: una fila por página y, en miniatura,
 //     escritorio y móvil en claro y oscuro, cada una con su rótulo; revisar N páginas cuesta una imagen, no N)
+//   npm run capturas -- --hoja --seccion <selector> <ruta> [<ruta>…] (lo mismo, solo con esa sección de cada página:
+//     `--hoja --seccion '#galivelop-terminal' descargas`; retro 2026-12-08, P3)
 // Deja los PNG en `capturas/` (ignorado por git; otra carpeta con CAPTURAS=<carpeta>) y escribe sus rutas.
 const { mkdirSync } = require('node:fs');
 const { join, resolve } = require('node:path');
-// Si Playwright no está en el proyecto, se busca en /opt/node-tools (medir-paginas.cjs lo carga con el mismo `require`).
-try {
-  require('playwright');
-} catch {
-  process.env.NODE_PATH = [process.env.NODE_PATH, '/opt/node-tools/node_modules'].filter(Boolean).join(':');
-  require('node:module')._initPaths();
-}
-const { chromium } = require('playwright');
 const { normalizarRuta } = require('./pagina-estatica.cjs');
-const { BASE, TACTIL, VENTANAS, lista, servidor, parar, medirPagina } = require('./medir-paginas.cjs');
+// Playwright, del proyecto o de las carpetas de herramientas de la máquina: lo busca medir-paginas.cjs.
+const { BASE, TACTIL, VENTANAS, chromium, lista, servidor, parar, medirPagina } = require('./medir-paginas.cjs');
 
 const HOJA = process.argv[2] === '--hoja';
+const SECCION_HOJA = HOJA && process.argv[3] === '--seccion' ? process.argv[4] : null;
+const RUTAS_HOJA = process.argv.slice(SECCION_HOJA === null ? 3 : 5);
 const ANCHO_MINIATURA = { escritorio: 360, movil: 160 };
 const ALTO_MAX = 900;
 const escapar = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Hoja de contacto: cada página en las cuatro variantes (escritorio/móvil x claro/oscuro), fullPage reducida a un
-// ancho fijo y recortada a ALTO_MAX; se compone con HTML en el propio Playwright, sin dependencias nuevas.
-async function hoja(navegador, rutas, carpeta) {
+// ancho fijo y recortada a ALTO_MAX; se compone con HTML en el propio Playwright, sin dependencias nuevas. Con
+// `seccion`, solo la caja de ese selector (la primera), a la misma escala que la página entera.
+async function hoja(navegador, rutas, carpeta, seccion) {
   const variantes = [];
   for (const [ventana, width, height] of VENTANAS.slice(0, 2)) {
     for (const tema of ['claro', 'oscuro']) variantes.push({ ventana, tema, width, height });
@@ -43,10 +41,16 @@ async function hoja(navegador, rutas, carpeta) {
       await pagina.mouse.move(0, 0);
       await pagina.waitForTimeout(300);
       const escala = ANCHO_MINIATURA[v.ventana] / v.width;
-      const alto = await pagina.evaluate(() => document.documentElement.scrollHeight);
-      const recorte = Math.min(alto, Math.round(ALTO_MAX / escala));
-      const png = await pagina.screenshot({ fullPage: true, clip: { x: 0, y: 0, width: v.width, height: recorte } });
-      celdas.push({ ...v, ancho: ANCHO_MINIATURA[v.ventana], alto: Math.round(recorte * escala), png: png.toString('base64'), rotulo: `/${r} · ${v.ventana === "movil" ? "mov" : "esc"} ${v.tema}` });
+      // La caja en coordenadas de la página (las de `clip` con fullPage), no de la ventana.
+      const caja = seccion
+        ? await pagina.locator(seccion).first().evaluate((e) => {
+            const r = e.getBoundingClientRect();
+            return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
+          })
+        : { x: 0, y: 0, width: v.width, height: await pagina.evaluate(() => document.documentElement.scrollHeight) };
+      const recorte = Math.min(caja.height, Math.round(ALTO_MAX / escala));
+      const png = await pagina.screenshot({ fullPage: true, clip: { ...caja, height: recorte } });
+      celdas.push({ ...v, ancho: Math.round(caja.width * escala), alto: Math.round(recorte * escala), png: png.toString('base64'), rotulo: `/${r}${seccion ? ` ${seccion}` : ''} · ${v.ventana === "movil" ? "mov" : "esc"} ${v.tema}` });
       await contexto.close();
     }
     filas.push(celdas);
@@ -60,7 +64,7 @@ async function hoja(navegador, rutas, carpeta) {
           celdas
             .map(
               (c) =>
-                `<div style="width:${c.ancho}px"><div style="margin-bottom:3px;white-space:nowrap;overflow:hidden">${escapar(c.rotulo)}</div>` +
+                `<div style="width:${ANCHO_MINIATURA[c.ventana]}px"><div style="margin-bottom:3px;white-space:nowrap;overflow:hidden">${escapar(c.rotulo)}</div>` +
                 `<img src="data:image/png;base64,${c.png}" style="display:block;width:${c.ancho}px;height:${c.alto}px;border:1px solid #000"></div>`,
             )
             .join('') +
@@ -79,8 +83,8 @@ async function hoja(navegador, rutas, carpeta) {
 const ruta = normalizarRuta(process.argv[2] ?? '');
 const menu = process.argv[3] === '--menu';
 const seccion = !menu && process.argv[3] ? process.argv[3] : null;
-if (HOJA ? process.argv.length < 4 : process.argv.length > 4) {
-  console.error('Uso: npm run capturas -- <ruta> [selector | --menu]  |  --hoja <ruta> [<ruta>…]');
+if (HOJA ? RUTAS_HOJA.length === 0 || SECCION_HOJA === undefined : process.argv.length > 4) {
+  console.error('Uso: npm run capturas -- <ruta> [selector | --menu]  |  --hoja [--seccion <selector>] <ruta> [<ruta>…]');
   process.exit(1);
 }
 const carpeta = resolve(process.env.CAPTURAS || join(__dirname, '..', '..', 'capturas'));
@@ -94,7 +98,7 @@ let vista = null;
   mkdirSync(carpeta, { recursive: true });
   const navegador = await chromium.launch();
   if (HOJA) {
-    await hoja(navegador, process.argv.slice(3).map(normalizarRuta), carpeta);
+    await hoja(navegador, RUTAS_HOJA.map(normalizarRuta), carpeta, SECCION_HOJA);
     await navegador.close();
     if (vista) parar(vista);
     return;

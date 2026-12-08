@@ -3,7 +3,8 @@
 Rama `claude/gvsd`, commits b6cff40..af005b9 (plan, tipo y tests, página, botón en la ficha, arreglos de la revisión,
 etiqueta «Para tu sistema»). Incluye la medida de `gw-opt-tokens`.
 
-**Estado:** a la espera de la persona.
+**Estado:** aprobada y aplicada (P1, P2, P3, P4 y P6, «seguimos tus recomendaciones», 2026-12-08); P5 aplazada a
+la próxima versión. P4 y lo de `ci-status.py` quedan en «For Galivelop-workflow» para `gw-harvest`.
 
 ## Medida (gw-opt-tokens)
 

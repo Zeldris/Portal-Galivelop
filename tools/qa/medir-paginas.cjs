@@ -16,12 +16,22 @@ const { spawn } = require('node:child_process');
 const { existsSync } = require('node:fs');
 const { join } = require('node:path');
 // Las capturas siguen haciendo falta para juzgar el aspecto; esto solo da las medidas.
+// Playwright no es dependencia del proyecto: si no está en node_modules, se busca en las carpetas de herramientas de
+// la máquina (/opt/node-tools en la nube, ~/.local/node-tools en la Deck; retro 2026-12-08, P2). capturas.cjs lo
+// toma de aquí.
+const HERRAMIENTAS = ['/opt/node-tools/node_modules', join(require('node:os').homedir(), '.local', 'node-tools', 'node_modules')];
 let chromium;
 try {
   ({ chromium } = require('playwright'));
 } catch {
-  console.error('medir-paginas: Playwright is not installed. Run: npm i --no-save playwright');
-  process.exit(2);
+  try {
+    ({ chromium } = require(require.resolve('playwright', { paths: HERRAMIENTAS })));
+  } catch {
+    console.error(
+      'medir-paginas: Playwright is not installed. Run: npm i --prefix ~/.local/node-tools playwright@1.63.0 (or npm i --no-save playwright)',
+    );
+    process.exit(2);
+  }
 }
 
 const { normalizarRuta, normalizarBase } = require('./pagina-estatica.cjs');
@@ -249,7 +259,7 @@ for (const senal of ['SIGINT', 'SIGTERM']) {
   });
 }
 // `capturas.cjs` reutiliza el servidor y la medida; el barrido de abajo solo corre como orden.
-module.exports = { BASE, TACTIL, VENTANAS, lista, servidor, parar, medirPagina };
+module.exports = { BASE, TACTIL, VENTANAS, chromium, lista, servidor, parar, medirPagina };
 if (require.main !== module) return;
 (async () => {
   await servidor();

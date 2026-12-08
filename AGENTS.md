@@ -153,7 +153,7 @@ Portal público de la marca **Galivelop** (Galicia + Develop), publicado en GitH
 cómo añadir un proyecto y cómo se publica: [`docs/desarrollo.md`](docs/desarrollo.md). Flujo de skills y modelos:
 [`docs/runbooks/skills-y-modelos.md`](docs/runbooks/skills-y-modelos.md); vocabulario: [`GLOSSARY.md`](GLOSSARY.md).
 
-- Instalar: `npm ci`. Comprobar: `npm run check` (tsc, vitest y `tools/qa/tests/test-ganchos.sh`); la web:
+- Instalar: `npm ci`. Comprobar: `npm run check` (tsc, stylelint, vitest y `tools/qa/tests/test-ganchos.sh`); la web:
   `npm run build`.
 - Commits en español (primera línea, cuerpo con qué queda y el check, última línea `Siguiente: <paso>`).
 - **`main` es la web publicada.** Se sube directo (`pushToProtected: direct`), solo con confirmación expresa del

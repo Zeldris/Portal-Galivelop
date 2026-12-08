@@ -6,6 +6,15 @@ las crea una vez; desde entonces son del proyecto. (Antes vivían en `.claude/sk
 
 ## Herramientas que ya ahorran
 
+- **Una sección de `docs/desarrollo.md`, no el archivo** (2026-12-08, retro de /descargas, P1): `sed -n '/^## Añadir
+  una página/,/^## /p' docs/desarrollo.md` (por su título); se leyó tres veces en tramos grandes (~187k arrastrados).
+- **Playwright fijo en la Deck** (2026-12-08, P2): en `~/.local/node-tools` (`npm i --prefix ~/.local/node-tools
+  playwright@1.63.0`); `medir-paginas.cjs` y `capturas.cjs` lo buscan allí y en `/opt/node-tools`, sin `NODE_PATH`.
+- **Hoja de una sección** (2026-12-08, P3): `npm run capturas -- --hoja --seccion '<selector>' <ruta>…` da escritorio
+  y móvil en claro y oscuro de esa sección en una imagen; antes, dos capturas y una hoja con `ffmpeg` a mano (~50k).
+- **Stylelint en `npm run check`** (2026-12-08, P6): `tools/qa/stylelint.sh`, con los paquetes de `front.py install`;
+  un `16px` suelto llegó al `pre-push` y costó tres subidas fallidas.
+
 - **Piezas de `gw-media-content-now` en un `gw-worker`** (2026-11-28, retro T2): las fichas y notas de
   `docs/media/` leídas enteras en la principal arrastraron ~1,5M. La pieza la hace el subagente; la principal lee
   solo los textos de canal (`grep`/`sed` de cada `.md`) y los revisa antes de darlos por buenos.
