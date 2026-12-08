@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "herramienta",
   "acento": "#6C5CE7",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-12-08",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v1.0.5 · próxima: barrido del instalador",
-    "gl": "En desenvolvemento · v1.0.5 · próxima: varrido do instalador",
-    "en": "In development · v1.0.5 · next: installer clean-up"
+    "es": "En desarrollo · v1.0.6 · próxima: recursos de marca del instalador",
+    "gl": "En desenvolvemento · v1.0.6 · próxima: recursos de marca do instalador",
+    "en": "In development · v1.0.6 · next: installer brand assets"
   },
   "etiquetas": [
     "Claude Code",
@@ -66,24 +66,32 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.5",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.6",
       "etiqueta": {
-        "es": "Ver la versión 1.0.5",
-        "gl": "Ver a versión 1.0.5",
-        "en": "View version 1.0.5"
+        "es": "Ver la versión 1.0.6",
+        "gl": "Ver a versión 1.0.6",
+        "en": "View version 1.0.6"
       }
     }
   ],
   "descargas": {
-    "version": "1.0.5",
-    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.5/SHA256SUMS",
+    "version": "1.0.6",
+    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.6/SHA256SUMS",
     "archivos": [
-      { "sistema": "linux", "formato": "appimage", "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.5/galivelop-terminal-linux.AppImage" },
-      { "sistema": "linux", "formato": "deb", "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.5/galivelop-terminal-linux.deb" },
+      {
+        "sistema": "linux",
+        "formato": "appimage",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.6/galivelop-terminal-linux.AppImage"
+      },
+      {
+        "sistema": "linux",
+        "formato": "deb",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.6/galivelop-terminal-linux.deb"
+      },
       {
         "sistema": "windows",
         "formato": "exe",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.5/galivelop-terminal-windows.exe",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.6/galivelop-terminal-windows.exe",
         "nota": {
           "es": "Windows puede avisar con SmartScreen porque el instalador aún no está firmado. Puedes comprobar su suma SHA256 antes de abrirlo.",
           "gl": "Windows pode avisar con SmartScreen porque o instalador aínda non está asinado. Podes comprobar a súa suma SHA256 antes de abrilo.",
@@ -659,6 +667,22 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-08",
+      "texto": {
+        "es": "Versiones 1.0.5 y 1.0.6: parches internos, sin cambios que se noten al usar el mod o el instalador.",
+        "gl": "Versións 1.0.5 e 1.0.6: parches internos, sen cambios que se noten ao usar o mod ou o instalador.",
+        "en": "Versions 1.0.5 and 1.0.6: internal patches, with no changes you will notice when using the mod or the installer."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "texto": {
+        "es": "Versiones 1.0.1 a 1.0.4: arreglos de las pruebas a mano. El instalador abierto desde el escritorio encuentra claude en ~/.local/bin, reconoce un mod puesto a mano y no ofrece instalarlo otra vez, y el proyecto ocupa mucho menos disco.",
+        "gl": "Versións 1.0.1 a 1.0.4: arranxos das probas a man. O instalador aberto desde o escritorio atopa claude en ~/.local/bin, recoñece un mod posto a man e non ofrece instalalo outra vez, e o proxecto ocupa moito menos disco.",
+        "en": "Versions 1.0.1 to 1.0.4: fixes from the hands-on tests. The installer opened from the desktop finds claude in ~/.local/bin, recognises a mod installed by hand and no longer offers to install it again, and the project takes up much less disk space."
+      }
+    },
     {
       "fecha": "2026-12-06",
       "texto": {

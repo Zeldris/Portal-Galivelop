@@ -9,7 +9,7 @@
   "cabecera": "captura",
   "icono": "proyectos/toveriai/icono.png",
   "contacto": "web.admin.toveriai@gmail.com",
-  "actualizado": "2026-11-27",
+  "actualizado": "2026-12-07",
   "categoria": {
     "es": "Plataforma web · Verificación de noticias con IA",
     "gl": "Plataforma web · Verificación de novas con IA",
@@ -683,6 +683,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-07",
+      "texto": {
+        "es": "Las cuentas ya no fallan por las mayúsculas: el correo y el nombre se comparan sin distinguirlas al registrarse, al entrar y al cambiarlos.",
+        "gl": "As contas xa non fallan polas maiúsculas: o correo e o nome compáranse sen distinguilas ao rexistrarse, ao entrar e ao cambialos.",
+        "en": "Accounts no longer trip over capital letters: email and name are compared without telling upper and lower case apart when you sign up, log in or change them."
+      }
+    },
     {
       "fecha": "2026-11-25",
       "texto": {

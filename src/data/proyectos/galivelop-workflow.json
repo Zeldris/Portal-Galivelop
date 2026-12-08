@@ -8,7 +8,7 @@
   "acento": "#3D6FD9",
   "icono": "proyectos/galivelop-workflow/icono.svg",
   "cabecera": "color",
-  "actualizado": "2026-11-29",
+  "actualizado": "2026-12-08",
   "categoria": {
     "es": "Herramienta · Flujo de trabajo para agentes de IA",
     "gl": "Ferramenta · Fluxo de traballo para axentes de IA",
@@ -37,9 +37,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.10.0 · próxima la 1.0 (Management Center)",
-    "gl": "En desenvolvemento · v0.10.0 · próxima a 1.0 (Management Center)",
-    "en": "In development · v0.10.0 · next up: 1.0 (Management Center)"
+    "es": "En desarrollo · v0.10.2 · próxima la 0.11, y luego la 1.0 como versión base",
+    "gl": "En desenvolvemento · v0.10.2 · próxima a 0.11, e logo a 1.0 como versión base",
+    "en": "In development · v0.10.2 · next up: 0.11, then 1.0 as the base version"
   },
   "etiquetas": ["Claude Code", "AGENTS.md", "Agent Skills", "Bash", "Python", "Git hooks"],
   "ogAlt": {
@@ -70,11 +70,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.10.0",
+      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.10.2",
       "etiqueta": {
-        "es": "Ver la versión 0.10.0",
-        "gl": "Ver a versión 0.10.0",
-        "en": "View version 0.10.0"
+        "es": "Ver la versión 0.10.2",
+        "gl": "Ver a versión 0.10.2",
+        "en": "View version 0.10.2"
       }
     }
   ],
@@ -126,9 +126,9 @@
       "en": "Galivelop-workflow extracts that method from Tarkor, this portal and other workshop projects, where it already works, and turns it into a versioned repository: rules in AGENTS.md (an open standard any agent understands), plus skills, scripts, hooks and templates in one place. An improvement is made once and reaches every project, and each one declares its own details in a small config file."
     },
     {
-      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.10.0, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará con el Management Center, tras la serie 0.x.",
-      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.10.0, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará co Management Center, tras a serie 0.x.",
-      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.10.0, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive with the Management Center, after the 0.x series."
+      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.10.2, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará tras la serie 0.x como versión base; el panel para ver y configurar los proyectos lo cubre Galivelop ADE.",
+      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.10.2, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará tras a serie 0.x como versión base; o panel para ver e configurar os proxectos cóbreo Galivelop ADE.",
+      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.10.2, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive after the 0.x series as the base version; the dashboard to see and configure projects is covered by Galivelop ADE."
     },
     {
       "es": "Lo propio y lo que reutilizamos, separados. Es desarrollo del taller el método (relevos, bitácora, tres fases antes de publicar), las catorce skills propias, los ganchos y scripts que hacen cumplir las reglas, las plantillas y la forma de aplicarlo y actualizarlo. Para pensar antes de programar (interrogar un plan, investigar, prototipar, diagnosticar, diseñar módulos, hacer la retro) incluye quince skills de Matt Pocock, sin cambios en lo que hacen y con su licencia: de ellas aprendimos a trabajar así.",
@@ -3322,41 +3322,32 @@
       }
     },
     {
+      "version": "0.11",
+      "nombre": {
+        "es": "Evolutivos de las recogidas",
+        "gl": "Evolutivos das recollidas",
+        "en": "New features from the harvests"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Las funciones nuevas que salieron de recoger lo aprendido en los proyectos y no cabían en la 0.10, que solo trae correcciones.",
+        "gl": "As funcións novas que saíron de recoller o aprendido nos proxectos e non cabían na 0.10, que só trae correccións.",
+        "en": "The new features that came from harvesting what the projects learned and did not fit in 0.10, which only brings fixes."
+      }
+    },
+    {
       "version": "1.0",
       "nombre": {
-        "es": "Management Center: consulta",
-        "gl": "Management Center: consulta",
-        "en": "Management Center: read-only"
+        "es": "Versión base",
+        "gl": "Versión base",
+        "en": "Base version"
       },
       "estado": "pendiente",
       "detalle": {
-        "es": "Un panel local para ver los datos y el historial de git de cada proyecto.",
-        "gl": "Un panel local para ver os datos e o historial de git de cada proxecto.",
-        "en": "A local dashboard to see each project’s data and git history."
+        "es": "La versión base del flujo, sin panel propio: el panel para ver y configurar los proyectos lo cubre Galivelop ADE, que leerá y editará lo que cada versión deje configurable.",
+        "gl": "A versión base do fluxo, sen panel propio: o panel para ver e configurar os proxectos cóbreo Galivelop ADE, que lerá e editará o que cada versión deixe configurable.",
+        "en": "The workflow's base version, with no dashboard of its own: the dashboard to see and configure projects is covered by Galivelop ADE, which will read and edit whatever each version leaves configurable."
       }
-    },
-    {
-      "version": "1.1",
-      "nombre": {
-        "es": "Management Center: configuración",
-        "gl": "Management Center: configuración",
-        "en": "Management Center: configuration"
-      },
-      "estado": "pendiente",
-      "detalle": {
-        "es": "Cambiar la configuración desde el panel, viendo antes qué cambia.",
-        "gl": "Cambiar a configuración desde o panel, vendo antes que cambia.",
-        "en": "Change the configuration from the dashboard, seeing first what changes."
-      }
-    },
-    {
-      "version": "1.2",
-      "nombre": {
-        "es": "Management Center: perfiles, entornos y roles",
-        "gl": "Management Center: perfís, contornos e roles",
-        "en": "Management Center: profiles, environments and roles"
-      },
-      "estado": "pendiente"
     },
     {
       "nombre": {
@@ -3373,6 +3364,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-08",
+      "texto": {
+        "es": "Publicada la 0.10.2: el gancho de commit vigila que cada cambio quede dentro del alcance de su tarea, hay una integración opcional con GVSDealer, se recoge lo aprendido en 19 proyectos y la revisión, el check y la fusión con main tienen menos roces. Y cambia el rumbo: el Management Center se descarta porque lo cubre Galivelop ADE, y la 1.0 pasa a ser la versión base.",
+        "gl": "Publicada a 0.10.2: o gancho de commit vixía que cada cambio quede dentro do alcance da súa tarefa, hai unha integración opcional con GVSDealer, recóllese o aprendido en 19 proxectos e a revisión, o check e a fusión con main teñen menos rozamentos. E cambia o rumbo: o Management Center descártase porque o cobre Galivelop ADE, e a 1.0 pasa a ser a versión base.",
+        "en": "Version 0.10.2 is out: the commit hook checks that each change stays within its task's scope, there is an optional integration with GVSDealer, what 19 projects learned is harvested, and review, the check and merging with main have less friction. And the course changes: the Management Center is dropped because Galivelop ADE covers it, and 1.0 becomes the base version."
+      }
+    },
     {
       "fecha": "2026-11-29",
       "texto": {
@@ -3476,14 +3475,6 @@
         "gl": "Publicada a 0.5.2, de arranxos: o arranque avisa dun contexto demasiado grande ou dun bucle de compactacións, a bitácora arquívase por versións e o cadeado do check deixa de bloquear en falso.",
         "en": "Version 0.5.2 is out, with fixes: startup warns about an oversized context or a compaction loop, the log is archived by version and the check’s lock stops blocking by mistake."
       }
-    },
-    {
-      "fecha": "2026-11-05",
-      "texto": {
-        "es": "Publicada la 0.5.1, de arreglos: el check no se repite cuando un commit solo añade la marca de revisión, la actualización respeta los pasos propios del CI de cada proyecto y ya no borra scripts que algo sigue usando, y los subagentes que escriben trabajan siempre en su propia copia del repositorio.",
-        "gl": "Publicada a 0.5.1, de arranxos: o check non se repite cando un commit só engade a marca de revisión, a actualización respecta os pasos propios do CI de cada proxecto e xa non borra scripts que algo segue a usar, e os subaxentes que escriben traballan sempre na súa propia copia do repositorio.",
-        "en": "Version 0.5.1 is out, with fixes: the check no longer reruns when a commit only adds the review mark, updating keeps each project’s own CI steps and no longer deletes scripts that something still uses, and subagents that write always work in their own copy of the repository."
-      }
     }
   ],
   "cifras": [
@@ -3579,14 +3570,14 @@
     },
     {
       "titulo": {
-        "es": "Abierto desde la 0.4; la 1.0, con el Management Center",
-        "gl": "Aberto desde a 0.4; a 1.0, co Management Center",
-        "en": "Open since 0.4; 1.0 with the Management Center"
+        "es": "Abierto desde la 0.4; la 1.0, versión base",
+        "gl": "Aberto desde a 0.4; a 1.0, versión base",
+        "en": "Open since 0.4; 1.0 as the base version"
       },
       "texto": {
-        "es": "El repositorio es público y admite colaboración desde la 0.4. La 1.0 llega con el Management Center, después de la 0.10 «Estable», ya publicada; para darla por madura, el flujo tiene que funcionar al menos cuatro semanas en tres proyectos de tecnologías distintas.",
-        "gl": "O repositorio é público e admite colaboración desde a 0.4. A 1.0 chega co Management Center, despois da 0.10 «Estable», xa publicada; para dala por madura, o fluxo ten que funcionar polo menos catro semanas en tres proxectos de tecnoloxías distintas.",
-        "en": "The repository has been public and open to collaboration since 0.4. 1.0 comes with the Management Center, after 0.10 “Stable”, already out; to count as mature, the workflow has to run for at least four weeks on three projects built with different technologies."
+        "es": "El repositorio es público y admite colaboración desde la 0.4. Después de la 0.10 «Estable», ya publicada, y de la 0.11, llega la 1.0 como versión base, sin panel propio: el panel para ver y configurar los proyectos lo cubre Galivelop ADE. Para darla por madura, el flujo tiene que funcionar al menos cuatro semanas en tres proyectos de tecnologías distintas.",
+        "gl": "O repositorio é público e admite colaboración desde a 0.4. Despois da 0.10 «Estable», xa publicada, e da 0.11, chega a 1.0 como versión base, sen panel propio: o panel para ver e configurar os proxectos cóbreo Galivelop ADE. Para dala por madura, o fluxo ten que funcionar polo menos catro semanas en tres proxectos de tecnoloxías distintas.",
+        "en": "The repository has been public and open to collaboration since 0.4. After 0.10 “Stable”, already out, and 0.11, comes 1.0 as the base version, with no dashboard of its own: the dashboard to see and configure projects is covered by Galivelop ADE. To count as mature, the workflow has to run for at least four weeks on three projects built with different technologies."
       }
     },
     {

@@ -7,7 +7,7 @@
   "tipo": "servicio",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-11-27",
+  "actualizado": "2026-12-08",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.8.0 · próxima: nota y descarte",
-    "gl": "En desenvolvemento · v0.8.0 · próxima: nota e descarte",
-    "en": "In development · v0.8.0 · next: note and discard"
+    "es": "En desarrollo · v0.9.0 · próxima: taller, recursos y entrega",
+    "gl": "En desenvolvemento · v0.9.0 · próxima: obradoiro, recursos e entrega",
+    "en": "In development · v0.9.0 · next: workshop, assets and delivery"
   },
   "etiquetas": [
     {
@@ -77,11 +77,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.8.0",
+      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.9.0",
       "etiqueta": {
-        "es": "Ver la versión 0.8.0",
-        "gl": "Ver a versión 0.8.0",
-        "en": "View version 0.8.0"
+        "es": "Ver la versión 0.9.0",
+        "gl": "Ver a versión 0.9.0",
+        "en": "View version 0.9.0"
       }
     }
   ],
@@ -1103,7 +1103,7 @@
         "gl": "Nota e descarte",
         "en": "Score and discard"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
         "es": "Cada intento recibe una nota con su desglose y el servicio propone descartar los peores, de forma recuperable.",
         "gl": "Cada intento recibe unha nota co seu desglose e o servizo propón descartar os peores, de forma recuperable.",
@@ -1179,6 +1179,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "Publicada la versión 0.9.0, nota y descarte: cada intento recibe una nota de 0 a 10 por paleta, luz y marco, y un 9 o más detiene el resto de la tanda. Los descartes salen de la galería y se pueden recuperar; el servicio propone descartar lo que baja de 7 y el descarte automático es opcional. Los umbrales aún son provisionales.",
+        "gl": "Publicada a versión 0.9.0, nota e descarte: cada intento recibe unha nota de 0 a 10 por paleta, luz e marco, e un 9 ou máis detén o resto da quenda. Os descartes saen da galería e pódense recuperar; o servizo propón descartar o que baixa de 7 e o descarte automático é opcional. Os limiares aínda son provisionais.",
+        "en": "Version 0.9.0 is out, score and discard: each attempt gets a score from 0 to 10 for palette, light and frame, and a 9 or higher stops the rest of the batch. Discards leave the gallery and can be restored; the service suggests discarding anything under 7 and automatic discard is optional. The thresholds are still provisional."
+      }
+    },
     {
       "fecha": "2026-11-27",
       "texto": {
@@ -1282,14 +1290,6 @@
         "gl": "Versión 0.4.1, de arranxos: ao abrir a interface úsase sempre a versión máis recente do xerador, aínda que quede un antigo en marcha, e dous arranques á vez xa non deixan funcionando o vello.",
         "en": "Version 0.4.1, a fixes release: opening the interface always uses the latest version of the generator, even if an older one is still running, and two starts at once no longer leave the old one in place."
       }
-    },
-    {
-      "fecha": "2026-11-05",
-      "texto": {
-        "es": "Versión 0.4.0: interfaz en el navegador, en castellano e inglés, con plantillas elegibles por pieza y un editor para mover y cambiar el tamaño del titular, el logo y los adornos, con el contraste medido en directo. El código pasa a ser abierto con licencia MIT.",
-        "gl": "Versión 0.4.0: interface no navegador, en castelán e inglés, con modelos de composición elixibles por peza e un editor para mover e cambiar o tamaño do titular, do logo e dos adornos, co contraste medido en directo. O código pasa a ser aberto con licenza MIT.",
-        "en": "Version 0.4.0: a browser interface, in Spanish and English, with selectable templates per piece and an editor to move and resize the headline, logo and ornaments, with contrast measured live. The code is now open under the MIT licence."
-      }
     }
   ],
   "cifras": [
@@ -1318,7 +1318,7 @@
       }
     },
     {
-      "valor": "6 / 12",
+      "valor": "7 / 12",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

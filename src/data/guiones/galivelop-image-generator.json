@@ -3,11 +3,11 @@
   "audio": ["es", "gl", "en"],
   "duracion": { "es": 225, "gl": 238, "en": 229 },
   "secciones": 8,
-  "narra": "2026-11-27",
+  "narra": "2026-12-08",
   "notas": [
     "Pronunciación: «Galivelop» como ga-li-ve-LOP; «IG» letra a letra, «i-ge»; «Steam Deck» a la inglesa (estim dek); «FLUX» a la inglesa (flacs); «Vulkan» a la inglesa (vál-kan); «World-Maker-Fantasy» a la inglesa (uérld méiker fántasi); «Python» a la inglesa (páizon); «MIT» no se lee: se dice «licencia abierta».",
     "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad (cambia cada semana); las novedades se invitan a leer, no se narran.",
-    "Envejece con cada versión (hoy la cero punto ocho publicada, con la hoja de marca y la pieza de marca; lo siguiente, la nota y el descarte, la cero punto nueve) y con lo que falta comprobar a mano. Sin número de tests ni de rondas."
+    "Envejece con cada versión (hoy la cero punto nueve publicada, con la nota y el descarte; lo siguiente, el taller con los recursos y la entrega, la cero punto diez) y con lo que falta comprobar a mano. Sin número de tests ni de rondas."
   ],
   "trozos": [
     {
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto ocho, con la hoja de marca y la pieza de marca. Lo siguiente es la nota y el descarte, la versión cero punto nueve. Y faltan cosas importantes, y lo contamos igual: comprobar a mano en la Steam Deck el recorrido completo de la interfaz, y probar el servicio con el juego World-Maker-Fantasy. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto oito, coa folla de marca e a peza de marca. O seguinte é a nota e o descarte, a versión cero punto nove. E faltan cousas importantes, e contámolo igual: comprobar a man na Steam Deck o percorrido completo da interface, e probar o servizo co xogo World-Maker-Fantasy. O último que cambiou tenolo nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with open code. The latest published version is zero point eight, with the brand sheet and the brand piece. Next comes the note and discard, version zero point nine. Important things are still missing, and we tell you anyway: checking by hand on the Steam Deck the full path through the interface, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto nueve, con la nota y el descarte: cada intento recibe una nota, y los peores se pueden apartar y recuperar después. Lo siguiente es el taller, con los recursos y la entrega, la versión cero punto diez. Y faltan cosas importantes, y lo contamos igual: comprobar a mano en la Steam Deck el recorrido completo de la interfaz, y probar el servicio con el juego World-Maker-Fantasy. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto nove, coa nota e o descarte: cada intento recibe unha nota, e os peores pódense apartar e recuperar despois. O seguinte é o obradoiro, cos recursos e a entrega, a versión cero punto dez. E faltan cousas importantes, e contámolo igual: comprobar a man na Steam Deck o percorrido completo da interface, e probar o servizo co xogo World-Maker-Fantasy. O último que cambiou tenolo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The latest published version is zero point nine, with score and discard: each attempt gets a score, and the worst ones can be set aside and brought back later. Next comes the workshop, with assets and delivery, version zero point ten. Important things are still missing, and we tell you anyway: checking by hand on the Steam Deck the full path through the interface, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's new section, further down."
     },
     {
       "seccion": "resumen",
@@ -157,9 +157,9 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Ya funcionan el núcleo, el motor real, la interfaz y las funciones de borrar y editar texto. Ya está terminado el proceso de marca: se puede recortar un intento, la hoja de marca es un dato y la pieza de marca está hecha, aunque sin publicar. Falta la nota y el descarte, el taller con la entrega por carpetas, la bandeja de juicios, el piloto con el juego, y un director local con un modelo de lenguaje que ayude a redactar pedidos. Y que funcione en cualquier equipo, no solo en el nuestro. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. Xa funcionan o núcleo, o motor real, a interface e as funcións de borrar e editar texto. Xa está rematado o proceso de marca: pódese recortar un intento, a folla de marca é un dato e a peza de marca está feita, aínda que sen publicar. Falta a nota e o descarte, o obradoiro coa entrega por cartafoles, a bandexa de xuízos, o piloto co xogo, e un director local cun modelo de linguaxe que axude a redactar pedidos. E que funcione en calquera equipo, non só no noso. Debaixo están as novidades, semana a semana.",
-      "en": "In the progress section you see the road. The core, the real engine, the interface and the delete and edit text functions already work. The brand process is finished: an attempt can be cropped, the brand sheet is data and the brand piece is done, though not yet published. Still missing are the note and discard, the workshop with delivery by folders, the judgment inbox, the pilot with the game, and a local director with a language model that helps write requests. And making it work on any computer, not just ours. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Ya funcionan el núcleo, el motor real, la interfaz y las funciones de borrar y editar texto. Ya está terminado el proceso de marca: se puede recortar un intento, la hoja de marca es un dato, la pieza de marca está hecha y cada intento recibe su nota, con un descarte que se puede deshacer. Falta el taller con la entrega por carpetas, la bandeja de juicios, el piloto con el juego, y un director local con un modelo de lenguaje que ayude a redactar pedidos. Y que funcione en cualquier equipo, no solo en el nuestro. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Xa funcionan o núcleo, o motor real, a interface e as funcións de borrar e editar texto. Xa está rematado o proceso de marca: pódese recortar un intento, a folla de marca é un dato, a peza de marca está feita e cada intento recibe a súa nota, cun descarte que se pode desfacer. Falta o obradoiro coa entrega por cartafoles, a bandexa de xuízos, o piloto co xogo, e un director local cun modelo de linguaxe que axude a redactar pedidos. E que funcione en calquera equipo, non só no noso. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. The core, the real engine, the interface and the delete and edit text functions already work. The brand process is finished: an attempt can be cropped, the brand sheet is data, the brand piece is done and each attempt gets its score, with a discard that can be undone. Still missing are the workshop with delivery by folders, the judgment inbox, the pilot with the game, and a local director with a language model that helps write requests. And making it work on any computer, not just ours. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "Ya funcionan el núcleo",
@@ -198,15 +198,15 @@
           "ver": "hito-0-8-pieza-de-marca"
         },
         {
-          "frase": "Falta la nota y el descarte",
-          "gl": "Falta a nota e o descarte",
-          "en": "Still missing are the note and discard",
+          "frase": "cada intento recibe su nota",
+          "gl": "cada intento recibe a súa nota",
+          "en": "each attempt gets its score",
           "ver": "hito-0-9-nota-y-descarte"
         },
         {
-          "frase": "el taller con la entrega por carpetas",
-          "gl": "o obradoiro coa entrega por cartafoles",
-          "en": "the workshop with delivery by folders",
+          "frase": "Falta el taller con la entrega por carpetas",
+          "gl": "Falta o obradoiro coa entrega por cartafoles",
+          "en": "Still missing are the workshop with delivery by folders",
           "ver": "hito-0-10-taller-recursos-y-entrega"
         },
         {

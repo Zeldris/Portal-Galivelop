@@ -87,6 +87,8 @@ oscura los calcula `estiloAcento` y, si el vivo no da 4,5:1 sobre el papel, se a
 con **Artifacts** `#B0683A` (monograma GVA) y **Client Catcher** `#159A5C`. Lo que haya en
 `src/data/proximamente.json` y en la ficha de `galivelop-models` manda sobre esta línea.
 
+Acento de **Tarkor** (petición P-j0ckw7, 2026-12-08): oro `#b8862b` (antes `#E0703A`); el hondo y la variante oscura, de `estiloAcento`. Su tipografía de titulares es **Cinzel 700**, solo en la marca de Tarkor (su repo y sus piezas): la web del portal no la carga.
+
 ## Tokens
 
 Los nombres actuales de `global.css` (hoy `base.css`) se conservan donde coinciden; los nuevos se añaden; `--brillo` pasó a ser
@@ -532,6 +534,8 @@ puede servir de partida.
 | 62  | **Icono de Galivelop ADE** (entregado)      | SVG 512, línea simple, `#0097ac`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-ade/icono.svg` e `iconoPropio`                                           | Icono de lucide (`code`)   | Monograma GVADE de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                                     |
 | 63  | **Tarjeta de Galivelop ADE** (q1994, entregado) | Igual que la 42; acento `#0097ac` (petróleo)                                    | `public/proyectos/galivelop-ade/proxima.webp` e `imagen` de su entrada                               | Celeste plano con isobatas | Una baliza cuadrada flotando, con la esquina de arriba a la derecha cortada a 45°, unida por cabos a tres boyas pequeñas; banderín en el acento (grabado) |
 | 64  | **Portada de Galivelop Artifacts**          | Igual que la 47; acento `#b0683a`                                               | `public/proyectos/galivelop-artifacts/portada.webp`, `-mini` y `-movil`                              | Celeste plano con isobatas | La botella tumbada con tapón de cobre de su tarjeta (53), más grande, flotando en el mar grabado q1670; sin texto. Pedido: `docs/records/pedido-generador-2026-12-06.md` |
+| 73  | **Icono de Tarkor en oro**                  | SVG 512, línea simple, `#b8862b`; el mismo colmillo hueco con cordón y cuenta (q1417), solo cambia el color; `viewBox` recortado al dibujo | `public/proyectos/tarkor/icono.svg` (sustituye al de `#E0703A`) |
+| 74  | **OG de Tarkor en oro**                     | 1200×630, tercio izquierdo de agua tranquila; los dos colmillos de marfil atados (q1438) con el acento `#b8862b` donde iba el naranja | `tools/og/fuentes/tarkor/og-base.png` (sustituye a la q1438) |
 
 Filas 57-61 (2026-12-04): Galivelop Terminal y Galivelop Voice Generator pasan a ficha. Pedido:
 `docs/records/pedido-generador-2026-12-04.md`, que repite las filas 38-39 de Model Atlas con su acento actual
@@ -551,6 +555,8 @@ Runtime y Worlds también pasando a ficha (2026-12-06), siguen pendientes las fi
 (portadas de Runtime y Worlds) y 62-63 (ADE, aún en «Próximamente»). **Ya entregadas, sin integrar** (en `src/img/`):
 38 y 39 (Models) y 48 (OG Forge); el OG de Runtime (50) y el de Worlds (52) ya están integrados; los iconos 40, 43 y 45 ya llevan el acento nuevo en
 `public/proyectos/` y se dan por entregados. Pedido: `docs/records/pedido-generador-2026-12-06.md`.
+
+Filas 73-74 (2026-12-08): el acento de Tarkor pasa a oro `#b8862b` (petición P-j0ckw7; antes `#E0703A`), con su monograma GVTK ya redibujado; el icono y el OG se piden en oro. Pedido: `docs/records/pedido-generador-2026-12-08b.md`. Ninguna entregada.
 
 **Recogidas el 2026-12-06** (`gw-portal-content`, del generador `piloto/portal-marca/portal-web-final/`; miradas con `Read`: sin texto, acento
 en su sitio, agua tranquila): portadas `portada.webp` 1600×900, `-mini` 720×405 y `-movil` 960×540 (WebP con `ffmpeg`
