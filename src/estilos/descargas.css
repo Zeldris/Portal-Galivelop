@@ -50,7 +50,7 @@
 
 .descargas-tu-sistema {
   flex-basis: 100%;
-  padding-left: calc(16px + var(--espacio-8));
+  padding-left: var(--espacio-24); /* icono (16 px) + hueco (8 px) */
   font-size: var(--letra-70);
   color: inherit;
   opacity: 0.85;
