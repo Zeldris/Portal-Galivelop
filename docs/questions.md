@@ -724,10 +724,12 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-81
 - Refs: descargas
-- Status: open
+- Status: answered
 - Asked: 2026-12-08
 - Question: ¿Dónde viven los datos de cada descarga?
 - Recommendation: En la ficha de cada proyecto (campo nuevo descargas); /descargas las junta, y gw-portal las pone al día cada domingo
+- Answer: ok
+- Answered: 2026-12-08
 
 ## Q-82
 - Refs: descargas
@@ -740,35 +742,45 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-83
 - Refs: descargas
-- Status: open
+- Status: answered
 - Asked: 2026-12-08
 - Question: ¿Enlace fijo a la versión (v1.0.5) o a releases/latest?
 - Recommendation: Enlace fijo a la versión, con su SHA256SUMS; lo actualiza gw-portal el domingo
+- Answer: ok
+- Answered: 2026-12-08
 
 ## Q-84
 - Refs: descargas
-- Status: open
+- Status: answered
 - Asked: 2026-12-08
 - Question: ¿Detectamos el sistema del visitante (Linux/Windows) para destacar su botón?
 - Recommendation: Sí: el botón del sistema del visitante destacado y el resto debajo
+- Answer: ok
+- Answered: 2026-12-08
 
 ## Q-85
 - Refs: descargas
-- Status: open
+- Status: answered
 - Asked: 2026-12-08
 - Question: ¿Guion de voz e imagen de portada para /descargas desde el principio?
 - Recommendation: No por ahora: ni guion de voz ni foto nueva; se añaden si la página se queda
+- Answer: ok
+- Answered: 2026-12-08
 
 ## Q-86
 - Refs: descargas
-- Status: open
+- Status: answered
 - Asked: 2026-12-08
 - Question: ¿El marketplace (el instalador de todos los instaladores) sale ya en /descargas como próximo? ¿Tiene nombre y repo?
 - Recommendation: Sí: arriba del todo, como entrada «Próximamente» si se añade a proximamente.json con nombre y repo; cuando tenga release, pasa a ficha y su botón encabeza la página
+- Answer: ok: sale como Próximamente; repo local galivelop-marketplace, vacío (sin commits ni remoto) hasta que haya más instaladores
+- Answered: 2026-12-08
 
 ## Q-87
 - Refs: descargas
-- Status: open
+- Status: answered
 - Asked: 2026-12-08
 - Question: ¿Publicamos /descargas ya con solo Terminal, o esperamos a que haya dos o tres instaladores?
 - Recommendation: Ahora, con Terminal sola y un texto de que irán llegando más; así el botón de la ficha y la tarea semanal ya funcionan cuando salga el siguiente
+- Answer: ok
+- Answered: 2026-12-08
