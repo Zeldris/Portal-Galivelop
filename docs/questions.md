@@ -703,3 +703,17 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a) cinco tipos: Juegos (Tarkor, Worlds) · Aplicaciones (toVeriAI, Client Catcher, Log Detective) · Servicios (Image Generator, Voice Generator) · Herramientas (Workflow, Terminal, ADE, Watch; Developer y Evaluator si pasan a ficha) · Componentes (Runtime, Artifacts, Models, Forge, Shared Dealer); gl Xogos/Aplicacións/Servizos/Ferramentas/Compoñentes, en Games/Apps/Services/Tools/Components
 - Answer: a
 - Answered: 2026-12-05
+
+## Q-79
+- Refs: P-w9kr3m
+- Status: open
+- Asked: 2026-12-08
+- Question: Petición P-w9kr3m (image-generator): OG de Developer con q1756 en lugar de q1146 (fila 35 de docs/marca.md). a) aceptar, b) rechazar
+- Recommendation: a) aceptar: el material ya existe (q1756) y la fila 35 cita una imagen descartada; cuesta copiar la base, regenerar el OG de Developer y corregir la fila
+
+## Q-80
+- Refs: P-t07fgf
+- Status: open
+- Asked: 2026-12-08
+- Question: Petición P-t07fgf (image-generator): icono GVADE (fila 62) y tarjeta proxima.webp (fila 63) del ADE. a) aceptar, b) rechazar
+- Recommendation: a) aceptar: icono y tarjeta ya aprobados por la persona (5 y 6 de diciembre); cuesta crear public/proyectos/galivelop-ade/ con icono.svg y proxima.webp y marcar las filas 62-63
