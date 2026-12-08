@@ -784,3 +784,38 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: Ahora, con Terminal sola y un texto de que irán llegando más; así el botón de la ficha y la tarea semanal ya funcionan cuando salga el siguiente
 - Answer: ok
 - Answered: 2026-12-08
+
+## Q-88
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-08
+- Question: galivelop-client-center como producto: ¿nombre, alias, responsable, estado y qué ofrece en la página? (Q-64 lo dejó fuera por llevar datos de clientes)
+- Recommendation: Galivelop Client Center (alias GVCC), de Álvaro, estado proximamente, privado y sin enlace; la página lo presenta como gestión administrativa y fiscal para autónomos y pequeños equipos, sin ningún dato interno (VOA, RETA, fichas de miembros)
+
+## Q-89
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-08
+- Question: galivelop-client-catcher como producto: ¿nombre, alias, responsable, estado y texto?
+- Recommendation: Galivelop Client Catcher (alias GVCK), de Álvaro, estado proximamente, privado; «inteligencia comercial B2B: parte de tu oferta y tu cliente ideal, reúne evidencias con su procedencia y puntúa oportunidades con un motor explicable; no busca leads ni extrae contactos»
+
+## Q-90
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-08
+- Question: ¿Cómo se hace el alta de los dos productos?
+- Recommendation: Una sola ADR 0007 para los dos (como la 0006), fuentes.json con motivo «producto privado de Álvaro (ADR 0007)», y en una rama nueva claude/productos-clientes con revisión antes de main; pedidos de icono, portada y OG al generador y de voz para su guion
+
+## Q-91
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-08
+- Question: galivelop-shared-dealer «mínimo en taller»: ¿una entrada en próximamente?
+- Recommendation: Entrada en próximamente (taller): GVSDealer, acento #4391d7 de su petición P-2nwger, monograma como icono cuando llegue, fases sacadas de su DDD (en diseño, 1 de N), enlace al repo pendiente porque próximamente no tiene campo de enlaces; fuentes.json pasa de ignorar a proximamente
+
+## Q-92
+- Refs: gw-portal
+- Status: open
+- Asked: 2026-12-08
+- Question: ¿Sigo el informe de gw-portal del resto de repos?
+- Recommendation: Primero estos tres (lo que pides) y luego el resto del informe de gw-portal con un subagente por repo
