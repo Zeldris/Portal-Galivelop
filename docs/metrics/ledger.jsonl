@@ -683,3 +683,7 @@
 {"agent":"main","branch":"ccr-365f3b87-34eiag","cacheRead":132491,"cacheWrite":297,"date":"2026-12-08","input":4,"model":"claude-opus-5-5","output":137,"recorded":"2026-12-08T12:31:14Z","refs":[],"session":"3d5a79fe"}
 {"agent":"main","branch":"claude/publicar-fichas","cacheRead":2191626,"cacheWrite":12747,"date":"2026-12-06","input":42,"model":"claude-sonnet-5-5","output":7057,"recorded":"2026-12-06T14:09:17Z","refs":[],"session":"da021b98"}
 {"agent":"main","branch":"claude/gvsd","cacheRead":1404449,"cacheWrite":61085,"date":"2026-12-08","input":44,"model":"claude-opus-5-5","output":10849,"recorded":"2026-12-08T14:12:36Z","refs":[],"session":"251dccfa"}
+{"agent":"main","branch":"claude/gvsd","cacheRead":243528,"cacheWrite":2468,"date":"2026-12-08","input":8,"model":"claude-opus-5-5","output":879,"recorded":"2026-12-08T14:14:04Z","refs":[],"session":"251dccfa"}
+{"agent":"main","branch":"claude/gvsd","cacheRead":249440,"cacheWrite":1132,"date":"2026-12-08","input":8,"model":"claude-opus-5-5","output":735,"recorded":"2026-12-08T14:17:17Z","refs":[],"session":"251dccfa"}
+{"agent":"main","branch":"claude/gvsd","cacheRead":83996,"cacheWrite":945,"date":"2026-12-08","input":2,"model":"claude-opus-5-5","output":212,"recorded":"2026-12-08T14:17:25Z","refs":[],"session":"251dccfa"}
+{"agent":"main","branch":"claude/gvsd","cacheRead":342619,"cacheWrite":2554,"date":"2026-12-08","input":10,"model":"claude-opus-5-5","output":1132,"recorded":"2026-12-08T14:18:25Z","refs":[],"session":"251dccfa"}
