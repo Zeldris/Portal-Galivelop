@@ -326,6 +326,13 @@ html[data-lector-invita] .lector-boton {
   }
 }
 
+/* Con el menú del móvil abierto, el botón y la barra del lector se apartan: si no, tapan el final del menú
+   (Descargas). El audio sigue sonando; vuelven al cerrar el menú. */
+body:has(.cabecera-nav.abierta) .lector-boton,
+body:has(.cabecera-nav.abierta) .lector {
+  visibility: hidden;
+}
+
 .lector {
   position: fixed;
   left: 50%;

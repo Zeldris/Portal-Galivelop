@@ -25,6 +25,13 @@
   }
 }
 
+/* Con «Descargas» como botón, en pantallas anchas tampoco cabe el inglés con 12 px por lado: 10. */
+@media (min-width: 90.0625em) {
+  .cabecera-nav a {
+    padding-inline: var(--espacio-10);
+  }
+}
+
 @media (min-width: 68.8125em) and (max-width: 77em) {
   .cabecera-nav {
     gap: 0;

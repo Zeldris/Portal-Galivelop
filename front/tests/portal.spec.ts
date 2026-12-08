@@ -6,7 +6,12 @@ import { expectNoSeriousA11y } from '../helpers/a11y';
 
 // Rutas relativas al baseURL (que acaba en /Portal-Galivelop/).
 const PAGINAS = [
-  { nombre: 'inicio', ruta: '', titulo: /Galivelop · Marca de software/, h1: /Hacemos reales los proyectos/ },
+  {
+    nombre: 'inicio',
+    ruta: '',
+    titulo: /Galivelop · Marca de software/,
+    h1: /Hacemos reales los proyectos/,
+  },
   { nombre: 'productos', ruta: 'productos', titulo: /^Productos · Galivelop/, h1: /^Productos$/ },
   { nombre: 'ficha', ruta: 'proyectos/tarkor', titulo: /Tarkor/, h1: /Tarkor/ },
   { nombre: 'equipo', ruta: 'equipo', titulo: /^Equipo · Galivelop/, h1: /^Equipo$/ },
@@ -16,7 +21,13 @@ for (const p of PAGINAS) {
   test(`${p.nombre}: carga sin errores de consola ni de página`, async ({ page }) => {
     const errores: string[] = [];
     // El fixture corta las peticiones externas: su error de consola no es del portal.
-    page.on('console', (m) => m.type() === 'error' && !m.text().includes('net::ERR_BLOCKED_BY_CLIENT') && errores.push(m.text()));
+    page.on(
+      'console',
+      (m) =>
+        m.type() === 'error' &&
+        !m.text().includes('net::ERR_BLOCKED_BY_CLIENT') &&
+        errores.push(m.text()),
+    );
     page.on('pageerror', (e) => errores.push(e.message));
     const respuesta = await page.goto(p.ruta);
     expect(respuesta?.status()).toBe(200);
@@ -49,7 +60,10 @@ for (const p of PAGINAS) {
     const y = p.nombre === 'ficha' ? 0 : Math.max(0, Math.floor((caja?.y ?? 0) - 40));
     // Margen del 5 % (Q-29): el Chromium del runner de CI suaviza el texto distinto del contenedor donde se generan las
     // capturas y difiere hasta un 3 %; un fallo de maquetación en esta franja de 160 px mueve mucho más.
-    await expect(page).toHaveScreenshot(`${p.nombre}.png`, { clip: { x: 0, y, width: ancho, height: 160 }, maxDiffPixelRatio: 0.05 });
+    await expect(page).toHaveScreenshot(`${p.nombre}.png`, {
+      clip: { x: 0, y, width: ancho, height: 160 },
+      maxDiffPixelRatio: 0.05,
+    });
   });
 }
 
@@ -66,4 +80,57 @@ test('proponer: el foco de un campo se ve con colores forzados', async ({ page }
   });
   expect(contorno.estilo).not.toBe('none');
   expect(contorno.ancho).toBeGreaterThanOrEqual(2);
+});
+
+// La cabecera de escritorio va justa: con «Descargas» como botón se salía hasta 150 px de su fila sin que la página
+// tuviera scroll (el contenedor está centrado), así que `expectNoOverflow` no lo veía. Se mide la fila en los anchos
+// donde se aprieta (justo sobre el menú hamburguesa, 1280 y pantalla ancha) y en los tres idiomas.
+for (const ancho of [1101, 1280, 1920]) {
+  test(`cabecera: el menú cabe en su fila a ${ancho} px`, async ({ page }, info) => {
+    test.skip(
+      info.project.name !== 'chromium-escritorio',
+      'fija su propio ancho: basta un proyecto',
+    );
+    await page.setViewportSize({ width: ancho, height: 800 });
+    for (const idioma of ['', 'gl/', 'en/']) {
+      await gotoStable(page, idioma);
+      await expect(page.locator('.cabecera-nav .nav-descargas')).toBeVisible();
+      // Recién cargada, la fila puede medir aún 0 (y pasaría): se espera a que tenga ancho.
+      const fila = page.locator('.cabecera-fila');
+      await expect.poll(() => fila.evaluate((f) => f.clientWidth)).toBeGreaterThan(0);
+      const sobra = await fila.evaluate((f) => f.scrollWidth - f.clientWidth);
+      expect(sobra, `/${idioma} a ${ancho} px`).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+// El lector flota por encima de la cabecera: con el menú del móvil abierto y largo, tapaba su final (Descargas).
+test('cabecera: con el menú del móvil abierto, el lector no tapa Descargas', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'chromium-movil', 'es del menú del móvil');
+  await page.setViewportSize({ width: 390, height: 740 });
+  await gotoStable(page, '');
+  // El botón flotante solo sale cuando la invitación a escuchar ya no se ve: se baja hasta que aparece.
+  // `instant`: la página se desplaza suave y, si no, sigue arriba cuando se abre el menú.
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight / 3, behavior: 'instant' }),
+  );
+  await expect(page.locator('html')).not.toHaveAttribute('data-lector-invita');
+  await expect(page.locator('.lector-boton')).toBeVisible();
+  await page.locator('.boton-menu').click();
+  // Con «Proyectos» desplegado, el menú se desplaza y Descargas queda abajo, a la altura del botón flotante.
+  await page.locator('.cabecera-nav .submenu-boton').click();
+  const descargas = page.locator('.cabecera-nav .nav-descargas');
+  // Se desplaza el menú, no la página: arriba del todo vuelve la invitación a escuchar y el botón flotante se va.
+  await page.locator('.cabecera-nav').evaluate((n) => n.scrollTo(0, n.scrollHeight));
+  await expect(descargas).toBeVisible();
+  const encima = await descargas.evaluate((d) => {
+    const r = d.getBoundingClientRect();
+    return [8, r.width / 2, r.width - 8].every((x) =>
+      d.contains(document.elementFromPoint(r.left + x, r.top + r.height / 2)),
+    );
+  });
+  expect(encima, 'algo tapa el botón Descargas del menú').toBe(true);
+  await expect(page.locator('.lector-boton')).toBeHidden();
 });

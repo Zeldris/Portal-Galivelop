@@ -374,6 +374,7 @@ const ICONOS = {
   luna: ICONO(18, '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>'),
   sol: ICONO(18, '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
   menu: ICONO(18, '<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>'),
+  descarga: (tamano) => ICONO(tamano, '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>'),
   correo: ICONO(18, '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>'),
 };
 // Discord y GitHub: los de src/components/IconoDiscord.tsx e IconoGitHub.tsx.
@@ -403,17 +404,17 @@ function cabecera(i, ruta) {
     + `<a class="cabecera-logo" aria-label="Galivelop" href="${hrefDe(i, '')}">${LOGO(36)}</a>`
     + `<nav id="menu-principal" class="cabecera-nav" aria-label="${esc(T(i, 'nav.menu'))}"><div class="nav-grupo nav-taller" role="group" aria-labelledby="nav-taller-etiqueta"><span class="nav-etiqueta" id="nav-taller-etiqueta">${esc(T(i, 'nav.taller'))}</span>`
     + `<div class="submenu"><button type="button" class="submenu-boton" aria-expanded="false" aria-controls="submenu-proyectos">${esc(T(i, 'nav.proyectos'))} ${ICONOS.chevron}</button><div id="submenu-proyectos" class="submenu-panel${compacto ? ' compacto' : ''}" style="--columnas:${grupos.length}"><div class="submenu-grupos">${proyectosMenu}</div><a class="submenu-todos" href="${hrefDe(i, 'proyectos')}">${esc(T(i, 'nav.proyectos.todos'))}</a></div></div>`
-    + enlace(`${hrefDe(i, '')}#lineas`, T(i, 'nav.lineas'))
-    + enlace(`${hrefDe(i, '')}#sobre`, T(i, 'nav.sobre'))
     + enlace(hrefDe(i, 'novedades'), T(i, 'sec.novedades'))
     + enlace(hrefDe(i, 'equipo'), T(i, 'nav.equipo'))
     + enlace(`${hrefDe(i, '')}#participa`, T(i, 'nav.contacto'))
     + '</div>' + enlace(hrefDe(i, 'productos'), T(i, 'productos.titulo'), ' class="nav-productos"')
     + enlace(hrefDe(i, 'diario'), T(i, 'nav.diario'), ' class="nav-diario"')
+    + `<a class="nav-descargas" href="${hrefDe(i, 'descargas')}">${ICONOS.descarga(16)}${esc(T(i, 'descargas.titulo'))}</a>`
     + `</nav><div class="cabecera-ajustes"><div class="idiomas" role="group" aria-label="${esc(T(i, 'idioma.etiqueta'))}">${idiomas}</div>`
     // Los dos estados del botón; el CSS de index.html muestra el que toca según html[data-tema] (lo fija el script inline).
     + `<button type="button" class="boton-icono tema-estatico tema-estatico-oscuro" aria-label="${esc(T(i, 'tema.oscuro'))}">${ICONOS.luna}</button>`
     + `<button type="button" class="boton-icono tema-estatico tema-estatico-claro" aria-label="${esc(T(i, 'tema.claro'))}">${ICONOS.sol}</button>`
+    + `<a class="boton-icono descargas-movil" href="${hrefDe(i, 'descargas')}" aria-label="${esc(T(i, 'descargas.titulo'))}" title="${esc(T(i, 'descargas.titulo'))}">${ICONOS.descarga(18)}</a>`
     + `<button type="button" class="boton-icono boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="${esc(T(i, 'nav.menu'))}">${ICONOS.menu}</button></div></div></header>`;
 }
 
@@ -427,6 +428,7 @@ function pie(i) {
     + columna('pie-taller', T(i, 'nav.taller'), proyectos.map((p) => enlace(hrefDe(i, `proyectos/${p.slug}`), p.nombre)))
     + columna('pie-galivelop', 'Galivelop', [
       enlace(hrefDe(i, 'equipo'), T(i, 'nav.equipo')),
+      enlace(`${hrefDe(i, '')}#lineas`, T(i, 'nav.lineas')),
       enlace(`${hrefDe(i, '')}#sobre`, T(i, 'nav.sobre')),
       enlace(hrefDe(i, 'novedades'), T(i, 'sec.novedades')),
       enlace(hrefDe(i, 'descargas'), T(i, 'descargas.titulo')),

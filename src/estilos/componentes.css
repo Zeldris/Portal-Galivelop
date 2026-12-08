@@ -64,6 +64,37 @@
   border-bottom-color: var(--celeste);
 }
 
+/* Descargas: lo único destacado de la cabecera (botón primario con icono); su padding gana a los apretados de
+   diario.css para que siga pareciendo un botón en el ancho más justo. */
+.cabecera-nav a.nav-descargas {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-6);
+  margin-left: var(--espacio-10);
+  padding-inline: var(--espacio-10);
+  background: var(--celeste-hondo);
+  color: var(--blanco);
+  border-bottom-color: transparent;
+}
+
+.cabecera-nav a.nav-descargas:hover {
+  background: var(--tinta);
+  color: var(--blanco);
+}
+
+/* En la barra del móvil, Descargas a la vista sin abrir el menú; en escritorio ya está en el menú. */
+.cabecera-ajustes .descargas-movil {
+  display: none;
+  background: var(--celeste-hondo);
+  border-color: var(--celeste-hondo);
+  color: var(--blanco);
+}
+
+.cabecera-ajustes .descargas-movil:hover {
+  background: var(--tinta);
+  border-color: var(--tinta);
+}
+
 .cabecera-ajustes {
   display: flex;
   align-items: center;
@@ -167,6 +198,13 @@
   .cabecera-nav a {
     padding: var(--espacio-12) var(--espacio-14);
     font-size: var(--letra-100);
+  }
+  .cabecera-nav a.nav-descargas {
+    margin: var(--espacio-6) 0 0;
+    padding: var(--espacio-12) var(--espacio-14);
+  }
+  .cabecera-ajustes .descargas-movil {
+    display: grid;
   }
 }
 

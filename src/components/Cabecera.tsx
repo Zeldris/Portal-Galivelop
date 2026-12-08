@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Link } from './Enlace';
@@ -49,12 +49,6 @@ export function Cabecera() {
               {t('nav.taller')}
             </span>
             <MenuProyectos alNavegar={() => setMenuAbierto(false)} />
-            <Link to="/#lineas" onClick={() => setMenuAbierto(false)}>
-              {t('nav.lineas')}
-            </Link>
-            <Link to="/#sobre" onClick={() => setMenuAbierto(false)}>
-              {t('nav.sobre')}
-            </Link>
             <Link to="/novedades" onClick={() => setMenuAbierto(false)}>
               {t('sec.novedades')}
             </Link>
@@ -70,6 +64,12 @@ export function Cabecera() {
           </Link>
           <Link to="/diario" className="nav-diario" onClick={() => setMenuAbierto(false)}>
             {t('nav.diario')}
+          </Link>
+          {/* Descargas, lo único destacado de la cabecera: lo que ya se puede usar. «Líneas» y «Cómo trabajamos» le
+              dejaron sitio (siguen en la portada y en el pie). */}
+          <Link to="/descargas" className="nav-descargas" onClick={() => setMenuAbierto(false)}>
+            <Download size={16} aria-hidden="true" />
+            {t('descargas.titulo')}
           </Link>
         </nav>
         <div className="cabecera-ajustes">
@@ -95,6 +95,16 @@ export function Cabecera() {
           >
             {tema === 'oscuro' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
+          {/* En móvil, Descargas a la vista sin abrir el menú. */}
+          <Link
+            to="/descargas"
+            className="boton-icono descargas-movil"
+            aria-label={t('descargas.titulo')}
+            title={t('descargas.titulo')}
+            onClick={() => setMenuAbierto(false)}
+          >
+            <Download size={18} aria-hidden="true" />
+          </Link>
           <button
             type="button"
             ref={botonMenu}
