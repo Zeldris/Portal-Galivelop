@@ -191,5 +191,8 @@
   ],
   "privateCheck": {
     "requireNames": "never"
+  },
+  "gvsd": {
+    "enabled": true
   }
 }
