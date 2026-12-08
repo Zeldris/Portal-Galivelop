@@ -721,3 +721,38 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a) aceptar: icono y tarjeta ya aprobados por la persona (5 y 6 de diciembre); cuesta crear public/proyectos/galivelop-ade/ con icono.svg y proxima.webp y marcar las filas 62-63
 - Answer: a
 - Answered: 2026-12-08
+
+## Q-81
+- Refs: descargas
+- Status: open
+- Asked: 2026-12-08
+- Question: ¿Dónde viven los datos de cada descarga?
+- Recommendation: En la ficha de cada proyecto (campo nuevo descargas); /descargas las junta, y gw-portal las pone al día cada domingo
+
+## Q-82
+- Refs: descargas
+- Status: open
+- Asked: 2026-12-08
+- Question: ¿Entran solo los proyectos con instalador (hoy, solo Terminal) o también los que se instalan con una orden?
+- Recommendation: Sí: binarios y, para lo que no tiene binario, la orden de instalación (pip, npx, git clone + script)
+
+## Q-83
+- Refs: descargas
+- Status: open
+- Asked: 2026-12-08
+- Question: ¿Enlace fijo a la versión (v1.0.5) o a releases/latest?
+- Recommendation: Enlace fijo a la versión, con su SHA256SUMS; lo actualiza gw-portal el domingo
+
+## Q-84
+- Refs: descargas
+- Status: open
+- Asked: 2026-12-08
+- Question: ¿Detectamos el sistema del visitante (Linux/Windows) para destacar su botón?
+- Recommendation: Sí: el botón del sistema del visitante destacado y el resto debajo
+
+## Q-85
+- Refs: descargas
+- Status: open
+- Asked: 2026-12-08
+- Question: ¿Guion de voz e imagen de portada para /descargas desde el principio?
+- Recommendation: No por ahora: ni guion de voz ni foto nueva; se añaden si la página se queda
