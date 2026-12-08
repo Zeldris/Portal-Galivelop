@@ -192,6 +192,35 @@ La invitación de Discord se crea con «Caducar: nunca»: una de 7 o 30 días de
 `npm run check` comprueba todo esto (`src/data/productos.test.ts`) y `scripts/paginas-estaticas.mjs` lista los
 productos en la página estática de cada miembro; `/productos` (2026-11-24) es el índice de los productos, con un enlace gris en la cabecera y una banda al final del inicio; `DE_PASO` quedó vacío.
 
+## Descargas
+
+La página `/descargas` lista los instaladores de los proyectos. Los datos viven en la ficha, en el campo opcional
+`descargas` de `src/data/proyectos/<slug>.json` (tipo `Descargas` de [`src/data/tipos.ts`](../src/data/tipos.ts)): un
+proyecto sale en `/descargas` solo si lo tiene, y su ficha lleva entonces el botón «Descargar» (a `/descargas#<slug>`).
+
+```json
+"descargas": {
+  "version": "1.0.5",
+  "sumas": "https://github.com/Zeldris/<repo>/releases/download/v1.0.5/SHA256SUMS",
+  "archivos": [
+    { "sistema": "linux", "formato": "appimage", "url": "https://github.com/Zeldris/<repo>/releases/download/v1.0.5/<archivo>" },
+    { "sistema": "windows", "formato": "exe", "url": "…", "nota": { "es": "…", "gl": "…", "en": "…" } }
+  ]
+}
+```
+
+- Siempre la **versión fija** (`releases/download/v<version>/…`), nunca `releases/latest`, con su `SHA256SUMS`.
+- `sistema`: `linux`, `windows` o `mac`; `formato`: en minúsculas (`appimage`, `deb`, `exe`, `msi`, `dmg`…). Un
+  formato nuevo se añade a `FORMATOS` de `src/data/descargas.test.ts` y, si su nombre no es la cadena tal cual, a
+  `NOMBRE_FORMATO` de `src/data/descargas.ts`. `nota` (opcional, en los tres idiomas) es un aviso honesto, p. ej. que
+  el `.exe` no está firmado y Windows puede avisar con SmartScreen.
+- `src/data/descargas.test.ts` comprueba: `https` y repo de `github.com/Zeldris/`, la misma versión en todas las URLs,
+  que casa (mayor.menor) con el último hito `hecho`, sistema y formato válidos y sin repetir, y las notas en es/gl/en.
+- En la página, el botón del sistema del visitante (`navigator.userAgentData` o `userAgent`) va primero y destacado;
+  la página estática sin JS los pone todos iguales. Arriba lleva el bloque «Próximamente: Galivelop Marketplace»
+  (texto propio de la página, no está en `proximamente.json`); cuando tenga release, será una ficha más con `descargas`.
+- `gw-portal` pone `descargas` al día cada domingo con la última release de cada repo (`gh release view`).
+
 ## Añadir una página
 
 Una ruta nueva toca siempre los mismos sitios; al hacer `/productos` se olvidaron dos (2026-10-27). La lista:

@@ -59,6 +59,9 @@ Se elige por lo que diga la persona o el prompt; sin indicación, **informe**.
      ya no sean verdad se reescriben en los tres idiomas, sus `enfoques` se revisan y su audio queda pendiente («Guiones de lectura» de [`proyectos.md`](proyectos.md)).
    - `enlace`: un repo que pasó a público sin enlace en la ficha (ADR 0003) se enlaza (`enlaces`, tipo `otro`); uno
      privado enlazado, se desenlaza. Es contenido.
+   - `descargas`: de cada ficha con `descargas` (o repo con instaladores), `gh release view -R Zeldris/<repo> --json tagName,assets`
+     da la última release; si es posterior, se actualizan `version`, `sumas` y las `url` de `archivos` (enlace fijo a
+     `releases/download/v<version>/…`, nunca `latest`) y el hito `hecho` que la acompaña. Formato en «Descargas» de `docs/desarrollo.md`. Es contenido.
    - `nuevo`: nunca se añade solo. Propón destino (ficha, próximamente o `ignorar` con motivo) con una línea de qué
      es, sacada de su README, con la lista «Lo que necesita cada destino» (abajo). Cuenta también los repos nuevos
      **privados** (`add_repo` en lectura para leerlos), los de **otra cuenta** (solo si están en `extras`) y los
