@@ -74,13 +74,16 @@ export function Descargas() {
                           href={a.url}
                         >
                           <Download size={16} /> {etiquetaDescarga(a)}
+                          {tuyo && (
+                            <span className="descargas-tu-sistema">
+                              {' '}
+                              · {t('descargas.tuSistema')}
+                            </span>
+                          )}
                         </a>
                       );
                     })}
                   </div>
-                  {sistema && archivos[0]?.sistema === sistema && (
-                    <p className="descargas-tu-sistema">{t('descargas.tuSistema')}</p>
-                  )}
                   {archivos
                     .filter((a) => a.nota)
                     .map((a) => (

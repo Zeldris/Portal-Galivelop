@@ -4,6 +4,12 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Leves de la revisión de /descargas** (85e1ce1..6c22889, 2026-12-08):
+  (1) El JSON-LD de `scripts/paginas-estaticas.mjs` (~680) lleva `applicationCategory` fijo en `DeveloperApplication`:
+  sacarlo del `tipo` de la ficha. (2) El título y la descripción estáticos de /descargas nombran «Linux y Windows» a
+  mano (~186 y `llms.txt`). (3) `sistemaDeAgente` (`src/data/descargas.ts:35`) deja `cros` sin anclar y trata iPadOS
+  (que se presenta como Mac) como `mac`. (4) `Descargas.tsx` (64 y 96) usa `.replace('{version}')` y `.replace('{nombre}')`
+  en vez de `t(clave, vars)`. (5) `var(--acento-proyecto)` sin respaldo en `src/estilos/descargas.css:16`.
 - **Leves de la revisión del índice del diario a dos columnas** (ba422a3, 2026-12-02):
   (1) Un móvil de densidad 3 baja el original de la portada (117-280 KB frente a 25-58 KB de la miniatura), también en
   la primera tarjeta de `/diario`: falta una versión `-movil.webp` de 960 px como la de `srcsetCabecera` (`src/data/marca.ts`).

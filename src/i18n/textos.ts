@@ -367,8 +367,7 @@ const es = {
   'descargas.titulo': 'Descargas',
   'descargas.intro':
     'Los instaladores de lo que hacemos en el taller, uno por proyecto y sistema. Cada botón lleva a la versión exacta y, junto a ella, tienes las sumas SHA256 para comprobar que el archivo es el que publicamos.',
-  'descargas.mas':
-    'Hoy solo hay un instalador. Irán llegando más a medida que cada proyecto tenga el suyo.',
+  'descargas.mas': 'Irán llegando más instaladores a medida que cada proyecto tenga el suyo.',
   'descargas.market.titulo': 'Galivelop Marketplace',
   'descargas.market.texto':
     'Un instalador que reunirá todos los instaladores del taller, para elegirlos e instalarlos desde un solo sitio. Todavía no se puede descargar: cuando se pueda, saldrá aquí.',
@@ -803,8 +802,7 @@ const gl: Record<Clave, string> = {
   'descargas.titulo': 'Descargas',
   'descargas.intro':
     'Os instaladores do que facemos no obradoiro, un por proxecto e sistema. Cada botón leva á versión exacta e, xunto a ela, tes as sumas SHA256 para comprobar que o arquivo é o que publicamos.',
-  'descargas.mas':
-    'Hoxe só hai un instalador. Irán chegando máis a medida que cada proxecto teña o seu.',
+  'descargas.mas': 'Irán chegando máis instaladores a medida que cada proxecto teña o seu.',
   'descargas.market.titulo': 'Galivelop Marketplace',
   'descargas.market.texto':
     'Un instalador que reunirá todos os instaladores do obradoiro, para escollelos e instalalos desde un só sitio. Aínda non se pode descargar: cando se poida, aparecerá aquí.',
@@ -1240,8 +1238,7 @@ const en: Record<Clave, string> = {
   'descargas.titulo': 'Downloads',
   'descargas.intro':
     'The installers for what we build in the workshop, one per project and system. Each button points to the exact version and, next to it, you have the SHA256 sums to check that the file is the one we published.',
-  'descargas.mas':
-    'Right now there is only one installer. More will arrive as each project gets its own.',
+  'descargas.mas': 'More installers will arrive as each project gets its own.',
   'descargas.market.titulo': 'Galivelop Marketplace',
   'descargas.market.texto':
     'An installer that will bring together all the workshop installers, so you can pick and install them from one place. It cannot be downloaded yet: when it can, it will show up here.',

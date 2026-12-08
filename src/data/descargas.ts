@@ -9,21 +9,16 @@ const NOMBRE_SISTEMA: Record<SistemaDescarga, string> = {
   mac: 'macOS',
 };
 
-const NOMBRE_FORMATO: Record<string, string> = {
-  appimage: 'AppImage',
-  deb: '.deb',
-  exe: '.exe',
-  msi: '.msi',
-  dmg: '.dmg',
-  pkg: '.pkg',
-  rpm: '.rpm',
-  zip: '.zip',
-  'tar.gz': '.tar.gz',
+/** Formatos válidos por sistema, con su nombre visible: la única lista (la usan los botones, el test y la tarea semanal). */
+export const FORMATOS: Record<SistemaDescarga, Record<string, string>> = {
+  linux: { appimage: 'AppImage', deb: '.deb', rpm: '.rpm', 'tar.gz': '.tar.gz' },
+  windows: { exe: '.exe', msi: '.msi', zip: '.zip' },
+  mac: { dmg: '.dmg', pkg: '.pkg', zip: '.zip' },
 };
 
 /** Texto de un botón de descarga: «Linux · AppImage». */
 export function etiquetaDescarga(d: Pick<Descarga, 'sistema' | 'formato'>): string {
-  return `${NOMBRE_SISTEMA[d.sistema]} · ${NOMBRE_FORMATO[d.formato] ?? d.formato}`;
+  return `${NOMBRE_SISTEMA[d.sistema]} · ${FORMATOS[d.sistema]?.[d.formato] ?? d.formato}`;
 }
 
 /**

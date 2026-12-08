@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v1.0.0 · próxima: barrido del instalador",
-    "gl": "En desenvolvemento · v1.0.0 · próxima: varrido do instalador",
-    "en": "In development · v1.0.0 · next: installer clean-up"
+    "es": "En desarrollo · v1.0.5 · próxima: barrido del instalador",
+    "gl": "En desenvolvemento · v1.0.5 · próxima: varrido do instalador",
+    "en": "In development · v1.0.5 · next: installer clean-up"
   },
   "etiquetas": [
     "Claude Code",
@@ -66,11 +66,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.0",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.5",
       "etiqueta": {
-        "es": "Ver la versión 1.0.0",
-        "gl": "Ver a versión 1.0.0",
-        "en": "View version 1.0.0"
+        "es": "Ver la versión 1.0.5",
+        "gl": "Ver a versión 1.0.5",
+        "en": "View version 1.0.5"
       }
     }
   ],
