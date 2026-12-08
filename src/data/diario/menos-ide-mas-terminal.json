@@ -127,6 +127,23 @@
           }
         },
         {
+          "tipo": "imagen",
+          "src": "marca/diario-terminal-datos.webp",
+          "ancho": 1600,
+          "alto": 1920,
+          "idiomas": true,
+          "alt": {
+            "es": "Ventana de terminal con lo que enseña, por grupos: línea de estado (proyecto, rama, modelo, contexto, límites, temperaturas, commits sin subir), trabajo en segundo plano, qué espera la sesión, flujo de trabajo, CI de la rama y los cuatro colores de estado.",
+            "gl": "Xanela de terminal co que amosa, por grupos: liña de estado (proxecto, rama, modelo, contexto, límites, temperaturas, commits sen subir), traballo en segundo plano, que espera a sesión, fluxo de traballo, CI da rama e as catro cores de estado.",
+            "en": "Terminal window with what it shows, by group: status line (project, branch, model, context, limits, temperatures, unpushed commits), background work, what the session awaits, workflow, branch CI and the four status colours."
+          },
+          "pie": {
+            "es": "Lo que enseña la terminal, agrupado como en pantalla.",
+            "gl": "O que amosa a terminal, agrupado coma en pantalla.",
+            "en": "What the terminal shows, grouped as on screen."
+          }
+        },
+        {
           "tipo": "parrafo",
           "texto": {
             "es": "Sin buscarlo, acabé con una terminal preparada para mi propio flujo de trabajo. Se llama Galivelop Terminal y es de código abierto.",
@@ -162,6 +179,31 @@
             "es": "Ese instalador tampoco salió a la primera. La primera versión llevaba dentro un navegador solo para dibujar su ventana, y acabé rehaciéndolo desde cero, sin él. Tiene sentido: no iba a cerrar los editores para ahorrar memoria y luego gastarla en el instalador.",
             "gl": "Ese instalador tampouco saíu á primeira. A primeira versión levaba dentro un navegador só para debuxar a súa xanela, e acabei refacéndoo desde cero, sen el. Ten sentido: non ía pechar os editores para aforrar memoria e logo gastala no instalador.",
             "en": "That installer did not come out right first time either. The first version carried a browser inside just to draw its window, and I ended up rebuilding it from scratch, without one. It makes sense: I was not going to close the editors to save memory and then spend it on the installer."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-terminal-instalar.webp",
+          "ancho": 1600,
+          "alto": 944,
+          "idiomas": true,
+          "alt": {
+            "es": "Tres pasos: descarga el instalador (AppImage, .deb o .exe), marca tus emuladores, y abre una sesión nueva de Claude Code y escribe /gvterm.",
+            "gl": "Tres pasos: descarga o instalador (AppImage, .deb ou .exe), marca os teus emuladores, e abre unha sesión nova de Claude Code e escribe /gvterm.",
+            "en": "Three steps: download the installer (AppImage, .deb or .exe), tick your emulators, and open a new Claude Code session and type /gvterm."
+          },
+          "pie": {
+            "es": "La instalación con el instalador, en tres pasos.",
+            "gl": "A instalación co instalador, en tres pasos.",
+            "en": "Installing with the installer, in three steps."
+          },
+          "enlace": {
+            "url": "https://github.com/Zeldris/galivelop-terminal#descargar",
+            "texto": {
+              "es": "Instaladores y pasos en el README",
+              "gl": "Instaladores e pasos no README",
+              "en": "Installers and steps in the README"
+            }
           }
         },
         {
