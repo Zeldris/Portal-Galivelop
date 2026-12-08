@@ -700,3 +700,10 @@
 {"agent":"main","branch":"claude/gvsd","cacheRead":236413,"cacheWrite":5259,"date":"2026-12-08","input":14,"model":"claude-opus-5-5","output":1721,"recorded":"2026-12-08T15:27:47Z","refs":[],"session":"9d3a656a"}
 {"agent":"gw-worker","branch":"claude/gvsd","cacheRead":4361,"cacheWrite":11767,"date":"2026-12-08","input":2,"model":"claude-sonnet-5-5","output":125,"recorded":"2026-12-08T15:32:03Z","refs":[],"session":"9d3a656a"}
 {"agent":"main","branch":"claude/gvsd","cacheRead":617762,"cacheWrite":22867,"date":"2026-12-08","input":22,"model":"claude-opus-5-5","output":6637,"recorded":"2026-12-08T15:32:03Z","refs":[],"session":"9d3a656a"}
+{"agent":"gw-worker","branch":"claude/gvsd","cacheRead":646444,"cacheWrite":82118,"date":"2026-12-08","input":22,"model":"claude-sonnet-5-5","output":15326,"recorded":"2026-12-08T15:37:13Z","refs":[],"session":"9d3a656a"}
+{"agent":"main","branch":"claude/gvsd","cacheRead":313070,"cacheWrite":9225,"date":"2026-12-08","input":10,"model":"claude-opus-5-5","output":2132,"recorded":"2026-12-08T15:37:13Z","refs":[],"session":"9d3a656a"}
+{"agent":"main","branch":"claude/gvsd","cacheRead":166857,"cacheWrite":2161,"date":"2026-12-08","input":4,"model":"claude-opus-5-5","output":980,"recorded":"2026-12-08T15:39:28Z","refs":[],"session":"9d3a656a"}
+{"agent":"gw-worker","branch":"claude/gvsd","cacheRead":0,"cacheWrite":16446,"date":"2026-12-08","input":2,"model":"claude-sonnet-5-5","output":96,"recorded":"2026-12-08T15:55:44Z","refs":[],"session":"9d3a656a"}
+{"agent":"main","branch":"claude/gvsd","cacheRead":431108,"cacheWrite":4315,"date":"2026-12-08","input":14,"model":"claude-opus-5-5","output":3672,"recorded":"2026-12-08T15:55:44Z","refs":[],"session":"9d3a656a"}
+{"agent":"gw-worker","branch":"claude/gvsd","cacheRead":37257,"cacheWrite":5685,"date":"2026-12-08","input":4,"model":"claude-sonnet-5-5","output":617,"recorded":"2026-12-08T15:55:52Z","refs":[],"session":"9d3a656a"}
+{"agent":"main","branch":"claude/gvsd","cacheRead":275952,"cacheWrite":7013,"date":"2026-12-08","input":8,"model":"claude-opus-5-5","output":1000,"recorded":"2026-12-08T15:55:52Z","refs":[],"session":"9d3a656a"}

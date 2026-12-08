@@ -50,6 +50,7 @@
     "tipo": "herramienta",
     "nombre": "Galivelop ADE",
     "acento": "#0097ac",
+    "iconoPropio": "proyectos/galivelop-ade/icono.svg",
     "icono": "code",
     "lema": {
       "es": "Un entorno de desarrollo local para trabajar con agentes sobre tus repos: el estado del flujo, los cambios y las aprobaciones, en una sola ventana.",
@@ -64,6 +65,7 @@
       "es": "el armazón: abrir un repo y una sesión de Claude Code",
       "gl": "o armazón: abrir un repo e unha sesión de Claude Code",
       "en": "the shell: opening a repo and a Claude Code session"
-    }
+    },
+    "imagen": "proyectos/galivelop-ade/proxima.webp"
   }
 ]
