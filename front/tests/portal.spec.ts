@@ -104,35 +104,62 @@ for (const ancho of [1101, 1280, 1920]) {
   });
 }
 
-// El lector flota por encima de la cabecera: con el menú del móvil abierto y largo, tapaba su final (Descargas).
+// El lector flota por encima de la cabecera: con el menú del móvil abierto y largo («Proyectos» desplegado, el menú
+// se desplaza), tapaba su final (Descargas). La medida no desplaza la página: el portal la devuelve arriba al montar,
+// a veces después (en el CI fallaba). Arriba, la invitación a escuchar oculta el botón flotante (`display: none`), así
+// que se quita su atributo solo durante la medida, en una sola llamada síncrona.
 test('cabecera: con el menú del móvil abierto, el lector no tapa Descargas', async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'chromium-movil', 'es del menú del móvil');
   await page.setViewportSize({ width: 390, height: 740 });
   await gotoStable(page, '');
-  // El botón flotante solo sale cuando la invitación a escuchar ya no se ve: se baja hasta que aparece.
-  // `instant`: la página se desplaza suave y, si no, sigue arriba cuando se abre el menú.
-  await page.evaluate(() =>
-    window.scrollTo({ top: document.body.scrollHeight / 3, behavior: 'instant' }),
-  );
-  await expect(page.locator('html')).not.toHaveAttribute('data-lector-invita');
-  await expect(page.locator('.lector-boton')).toBeVisible();
   await page.locator('.boton-menu').click();
-  // Con «Proyectos» desplegado, el menú se desplaza y Descargas queda abajo, a la altura del botón flotante.
   await page.locator('.cabecera-nav .submenu-boton').click();
-  const descargas = page.locator('.cabecera-nav .nav-descargas');
-  // Se desplaza el menú, no la página: arriba del todo vuelve la invitación a escuchar y el botón flotante se va.
   await page.locator('.cabecera-nav').evaluate((n) => n.scrollTo(0, n.scrollHeight));
-  await expect(descargas).toBeVisible();
-  const encima = await descargas.evaluate((d) => {
-    const r = d.getBoundingClientRect();
-    return [8, r.width / 2, r.width - 8].every((x) =>
-      d.contains(document.elementFromPoint(r.left + x, r.top + r.height / 2)),
+  await expect(page.locator('.cabecera-nav .nav-descargas')).toBeVisible();
+  const m = await page.evaluate(() => {
+    const html = document.documentElement;
+    const invita = html.getAttribute('data-lector-invita');
+    html.removeAttribute('data-lector-invita');
+    const d = document.querySelector('.cabecera-nav .nav-descargas')!;
+    const l = document.querySelector('.lector-boton')!;
+    const rd = d.getBoundingClientRect();
+    const rl = l.getBoundingClientRect();
+    const seCruzan =
+      rl.width > 0 &&
+      rl.left < rd.right &&
+      rl.right > rd.left &&
+      rl.top < rd.bottom &&
+      rl.bottom > rd.top;
+    const libre = [8, rd.width / 2, rd.width - 8].every((x) =>
+      d.contains(document.elementFromPoint(rd.left + x, rd.top + rd.height / 2)),
     );
+    if (invita !== null) html.setAttribute('data-lector-invita', invita);
+    return { seCruzan, libre };
   });
-  expect(encima, 'algo tapa el botón Descargas del menú').toBe(true);
-  await expect(page.locator('.lector-boton')).toBeHidden();
+  // Sin cruce no hay nada que probar: el menú ya no llega a la altura del botón.
+  expect(m.seCruzan, 'el botón flotante ya no cae sobre Descargas: la prueba no prueba nada').toBe(
+    true,
+  );
+  expect(m.libre, 'algo tapa el botón Descargas del menú').toBe(true);
+});
+
+// Una tableta que gira con el menú abierto pasa a la barra de escritorio, sin botón para cerrarlo: el lector no puede
+// quedarse oculto ahí. Se mira la `visibility` que pone esa regla (la invitación lo oculta con `display`, aparte).
+test('cabecera: a ancho de escritorio, el menú abierto no oculta el lector', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'chromium-escritorio', 'fija su propio ancho: basta un proyecto');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await gotoStable(page, '');
+  await page.locator('.boton-menu').click();
+  await page.setViewportSize({ width: 1366, height: 1024 });
+  await expect(page.locator('.cabecera-nav')).toHaveClass(/abierta/);
+  const visibilidad = await page
+    .locator('.lector-boton')
+    .evaluate((l) => getComputedStyle(l).visibility);
+  expect(visibilidad, 'lector oculto con el menú abierto a 1366 px').toBe('visible');
 });
 
 // Al pasar por encima, el icono de Descargas no puede quedar del color de su fondo (`.boton-icono:hover` lo pasaba a
@@ -152,25 +179,3 @@ for (const tema of ['claro', 'oscuro']) {
     expect(fondo, 'fondo del hover').not.toMatch(/rgb\((2[0-9]{2}), (2[0-9]{2}), (2[0-9]{2})\)/);
   });
 }
-
-// Una tableta que gira con el menú abierto pasa a la barra de escritorio, sin botón para cerrarlo: el lector no puede
-// quedarse oculto ahí.
-test('cabecera: a ancho de escritorio, el menú abierto no oculta el lector', async ({
-  page,
-}, info) => {
-  test.skip(info.project.name !== 'chromium-escritorio', 'fija su propio ancho: basta un proyecto');
-  await page.setViewportSize({ width: 1024, height: 768 });
-  await gotoStable(page, '');
-  await page.locator('.boton-menu').click();
-  await page.setViewportSize({ width: 1366, height: 1024 });
-  await expect(page.locator('.cabecera-nav')).toHaveClass(/abierta/);
-  // Abajo, para que la invitación a escuchar no esté a la vista (con ella, el botón flotante se oculta igualmente).
-  await page.evaluate(() =>
-    window.scrollTo({ top: document.body.scrollHeight / 3, behavior: 'instant' }),
-  );
-  await expect(page.locator('html')).not.toHaveAttribute('data-lector-invita');
-  await expect(
-    page.locator('.lector-boton'),
-    'lector oculto con el menú abierto a 1366 px',
-  ).toBeVisible();
-});
