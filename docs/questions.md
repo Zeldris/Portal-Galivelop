@@ -784,3 +784,10 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: Ahora, con Terminal sola y un texto de que irán llegando más; así el botón de la ficha y la tarea semanal ya funcionan cuando salga el siguiente
 - Answer: ok
 - Answered: 2026-12-08
+
+## Q-88
+- Refs: P-veb0hz
+- Status: open
+- Asked: 2026-12-09
+- Question: Portada E2 de Tarkor (P-veb0hz): en la ficha el emblema queda detrás del título (en escritorio la cabecera recorta 3:1 a ~2,3:1 por los dos lados y corta el emblema; en móvil va centrado detrás del texto). a) dejarlo así, b) anclar la imagen a la izquierda (emblema entero, pero pegado al título), c) pedir una variante con el emblema a la derecha para la cabecera, d) seguir con la portada de antes
+- Recommendation: c) pedir al generador una variante de E2 con el emblema a la derecha para la cabecera; E2 tal cual en la tarjeta (miniatura recortada por la izquierda)

@@ -145,7 +145,7 @@ describe('páginas estáticas', () => {
       ficha.indexOf('</header>', ficha.indexOf('<header data-guion="cabecera"')),
     );
     expect(cab).toContain(
-      '<img class="proyecto-fondo" src="/Portal-Galivelop/proyectos/tarkor/portada.webp" srcset="/Portal-Galivelop/proyectos/tarkor/portada-movil.webp 960w, /Portal-Galivelop/proyectos/tarkor/portada.webp 1600w" sizes="100vw" alt="" fetchpriority="high" />',
+      '<img class="proyecto-fondo" src="/Portal-Galivelop/proyectos/tarkor/portada.webp" srcset="/Portal-Galivelop/proyectos/tarkor/portada-movil.webp 960w, /Portal-Galivelop/proyectos/tarkor/portada.webp 1500w" sizes="100vw" alt="" fetchpriority="high" />',
     );
     // La imagen no está dentro de ningún trozo oculto; el texto de la cabecera sí.
     expect(cab.indexOf('data-estatico')).toBeGreaterThan(cab.indexOf('<img'));
@@ -177,7 +177,7 @@ describe('páginas estáticas', () => {
   it('precargan la imagen de cabecera, y el trozo de la ficha', () => {
     const ficha = leer('proyectos/tarkor');
     expect(ficha).toContain(
-      '<link rel="preload" as="image" href="/Portal-Galivelop/proyectos/tarkor/portada.webp" imagesrcset="/Portal-Galivelop/proyectos/tarkor/portada-movil.webp 960w, /Portal-Galivelop/proyectos/tarkor/portada.webp 1600w" imagesizes="100vw" fetchpriority="high" />',
+      '<link rel="preload" as="image" href="/Portal-Galivelop/proyectos/tarkor/portada.webp" imagesrcset="/Portal-Galivelop/proyectos/tarkor/portada-movil.webp 960w, /Portal-Galivelop/proyectos/tarkor/portada.webp 1500w" imagesizes="100vw" media="not all and (max-width: 480px)" fetchpriority="high" />',
     );
     expect(ficha).toContain('href="/Portal-Galivelop/assets/Proyecto-AbCd1234.js"');
     expect(ficha).toContain('href="/Portal-Galivelop/assets/tarkor-AbCd1234.js"');
@@ -227,7 +227,7 @@ describe('páginas estáticas', () => {
     expect(b.toString('ascii', 12, 16)).toBe('VP8 ');
     expect([b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]).toEqual([540, 540]);
     // Sin `cuadrada`, ni <source> ni `media`.
-    expect(leer('proyectos/tarkor')).not.toMatch(/<source|media="/);
+    expect(leer('proyectos/galivelop-workflow')).not.toMatch(/<source|media="/);
   });
 
   it('el ancho que declara el preload es el del original (no el de la versión móvil)', () => {

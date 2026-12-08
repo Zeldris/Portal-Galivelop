@@ -61,12 +61,13 @@
   "portada": {
     "src": "proyectos/tarkor/portada.webp",
     "mini": "proyectos/tarkor/portada-mini.webp",
-    "ancho": 1600,
-    "alto": 900,
+    "ancho": 1500,
+    "alto": 500,
+    "cuadrada": true,
     "alt": {
-      "es": "Dos colmillos de marfil atados por la base con un cordón y una cuenta naranja, a la deriva en el mar grabado, arriba a la derecha.",
-      "gl": "Dous cairos de marfil atados pola base cun cordón e unha conta laranxa, á deriva no mar gravado, arriba á dereita.",
-      "en": "Two ivory fangs tied at the base with a cord and an orange bead, adrift in the engraved sea, top right."
+      "es": "El emblema de Tarkor en oro a la izquierda, sobre un cielo nocturno con la Vía Láctea, una empalizada y dos agujas de piedra en el horizonte.",
+      "gl": "O emblema de Tarkor en ouro á esquerda, sobre un ceo nocturno coa Vía Láctea, unha empalizada e dúas agullas de pedra no horizonte.",
+      "en": "Tarkor's gold emblem on the left, over a night sky with the Milky Way, a palisade and two stone spires on the horizon."
     }
   },
   "ogAlt": {
