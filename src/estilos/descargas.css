@@ -42,11 +42,18 @@
   font-size: var(--letra-95);
 }
 
+/* «Para tu sistema», en su propio renglón dentro del botón destacado: al lado se partía en móvil. */
+.descargas-botones .boton:has(.descargas-tu-sistema) {
+  flex-wrap: wrap;
+  row-gap: var(--espacio-4);
+}
+
 .descargas-tu-sistema {
-  font: var(--datos);
-  letter-spacing: var(--datos-espaciado);
-  text-transform: uppercase;
-  color: var(--acento-texto);
+  flex-basis: 100%;
+  padding-left: calc(16px + var(--espacio-8));
+  font-size: var(--letra-70);
+  color: inherit;
+  opacity: 0.85;
 }
 
 .descargas-enlaces {

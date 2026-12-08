@@ -75,10 +75,7 @@ export function Descargas() {
                         >
                           <Download size={16} /> {etiquetaDescarga(a)}
                           {tuyo && (
-                            <span className="descargas-tu-sistema">
-                              {' '}
-                              · {t('descargas.tuSistema')}
-                            </span>
+                            <span className="descargas-tu-sistema">{t('descargas.tuSistema')}</span>
                           )}
                         </a>
                       );
