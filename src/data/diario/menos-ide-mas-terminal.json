@@ -1,0 +1,178 @@
+{
+  "slug": "menos-ide-mas-terminal",
+  "fecha": "2026-12-08",
+  "autor": "alvaro-garcia-grana",
+  "tipo": "taller",
+  "proyecto": "galivelop-terminal",
+  "titulo": {
+    "es": "Menos IDE, más terminal",
+    "gl": "Menos IDE, máis terminal",
+    "en": "Less IDE, more terminal"
+  },
+  "bajada": {
+    "es": "Trabajar en varios proyectos a la vez, con un modelo de inteligencia artificial corriendo en tu propio equipo, es una pelea por la memoria. Eso me llevó a la terminal. Y la terminal, poco a poco, aprendió a enseñarme lo que antes tenía que preguntar.",
+    "gl": "Traballar en varios proxectos á vez, cun modelo de intelixencia artificial correndo no teu propio equipo, é unha liorta pola memoria. Iso levoume á terminal. E a terminal, aos poucos, aprendeu a amosarme o que antes tiña que preguntar.",
+    "en": "Working on several projects at once, with an artificial intelligence model running on your own computer, is a fight over memory. That took me to the terminal. And the terminal, little by little, learned to show me what I used to have to ask."
+  },
+  "descripcion": {
+    "es": "Por qué cambié varios IDE abiertos por la terminal para trabajar en muchos proyectos con un modelo local, y cómo acabé con una terminal a mi medida.",
+    "gl": "Por que cambiei varios IDE abertos pola terminal para traballar en moitos proxectos cun modelo local, e como acabei cunha terminal á miña medida.",
+    "en": "Why I swapped several open IDEs for the terminal to work on many projects with a local model, and how I ended up with a terminal made to measure."
+  },
+  "portada": {
+    "src": "proyectos/galivelop-terminal/portada.webp",
+    "ancho": 1600,
+    "alto": 900,
+    "alt": {
+      "es": "Portada de Galivelop Terminal: una terminal de papel flotando en el mar grabado, con una banda índigo y un barco de papel en la línea de estado.",
+      "gl": "Portada de Galivelop Terminal: unha terminal de papel flotando no mar gravado, cunha banda índigo e un barco de papel na liña de estado.",
+      "en": "Galivelop Terminal cover: a paper terminal floating on an engraved sea, with an indigo band and a paper boat on the status line."
+    }
+  },
+  "secciones": [
+    {
+      "etiqueta": {
+        "es": "La memoria en disputa",
+        "gl": "A memoria en disputa",
+        "en": "Memory under dispute"
+      },
+      "titulo": {
+        "es": "Varios proyectos, una sola memoria",
+        "gl": "Varios proxectos, unha soa memoria",
+        "en": "Several projects, one memory"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Un editor completo para programar, un IDE, va bien con un proyecto. El problema empieza cuando tienes varios abiertos a la vez: cada uno se queda su parte de memoria, y trabajar en paralelo en varios proyectos se me hizo imposible.",
+            "gl": "Un editor completo para programar, un IDE, vai ben cun proxecto. O problema comeza cando tes varios abertos á vez: cada un queda coa súa parte de memoria, e traballar en paralelo en varios proxectos fíxoseme imposible.",
+            "en": "A full programming editor, an IDE, works fine with one project. The trouble starts when you have several open at once: each one takes its share of memory, and working on several projects in parallel became impossible for me."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "A eso se suma lo que más me interesa: la inteligencia artificial que corre en tu propio equipo, sin mandar nada fuera. Ya conté que la pruebo en una Steam Deck, una consola portátil, porque lo que cabe ahí cabe en casi todo. Lanzar un modelo en local mientras trabajas en un proyecto, o en varios, pone a todos a disputarse la misma memoria.",
+            "gl": "A iso súmase o que máis me interesa: a intelixencia artificial que corre no teu propio equipo, sen mandar nada fóra. Xa contei que a probo nunha Steam Deck, unha consola portátil, porque o que cabe aí cabe en case todo. Lanzar un modelo en local mentres traballas nun proxecto, ou en varios, pon a todos a disputar a mesma memoria.",
+            "en": "Add to that what interests me most: artificial intelligence that runs on your own computer, without sending anything out. I have already told how I test it on a Steam Deck, a handheld console, because what fits there fits almost anywhere. Running a model locally while you work on one project, or on several, sets them all fighting over the same memory."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Así que me pasé a la terminal. Una ventana de texto por proyecto y Claude Code dentro. Lo medí en mi equipo: un editor con Claude se iba por encima del gigabyte; en la terminal, el mismo trabajo se queda en menos de la mitad, y casi todo es el propio Claude Code. El espacio que dejaban los editores quedó libre para los proyectos y para el modelo.",
+            "gl": "Así que pasei á terminal. Unha xanela de texto por proxecto e Claude Code dentro. Medino no meu equipo: un editor con Claude ía por riba do xigabyte; na terminal, o mesmo traballo queda en menos da metade, e case todo é o propio Claude Code. O espazo que deixaban os editores quedou libre para os proxectos e para o modelo.",
+            "en": "So I moved to the terminal. One text window per project, with Claude Code inside. I measured it on my computer: an editor with Claude went over a gigabyte; in the terminal, the same work stays under half of that, and almost all of it is Claude Code itself. The room the editors used to take was left free for the projects and for the model."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Lo que se pierde",
+        "gl": "O que se perde",
+        "en": "What you lose"
+      },
+      "titulo": {
+        "es": "Lo que el editor te decía sin preguntar",
+        "gl": "O que o editor che dicía sen preguntar",
+        "en": "What the editor told you without asking"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "El problema apareció enseguida. Un editor te enseña muchas cosas de un vistazo y en la terminal desaparecieron todas: en qué proyecto y en qué rama estaba, qué modelo me respondía, cuánto margen le quedaba a la conversación antes de tener que resumirse, qué hacían los ayudantes que trabajan en segundo plano o si las pruebas automáticas habían pasado.",
+            "gl": "O problema apareceu axiña. Un editor amósache moitas cousas dunha ollada e na terminal desapareceron todas: en que proxecto e en que rama estaba, que modelo me respondía, canta marxe lle quedaba á conversa antes de ter que resumirse, que facían os axudantes que traballan en segundo plano ou se as probas automáticas pasaran.",
+            "en": "The problem showed up right away. An editor shows you many things at a glance, and in the terminal they all vanished: which project and which branch I was on, which model was answering me, how much room the conversation had left before it had to be summarised, what the helpers working in the background were doing, or whether the automatic tests had passed."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Con varios proyectos abiertos a la vez, peor: para saberlo había que preguntar o ir a mirar en cada ventana. Una vez no es nada. Cien veces al día, sí.",
+            "gl": "Con varios proxectos abertos á vez, peor: para sabelo había que preguntar ou ir mirar en cada xanela. Unha vez non é nada. Cen veces ao día, si.",
+            "en": "With several projects open at once, it was worse: to know, you had to ask or go and look in each window. Once is nothing. A hundred times a day is something."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "De la información al flujo",
+        "gl": "Da información ao fluxo",
+        "en": "From information to workflow"
+      },
+      "titulo": {
+        "es": "Una terminal que sabe cómo trabajo",
+        "gl": "Unha terminal que sabe como traballo",
+        "en": "A terminal that knows how I work"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Empecé por lo sencillo: una línea bajo el prompt con lo básico. Proyecto, rama, modelo y cuánto queda. Luego una tabla con lo que corre en segundo plano, cuánto lleva y si ha acabado o ha fallado. Cada estado con su color y, siempre, con su icono, para quien no distingue colores.",
+            "gl": "Comecei polo sinxelo: unha liña baixo o prompt co básico. Proxecto, rama, modelo e canto queda. Logo unha táboa co que corre en segundo plano, canto leva e se acabou ou fallou. Cada estado coa súa cor e, sempre, coa súa icona, para quen non distingue cores.",
+            "en": "I started with the simple part: a line under the prompt with the basics. Project, branch, model and how much is left. Then a table of what is running in the background, how long it has been going and whether it has finished or failed. Each state with its colour and, always, with its icon, for anyone who cannot tell colours apart."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Pero lo que más me faltaba no era información general, sino saber en qué punto del trabajo estaba cada proyecto. Todos siguen la misma forma de trabajar, con sus pasos, sus revisiones y sus preguntas pendientes. Así que la terminal aprendió a leerla: cuál es el siguiente paso, qué preguntas siguen abiertas, si la sesión espera un permiso o una respuesta mía, o si ha topado con el límite de uso y a qué hora vuelve.",
+            "gl": "Pero o que máis me faltaba non era información xeral, senón saber en que punto do traballo estaba cada proxecto. Todos seguen a mesma forma de traballar, cos seus pasos, as súas revisións e as súas preguntas pendentes. Así que a terminal aprendeu a lela: cal é o seguinte paso, que preguntas seguen abertas, se a sesión agarda un permiso ou unha resposta miña, ou se topou co límite de uso e a que hora volve.",
+            "en": "But what I missed most was not general information, it was knowing where each project stood. They all follow the same way of working, with its steps, its reviews and its open questions. So the terminal learned to read it: what the next step is, which questions are still open, whether the session is waiting for a permission or an answer from me, or whether it has hit the usage limit and when it comes back."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Sin buscarlo, acabé con una terminal preparada para mi propio flujo de trabajo. Se llama Galivelop Terminal y es de código abierto.",
+            "gl": "Sen buscalo, acabei cunha terminal preparada para o meu propio fluxo de traballo. Chámase Galivelop Terminal e é de código aberto.",
+            "en": "Without setting out to, I ended up with a terminal built for my own workflow. It is called Galivelop Terminal and it is open source."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Lo que salió torcido",
+        "gl": "O que saíu torto",
+        "en": "What went wrong"
+      },
+      "titulo": {
+        "es": "Lo que no se puede hacer desde dentro",
+        "gl": "O que non se pode facer desde dentro",
+        "en": "What cannot be done from inside"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Quería que la terminal entera llevara los colores de la marca, y no se puede: lo que corre dentro de Claude Code solo pinta lo suyo, no la ventana que lo rodea. Los temas de color tuvieron que ir aparte, con un instalador que los aplica en cada programa de terminal.",
+            "gl": "Quería que a terminal enteira levase as cores da marca, e non se pode: o que corre dentro de Claude Code só pinta o seu, non a xanela que o rodea. Os temas de cor tiveron que ir á parte, cun instalador que os aplica en cada programa de terminal.",
+            "en": "I wanted the whole terminal to wear the brand colours, and that cannot be done: whatever runs inside Claude Code only paints its own part, not the window around it. The colour themes had to go separately, with an installer that applies them to each terminal program."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Ese instalador tampoco salió a la primera. La primera versión llevaba dentro un navegador solo para dibujar su ventana, y acabé rehaciéndolo desde cero, sin él. Tiene sentido: no iba a cerrar los editores para ahorrar memoria y luego gastarla en el instalador.",
+            "gl": "Ese instalador tampouco saíu á primeira. A primeira versión levaba dentro un navegador só para debuxar a súa xanela, e acabei refacéndoo desde cero, sen el. Ten sentido: non ía pechar os editores para aforrar memoria e logo gastala no instalador.",
+            "en": "That installer did not come out right first time either. The first version carried a browser inside just to draw its window, and I ended up rebuilding it from scratch, without one. It makes sense: I was not going to close the editors to save memory and then spend it on the installer."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Todo lo que enseña, y cómo instalarlo, está en la ficha del proyecto.",
+            "gl": "Todo o que amosa, e como instalalo, está na ficha do proxecto.",
+            "en": "Everything it shows, and how to install it, is on the project page."
+          }
+        }
+      ]
+    }
+  ]
+}
