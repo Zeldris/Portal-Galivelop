@@ -343,6 +343,12 @@
   color: var(--texto-2);
 }
 
+.diario-imagen-enlace {
+  display: inline-block;
+  margin-top: var(--espacio-8);
+  font-size: var(--letra-90);
+}
+
 .diario-galeria {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

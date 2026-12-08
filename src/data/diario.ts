@@ -15,6 +15,10 @@ export interface ImagenDiario {
   alto: number;
   alt: Texto;
   pie?: Texto;
+  /** Con `true`, `src` es la versión en castellano y existen `<nombre>-gl.<ext>` y `<nombre>-en.<ext>` (mismas medidas). */
+  idiomas?: boolean;
+  /** Enlace externo (solo https) bajo el pie, dentro del `<figure>`. */
+  enlace?: { url: string; texto: Texto };
 }
 
 import { TIPOS_ENTRADA, type TipoEntrada } from './diario-indice';
@@ -56,7 +60,7 @@ export interface EntradaDiario {
   /** Para buscadores y redes, ≤ 160 caracteres. */
   descripcion: Texto;
   /** Imagen de cabecera (bajo la bajada), miniatura de la tarjeta y vista previa en redes. */
-  portada?: Omit<ImagenDiario, 'pie'>;
+  portada?: Omit<ImagenDiario, 'pie' | 'idiomas' | 'enlace'>;
   secciones: SeccionDiario[];
 }
 
@@ -66,6 +70,13 @@ export const tipoDe = (e: EntradaDiario): TipoEntrada => e.tipo ?? 'taller';
 /** La miniatura `<nombre>-mini.webp` hermana de una portada `.webp`; el test de diario.test.ts exige que exista. */
 export function miniDe(src: string): string {
   return /-mini\.webp$/.test(src) ? src : src.replace(/\.webp$/, '-mini.webp');
+}
+
+/** El `src` de una imagen en un idioma: el mismo con `idiomas` en castellano, `<nombre>-gl|en.<ext>` en los otros. */
+export function srcDe(imagen: Pick<ImagenDiario, 'src' | 'idiomas'>, idioma: Idioma): string {
+  return imagen.idiomas && idioma !== 'es'
+    ? imagen.src.replace(/\.([a-z0-9]+)$/i, `-${idioma}.$1`)
+    : imagen.src;
 }
 
 /** Ruta pública (con la base de Vite) de la miniatura de la portada. */
@@ -107,7 +118,11 @@ export function textosDe(entrada: EntradaDiario, idioma: Idioma): string[] {
       if (b.tipo === 'parrafo') textos.push(b.texto[idioma]);
       else if (b.tipo === 'decision') textos.push(b.texto[idioma], b.cita[idioma]);
       else if (b.tipo === 'lista') textos.push(b.titulo[idioma], ...b.items.map((i) => i[idioma]));
-      else if (b.tipo === 'imagen') textos.push(...(b.pie ? [b.pie[idioma]] : []));
+      else if (b.tipo === 'imagen')
+        textos.push(
+          ...(b.pie ? [b.pie[idioma]] : []),
+          ...(b.enlace ? [b.enlace.texto[idioma]] : []),
+        );
       else if (b.tipo === 'galeria')
         textos.push(...b.imagenes.flatMap((i) => (i.pie ? [i.pie[idioma]] : [])));
       else textos.push(b.pie[idioma]);

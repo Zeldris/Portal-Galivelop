@@ -341,6 +341,10 @@ código. La más nueva sale primero. Campos:
   pinta como `<code>`), `decision` (`texto` y `cita`), `lista` (`titulo` e `items`) y `animacion` (`proyecto`, `id` de una
   de las `animaciones` de su ficha, y `pie`; se ve quieta y se puede reproducir), `imagen` (`src`, `ancho`, `alto`, `alt` y `pie`
   opcional: un `<figure>`) y `galeria` (`imagenes`: lista de `{ src, ancho, alto, alt, pie? }`; rejilla de 2 columnas en móvil y 3 en escritorio).
+- Imagen por idioma: `idiomas: true` (en `imagen`, `galeria` y sus imágenes) hace de `src` la versión en castellano y exige
+  las hermanas `<nombre>-gl.webp` y `<nombre>-en.webp` (mismo directorio y medidas; el test lo comprueba); cada idioma pinta
+  la suya (`srcDe` de `src/data/diario.ts`). Enlace bajo la imagen: `enlace: { url, texto }` (solo `https://`, `texto` en los
+  tres idiomas) se pinta dentro del `<figure>`, tras el pie, como enlace externo; su texto cuenta en los minutos de lectura.
 - Imágenes: `src` es una ruta bajo `public/` sin barra inicial (`proyectos/tarkor/portada.webp`) y `alt` un texto en los tres
   idiomas. **Toda imagen lleva `ancho` y `alto`** (enteros, píxeles del archivo real; `src/data/diario.test.ts` los compara con la
   cabecera del WebP). `portada` (opcional, `{ src, ancho, alto, alt }`) sale bajo la cabecera, como miniatura en la tarjeta del índice y como

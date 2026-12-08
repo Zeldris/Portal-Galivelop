@@ -133,7 +133,7 @@ const minutosLectura = (e, i) => {
       if (b.tipo === 'parrafo') t.push(b.texto[i]);
       else if (b.tipo === 'decision') t.push(b.texto[i], b.cita[i]);
       else if (b.tipo === 'lista') t.push(b.titulo[i], ...b.items.map((x) => x[i]));
-      else if (b.tipo === 'imagen') { if (b.pie) t.push(b.pie[i]); }
+      else if (b.tipo === 'imagen') { if (b.pie) t.push(b.pie[i]); if (b.enlace) t.push(b.enlace.texto[i]); }
       else if (b.tipo === 'galeria') { for (const g of b.imagenes) if (g.pie) t.push(g.pie[i]); }
       else t.push(b.pie[i]);
     }
@@ -522,7 +522,7 @@ function cuerpo(pg) {
     const autor = equipo.find((m) => m.id === entrada.autor);
     const ficha = proyectos.find((x) => x.slug === entrada.proyecto);
     // La portada es la imagen LCP: sin lazy y con prioridad alta; las del cuerpo, lazy. Con width/height, como en la app.
-    const figura = (g, portada = false) => `<figure><img src="${BASE_404}${g.src}" width="${g.ancho}" height="${g.alto}" alt="${esc(g.alt[i])}"${portada ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />${g.pie ? `<figcaption>${esc(g.pie[i])}</figcaption>` : ''}</figure>`;
+    const figura = (g, portada = false) => `<figure><img src="${BASE_404}${g.idiomas && i !== 'es' ? g.src.replace(/\.([a-z0-9]+)$/i, `-${i}.$1`) : g.src}" width="${g.ancho}" height="${g.alto}" alt="${esc(g.alt[i])}"${portada ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />${g.pie ? `<figcaption>${esc(g.pie[i])}</figcaption>` : ''}${g.enlace ? `<a href="${esc(g.enlace.url)}" target="_blank" rel="noreferrer">${esc(g.enlace.texto[i])}</a>` : ''}</figure>`;
     const bloque = (b) => {
       if (b.tipo === 'imagen') return figura(b);
       if (b.tipo === 'galeria') return b.imagenes.map(figura).join('');

@@ -6,6 +6,7 @@ import {
   buscarEntrada,
   entradas,
   minutosLectura,
+  srcDe,
   tipoDe,
   type Bloque,
   type EntradaDiario as Entrada,
@@ -55,11 +56,11 @@ function Animacion({ bloque }: { bloque: Extract<Bloque, { tipo: 'animacion' }> 
 
 /** Una imagen del diario con su pie opcional. `width`/`height` reservan el hueco (sin salto de maquetación). */
 function Figura({ imagen, clase }: { imagen: ImagenDiario; clase: string }) {
-  const { tx } = useIdioma();
+  const { tx, idioma } = useIdioma();
   return (
     <figure className={clase}>
       <img
-        src={ruta(imagen.src)}
+        src={ruta(srcDe(imagen, idioma))}
         width={imagen.ancho}
         height={imagen.alto}
         alt={tx(imagen.alt)}
@@ -67,6 +68,16 @@ function Figura({ imagen, clase }: { imagen: ImagenDiario; clase: string }) {
         decoding="async"
       />
       {imagen.pie && <figcaption>{tx(imagen.pie)}</figcaption>}
+      {imagen.enlace && (
+        <a
+          className="enlace-flecha diario-imagen-enlace"
+          href={imagen.enlace.url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {tx(imagen.enlace.texto)}
+        </a>
+      )}
     </figure>
   );
 }

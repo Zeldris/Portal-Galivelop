@@ -206,6 +206,38 @@ describe('imágenes, portada y tipo', () => {
     );
   });
 
+  it('con idiomas, cada idioma pinta su imagen; el enlace va en el figure tras el pie, como enlace externo', () => {
+    const conExtras: Entrada = {
+      ...prueba,
+      secciones: [
+        {
+          ...prueba.secciones[0],
+          bloques: [
+            {
+              tipo: 'imagen',
+              src: 'proyectos/p/una.webp',
+              ancho: 800,
+              alto: 600,
+              alt: t('Alt'),
+              pie: t('Pie'),
+              idiomas: true,
+              enlace: { url: 'https://example.com/x', texto: t('Ver más', 'Ver máis', 'See more') },
+            },
+          ],
+        },
+      ],
+    };
+    const en = (i: 'es' | 'gl' | 'en') =>
+      envolver(<VistaEntrada entrada={conExtras} />, '/diario/entrada-de-prueba', i);
+    expect(en('es')).toContain('src="/proyectos/p/una.webp"');
+    expect(en('gl')).toContain('src="/proyectos/p/una-gl.webp"');
+    expect(en('en')).toContain('src="/proyectos/p/una-en.webp"');
+    expect(en('gl')).toMatch(
+      /<figcaption>Pie<\/figcaption><a class="enlace-flecha diario-imagen-enlace" href="https:\/\/example\.com\/x" target="_blank" rel="noreferrer">Ver máis<\/a><\/figure>/,
+    );
+    expect(vista).not.toContain('diario-imagen-enlace');
+  });
+
   it('la galería pinta cada imagen, con pie solo si lo tiene', () => {
     expect(vista).toContain('class="diario-galeria"');
     expect(vista).toContain('src="/proyectos/p/g1.webp"');
