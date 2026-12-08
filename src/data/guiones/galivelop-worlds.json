@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-worlds",
-  "audio": [],
-  "duracion": {},
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 141, "gl": 146, "en": 149 },
   "secciones": 7,
   "narra": "2026-12-06",
   "notas": [

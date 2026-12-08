@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-runtime",
-  "audio": [],
-  "duracion": {},
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 152, "gl": 150, "en": 151 },
   "secciones": 7,
   "narra": "2026-12-06",
   "notas": [

@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-terminal",
-  "audio": [],
-  "duracion": {},
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 176, "gl": 182, "en": 181 },
   "secciones": 7,
   "narra": "2026-12-06",
   "notas": [

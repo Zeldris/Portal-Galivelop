@@ -250,7 +250,7 @@ La vista previa (`og`) de un proyecto es siempre `tools/og/fuentes/<slug>/og-fue
 | 62 (ADE, por código) | 2026-12-08 | `public/proyectos/galivelop-ade/icono.svg` (`62c-icono-ade-gvade-2lineas.svg`, GVADE en dos líneas, `#0097ac`, aprobado 2026-12-05) | `iconoPropio` de su tarjeta «Próximamente» |
 | 63 (ADE, q1994) | 2026-12-08 | `public/proyectos/galivelop-ade/proxima.webp` (720×405, `ffmpeg -c:v libwebp -quality 82`, de `63-tarjeta-ade-mini.png`: baliza con la esquina cortada a 45°, banda y banderín turquesa, tres boyas) | `imagen` de su tarjeta «Próximamente» (decorativa, sin alt) |
 | 46 (Worlds, q1951) | 2026-11-30 | `public/proyectos/galivelop-worlds/proxima.webp` (720×405), de `46-tarjeta-worlds.png` (islote de dos picos con banderín verde, arriba a la derecha en el mar grabado) | `imagen` de su tarjeta «Próximamente» |
-| 50 (Runtime, q1947), 48 (Forge, q1919), 39 (Models, q1912), 52 (Worlds, q1949) | 2026-11-30 | `src/img/galivelop-<slug>/<n>-og-<slug>.png` (1200×630), **sin copiar a `tools/og/fuentes/`: espera página** | Entregadas, sin sitio todavía: los cuatro solo tienen tarjeta «Próximamente» (sin ficha ni `/proyectos/<slug>`), y su vista previa sale de `tools/og/fuentes/<slug>/og-fuente.png` + `python3 tools/og/generar.py` cuando se cree su ficha |
+| 50 (Runtime, q1947), 48 (Forge, q1919), 39 (Models, q1912), 52 (Worlds, q1949) | 2026-11-30 | `src/img/galivelop-<slug>/<n>-og-<slug>.png` (1200×630), Runtime (50) y Worlds (52): **ya integradas** (`tools/og/fuentes/<slug>/og-base.png` y sus `og*.jpg`); Forge (48) y Models (39): **sin copiar a `tools/og/fuentes/`: espera página** | Runtime y Worlds ya tienen ficha y su OG. Forge y Models, entregadas sin sitio todavía: solo tienen tarjeta «Próximamente» (sin ficha ni `/proyectos/<slug>`), y su vista previa sale de `tools/og/fuentes/<slug>/og-fuente.png` + `python3 tools/og/generar.py` cuando se cree su ficha |
 | 6 (q1958, q1845, q1963) | 2026-11-30 | `public/marca/portada-desarrollo.webp`, `portada-diseno.webp` y `portada-publicado.webp` (1600×900, `cwebp -q 80 -m 6`) y sus `-movil.webp` (960×540, `-q 82`), de `06-portada-desarrollo.png` (faro en obra con andamio sobre roca ancha), `06-portada-diseno.png` (boya de cono con rumbo de trazos) y `06-portada-publicado.png` (barco de papel con banderín de alga y estela) | Las mismas cabeceras veladas de la fila 6, ahora sin horizonte ni cielo; sustituyen a las de la ronda del 2026-11-12 |
 | 07b, 07c, 07d, 09b (q1851, q1854, q1966, q1863) | 2026-11-30 | `src/assets/iconos/papel-ventana.svg`, `documento-check.svg`, `compas.svg` y `bombilla.svg`, desde `svg/` con `node tools/marca/limpiar-iconos.cjs` | Los mismos usos de `IconoMarca.tsx`; sustituyen a las versiones de trazo pesado (papel-ventana y documento-check ahora con cuatro líneas de texto; la bombilla, con filamento) |
 | 10 (q1866) | 2026-11-30 | `public/marca/como-funciona.webp` (1200×450, `cwebp -q 80 -m 6`), de `10-como-funciona.png` (carta náutica con cuatro medallones sobre la línea de historial) | Banda de `/participa/unirse`; la oscura (q955) se queda |
@@ -549,7 +549,7 @@ Fila 64 (2026-12-06): Galivelop Artifacts pasa a ficha (borrador en `docs/record
 la portada. Su OG (`24-og-artifacts.png`, 1200×630) ya está en `src/img/` y se mira antes de usarla. Con Terminal,
 Runtime y Worlds también pasando a ficha (2026-12-06), siguen pendientes las filas 57-59 (Terminal), 60-61 (Voice), 49 y 51
 (portadas de Runtime y Worlds) y 62-63 (ADE, aún en «Próximamente»). **Ya entregadas, sin integrar** (en `src/img/`):
-38 y 39 (Models), 50 (OG Runtime), 52 (OG Worlds) y 48 (OG Forge); los iconos 40, 43 y 45 ya llevan el acento nuevo en
+38 y 39 (Models) y 48 (OG Forge); el OG de Runtime (50) y el de Worlds (52) ya están integrados; los iconos 40, 43 y 45 ya llevan el acento nuevo en
 `public/proyectos/` y se dan por entregados. Pedido: `docs/records/pedido-generador-2026-12-06.md`.
 
 **Recogidas el 2026-12-06** (`gw-portal-content`, del generador `piloto/portal-marca/portal-web-final/`; miradas con `Read`: sin texto, acento
@@ -559,8 +559,7 @@ boyas), **49** Runtime (q2006), **51** Worlds (q2003, nota 7,5: el reflejo de la
 **60** Voice Generator (q1997) y **64** Artifacts (q2004). Bases de OG copiadas a `tools/og/fuentes/<slug>/og-base.png`:
 **39** Models (recorte de q1995), **58** Terminal (q1999) y **61** Voice (`24-og-voz`, q1153). **Falta:** las plantillas
 `tools/og/<slug>-og.html` (no existen para Models, Terminal ni Voice) y, con ellas, `traducir.mjs` y `generar.py` para los
-`og*.jpg`; las fichas siguen en `docs/records/pendiente-*` hasta publicarlas con sus audios. 48, 50 y 52 (OG de Forge,
-Runtime y Worlds) siguen sin integrar hasta que tengan ficha; 62-63 (ADE) y la 59 (cubierta por el monograma GVT), sin cambio.
+`og*.jpg`; las fichas siguen en `docs/records/pendiente-*` hasta publicarlas con sus audios. 48 (OG de Forge) sigue sin integrar hasta que tenga ficha (los de Runtime, 50, y Worlds, 52, ya están integrados); 62-63 (ADE) y la 59 (cubierta por el monograma GVT), sin cambio.
 
 ### I. Portadas de Tarkor y toVeriAI (2026-11-29)
 
