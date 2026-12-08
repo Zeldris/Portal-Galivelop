@@ -21,3 +21,4 @@ __pycache__/
 
 # Carpeta de entrada de las imágenes del generador: se convierten a WebP en public/ y no se versionan.
 /src/img/
+.claude/worktrees/
