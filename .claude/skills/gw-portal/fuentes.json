@@ -122,7 +122,7 @@
         "ruta": "docs/roadmap.md",
         "seccion": "# Roadmap"
       },
-      "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo público; el enlace al código lo decide la persona"
+      "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo público, enlazado en su entrada de proximamente.json"
     },
     "Zeldris/galivelop-watch": {
       "destino": "proximamente",

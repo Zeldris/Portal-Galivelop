@@ -562,6 +562,12 @@
   color: var(--texto-2);
 }
 
+.proxima-codigo {
+  display: inline-block;
+  margin-top: var(--espacio-4);
+  font-size: var(--letra-80);
+}
+
 .proxima-lema {
   margin-top: var(--espacio-2);
   color: var(--texto-2);

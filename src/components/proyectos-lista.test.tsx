@@ -8,6 +8,7 @@ import { ProveedorIdioma } from '../i18n/Idioma';
 import { Proyectos } from '../pages/Proyectos';
 import { textos } from '../i18n/textos';
 import { FiltroBotones } from './FiltroBotones';
+import { TarjetaProxima } from './TarjetaProxima';
 import { MenuProyectos } from './MenuProyectos';
 import { Pliegue } from './Pliegue';
 
@@ -81,5 +82,17 @@ describe('página /proyectos', () => {
     expect(html).not.toMatch(/\shidden[\s=>]/);
     for (const p of proximos) expect(html).toContain(p.nombre);
     expect(html.lastIndexOf('proximamente')).toBeGreaterThan(html.lastIndexOf('proyectos-grupo'));
+  });
+});
+
+describe('TarjetaProxima', () => {
+  it('enlaza el código solo si la entrada trae su repo público', () => {
+    const ade = proximos.find((p) => p.slug === 'galivelop-ade')!;
+    const html = envolver(<TarjetaProxima proximo={ade} />);
+    expect(html).toContain('href="https://github.com/Zeldris/galivelop-ade"');
+    expect(html).toContain('aria-label="Ver el código · Galivelop ADE"');
+    expect(envolver(<TarjetaProxima proximo={{ ...ade, codigo: undefined }} />)).not.toContain(
+      '<a ',
+    );
   });
 });

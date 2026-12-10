@@ -24,6 +24,8 @@ export interface Proximo {
   siguiente: Texto;
   /** Ilustración 16:9 de la tarjeta (ruta en public/), opcional. */
   imagen?: string;
+  /** Repositorio público del proyecto, opcional: la tarjeta lo enlaza (ADR 0003). */
+  codigo?: string;
 }
 
 export const proximos: Proximo[] = datos as Proximo[];
