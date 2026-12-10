@@ -796,28 +796,36 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-89
 - Refs: P-j0ckw7
-- Status: open
+- Status: answered
 - Asked: 2026-12-10
 - Question: ¿Aceptas P-j0ckw7 (Tarkor en oro #b8862b y Cinzel)? a) aceptar b) rechazar
 - Recommendation: a, aceptar: ya está hecho en la rama; se entrega al publicar en main
+- Answer: a
+- Answered: 2026-12-10
 
 ## Q-90
 - Refs: P-9qprhr
-- Status: open
+- Status: answered
 - Asked: 2026-12-10
 - Question: ¿Aceptas P-9qprhr (93 audios del 2026-12-06, ya copiados salvo los sustituidos después)? a) aceptar b) rechazar
 - Recommendation: a, aceptar y entregar con el commit de la rama
+- Answer: a
+- Answered: 2026-12-10
 
 ## Q-91
 - Refs: P-56k88a
-- Status: open
+- Status: answered
 - Asked: 2026-12-10
 - Question: ¿Aceptas P-56k88a (número de versión solo en vistazo y guiones adelantados)? a) aceptar b) rechazar
 - Recommendation: a, aceptar: coste pequeño (regla en AGENTS.md o gw-portal, quitar números de los avance y pedir voces de los que cambien)
+- Answer: a
+- Answered: 2026-12-10
 
 ## Q-92
 - Refs: P-3nvy3g, P-r7h664
-- Status: open
+- Status: answered
 - Asked: 2026-12-10
 - Question: ¿Cierro los pedidos de voces entregados P-3nvy3g y P-r7h664? a) sí b) no
 - Recommendation: a, cerrar: los 48 MP3 están en final-mp3
+- Answer: a
+- Answered: 2026-12-10
