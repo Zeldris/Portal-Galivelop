@@ -8,7 +8,7 @@
   "acento": "#3D6FD9",
   "icono": "proyectos/galivelop-workflow/icono.svg",
   "cabecera": "color",
-  "actualizado": "2026-12-08",
+  "actualizado": "2026-12-10",
   "categoria": {
     "es": "Herramienta · Flujo de trabajo para agentes de IA",
     "gl": "Ferramenta · Fluxo de traballo para axentes de IA",
@@ -2119,6 +2119,106 @@
       "items": [
         {
           "nombre": {
+            "es": "Alcance y Buzón",
+            "gl": "Alcance e Caixa de entrada",
+            "en": "Scope and Inbox"
+          },
+          "valor": "0.10.2 · 2026-12-06",
+          "texto": {
+            "es": "Cada commit se comprueba contra los archivos previstos en su tarea y llega una integración opcional con GVSDealer. Además, recoge lo aprendido en 19 proyectos y la revisión, el check y la fusión con main tienen menos roces.",
+            "gl": "Cada commit compróbase contra os ficheiros previstos na súa tarefa e chega unha integración opcional con GVSDealer. Ademais, recolle o aprendido en 19 proxectos e a revisión, o check e a fusión con main teñen menos rozamentos.",
+            "en": "Each commit is checked against the files planned for its task, and an optional integration with GVSDealer arrives. It also harvests what 19 projects learned, and review, the check and merging with main have less friction."
+          },
+          "detalle": [
+            {
+              "es": "El gancho de commit vigila que cada cambio quede dentro de los archivos de las tareas que cita.",
+              "gl": "O gancho de commit vixía que cada cambio quede dentro dos ficheiros das tarefas que cita.",
+              "en": "The commit hook checks that each change stays within the files of the tasks it cites."
+            },
+            {
+              "es": "Integración opcional con GVSDealer, apagada de serie: al abrir sesión muestra el buzón de avisos sin bloquear nunca el arranque.",
+              "gl": "Integración opcional con GVSDealer, apagada de serie: ao abrir sesión amosa a caixa de avisos sen bloquear nunca o arranque.",
+              "en": "Optional GVSDealer integration, off by default: when a session opens it shows the inbox of notices and never blocks the start."
+            },
+            {
+              "es": "La fusión con main nombra lo que la bloquea, resuelve sola un conflicto habitual de la bitácora y la revisión ya no cuenta lo que llegó desde main.",
+              "gl": "A fusión con main nomea o que a bloquea, resolve soa un conflito habitual da bitácora e a revisión xa non conta o que chegou desde main.",
+              "en": "Merging with main names what blocks it and resolves a common log conflict on its own, and review no longer counts what came in from main."
+            },
+            {
+              "es": "Menos avisos de más al cerrar el turno: el del CI calla si ya se está esperando o hay uno más nuevo en verde.",
+              "gl": "Menos avisos de máis ao pechar a quenda: o do CI cala se xa se está agardando ou hai un máis novo en verde.",
+              "en": "Fewer needless warnings at the end of a turn: the CI one stays quiet if it is already being awaited or a newer run is green."
+            },
+            {
+              "es": "La guarda anterior a la rama protegida cubre cualquier conector de GitHub y los números de tarea nuevos tienen en cuenta todas las ramas.",
+              "gl": "A garda anterior á rama protexida cobre calquera conector de GitHub e os números de tarefa novos teñen en conta todas as ramas.",
+              "en": "The guard before the protected branch covers any GitHub connector, and new task numbers take every branch into account."
+            },
+            {
+              "es": "Recogida de lo aprendido en 19 proyectos, con los privados anonimizados.",
+              "gl": "Recollida do aprendido en 19 proxectos, cos privados anonimizados.",
+              "en": "A harvest of what 19 projects learned, with private ones anonymized."
+            },
+            {
+              "es": "Cambia el rumbo: el Management Center se descarta porque lo cubre Galivelop ADE, y la 1.0 pasa a ser la versión base.",
+              "gl": "Cambia o rumbo: o Management Center descártase porque o cobre Galivelop ADE, e a 1.0 pasa a ser a versión base.",
+              "en": "The course changes: the Management Center is dropped because Galivelop ADE covers it, and 1.0 becomes the base version."
+            }
+          ]
+        },
+        {
+          "nombre": {
+            "es": "Reparto y avisos",
+            "gl": "Reparto e avisos",
+            "en": "Sharing and warnings"
+          },
+          "valor": "0.10.1 · 2026-12-02",
+          "texto": {
+            "es": "Pule la 0.10: el flujo espera a un CI pendiente, muestra su estado tras cada subida y avisa pronto de lo que falta antes de llegar a la rama protegida. La revisión es más exigente y el trabajo se reparte a subagentes de serie.",
+            "gl": "Pule a 0.10: o fluxo agarda por un CI pendente, amosa o seu estado tras cada subida e avisa cedo do que falta antes de chegar á rama protexida. A revisión é máis esixente e o traballo repártese a subaxentes de serie.",
+            "en": "Polishes 0.10: the workflow waits for a pending CI, shows its state after each push and warns early about what is missing before reaching the protected branch. Review is stricter and work is shared with subagents by default."
+          },
+          "detalle": [
+            {
+              "es": "Espera a un CI pendiente: con una espera configurable, termina con su resultado y la corta en cuanto algo falla.",
+              "gl": "Agarda por un CI pendente: cunha espera configurable, remata co seu resultado e córtaa en canto algo falla.",
+              "en": "Waits for a pending CI: with a configurable wait, it ends with its result and stops as soon as something fails."
+            },
+            {
+              "es": "Tras cada subida correcta, muestra el estado del CI de la anterior, para que un rojo no pase varias subidas sin verse.",
+              "gl": "Tras cada subida correcta, amosa o estado do CI da anterior, para que un vermello non pase varias subidas sen verse.",
+              "en": "After each successful push, it shows the CI state of the previous one, so a red does not go unseen for several pushes."
+            },
+            {
+              "es": "Avisa antes del primer envío a la rama protegida si falta la lista local de nombres privados, y puede crearla con los nombres que parecen privados.",
+              "gl": "Avisa antes do primeiro envío á rama protexida se falta a lista local de nomes privados, e pode críala cos nomes que parecen privados.",
+              "en": "Warns before the first push to the protected branch if the local list of private names is missing, and can create it with the names that look private."
+            },
+            {
+              "es": "Revisión más exigente: se rechaza un repaso que propone un barrido sin listar sus puntos leves, y el revisor no lanza subagentes anidados.",
+              "gl": "Revisión máis esixente: rexéitase un repaso que propón un varrido sen listar os seus puntos leves, e o revisor non lanza subaxentes aniñados.",
+              "en": "Stricter review: a pass that proposes a sweep without listing its minor points is refused, and the reviewer launches no nested subagents."
+            },
+            {
+              "es": "La plantilla de instrucciones queda más corta, de 154 a 145 líneas.",
+              "gl": "O modelo de instrucións queda máis curto, de 154 a 145 liñas.",
+              "en": "The instructions template gets shorter, from 154 to 145 lines."
+            },
+            {
+              "es": "El reparto de trabajo a subagentes viene activado de serie: la sesión principal planea, revisa y hace el commit.",
+              "gl": "O reparto de traballo a subaxentes ven activado de serie: a sesión principal planea, revisa e fai o commit.",
+              "en": "Work sharing with subagents is on by default: the main session plans, reviews and commits."
+            },
+            {
+              "es": "Más pulido: la actualización trae mejor la etiqueta, los avisos de lo abierto de todas las versiones son más claros y el CI de macOS solo corre en pull requests y etiquetas.",
+              "gl": "Máis pulido: a actualización trae mellor a etiqueta, os avisos do aberto de todas as versións son máis claros e o CI de macOS só corre en pull requests e etiquetas.",
+              "en": "More polish: updating fetches the tag better, notices about what is open across all versions are clearer and the macOS CI only runs on pull requests and tags."
+            }
+          ]
+        },
+        {
+          "nombre": {
             "es": "Estable",
             "gl": "Estable",
             "en": "Stable"
@@ -3373,6 +3473,14 @@
       }
     },
     {
+      "fecha": "2026-12-02",
+      "texto": {
+        "es": "Publicada la 0.10.1: espera a un CI pendiente y avisa de su estado tras cada subida, avisa antes del primer envío a la rama protegida si falta la lista local de nombres privados, un repaso de revisión más exigente, una plantilla de instrucciones más corta y el reparto de trabajo a subagentes activado de serie.",
+        "gl": "Publicada a 0.10.1: agarda por un CI pendente e avisa do seu estado tras cada subida, avisa antes do primeiro envío á rama protexida se falta a lista local de nomes privados, un repaso de revisión máis esixente, un modelo de instrucións máis curto e o reparto de traballo a subaxentes activado de serie.",
+        "en": "Version 0.10.1 is out: it waits for a pending CI and reports its state after each push, warns before the first push to the protected branch if the local list of private names is missing, a stricter review pass, a shorter instructions template and work sharing with subagents on by default."
+      }
+    },
+    {
       "fecha": "2026-11-29",
       "texto": {
         "es": "Publicada la 0.10 «Estable», una versión de solo correcciones y revisiones: refuerza la seguridad de los ganchos y scripts, detecta más datos privados antes de subir, pasa a configurables los límites y avisos y deja la documentación revisada. Al actualizar, la carpeta de mapas de una skill cambia de nombre.",
@@ -3467,14 +3575,6 @@
         "gl": "Publicada a 0.6.0, de medida: o fluxo apunta os tokens por sesión e modelo, recomenda modelo e esforzo para cada tarefa, revisa por bloques as ramas longas e corre o check en paralelo. Chegan o subaxente lixeiro gw-worker, a skill gw-metrics e toda a configuración nun só arquivo.",
         "en": "Version 0.6.0 is out, about measuring: the workflow records tokens per session and model, recommends model and effort for each task, reviews long branches in blocks and runs the check in parallel. It brings the lightweight gw-worker subagent, the gw-metrics skill and all configuration in a single file."
       }
-    },
-    {
-      "fecha": "2026-11-12",
-      "texto": {
-        "es": "Publicada la 0.5.2, de arreglos: el arranque avisa de un contexto demasiado grande o de un bucle de compactaciones, la bitácora se archiva por versiones y el candado del check deja de bloquear en falso.",
-        "gl": "Publicada a 0.5.2, de arranxos: o arranque avisa dun contexto demasiado grande ou dun bucle de compactacións, a bitácora arquívase por versións e o cadeado do check deixa de bloquear en falso.",
-        "en": "Version 0.5.2 is out, with fixes: startup warns about an oversized context or a compaction loop, the log is archived by version and the check’s lock stops blocking by mistake."
-      }
     }
   ],
   "cifras": [
@@ -3495,7 +3595,7 @@
       }
     },
     {
-      "valor": "4189",
+      "valor": "4432",
       "etiqueta": {
         "es": "pruebas automáticas",
         "gl": "probas automáticas",

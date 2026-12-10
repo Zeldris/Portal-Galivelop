@@ -51,7 +51,7 @@
     "Zeldris/galivelop-image-generator": {
       "destino": "ficha",
       "slug": "galivelop-image-generator",
-      "bitacora": "docs/traspaso.md",
+      "bitacora": "docs/handoff.md",
       "roadmap": {
         "ruta": "docs/plan.md",
         "seccion": "## Fases (aprobadas el 2026-10-25)"
@@ -113,7 +113,7 @@
         "ruta": "docs/records/ddd-galivelop-artifacts.md",
         "seccion": "## 7. Escalera de hitos"
       },
-      "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño; 3 de 12 hitos hechos (gart-H1, H2 y H9, PR 1)"
+      "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño; 13 de 15 hitos hechos (faltan gart-H7 y H8, de los repos consumidores)"
     },
     "Zeldris/galivelop-ade": {
       "destino": "proximamente",
@@ -122,7 +122,7 @@
         "ruta": "docs/roadmap.md",
         "seccion": "# Roadmap"
       },
-      "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo privado, sin enlace al código"
+      "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo público; el enlace al código lo decide la persona"
     },
     "Zeldris/galivelop-watch": {
       "destino": "proximamente",
@@ -150,6 +150,10 @@
     "Zeldris/galivelop-ade-private": {
       "destino": "ignorar",
       "motivo": "copia privada de trabajo de ADE; el proyecto público es galivelop-ade"
+    },
+    "Zeldris/repo-notes": {
+      "destino": "ignorar",
+      "motivo": "notas personales privadas, no es un proyecto"
     },
     "Zeldris/gvsd-data": {
       "destino": "ignorar",

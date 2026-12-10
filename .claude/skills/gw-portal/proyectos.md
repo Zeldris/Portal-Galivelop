@@ -87,7 +87,7 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 
 ## GALIVELOP-ARTIFACTS (galivelop-artifacts.json; repo Zeldris/galivelop-artifacts)
 
-- Lee en su rama por defecto (origin/HEAD) la «Escalera de hitos» (§7) de docs/records/ddd-galivelop-artifacts.md, gart-H1 a H12 (12); hechas = hitos fusionados en main (hoy H1, H2 y H9), y las filas «Fase / tarea» y «Siguiente paso» de docs/handoff.md. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md.
+- Lee en su rama por defecto (origin/HEAD) la «Escalera de hitos» (§7) de docs/records/ddd-galivelop-artifacts.md, gart-H1 a H15 (15); hechas = hitos fusionados en main, y las filas «Fase / tarea» y «Siguiente paso» de docs/handoff.md. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md.
 - Actualiza "fase", hitos y «fases hechas» en el mismo cambio, y una novedad si ninguna cuenta ya lo nuevo.
 - Sin imágenes nuevas salvo que el usuario las pida.
 
@@ -96,8 +96,8 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 - Son los proyectos sin ficha que salen atenuados al final del inicio. De cada uno lee SOLO, en su rama por defecto (origin/HEAD), la tabla de fases de docs/plan.md y las filas «Fase / tarea» y «Siguiente paso» de su bitácora, docs/handoff.md o docs/traspaso.md (git show origin/HEAD:<ruta>). Actualiza "fases" (hechas = fases cerradas en main; total = fases del plan) y "siguiente" (el paso que viene, en pocas palabras, sin identificadores internos, en es/gl/en). No toques nombre, lema, icono ni acento, y no escribas novedades: no tienen ficha.
 - Dónde está la tabla de cada uno (el informe la trae en «roadmap» si `fuentes.json` la declara) y cómo se cuentan sus fases; la bitácora de los tres nuevos es docs/handoff.md:
   · galivelop-forge: la tabla «Versión | Hito | … | Estado» de docs/roadmap.md, de 0.0.1 a 1.0.0 (8); hechas = filas con «hecho». Sus etiquetas pueden ser de prelanzamiento (v0.1.0-pre.1): no cierran una fase.
-  · galivelop-watch: la tabla de hitos (§7) de docs/ddd.md, gvwatch-H1 a H7 (7); hechas = hitos fusionados en main (hoy ninguno, solo diseño).
-  · galivelop-ade: las versiones de docs/roadmap.md, 0.0 a 0.5 (6); hecha = fusionada en main (la 0.0, diseño y spike, está cerrada en su rama p0-close y espera su PR a main). Repo privado: no se enlaza.
+  · galivelop-watch: la tabla de hitos (§7) de docs/ddd.md, gvwatch-H1 a H7 (7); hechas = hitos fusionados en main (hoy H1).
+  · galivelop-ade: las versiones de docs/roadmap.md, 0.0 a 0.5 (6); hecha = fusionada en main (la 0.0, diseño y spike, está hecha). Repo público.
 - Si un repo tiene ya ficha en src/data/proyectos/, quita su entrada de proximamente.json. Un proyecto nuevo no se añade aquí: lo añade a mano una sesión de trabajo.
 
 ## Proyecto nuevo: lo que necesita

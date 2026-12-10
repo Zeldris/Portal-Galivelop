@@ -34,7 +34,7 @@
       "en": "A report on the temperatures, memory and cooling pauses of each local job."
     },
     "fases": {
-      "hechas": 0,
+      "hechas": 1,
       "total": 7
     },
     "siguiente": {
@@ -58,13 +58,13 @@
       "en": "A local development environment for working with agents on your repos: the workflow status, the changes and the approvals, in a single window."
     },
     "fases": {
-      "hechas": 0,
+      "hechas": 1,
       "total": 6
     },
     "siguiente": {
-      "es": "el armazón: abrir un repo y una sesión de Claude Code",
-      "gl": "o armazón: abrir un repo e unha sesión de Claude Code",
-      "en": "the shell: opening a repo and a Claude Code session"
+      "es": "las aprobaciones, la vista de cambios y git",
+      "gl": "as aprobacións, a vista de cambios e git",
+      "en": "approvals, the diff view and git"
     },
     "imagen": "proyectos/galivelop-ade/proxima.webp"
   }
