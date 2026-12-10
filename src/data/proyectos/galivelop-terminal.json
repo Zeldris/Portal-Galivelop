@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "herramienta",
   "acento": "#6C5CE7",
-  "actualizado": "2026-12-08",
+  "actualizado": "2026-12-10",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v1.0.6 · próxima: recursos de marca del instalador",
-    "gl": "En desenvolvemento · v1.0.6 · próxima: recursos de marca do instalador",
-    "en": "In development · v1.0.6 · next: installer brand assets"
+    "es": "En desarrollo · v1.0.7 · próxima: barrido del instalador",
+    "gl": "En desenvolvemento · v1.0.7 · próxima: varrido do instalador",
+    "en": "In development · v1.0.7 · next: installer clean-up"
   },
   "etiquetas": [
     "Claude Code",
@@ -66,32 +66,32 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.6",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.7",
       "etiqueta": {
-        "es": "Ver la versión 1.0.6",
-        "gl": "Ver a versión 1.0.6",
-        "en": "View version 1.0.6"
+        "es": "Ver la versión 1.0.7",
+        "gl": "Ver a versión 1.0.7",
+        "en": "View version 1.0.7"
       }
     }
   ],
   "descargas": {
-    "version": "1.0.6",
-    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.6/SHA256SUMS",
+    "version": "1.0.7",
+    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.7/SHA256SUMS",
     "archivos": [
       {
         "sistema": "linux",
         "formato": "appimage",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.6/galivelop-terminal-linux.AppImage"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.7/galivelop-terminal-linux.AppImage"
       },
       {
         "sistema": "linux",
         "formato": "deb",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.6/galivelop-terminal-linux.deb"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.7/galivelop-terminal-linux.deb"
       },
       {
         "sistema": "windows",
         "formato": "exe",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.6/galivelop-terminal-windows.exe",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.7/galivelop-terminal-windows.exe",
         "nota": {
           "es": "Windows puede avisar con SmartScreen porque el instalador aún no está firmado. Puedes comprobar su suma SHA256 antes de abrirlo.",
           "gl": "Windows pode avisar con SmartScreen porque o instalador aínda non está asinado. Podes comprobar a súa suma SHA256 antes de abrilo.",
@@ -226,9 +226,9 @@
         "en": "Desktop installer"
       },
       "texto": {
-        "es": "Una aplicación para Linux y Windows que detecta tus emuladores, instala y actualiza el mod y aplica o quita los temas que marques. Sigue el tema claro u oscuro del sistema y se descarga como AppImage, .deb o .exe; el icono es provisional.",
-        "gl": "Unha aplicación para Linux e Windows que detecta os teus emuladores, instala e actualiza o mod e aplica ou quita os temas que marques. Segue o tema claro ou escuro do sistema e descárgase como AppImage, .deb ou .exe; a icona é provisional.",
-        "en": "An app for Linux and Windows that detects your emulators, installs and updates the mod and applies or removes the themes you tick. It follows the system’s light or dark theme and is downloaded as an AppImage, .deb or .exe; the icon is provisional."
+        "es": "Una aplicación para Linux y Windows que detecta tus emuladores, instala y actualiza el mod y aplica o quita los temas que marques. Sigue el tema claro u oscuro del sistema y se descarga como AppImage, .deb o .exe.",
+        "gl": "Unha aplicación para Linux e Windows que detecta os teus emuladores, instala e actualiza o mod e aplica ou quita os temas que marques. Segue o tema claro ou escuro do sistema e descárgase como AppImage, .deb ou .exe.",
+        "en": "An app for Linux and Windows that detects your emulators, installs and updates the mod and applies or removes the themes you tick. It follows the system’s light or dark theme and is downloaded as an AppImage, .deb or .exe."
       }
     }
   ],
@@ -291,9 +291,9 @@
         "en": "What the mod shows"
       },
       "intro": {
-        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.0.0.",
-        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.0.0.",
-        "en": "What shows up today in your Claude Code session, as it stands in version 1.0.0."
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.0.7.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.0.7.",
+        "en": "What shows up today in your Claude Code session, as it stands in version 1.0.7."
       },
       "items": [
         {
@@ -536,13 +536,8 @@
         "en": "Installer"
       },
       "tecnologias": [
-        "Tauri v2",
         "Rust",
-        {
-          "es": "Interfaz con React y Vite",
-          "gl": "Interface con React e Vite",
-          "en": "Interface with React and Vite"
-        },
+        "Freya",
         {
           "es": "Linux y Windows",
           "gl": "Linux e Windows",
@@ -575,9 +570,7 @@
         "gl": "Licenza",
         "en": "Licence"
       },
-      "tecnologias": [
-        "MIT"
-      ]
+      "tecnologias": ["MIT"]
     }
   ],
   "hitos": [
@@ -660,13 +653,21 @@
       },
       "estado": "pendiente",
       "detalle": {
-        "es": "Repasar y arreglar detalles menores del instalador, los que elija la persona que lo cuida.",
-        "gl": "Repasar e arranxar detalles menores do instalador, os que escolla a persoa que o coida.",
-        "en": "Go over and fix minor details of the installer, the ones chosen by the person who looks after it."
+        "es": "Repasar el instalador, enseñar más datos en el panel y en la línea de estado, añadir una vista de Ayuda al instalador y decir por qué está esperando un modelo de IA local.",
+        "gl": "Repasar o instalador, amosar máis datos no panel e na liña de estado, engadir unha vista de Axuda ao instalador e dicir por que está a agardar un modelo de IA local.",
+        "en": "Go over the installer, show more data in the panel and the status line, add a Help view to the installer and say why a local AI model is waiting."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-09",
+      "texto": {
+        "es": "Publicada la versión 1.0.7: el instalador y sus paquetes estrenan el monograma GVT en lugar del icono provisional, incluyen los avisos de licencias de terceros y actualizan un mod antiguo llegado de otra fuente cambiándolo por el de GitHub.",
+        "gl": "Publicada a versión 1.0.7: o instalador e os seus paquetes estrean o monograma GVT no canto da icona provisional, inclúen os avisos de licenzas de terceiros e actualizan un mod antigo chegado doutra fonte cambiándoo polo de GitHub.",
+        "en": "Version 1.0.7 is out: the installer and its packages now carry the GVT monogram instead of the placeholder icon, include third-party licence notices, and update an old mod that came from another source by switching it to the GitHub one."
+      }
+    },
     {
       "fecha": "2026-12-08",
       "texto": {

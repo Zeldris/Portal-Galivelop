@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#e3a008",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-12-10",
   "categoria": {
     "es": "Núcleo de ejecución local",
     "gl": "Núcleo de execución local",
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.3.0 · próxima: la política de Ollama",
-    "gl": "En desenvolvemento · v0.3.0 · próxima: a política de Ollama",
-    "en": "In development · v0.3.0 · next: the Ollama policy"
+    "es": "En desarrollo · v0.3.0 · próxima: la prueba en la Steam Deck",
+    "gl": "En desenvolvemento · v0.3.0 · próxima: a proba na Steam Deck",
+    "en": "In development · v0.3.0 · next: the Steam Deck test"
   },
   "etiquetas": [
     {
@@ -359,9 +359,9 @@
         "en": "Who uses it"
       },
       "intro": {
-        "es": "Las herramientas del taller que lo conectan o lo conectarán. Hoy es un diseño comprobado contra ellas; que cada una borre su copia y pase a usar este núcleo está en camino.",
-        "gl": "As ferramentas do obradoiro que o conectan ou o conectarán. Hoxe é un deseño comprobado contra elas; que cada unha borre a súa copia e pase a usar este núcleo está en camiño.",
-        "en": "The workshop tools that plug it in or will. Today it is a design checked against them; each one deleting its copy and moving to this core is under way."
+        "es": "Las herramientas del taller que lo conectan o lo conectarán. El generador de voces ya lo lleva; que las demás borren su copia y pasen a usar este núcleo está en camino.",
+        "gl": "As ferramentas do obradoiro que o conectan ou o conectarán. O xerador de voces xa o leva; que as demais borren a súa copia e pasen a usar este núcleo está en camiño.",
+        "en": "The workshop tools that plug it in or will. The voice generator already carries it; having the others delete their copy and move to this core is on the way."
       },
       "items": [
         {
@@ -383,9 +383,9 @@
             "en": "Voice generator"
           },
           "texto": {
-            "es": "Copió la cola del generador de imágenes y añadió el primer candado de máquina.",
-            "gl": "Copiou a cola do xerador de imaxes e engadiu o primeiro cadeado de máquina.",
-            "en": "It copied the image generator's queue and added the first machine lock."
+            "es": "Copió la cola del generador de imágenes y añadió el primer candado de máquina. Ya lleva dentro el núcleo en su versión cero punto seis y registra en él su servidor.",
+            "gl": "Copiou a cola do xerador de imaxes e engadiu o primeiro cadeado de máquina. Xa leva dentro o núcleo na súa versión cero punto seis e rexistra nel o seu servidor.",
+            "en": "It copied the image generator's queue and added the first machine lock. It now carries the core at version zero point six and registers its server with it."
           }
         },
         {
@@ -646,9 +646,9 @@
       },
       "estado": "curso",
       "detalle": {
-        "es": "Ya en el código principal: reservar la GPU con una orden, el registro de aplicaciones con su estado y las plazas por recurso. Falta la política de Ollama y la prueba en la Steam Deck con varias herramientas a la vez; sin versión etiquetada todavía.",
-        "gl": "Xa no código principal: reservar a GPU cunha orde, o rexistro de aplicacións co seu estado e as prazas por recurso. Falta a política de Ollama e a proba na Steam Deck con varias ferramentas á vez; sen versión etiquetada aínda.",
-        "en": "Already in the main code: reserving the GPU with one command, the registry of applications with its status, and slots per resource. Still missing: the Ollama policy and the test on the Steam Deck with several tools at once; no tagged version yet."
+        "es": "Ya en el código principal: reservar la GPU con una orden, el registro de aplicaciones con su estado, las plazas por recurso y la política de Ollama. Falta la prueba en la Steam Deck con varias herramientas a la vez; sin versión etiquetada todavía.",
+        "gl": "Xa no código principal: reservar a GPU cunha orde, o rexistro de aplicacións co seu estado, as prazas por recurso e a política de Ollama. Falta a proba na Steam Deck con varias ferramentas á vez; aínda sen versión etiquetada.",
+        "en": "Already in the main code: reserving the GPU with one command, the registry of applications with their status, the slots per resource and the Ollama policy. Still missing: the Steam Deck test with several tools at once; no tagged version yet."
       }
     },
     {
@@ -681,6 +681,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "La política de Ollama ya está escrita, y «grun status» y «grun doctor» avisan si hay modelos cargados sin que nadie tenga el turno de la GPU. En el código principal desde el 6 de diciembre, sin etiqueta aún.",
+        "gl": "A política de Ollama xa está escrita, e «grun status» e «grun doctor» avisan se hai modelos cargados sen que ninguén teña a quenda da GPU. No código principal desde o 6 de decembro, sen etiqueta aínda.",
+        "en": "The Ollama policy is now written down, and \"grun status\" and \"grun doctor\" warn when models are loaded while nobody holds the GPU turn. In the main code since 6 December, not tagged yet."
+      }
+    },
     {
       "fecha": "2026-12-05",
       "texto": {
@@ -772,7 +780,7 @@
       }
     },
     {
-      "valor": "701",
+      "valor": "730",
       "etiqueta": {
         "es": "pruebas automáticas",
         "gl": "probas automáticas",

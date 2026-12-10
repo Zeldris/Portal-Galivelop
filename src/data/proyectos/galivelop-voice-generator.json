@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "servicio",
   "acento": "#D9467A",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-10",
   "categoria": {
     "es": "Generador de voces con IA local",
     "gl": "Xerador de voces con IA local",
@@ -622,6 +622,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-08",
+      "texto": {
+        "es": "El generador de voces usa ya el núcleo común de ejecución local, y «grun status» y «grun doctor» ven su interfaz en marcha.",
+        "gl": "O xerador de voces usa xa o núcleo común de execución local, e «grun status» e «grun doctor» ven a súa interface en marcha.",
+        "en": "The voice generator now uses the shared local execution core, and \"grun status\" and \"grun doctor\" can see its running interface."
+      }
+    },
     {
       "fecha": "2026-12-05",
       "texto": {

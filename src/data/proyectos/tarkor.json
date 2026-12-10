@@ -7,7 +7,7 @@
   "tipo": "juego",
   "acento": "#b8862b",
   "icono": "proyectos/tarkor/icono.svg",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-12-10",
   "categoria": {
     "es": "Videojuego · RPG narrativo con IA local",
     "gl": "Videoxogo · RPG narrativo con IA local",
@@ -4004,6 +4004,14 @@
   ],
   "novedades": [
     {
+      "fecha": "2026-12-08",
+      "texto": {
+        "es": "El instalador, más seguro: corregida una pieza de terceros con avisos de seguridad, y a partir de ahora se revisa cada semana.",
+        "gl": "O instalador, máis seguro: corrixida unha peza de terceiros con avisos de seguridade, e a partir de agora revísase cada semana.",
+        "en": "A safer installer: a third-party component with security advisories has been fixed, and it is now checked every week."
+      }
+    },
+    {
       "fecha": "2026-12-03",
       "texto": {
         "es": "Esta semana el instalador se ha repasado a fondo: su documentación y el flujo de trabajo del proyecto, al día.",
@@ -4105,14 +4113,6 @@
         "es": "Enciclopedia del mundo revisada de arriba abajo: los textos de personajes, clases, objetos, lugares, facciones, fauna y flora se pusieron al día con la historia del mundo, la historia queda completa con los hechos principales de su cronología, y una entrada sin documento propio se da por sabida o se abre al visitar su lugar. Lo que ya no existe en el mundo desaparece de la enciclopedia.",
         "gl": "Enciclopedia do mundo revisada de arriba abaixo: os textos de personaxes, clases, obxectos, lugares, faccións, fauna e flora púxose ao día coa historia do mundo, a historia queda completa cos feitos principais da súa cronoloxía, e unha entrada sen documento propio dase por sabida ou ábrese ao visitar o seu lugar. O que xa non existe no mundo desaparece da enciclopedia.",
         "en": "World encyclopedia reviewed from top to bottom: the texts on characters, classes, items, places, factions, fauna and flora were brought up to date with the world’s history, the history is now complete with the main events of its timeline, and an entry without its own document is taken as common knowledge or opens when you visit its place. Whatever no longer exists in the world disappears from the encyclopedia."
-      }
-    },
-    {
-      "fecha": "2026-10-27",
-      "texto": {
-        "es": "Instalador: el asistente de primer arranque funciona de punta a punta, con perfiles según tu equipo, calentamiento del narrador al entrar y aviso si narra lento. El juego empaquetado ya no lleva herramientas de administración ni de creación de contenido, y «Crear desde cero» queda marcado como en construcción.",
-        "gl": "Instalador: o asistente de primeiro arranque funciona de punta a punta, con perfís segundo o teu equipo, quecemento do narrador ao entrar e aviso se narra lento. O xogo empaquetado xa non leva ferramentas de administración nin de creación de contido, e «Crear desde cero» queda marcado como en construción.",
-        "en": "Installer: the first-run wizard now works end to end, with profiles that fit your hardware, narrator warm-up on entry and a warning if it narrates slowly. The packaged game no longer includes administration or content-creation tools, and “Create from scratch” is marked as under construction."
       }
     }
   ],

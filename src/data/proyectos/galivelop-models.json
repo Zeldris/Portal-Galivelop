@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#b455c8",
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-10",
   "categoria": {
     "es": "Catálogo de modelos de IA local",
     "gl": "Catálogo de modelos de IA local",
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.3.1 · próxima: las medidas",
-    "gl": "En desenvolvemento · v0.3.1 · próxima: as medidas",
-    "en": "In development · v0.3.1 · next: measurements"
+    "es": "En desarrollo · v0.3.2 · próxima: las medidas",
+    "gl": "En desenvolvemento · v0.3.2 · próxima: as medidas",
+    "en": "In development · v0.3.2 · next: measurements"
   },
   "etiquetas": [
     {
@@ -91,9 +91,9 @@
       "en": "The atlas does not download, run or measure models. It says where each one comes from and with which fingerprint; speed and quality measurements will be collected from whoever measures, and each tool’s settings stay in that tool."
     },
     {
-      "es": "Hoy está publicada la versión 0.3.1. El atlas ya lee el hardware del equipo, valida el catálogo, dice si una variante cabe en una máquina, recomienda por tarea y licencia, se maneja desde una línea de órdenes y exporta una copia del catálogo con su huella. Lo que falta son las medidas reales, que esperan a Galivelop Evaluator.",
-      "gl": "Hoxe está publicada a versión 0.3.1. O atlas xa le o hardware do equipo, valida o catálogo, di se unha variante cabe nunha máquina, recomenda por tarefa e licenza, manexase desde unha liña de ordes e exporta unha copia do catálogo coa súa pegada. O que falta son as medidas reais, que agardan por Galivelop Evaluator.",
-      "en": "Version 0.3.1 is published today. The atlas already reads the computer’s hardware, validates the catalogue, says whether a variant fits on a machine, recommends by task and licence, is driven from a command line and exports a copy of the catalogue with its fingerprint. What is missing are the real measurements, which wait for Galivelop Evaluator."
+      "es": "Hoy está publicada la versión 0.3.2. El atlas ya lee el hardware del equipo, valida el catálogo, dice si una variante cabe en una máquina, recomienda por tarea y licencia, se maneja desde una línea de órdenes y exporta una copia del catálogo con su huella. Lo que falta son las medidas reales, que esperan a Galivelop Evaluator.",
+      "gl": "Hoxe está publicada a versión 0.3.2. O atlas xa le o hardware do equipo, valida o catálogo, di se unha variante cabe nunha máquina, recomenda por tarefa e licenza, manexase desde unha liña de ordes e exporta unha copia do catálogo coa súa pegada. O que falta son as medidas reais, que agardan por Galivelop Evaluator.",
+      "en": "Version 0.3.2 is published today. The atlas already reads the computer’s hardware, validates the catalogue, says whether a variant fits on a machine, recommends by task and licence, is driven from a command line and exports a copy of the catalogue with its fingerprint. What is missing are the real measurements, which wait for Galivelop Evaluator."
     }
   ],
   "lineas": [
@@ -293,9 +293,9 @@
         "en": "What is in the catalogue"
       },
       "intro": {
-        "es": "El catálogo tal como se publicó en la versión 0.3.1. Ya lo validan unos esquemas, y cada modelo y cada máquina tiene su archivo de datos.",
-        "gl": "O catálogo tal como se publicou na versión 0.3.1. Xa o validan uns esquemas, e cada modelo e cada máquina ten o seu ficheiro de datos.",
-        "en": "The catalogue as published in version 0.3.1. Schemas now validate it, and each model and each machine has its own data file."
+        "es": "El catálogo tal como se publicó en la versión 0.3.2. Ya lo validan unos esquemas, y cada modelo y cada máquina tiene su archivo de datos.",
+        "gl": "O catálogo tal como se publicou na versión 0.3.2. Xa o validan uns esquemas, e cada modelo e cada máquina ten o seu ficheiro de datos.",
+        "en": "The catalogue as published in version 0.3.2. Schemas now validate it, and each model and each machine has its own data file."
       },
       "items": [
         {
@@ -638,13 +638,21 @@
       },
       "estado": "curso",
       "detalle": {
-        "es": "La exportación y la validación del catálogo ya son más estrictas (versión 0.3.1). Falta recoger medidas reales de cada variante en cada máquina y compararlas con lo estimado, que espera una versión de Galivelop Evaluator.",
-        "gl": "A exportación e a validación do catálogo xa son máis estritas (versión 0.3.1). Falta recoller medidas reais de cada variante en cada máquina e comparalas co estimado, que agarda por unha versión de Galivelop Evaluator.",
-        "en": "Export and catalogue validation are already stricter (version 0.3.1). Still to do: collecting real measurements of each variant on each machine and comparing them with the estimate, which waits for a version of Galivelop Evaluator."
+        "es": "La exportación y la validación del catálogo ya son más estrictas (versiones 0.3.1 y 0.3.2). Falta recoger medidas reales de cada variante en cada máquina y compararlas con lo estimado, que espera una versión de Galivelop Evaluator.",
+        "gl": "A exportación e a validación do catálogo xa son máis estritas (versións 0.3.1 e 0.3.2). Falta recoller medidas reais de cada variante en cada máquina e comparalas co estimado, que agarda por unha versión de Galivelop Evaluator.",
+        "en": "Export and catalogue validation are already stricter (versions 0.3.1 and 0.3.2). Still to do: collecting real measurements of each variant on each machine and comparing them with the estimate, which waits for a version of Galivelop Evaluator."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-10",
+      "texto": {
+        "es": "Publicada la versión 0.3.2: se puede publicar el manifiesto del catálogo con su huella, se avisa de un idioma no admitido, los datos que faltan ya no salen como «— MiB» y la página del atlas se genera entera o no se genera.",
+        "gl": "Publicada a versión 0.3.2: pódese publicar o manifesto do catálogo coa súa pegada, avísase dun idioma non admitido, os datos que faltan xa non saen como «— MiB» e a páxina do atlas xérase enteira ou non se xera.",
+        "en": "Version 0.3.2 is out: the catalogue manifest can be published with its hash, an unsupported language is reported, missing data no longer shows up as \"— MiB\" and the atlas page is generated in full or not at all."
+      }
+    },
     {
       "fecha": "2026-12-03",
       "texto": {
