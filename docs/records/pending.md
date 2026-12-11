@@ -4,6 +4,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Pide código: monograma de Terminal (gw-portal 2026-12-10):** `public/marca/monogramas/galivelop-terminal.svg` (de `scripts/monogramas.py`, 2026-12-06) es el que el repo de Terminal descarta; el aprobado es el GVT de la fila 59 (`public/proyectos/galivelop-terminal/icono.svg`). Además, sin comprobar: la OG de Tarkor puede usar la portada vieja hasta que llegue la fila 74.
 - **Leves de la revisión de /descargas** (85e1ce1..6c22889, 2026-12-08):
   (1) El JSON-LD de `scripts/paginas-estaticas.mjs` (~680) lleva `applicationCategory` fijo en `DeveloperApplication`:
   sacarlo del `tipo` de la ficha. (2) El título y la descripción estáticos de /descargas nombran «Linux y Windows» a
