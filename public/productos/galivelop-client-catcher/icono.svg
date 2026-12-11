@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="512" viewBox="10 34 104 128" role="img" aria-labelledby="t">
+  <title id="t">Galivelop Client Catcher</title>
+  <!-- Monograma GVCC en dos líneas: GV sobre CC. Mismas letras y trazo 12/128 que GVT (59) y GVADE (62c); interlínea 8; una tinta, sin fondo; remates rectos y uniones a inglete. -->
+  <defs><clipPath id="l1"><rect x="10" y="34" width="104" height="60"/></clipPath></defs>
+  <g fill="none" stroke="#159A5C" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+    <g clip-path="url(#l1)">
+      <path d="M55.4 45.6 A24 24 0 1 0 64 64"/>
+      <path d="M50 64 H83.8"/>
+      <path d="M66.6 22 L89.5 78 L112.4 22"/>
+    </g>
+    <g transform="translate(0 68)">
+      <path d="M55.4 45.6 A24 24 0 1 0 55.4 82.4"/>
+      <path d="M108.4 45.6 A24 24 0 1 0 108.4 82.4"/>
+    </g>
+  </g>
+</svg>

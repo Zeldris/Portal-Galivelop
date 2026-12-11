@@ -1,4 +1,4 @@
-# Pedido de voces del 2026-12-08: seis trozos cuyo guion cambió tras el pedido del 2026-12-06
+# Pedido de voces del 2026-12-08: ocho trozos cuyo guion cambió tras el pedido del 2026-12-06
 
 Texto para que la persona lo pase al generador de voces. Voces `lectora-es`, `lectora-gl`, `lectora-en`. Los textos son, tal cual, los de `src/data/guiones/<slug>.json` en el commit de este pedido (el guion cambió en `aa215c5`, después del pedido del 2026-12-06, y por eso no se integraron esos MP3). **La numeración es por posición** (`02-vistazo`, `07-avance`), la que usa el generador; en el portal, los audios viejos siguen con su nombre de archivo.
 
@@ -7,9 +7,10 @@ Texto para que la persona lo pase al generador de voces. Voces `lectora-es`, `le
 | `toveriai` | `02-vistazo` | es, gl, en | 3 |
 | `galivelop-image-generator` | `02-vistazo`, `07-avance` | es, gl, en | 6 |
 | `galivelop-workflow` | `02-vistazo`, `07-avance` | es, gl, en | 6 |
+| `galivelop-terminal` | `02-vistazo`, `06-avance` | es, gl, en | 6 |
 | `inicio` | `02-proyectos` (texto corregido, abajo) | es, gl, en | 3 |
 
-**18 audios (6 trozos × 3 idiomas).** `galivelop-terminal` no tiene ningún trozo pendiente: sus 7 trozos de es, gl y en coinciden palabra a palabra con el guion y ya están integrados.
+**24 audios (8 trozos × 3 idiomas).** Ampliado el 2026-12-08 con la pasada de `gw-portal`: los textos de `galivelop-image-generator` y `galivelop-workflow` (`02-vistazo`, `07-avance`) son los reescritos ese día (0.9.0 del generador; 0.10.2 del flujo, sin Management Center), y entran `galivelop-terminal` `02-vistazo` y `06-avance` (versión 1.0.6). Sus otros 5 trozos coinciden con el audio integrado.
 
 ## Avisos para la persona
 
@@ -32,51 +33,75 @@ Where does it stand? toVeriAI is already in production, and you can use it today
 
 ### `galivelop-image-generator` · `02-vistazo` · es
 
-¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto ocho, con la hoja de marca y la pieza de marca. Lo siguiente es la nota y el descarte, la versión cero punto nueve. Y faltan cosas importantes, y lo contamos igual: comprobar a mano en la Steam Deck el recorrido completo de la interfaz, y probar el servicio con el juego World-Maker-Fantasy. Lo último que ha cambiado lo tienes en las novedades, más abajo.
+¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto nueve, con la nota y el descarte: cada intento recibe una nota, y los peores se pueden apartar y recuperar después. Lo siguiente es el taller, con los recursos y la entrega, la versión cero punto diez. Y faltan cosas importantes, y lo contamos igual: comprobar a mano en la Steam Deck el recorrido completo de la interfaz, y probar el servicio con el juego World-Maker-Fantasy. Lo último que ha cambiado lo tienes en las novedades, más abajo.
 
 ### `galivelop-image-generator` · `02-vistazo` · gl
 
-En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto oito, coa folla de marca e a peza de marca. O seguinte é a nota e o descarte, a versión cero punto nove. E faltan cousas importantes, e contámolo igual: comprobar a man na Steam Deck o percorrido completo da interface, e probar o servizo co xogo World-Maker-Fantasy. O último que cambiou tenolo nas novidades, máis abaixo.
+En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto nove, coa nota e o descarte: cada intento recibe unha nota, e os peores pódense apartar e recuperar despois. O seguinte é o obradoiro, cos recursos e a entrega, a versión cero punto dez. E faltan cousas importantes, e contámolo igual: comprobar a man na Steam Deck o percorrido completo da interface, e probar o servizo co xogo World-Maker-Fantasy. O último que cambiou tenolo nas novidades, máis abaixo.
 
 ### `galivelop-image-generator` · `02-vistazo` · en
 
-Where does it stand? It is in development, with open code. The latest published version is zero point eight, with the brand sheet and the brand piece. Next comes the note and discard, version zero point nine. Important things are still missing, and we tell you anyway: checking by hand on the Steam Deck the full path through the interface, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's new section, further down.
+Where does it stand? It is in development, with open code. The latest published version is zero point nine, with score and discard: each attempt gets a score, and the worst ones can be set aside and brought back later. Next comes the workshop, with assets and delivery, version zero point ten. Important things are still missing, and we tell you anyway: checking by hand on the Steam Deck the full path through the interface, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's new section, further down.
 
 ### `galivelop-image-generator` · `07-avance` · es
 
-En el avance ves el camino. Ya funcionan el núcleo, el motor real, la interfaz y las funciones de borrar y editar texto. Ya está terminado el proceso de marca: se puede recortar un intento, la hoja de marca es un dato y la pieza de marca está hecha, aunque sin publicar. Falta la nota y el descarte, el taller con la entrega por carpetas, la bandeja de juicios, el piloto con el juego, y un director local con un modelo de lenguaje que ayude a redactar pedidos. Y que funcione en cualquier equipo, no solo en el nuestro. Debajo están las novedades, semana a semana.
+En el avance ves el camino. Ya funcionan el núcleo, el motor real, la interfaz y las funciones de borrar y editar texto. Ya está terminado el proceso de marca: se puede recortar un intento, la hoja de marca es un dato, la pieza de marca está hecha y cada intento recibe su nota, con un descarte que se puede deshacer. Falta el taller con la entrega por carpetas, la bandeja de juicios, el piloto con el juego, y un director local con un modelo de lenguaje que ayude a redactar pedidos. Y que funcione en cualquier equipo, no solo en el nuestro. Debajo están las novedades, semana a semana.
 
 ### `galivelop-image-generator` · `07-avance` · gl
 
-No avance ves o camiño. Xa funcionan o núcleo, o motor real, a interface e as funcións de borrar e editar texto. Xa está rematado o proceso de marca: pódese recortar un intento, a folla de marca é un dato e a peza de marca está feita, aínda que sen publicar. Falta a nota e o descarte, o obradoiro coa entrega por cartafoles, a bandexa de xuízos, o piloto co xogo, e un director local cun modelo de linguaxe que axude a redactar pedidos. E que funcione en calquera equipo, non só no noso. Debaixo están as novidades, semana a semana.
+No avance ves o camiño. Xa funcionan o núcleo, o motor real, a interface e as funcións de borrar e editar texto. Xa está rematado o proceso de marca: pódese recortar un intento, a folla de marca é un dato, a peza de marca está feita e cada intento recibe a súa nota, cun descarte que se pode desfacer. Falta o obradoiro coa entrega por cartafoles, a bandexa de xuízos, o piloto co xogo, e un director local cun modelo de linguaxe que axude a redactar pedidos. E que funcione en calquera equipo, non só no noso. Debaixo están as novidades, semana a semana.
 
 ### `galivelop-image-generator` · `07-avance` · en
 
-In the progress section you see the road. The core, the real engine, the interface and the delete and edit text functions already work. The brand process is finished: an attempt can be cropped, the brand sheet is data and the brand piece is done, though not yet published. Still missing are the note and discard, the workshop with delivery by folders, the judgment inbox, the pilot with the game, and a local director with a language model that helps write requests. And making it work on any computer, not just ours. Below is the news, week by week.
+In the progress section you see the road. The core, the real engine, the interface and the delete and edit text functions already work. The brand process is finished: an attempt can be cropped, the brand sheet is data, the brand piece is done and each attempt gets its score, with a discard that can be undone. Still missing are the workshop with delivery by folders, the judgment inbox, the pilot with the game, and a local director with a language model that helps write requests. And making it work on any computer, not just ours. Below is the news, week by week.
 
 ### `galivelop-workflow` · `02-vistazo` · es
 
-¿En qué punto está? Está en desarrollo, en la versión cero punto diez, que se llama «Estable»: solo correcciones y revisiones. La próxima es la uno punto cero, con el Management Center. Falta todavía, y lo decimos claro: un instalador que lo ponga sin inteligencia artificial, un panel para ver y configurar los proyectos, y esa versión uno punto cero. Lo último que ha cambiado lo tienes en las novedades, más abajo.
+¿En qué punto está? Está en desarrollo, en la versión cero punto diez punto dos, de la serie «Estable»: solo correcciones y revisiones. La próxima es la cero punto once, con las funciones nuevas que salieron de las recogidas, y después llegará la uno punto cero como versión base. El panel para ver y configurar los proyectos ya no va aquí: lo cubre Galivelop ADE. Falta todavía, y lo decimos claro: un instalador que lo ponga sin inteligencia artificial, y esa versión uno punto cero. Lo último que ha cambiado lo tienes en las novedades, más abajo.
 
 ### `galivelop-workflow` · `02-vistazo` · gl
 
-En que punto está? Está en desenvolvemento, na versión cero punto dez, que se chama «Estable»: só correccións e revisións. A próxima é a un punto cero, co Management Center. Falta aínda, e dicímolo claro: un instalador que o poña sen intelixencia artificial, un panel para ver e configurar os proxectos, e esa versión un punto cero. O último que cambiou tenolo nas novidades, máis abaixo.
+En que punto está? Está en desenvolvemento, na versión cero punto dez punto dous, da serie «Estable»: só correccións e revisións. A próxima é a cero punto once, coas funcións novas que saíron das recollidas, e despois chegará a un punto cero como versión base. O panel para ver e configurar os proxectos xa non vai aquí: cóbreo Galivelop ADE. Falta aínda, e dicímolo claro: un instalador que o poña sen intelixencia artificial, e esa versión un punto cero. O último que cambiou tenlo nas novidades, máis abaixo.
 
 ### `galivelop-workflow` · `02-vistazo` · en
 
-Where does it stand? It is in development, at version zero point ten, called «Stable»: fixes and reviews only. The next one is version one point zero, with the Management Center. Work remains, and we say so plainly: an installer that sets it up without artificial intelligence, a panel to view and configure projects, and that version one point zero. What changed most recently is in the What's new section, further down.
+Where does it stand? It is in development, at version zero point ten point two, part of the «Stable» series: fixes and reviews only. The next one is zero point eleven, with the new features that came out of the harvests, and after that version one point zero will arrive as the base version. The dashboard to see and configure projects no longer belongs here: Galivelop ADE covers it. Work remains, and we say so plainly: an installer that sets it up without artificial intelligence, and that version one point zero. The latest changes are in the What's new section, further down.
 
 ### `galivelop-workflow` · `07-avance` · es
 
-En el avance ves el camino. Las primeras versiones y los pilotos ya están hechos, y también las que añadieron la base, la medida del gasto, las preguntas con otros agentes, la interfaz y, la última, la versión cero punto diez, una versión estable, con un repaso de la documentación, la seguridad y los datos privados. Lo que falta: la uno punto cero, que llegará con un panel local, el Management Center, para consultar y configurar. Debajo están las novedades, semana a semana.
+En el avance ves el camino. Las primeras versiones y los pilotos ya están hechos, y también las que añadieron la base, la medida del gasto, las preguntas con otros agentes, la interfaz y, la última, una versión estable, con un repaso de la documentación, la seguridad y los datos privados. Lo que falta: las funciones nuevas que salieron de las recogidas y, después, la versión base. Esa versión no trae panel propio: el panel lo cubre Galivelop ADE. Debajo están las novedades, semana a semana.
 
 ### `galivelop-workflow` · `07-avance` · gl
 
-No avance ves o camiño. As primeiras versións e os pilotos xa están feitos, e tamén as que engadiron a base, a medida do gasto, as preguntas con outros axentes, a interface e, a última, a versión cero punto dez, unha versión estable, cunha revisión da documentación, da seguridade e dos datos privados. O que falta: a un punto cero, que chegará cun panel local, o Management Center, para consultar e configurar. Debaixo están as novidades, semana a semana.
+No avance ves o camiño. As primeiras versións e os pilotos xa están feitos, e tamén as que engadiron a base, a medida do gasto, as preguntas con outros axentes, a interface e, a última, unha versión estable, cunha revisión da documentación, da seguridade e dos datos privados. O que falta: as funcións novas que saíron das recollidas e, despois, a versión base. Esa versión non trae panel propio: o panel cóbreo Galivelop ADE. Debaixo están as novidades, semana a semana.
 
 ### `galivelop-workflow` · `07-avance` · en
 
-In the progress section you see the road. The first versions and the pilots are done, and so are the ones that added the foundation, the spending measurement and the questions with other agents, the interface and, the latest, version zero point ten, a stable version, with a review of the documentation, security and private data. What is missing: version one point zero, which will arrive with a local panel, the Management Center, to browse and configure. Below is the news, week by week.
+In the progress section you see the road. The first versions and the pilots are done, and so are the ones that added the foundation, the spending measurement and the questions with other agents, the interface and, the latest, a stable version, with a review of the documentation, security and private data. What is missing: the new features that came out of the harvests and, after that, the base version. That version brings no dashboard of its own: Galivelop ADE covers the dashboard. Below is the news, week by week.
+
+### `galivelop-terminal` · `02-vistazo` · es
+
+¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto cero punto seis, del ocho de diciembre. Tras la primera versión completa llegaron varios arreglos de las pruebas a mano: el instalador abierto desde el escritorio encuentra Claude Code y reconoce un mod puesto a mano. El instalador, los temas y el mod están probados en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente son los recursos de marca del instalador, y después un barrido de sus detalles. Lo último que ha cambiado lo tienes en las novedades, más abajo.
+
+### `galivelop-terminal` · `02-vistazo` · gl
+
+En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto cero punto seis, do oito de decembro. Tras a primeira versión completa chegaron varios arranxos das probas a man: o instalador aberto desde o escritorio atopa Claude Code e recoñece un mod posto a man. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte son os recursos de marca do instalador, e despois un varrido dos seus detalles. O último que cambiou tes nas novidades, máis abaixo.
+
+### `galivelop-terminal` · `02-vistazo` · en
+
+Where does it stand? It is in development, with open code. The latest published version is one point zero point six, from the eighth of December. After the first complete version came several fixes from the hands-on tests: the installer opened from the desktop finds Claude Code and recognises a mod installed by hand. The installer, the themes and the mod are tested on real machines, with Linux and with Windows, and can be downloaded. Next come the installer's brand assets, and after that a sweep of its details. The latest changes are in the What's new section, further down.
+
+### `galivelop-terminal` · `06-avance` · es
+
+En el avance ves el camino. Está hecho todo lo previsto: el diseño, el instalador, el lenguaje y la marca dentro del mod, saber qué se espera, y las pruebas reales con la primera versión publicada, más sus arreglos. Lo que viene son los recursos de marca del instalador y, después, un barrido del instalador. Debajo están las novedades, semana a semana.
+
+### `galivelop-terminal` · `06-avance` · gl
+
+No avance ves o camiño. Está feito todo o previsto: o deseño, o instalador, a linguaxe e a marca dentro do mod, saber que se espera, e as probas reais coa primeira versión publicada, máis os seus arranxos. O que vén son os recursos de marca do instalador e, despois, un varrido do instalador. Debaixo están as novidades, semana a semana.
+
+### `galivelop-terminal` · `06-avance` · en
+
+In the roadmap you see the path. Everything planned is done. The design, the installer, the language and the brand inside the mod, knowing what is awaited, and the real tests with the first published version, plus its fixes. What comes next is the installer's brand assets and, after that, an installer clean-up. Below is the news, week by week.
 
 ## `inicio` · `02-proyectos` (texto corregido, 2026-12-08)
 

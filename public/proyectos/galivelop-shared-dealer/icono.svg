@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="512" viewBox="10 34 104 128" role="img" aria-labelledby="t">
+  <title id="t">Galivelop Share Dealer</title>
+  <!-- Monograma GVSD en dos líneas: GV sobre SD. La línea GV es la de GVCE (67) y GVCC (70), con la barra de la G unida a la V; SD con la misma altura de caja 60 y trazo 12/128; la S son dos arcos de círculo de radio 12 y la D es la de GVADE (62c); interlínea 8; línea SD centrada; una tinta, sin fondo; remates rectos y uniones a inglete. -->
+  <defs><clipPath id="l1"><rect x="10" y="34" width="104" height="60"/></clipPath></defs>
+  <g fill="none" stroke="#4391d7" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+    <g clip-path="url(#l1)">
+      <path d="M55.4 45.6 A24 24 0 1 0 64 64"/>
+      <path d="M50 64 H83.8"/>
+      <path d="M66.6 22 L89.5 78 L112.4 22"/>
+    </g>
+    <g transform="translate(0 68)">
+      <path d="M45.83 45.12 A12 12 0 1 0 36 64 A12 12 0 1 1 26.17 82.88"/>
+      <path d="M68 40 H76 A24 24 0 0 1 76 88 H68 Z"/>
+    </g>
+  </g>
+</svg>

@@ -25,7 +25,7 @@ PROYECTOS = [
     ("galivelop-terminal", "GVT", "#6C5CE7", "Galivelop Terminal"),
     ("galivelop-artifacts", "GVA", "#B0683A", "Galivelop Artifacts"),
     ("galivelop-ade", "GVADE", "#0097AC", "Galivelop ADE"),
-    ("tarkor", "GVTK", "#E0703A", "Tarkor"),
+    ("tarkor", "GVTK", "#b8862b", "Tarkor"),
     ("toveriai", "GVAI", "#2F7A55", "toVeriAI"),
     ("galivelop-developer", "GVD", "#0E9A93", "Galivelop Developer"),
     ("galivelop-evaluator", "GVE", "#B4C424", "Galivelop Evaluator"),
