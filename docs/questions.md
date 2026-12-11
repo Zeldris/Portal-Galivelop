@@ -829,3 +829,15 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a, cerrar: los 48 MP3 están en final-mp3
 - Answer: a
 - Answered: 2026-12-10
+
+## Q-93
+- Refs:
+- Status: open
+- Asked: 2026-12-11
+- Question: Iconos 67, 70 y 71 de P-v6t8a8 (Client Center, Client Catcher, Shared Dealer): ¿los integro en la rama claude/productos-clientes, donde viven esas páginas, y cierro P-v6t8a8? Recomiendo: sí.
+
+## Q-94
+- Refs:
+- Status: open
+- Asked: 2026-12-11
+- Question: Repo nuevo galivelop-marketplace (vacío, sin README): ¿lo pongo a ignorar en fuentes.json con motivo «repo vacío, sin README ni plan»? Recomiendo: sí, hasta que tenga contenido.
