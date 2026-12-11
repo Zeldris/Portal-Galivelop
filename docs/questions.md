@@ -866,7 +866,9 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-97
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-11
 - Question: Acento de Galivelop Marketplace en próximamente y en su pedido de imágenes (filas 75-76, sin enviar): a) celeste #1a85c8 b) otro (dime cuál)
 - Recommendation: a: lo eligió el portal porque el marketplace no declara acento; no se repite y pasa el contraste, pero es vecino del azul de Share Dealer (#4391d7)
+- Answer: a
+- Answered: 2026-12-11

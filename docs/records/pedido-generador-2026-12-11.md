@@ -1,6 +1,6 @@
 # Pedido al generador: icono y tarjeta de Galivelop Marketplace (2026-12-11)
 
-Texto para que la persona lo pase a la sesión del generador (`Zeldris/galivelop-image-generator`); desde el portal no
+Enviado por gvsd como P-1ksw3b (2026-12-11). Texto para la sesión del generador (`Zeldris/galivelop-image-generator`); desde el portal no
 se modifica ese repo. Filas 75 y 76 de la sección H de `docs/marca.md`. Motivo: Galivelop Marketplace entra en
 «Próximamente» (Q-95); su repo es público (`Zeldris/galivelop-marketplace`) y usa la marca del Portal sin acento propio,
 así que el acento `#1a85c8` (celeste) lo elige el portal.
