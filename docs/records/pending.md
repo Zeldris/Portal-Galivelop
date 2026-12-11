@@ -178,3 +178,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   (5) `filtro.vacio` sin uso en `textos.ts`.
   (6) `TarjetaProxima` ya no pinta `imagen`: quitar el campo, `proxima*.webp` y su pedido.
 - **Diario, imagen por idioma (revisión 2026-12-08, `ccr-365f3b87-34eiag`; leve):** `scripts/paginas-estaticas.mjs` repite el sufijo de idioma de `srcDe` (`src/data/diario.ts`) sin test que compare las dos; la figura estática no lleva clases ni el enlace a la imagen entera (es el HTML sin JS). Unificar «subaxentes» en la ficha gallega de Terminal.
+- **Leves de la revisión del bloque de `claude/portal-aplicar-1210` (2026-12-11)**, enlace «Ver el código» de próximamente; no se vuelven a revisar:
+  (1) `src/estilos/inicio.css` (~485): el comentario de `.tarjeta-proxima` dice «sin hover: no se puede abrir», y ahora lleva un enlace.
+  (2) `.proxima-codigo` (~565) sin `padding-block`: objetivo táctil por debajo de 24 px en móvil (WCAG 2.5.8).
+  (3) `scripts/paginas-estaticas.mjs` (~506): la lista estática de próximamente no pinta el enlace `codigo` (sin JS no se ve el repo de ADE).
