@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-terminal",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 192, "gl": 200, "en": 199 },
+  "duracion": { "es": 189, "gl": 194, "en": 191 },
   "secciones": 7,
   "narra": "2026-12-08",
   "notas": [
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto cero punto seis, del ocho de diciembre. Tras la primera versión completa llegaron varios arreglos de las pruebas a mano: el instalador abierto desde el escritorio encuentra Claude Code y reconoce un mod puesto a mano. El instalador, los temas y el mod están probados en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente son los recursos de marca del instalador, y después un barrido de sus detalles. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto cero punto seis, do oito de decembro. Tras a primeira versión completa chegaron varios arranxos das probas a man: o instalador aberto desde o escritorio atopa Claude Code e recoñece un mod posto a man. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte son os recursos de marca do instalador, e despois un varrido dos seus detalles. O último que cambiou tes nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with open code. The latest published version is one point zero point six, from the eighth of December. After the first complete version came several fixes from the hands-on tests: the installer opened from the desktop finds Claude Code and recognises a mod installed by hand. The installer, the themes and the mod are tested on real machines, with Linux and with Windows, and can be downloaded. Next come the installer's brand assets, and after that a sweep of its details. The latest changes are in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto cero punto siete, del nueve de diciembre. El instalador estrena el monograma de la marca, incluye los avisos de licencias y actualiza desde GitHub un mod antiguo. El instalador, los temas y el mod están probados en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente son unos arreglos y un barrido de los detalles del instalador. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto cero punto sete, do nove de decembro. O instalador estrea o monograma da marca, inclúe os avisos de licenzas e actualiza desde GitHub un mod antigo. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte son uns arranxos e un varrido dos detalles do instalador. O último que cambiou tes nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The latest published version is one point zero point seven, from the ninth of December. The installer now carries the brand monogram, includes the licence notices and updates an old mod from GitHub. The installer, the themes and the mod are tested on real machines, with Linux and with Windows, and can be downloaded. Next come some fixes and a sweep of the installer's details. The latest changes are in the What's new section, further down."
     },
     {
       "seccion": "resumen",
@@ -156,9 +156,9 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Está hecho todo lo previsto: el diseño, el instalador, el lenguaje y la marca dentro del mod, saber qué se espera, y las pruebas reales con la primera versión publicada, más sus arreglos. Lo que viene son los recursos de marca del instalador y, después, un barrido del instalador. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. Está feito todo o previsto: o deseño, o instalador, a linguaxe e a marca dentro do mod, saber que se espera, e as probas reais coa primeira versión publicada, máis os seus arranxos. O que vén son os recursos de marca do instalador e, despois, un varrido do instalador. Debaixo están as novidades, semana a semana.",
-      "en": "In the roadmap you see the path. Everything planned is done. The design, the installer, the language and the brand inside the mod, knowing what is awaited, and the real tests with the first published version, plus its fixes. What comes next is the installer's brand assets and, after that, an installer clean-up. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Está hecho todo lo previsto para la primera versión completa: el diseño, el instalador, el lenguaje y la marca dentro del mod, saber qué se espera, y las pruebas reales con esa versión publicada, más sus arreglos. Lo que viene son más arreglos y un barrido del instalador. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Está feito todo o previsto para a primeira versión completa: o deseño, o instalador, a linguaxe e a marca dentro do mod, saber que se espera, e as probas reais con esa versión publicada, máis os seus arranxos. O que vén son máis arranxos e un varrido do instalador. Debaixo están as novidades, semana a semana.",
+      "en": "In the roadmap you see the path. Everything planned for the first complete version is done. The design, the installer, the language and the brand inside the mod, knowing what is awaited, and the real tests with that published version, plus its fixes. What comes next is more fixes and an installer clean-up. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "el diseño, el instalador",

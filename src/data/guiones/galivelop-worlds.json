@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-worlds",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 141, "gl": 146, "en": 149 },
+  "duracion": { "es": 137, "gl": 140, "en": 144 },
   "secciones": 7,
   "narra": "2026-12-06",
   "notas": [
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. Hay dos versiones etiquetadas, la cero punto uno y la cero punto dos. La de recuperar hechos del canon ya está en el código principal, aunque aún sin etiqueta. Falta lo más vivo: el comprobador de canon, el mundo por turnos y el narrador. Hoy son solo diseño, y lo contamos igual. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. Hai dúas versións etiquetadas, a cero punto un e a cero punto dous. A de recuperar feitos do canon xa está no código principal, aínda que sen etiqueta. Falta o máis vivo: o comprobador de canon, o mundo por quendas e o narrador. Hoxe son só deseño, e contámolo igual. O último que cambiou tenso nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with the code open. There are two tagged versions, zero point one and zero point two. The one that retrieves facts from the canon is already in the main code, though not tagged. The liveliest parts are missing: the canon checker, the turn-based world and the narrator. Today they are only design, and we say so. The latest changes are in the news, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto cuatro, del diez de diciembre, y con ella ya se pueden recuperar hechos del canon. Falta lo más vivo: el comprobador de canon, el mundo por turnos y el narrador. Hoy son solo diseño, y lo contamos igual. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto catro, do dez de decembro, e con ela xa se poden recuperar feitos do canon. Falta o máis vivo: o comprobador de canon, o mundo por quendas e o narrador. Hoxe son só deseño, e contámolo igual. O último que cambiou tenso nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with the code open. The latest published version is zero point four, from the tenth of December, and with it facts can already be retrieved from the canon. The liveliest parts are missing: the canon checker, the turn-based world and the narrator. Today they are only design, and we say so. The latest changes are in the news, further down."
     },
     {
       "seccion": "resumen",
@@ -80,20 +80,20 @@
     },
     {
       "seccion": "avance",
-      "es": "¿Y lo que viene? El diseño y las dos primeras versiones están hechos. La recuperación del canon está en curso: ya está en el código principal, pero falta publicarla y explicar por qué acierta menos que la medida de Tarkor. El comprobador espera a una batería de pruebas del evaluador. El mundo vivo espera a que Tarkor termine una fase de cambios. Y la última es el narrador, la versión uno punto cero.",
-      "gl": "E o que vén? O deseño e as dúas primeiras versións están feitos. A recuperación do canon está en curso: xa está no código principal, pero falta publicala e explicar por que acerta menos que a medida de Tarkor. O comprobador agarda por unha batería de probas do avaliador. O mundo vivo agarda a que Tarkor remate unha fase de cambios. E a última é o narrador, a versión un punto cero.",
-      "en": "And what comes next? The design and the first two versions are done. Canon retrieval is under way: it is already in the main code, but it still has to be released and to explain why it scores lower than Tarkor's own measurement. The checker waits for a test battery from the evaluator. The living world waits for Tarkor to finish a phase of changes. And the last is the narrator, version one point zero.",
+      "es": "¿Y lo que viene? El diseño y tres versiones están hechos. La recuperación del canon ya está publicada, aunque sigue sin explicarse por qué acierta menos que la medida de Tarkor. Lo próximo es el comprobador. El comprobador espera a una batería de pruebas del evaluador. El mundo vivo espera a que Tarkor termine una fase de cambios. Y lo último es el narrador.",
+      "gl": "E o que vén? O deseño e tres versións están feitos. A recuperación do canon xa está publicada, aínda que segue sen explicarse por que acerta menos que a medida de Tarkor. O próximo é o comprobador. O comprobador agarda por unha batería de probas do avaliador. O mundo vivo agarda a que Tarkor remate unha fase de cambios. E o último é o narrador.",
+      "en": "And what comes next? The design and three versions are done. Canon retrieval is now released, although it is still unexplained why it scores lower than Tarkor's own measurement. Next is the checker. The checker waits for a test battery from the evaluator. The living world waits for Tarkor to finish a phase of changes. And the last one is the narrator.",
       "enfoques": [
         {
-          "frase": "El diseño y las dos primeras versiones están hechos",
-          "gl": "O deseño e as dúas primeiras versións están feitos",
-          "en": "The design and the first two versions are done",
+          "frase": "El diseño y tres versiones están hechos",
+          "gl": "O deseño e tres versións están feitos",
+          "en": "The design and three versions are done",
           "ver": "hito-0-2-mapas"
         },
         {
-          "frase": "La recuperación del canon está en curso",
-          "gl": "A recuperación do canon está en curso",
-          "en": "Canon retrieval is under way",
+          "frase": "La recuperación del canon ya está publicada",
+          "gl": "A recuperación do canon xa está publicada",
+          "en": "Canon retrieval is now released",
           "ver": "hito-0-4-recuperacion-del-canon"
         },
         {

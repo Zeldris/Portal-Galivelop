@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-image-generator",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 231, "gl": 245, "en": 236 },
+  "duracion": { "es": 235, "gl": 247, "en": 237 },
   "secciones": 8,
   "narra": "2026-12-08",
   "notas": [
@@ -64,7 +64,12 @@
           "en": "The service generates the attempts",
           "ver": "paso-2"
         },
-        { "frase": "Eliges uno", "gl": "Elixes un", "en": "You choose one", "ver": "paso-3" },
+        {
+          "frase": "Eliges uno",
+          "gl": "Elixes un",
+          "en": "You choose one",
+          "ver": "paso-3"
+        },
         {
           "frase": "Y se entrega",
           "gl": "E entrégase",
@@ -157,9 +162,9 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Ya funcionan el núcleo, el motor real, la interfaz y las funciones de borrar y editar texto. Ya está terminado el proceso de marca: se puede recortar un intento, la hoja de marca es un dato, la pieza de marca está hecha y cada intento recibe su nota, con un descarte que se puede deshacer. Falta el taller con la entrega por carpetas, la bandeja de juicios, el piloto con el juego, y un director local con un modelo de lenguaje que ayude a redactar pedidos. Y que funcione en cualquier equipo, no solo en el nuestro. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. Xa funcionan o núcleo, o motor real, a interface e as funcións de borrar e editar texto. Xa está rematado o proceso de marca: pódese recortar un intento, a folla de marca é un dato, a peza de marca está feita e cada intento recibe a súa nota, cun descarte que se pode desfacer. Falta o obradoiro coa entrega por cartafoles, a bandexa de xuízos, o piloto co xogo, e un director local cun modelo de linguaxe que axude a redactar pedidos. E que funcione en calquera equipo, non só no noso. Debaixo están as novidades, semana a semana.",
-      "en": "In the progress section you see the road. The core, the real engine, the interface and the delete and edit text functions already work. The brand process is finished: an attempt can be cropped, the brand sheet is data, the brand piece is done and each attempt gets its score, with a discard that can be undone. Still missing are the workshop with delivery by folders, the judgment inbox, the pilot with the game, and a local director with a language model that helps write requests. And making it work on any computer, not just ours. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Ya funcionan el núcleo, el motor real, la interfaz y las funciones de borrar y editar texto. El proceso de marca va muy avanzado: se puede recortar un intento, la hoja de marca es un dato, la pieza de marca está hecha y cada intento recibe su nota, con un descarte que se puede deshacer. Falta el taller con la entrega por carpetas y la bandeja de juicios para cerrarlo. Después vienen el piloto con el juego y un director local con un modelo de lenguaje que ayude a redactar pedidos. Y que funcione en cualquier equipo, no solo en el nuestro. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Xa funcionan o núcleo, o motor real, a interface e as funcións de borrar e editar texto. O proceso de marca vai moi avanzado: pódese recortar un intento, a folla de marca é un dato, a peza de marca está feita e cada intento recibe a súa nota, cun descarte que se pode desfacer. Falta o obradoiro coa entrega por cartafoles e a bandexa de xuízos para pechalo. Despois veñen o piloto co xogo e un director local cun modelo de linguaxe que axude a redactar pedidos. E que funcione en calquera equipo, non só no noso. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. The core, the real engine, the interface and the delete and edit text functions already work. The brand process is well advanced: an attempt can be cropped, the brand sheet is data, the brand piece is done and each attempt gets its score, with a discard that can be undone. Still missing are the workshop with delivery by folders and the judgment inbox, which will close that process. Then come the pilot with the game and a local director with a language model that helps write requests. And making it work on any computer, not just ours. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "Ya funcionan el núcleo",
@@ -180,9 +185,9 @@
           "ver": "hito-0-5-borrar-texto-y-renombrar"
         },
         {
-          "frase": "Ya está terminado el proceso de marca",
-          "gl": "Xa está rematado o proceso de marca",
-          "en": "The brand process is finished",
+          "frase": "El proceso de marca va muy avanzado",
+          "gl": "O proceso de marca vai moi avanzado",
+          "en": "The brand process is well advanced",
           "ver": "hito-0-7-hoja-de-marca-como-datos"
         },
         {
