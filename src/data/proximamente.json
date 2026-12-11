@@ -68,5 +68,27 @@
     },
     "codigo": "https://github.com/Zeldris/galivelop-ade",
     "imagen": "proyectos/galivelop-ade/proxima.webp"
+  },
+  {
+    "slug": "galivelop-marketplace",
+    "tipo": "herramienta",
+    "nombre": "Galivelop Marketplace",
+    "acento": "#1a85c8",
+    "icono": "globe",
+    "lema": {
+      "es": "Un solo sitio para descargar los productos Galivelop: el instalador de cada proyecto, con su suma de comprobación.",
+      "gl": "Un só sitio para descargar os produtos Galivelop: o instalador de cada proxecto, coa súa suma de comprobación.",
+      "en": "A single place to download the Galivelop products: each project's installer, with its checksum."
+    },
+    "fases": {
+      "hechas": 1,
+      "total": 7
+    },
+    "siguiente": {
+      "es": "todos los productos en el catálogo",
+      "gl": "todos os produtos no catálogo",
+      "en": "all the products in the catalogue"
+    },
+    "codigo": "https://github.com/Zeldris/galivelop-marketplace"
   }
 ]
