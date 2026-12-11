@@ -124,6 +124,15 @@
       },
       "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo público, enlazado en su entrada de proximamente.json"
     },
+    "Zeldris/galivelop-marketplace": {
+      "destino": "proximamente",
+      "slug": "galivelop-marketplace",
+      "roadmap": {
+        "ruta": "docs/roadmap.md",
+        "seccion": "# Roadmap"
+      },
+      "motivo": "la persona decide que entra en próximamente (Q-95, 2026-12-11); repo público, enlazado en su entrada de proximamente.json"
+    },
     "Zeldris/galivelop-watch": {
       "destino": "proximamente",
       "slug": "galivelop-watch",

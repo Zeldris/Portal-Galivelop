@@ -848,14 +848,18 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-95
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-11
 - Question: galivelop-marketplace ya tiene contenido (0.1.0 beta del 2026-12-11: catálogo de instaladores de los productos, web en zeldris.github.io/galivelop-marketplace con el catálogo aún vacío). ¿Destino? a) próximamente b) ficha c) ignorar por ahora
 - Recommendation: a: tiene README, página publicada y hoja de ruta hasta la 1.0, pero aún sin etiqueta, sin productos en el catálogo y sin 3 novedades; no da para ficha
+- Answer: a
+- Answered: 2026-12-11
 
 ## Q-96
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-11
 - Question: P-37qzyb (el marketplace pide un enlace visible desde el portal, marcado beta; espera a su etiqueta 0.1.0): a) aceptar, y enlazar desde /descargas cuando exista la etiqueta y el catálogo tenga al menos un producto b) aceptar y enlazar ya, en el menú c) rechazar
 - Recommendation: a: enlazar a un catálogo vacío queda mal, y /descargas ya enseña las descargas de cada producto
+- Answer: a
+- Answered: 2026-12-11
