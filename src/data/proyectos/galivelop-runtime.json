@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#e3a008",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-11",
   "categoria": {
     "es": "Núcleo de ejecución local",
     "gl": "Núcleo de execución local",
@@ -681,6 +681,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "Todas las pruebas automáticas corren ya lejos del Ollama real, desde un solo sitio, y se arreglaron los fallos que halló la revisión de ese aislamiento. Con eso, la parte de la máquina completa (reserva de la GPU, estado, plazas y política de Ollama) está en el código principal, aún sin etiqueta.",
+        "gl": "Todas as probas automáticas corren xa lonxe do Ollama real, desde un só sitio, e arranxáronse os fallos que atopou a revisión dese illamento. Con iso, a parte da máquina completa (reserva da GPU, estado, prazas e política de Ollama) está no código principal, aínda sen etiqueta.",
+        "en": "All automated tests now run away from the real Ollama, from a single place, and the problems found when reviewing that isolation were fixed. With that, the whole machine part (GPU reservation, status, slots and Ollama policy) is in the main code, not tagged yet."
+      }
+    },
     {
       "fecha": "2026-12-05",
       "texto": {

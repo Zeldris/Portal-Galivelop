@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "servicio",
   "acento": "#D9467A",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-11",
   "categoria": {
     "es": "Generador de voces con IA local",
     "gl": "Xerador de voces con IA local",
@@ -622,6 +622,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-11",
+      "texto": {
+        "es": "Con este generador se han producido y revisado de oído las voces de lectura nuevas del Portal, en castellano, gallego e inglés.",
+        "gl": "Con este xerador producíronse e revisáronse de oído as voces de lectura novas do Portal, en castelán, galego e inglés.",
+        "en": "This generator produced the Portal's new reading voices, in Spanish, Galician and English, and they were reviewed by ear."
+      }
+    },
     {
       "fecha": "2026-12-08",
       "texto": {

@@ -7,7 +7,7 @@
   "tipo": "servicio",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-11",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.9.0 · próxima: taller, recursos y entrega",
-    "gl": "En desenvolvemento · v0.9.0 · próxima: obradoiro, recursos e entrega",
-    "en": "In development · v0.9.0 · next: workshop, assets and delivery"
+    "es": "En desarrollo · v0.9.1 · próxima: taller, recursos y entrega",
+    "gl": "En desenvolvemento · v0.9.1 · próxima: obradoiro, recursos e entrega",
+    "en": "In development · v0.9.1 · next: workshop, assets and delivery"
   },
   "etiquetas": [
     {
@@ -77,11 +77,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.9.0",
+      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.9.1",
       "etiqueta": {
-        "es": "Ver la versión 0.9.0",
-        "gl": "Ver a versión 0.9.0",
-        "en": "View version 0.9.0"
+        "es": "Ver la versión 0.9.1",
+        "gl": "Ver a versión 0.9.1",
+        "en": "View version 0.9.1"
       }
     }
   ],
@@ -1180,6 +1180,14 @@
   ],
   "novedades": [
     {
+      "fecha": "2026-12-10",
+      "texto": {
+        "es": "Publicada la versión 0.9.1: la nota y el descarte quedan más fiables. Los borradores ya no reciben nota, cada nota recuerda con qué versión de la hoja de marca se midió, y el descarte propuesto se puede leer y aplicar tanda a tanda, con su propio botón «Descartar los N».",
+        "gl": "Publicada a versión 0.9.1: a nota e o descarte quedan máis fiables. Os borradores xa non reciben nota, cada nota lembra con que versión da folla de marca se mediu, e o descarte proposto pódese ler e aplicar tanda a tanda, co seu propio botón «Descartar os N».",
+        "en": "Version 0.9.1 is out: the grade and the discard are more reliable. Drafts no longer get a grade, each grade remembers which version of the brand sheet it was measured with, and the proposed discard can be read and applied batch by batch, with its own «Discard the N» button."
+      }
+    },
+    {
       "fecha": "2026-12-09",
       "texto": {
         "es": "El README, el registro de cambios y las notas de versión están ahora en inglés, con la versión en castellano al lado.",
@@ -1281,14 +1289,6 @@
         "es": "Versión 0.5.0: se puede exportar una imagen a WebP, ICO y BMP, con recorte y anclaje declarados; hay una orden para hacer el cuadrado de marca con el símbolo y otra para medir los colores por familia; la cola se puede pausar y reanudar, también desde la interfaz; la interfaz, rediseñada, se adapta a pantallas estrechas.",
         "gl": "Versión 0.5.0: pódese exportar unha imaxe a WebP, ICO e BMP, con recorte e ancoraxe declarados; hai unha orde para facer o cadrado de marca co símbolo e outra para medir as cores por familia; a cola pódese pausar e retomar, tamén desde a interface; a interface, redeseñada, adáptase a pantallas estreitas.",
         "en": "Version 0.5.0: an image can be exported to WebP, ICO and BMP, with declared crop and anchor; there is a command to make the brand square from the symbol and another to measure colours by family; the queue can be paused and resumed, also from the interface; the redesigned interface adapts to narrow screens."
-      }
-    },
-    {
-      "fecha": "2026-11-12",
-      "texto": {
-        "es": "La web de Galivelop ya usa imágenes e iconos del generador (portadas, iconos del inicio, ilustraciones y marcos), pedidos con la hoja de marca del portal.",
-        "gl": "A web de Galivelop xa usa imaxes e iconas do xerador (portadas, iconas do inicio, ilustracións e marcos), pedidas coa folla de marca do portal.",
-        "en": "The Galivelop website now uses images and icons from the generator (covers, home-page icons, illustrations and frames), requested with the portal’s brand sheet."
       }
     }
   ],

@@ -62,9 +62,9 @@
       "total": 6
     },
     "siguiente": {
-      "es": "las aprobaciones, la vista de cambios y git",
-      "gl": "as aprobacións, a vista de cambios e git",
-      "en": "approvals, the diff view and git"
+      "es": "abrir un repo y ver el estado de su flujo",
+      "gl": "abrir un repo e ver o estado do seu fluxo",
+      "en": "opening a repo and seeing its workflow state"
     },
     "codigo": "https://github.com/Zeldris/galivelop-ade",
     "imagen": "proyectos/galivelop-ade/proxima.webp"
