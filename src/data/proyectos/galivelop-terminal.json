@@ -7,7 +7,7 @@
   "tipo": "herramienta",
   "acento": "#6C5CE7",
   "icono": "proyectos/galivelop-terminal/icono.svg",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-11",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v1.0.7 · próxima: barrido del instalador",
-    "gl": "En desenvolvemento · v1.0.7 · próxima: varrido do instalador",
-    "en": "In development · v1.0.7 · next: installer clean-up"
+    "es": "En desarrollo · v1.1.1 · próxima: barrido del instalador y datos que faltan",
+    "gl": "En desenvolvemento · v1.1.1 · próxima: varrido do instalador e datos que faltan",
+    "en": "In development · v1.1.1 · next: installer clean-up and missing data"
   },
   "etiquetas": [
     "Claude Code",
@@ -67,32 +67,32 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.7",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.1.1",
       "etiqueta": {
-        "es": "Ver la versión 1.0.7",
-        "gl": "Ver a versión 1.0.7",
-        "en": "View version 1.0.7"
+        "es": "Ver la versión 1.1.1",
+        "gl": "Ver a versión 1.1.1",
+        "en": "View version 1.1.1"
       }
     }
   ],
   "descargas": {
-    "version": "1.0.7",
-    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.7/SHA256SUMS",
+    "version": "1.1.1",
+    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.1.1/SHA256SUMS",
     "archivos": [
       {
         "sistema": "linux",
         "formato": "appimage",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.7/galivelop-terminal-linux.AppImage"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.1.1/galivelop-terminal-linux.AppImage"
       },
       {
         "sistema": "linux",
         "formato": "deb",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.7/galivelop-terminal-linux.deb"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.1.1/galivelop-terminal-linux.deb"
       },
       {
         "sistema": "windows",
         "formato": "exe",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.0.7/galivelop-terminal-windows.exe",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.1.1/galivelop-terminal-windows.exe",
         "nota": {
           "es": "Windows puede avisar con SmartScreen porque el instalador aún no está firmado. Puedes comprobar su suma SHA256 antes de abrirlo.",
           "gl": "Windows pode avisar con SmartScreen porque o instalador aínda non está asinado. Podes comprobar a súa suma SHA256 antes de abrilo.",
@@ -292,9 +292,9 @@
         "en": "What the mod shows"
       },
       "intro": {
-        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.0.7.",
-        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.0.7.",
-        "en": "What shows up today in your Claude Code session, as it stands in version 1.0.7."
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.1.1.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.1.1.",
+        "en": "What shows up today in your Claude Code session, as it stands in version 1.1.1."
       },
       "items": [
         {
@@ -571,7 +571,9 @@
         "gl": "Licenza",
         "en": "Licence"
       },
-      "tecnologias": ["MIT"]
+      "tecnologias": [
+        "MIT"
+      ]
     }
   ],
   "hitos": [
@@ -648,19 +650,49 @@
     {
       "version": "1.1",
       "nombre": {
-        "es": "Barrido del instalador",
-        "gl": "Varrido do instalador",
-        "en": "Installer clean-up"
+        "es": "Vista Ayuda y estado de grun",
+        "gl": "Vista Axuda e estado de grun",
+        "en": "Help view and grun status"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Publicada el 11 de diciembre de 2026: una vista de Ayuda en el instalador, en español e inglés, el manual completo del mod en el README y, con grun a mano, la tabla de trabajo en segundo plano dice quién espera la GPU y la CPU.",
+        "gl": "Publicada o 11 de decembro de 2026: unha vista de Axuda no instalador, en español e inglés, o manual completo do mod no README e, con grun á man, a táboa de traballo en segundo plano di quen agarda a GPU e a CPU.",
+        "en": "Published on 11 December 2026: a Help view in the installer, in Spanish and English, the full manual of the mod in the README and, with grun at hand, the background work table says who is waiting for the GPU and the CPU."
+      }
+    },
+    {
+      "version": "1.2",
+      "nombre": {
+        "es": "Barrido del instalador y datos que faltan",
+        "gl": "Varrido do instalador e datos que faltan",
+        "en": "Installer clean-up and missing data"
       },
       "estado": "pendiente",
       "detalle": {
-        "es": "Repasar el instalador, enseñar más datos en el panel y en la línea de estado, añadir una vista de Ayuda al instalador y decir por qué está esperando un modelo de IA local.",
-        "gl": "Repasar o instalador, amosar máis datos no panel e na liña de estado, engadir unha vista de Axuda ao instalador e dicir por que está a agardar un modelo de IA local.",
-        "en": "Go over the installer, show more data in the panel and the status line, add a Help view to the installer and say why a local AI model is waiting."
+        "es": "Repasar detalles del instalador y enseñar en el panel y en la línea de estado datos que hoy no salen, como el uso de los modelos locales.",
+        "gl": "Repasar detalles do instalador e amosar no panel e na liña de estado datos que hoxe non saen, como o uso dos modelos locais.",
+        "en": "Go over the installer's details and show in the panel and the status line data that is missing today, such as the use of local models."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-11",
+      "texto": {
+        "es": "Versiones 1.1.0 y 1.1.1: el instalador estrena una vista de Ayuda, en español e inglés, con qué es Galivelop Terminal, qué toca en tu equipo, preguntas frecuentes, privacidad y licencias; el README trae el manual completo del mod. Y si tienes grun de galivelop-runtime, la tabla de trabajo en segundo plano dice quién tiene la GPU y la CPU, quién espera y qué modelos de Ollama están cargados sin GPU. El mod pasa a grun la dirección de Ollama de OLLAMA_HOST. Falta verlo en pantalla.",
+        "gl": "Versións 1.1.0 e 1.1.1: o instalador estrea unha vista de Axuda, en español e inglés, con que é Galivelop Terminal, que toca no teu equipo, preguntas frecuentes, privacidade e licenzas; o README trae o manual completo do mod. E se tes grun de galivelop-runtime, a táboa de traballo en segundo plano di quen ten a GPU e a CPU, quen espera e que modelos de Ollama están cargados sen GPU. O mod pasa a grun o enderezo de Ollama de OLLAMA_HOST. Falta velo en pantalla.",
+        "en": "Versions 1.1.0 and 1.1.1: the installer gets a Help view, in Spanish and English, covering what Galivelop Terminal is, what it touches on your machine, frequently asked questions, privacy and licences; the README carries the full manual of the mod. And if you have galivelop-runtime's grun, the background work table says who holds the GPU and the CPU, who is waiting and which Ollama models are loaded without a GPU. The mod passes the Ollama address from OLLAMA_HOST on to grun. Still to be seen on screen."
+      }
+    },
+    {
+      "fecha": "2026-12-10",
+      "texto": {
+        "es": "Versiones 1.0.8 a 1.0.12: arreglos y pruebas por debajo. El instalador avisa de las carpetas de proyecto que no existen o no contestan, y lo dice también en inglés; y lo que se ve en GitHub (README, notas de versión) va primero en inglés. Medida indicativa en Konsole: Claude Code ocupa 144 MiB sin el mod y 173 MiB con él.",
+        "gl": "Versións 1.0.8 a 1.0.12: arranxos e probas por debaixo. O instalador avisa dos cartafoles de proxecto que non existen ou non contestan, e dío tamén en inglés; e o que se ve en GitHub (README, notas de versión) vai primeiro en inglés. Medida indicativa en Konsole: Claude Code ocupa 144 MiB sen o mod e 173 MiB con el.",
+        "en": "Versions 1.0.8 to 1.0.12: fixes and tests under the hood. The installer warns about project folders that no longer exist or do not answer, and says so in English too; and what you see on GitHub (README, release notes) now comes in English first. Indicative measure in Konsole: Claude Code takes 144 MiB without the mod and 173 MiB with it."
+      }
+    },
     {
       "fecha": "2026-12-09",
       "texto": {
@@ -756,22 +788,6 @@
         "gl": "Temas de terminal Galivelop, escuro e claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal e Windows Terminal.",
         "en": "Galivelop terminal themes, dark and light, for Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal and Windows Terminal."
       }
-    },
-    {
-      "fecha": "2026-12-04",
-      "texto": {
-        "es": "La temperatura de la máquina también sale con CPU Intel y con GPU AMD antiguas.",
-        "gl": "A temperatura da máquina tamén sae con CPU Intel e con GPU AMD antigas.",
-        "en": "Machine temperature now also shows with Intel CPUs and older AMD GPUs."
-      }
-    },
-    {
-      "fecha": "2026-12-04",
-      "texto": {
-        "es": "El instalador estrena interfaz con la marca Galivelop, en castellano e inglés.",
-        "gl": "O instalador estrea interface coa marca Galivelop, en castelán e inglés.",
-        "en": "The installer gets an interface with the Galivelop brand, in Spanish and English."
-      }
     }
   ],
   "cifras": [
@@ -808,7 +824,7 @@
       }
     },
     {
-      "valor": "5 / 6",
+      "valor": "6 / 7",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",
