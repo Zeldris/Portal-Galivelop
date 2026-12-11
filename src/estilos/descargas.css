@@ -62,7 +62,7 @@
   gap: var(--espacio-18);
 }
 
-/* El bloque «Próximamente» de arriba: el marketplace aún no existe, así que va discreto y sin botón. */
+/* El bloque «Próximamente» de arriba: el marketplace es beta, así que va discreto, con borde discontinuo. */
 .descargas-proximo {
   display: flex;
   flex-direction: column;
@@ -79,6 +79,7 @@
   line-height: 1.1;
 }
 
-.descargas-proximo .proxima-etiqueta {
+.descargas-proximo .proxima-etiqueta,
+.descargas-proximo .boton {
   align-self: flex-start;
 }

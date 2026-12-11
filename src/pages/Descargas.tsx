@@ -8,7 +8,7 @@ import type { SistemaDescarga } from '../data/tipos';
 import { useIdioma } from '../i18n/Idioma';
 
 /**
- * `/descargas`: los instaladores de los proyectos con `descargas` en su ficha. Arriba, el bloque «Próximamente» de
+ * `/descargas`: los instaladores de los proyectos con `descargas` en su ficha. Arriba, el enlace (beta) a
  * Galivelop Marketplace. El botón del sistema del visitante va primero y destacado; sin JS (página estática), todos
  * iguales.
  */
@@ -47,9 +47,12 @@ export function Descargas() {
         </header>
 
         <div className="descargas-proximo">
-          <span className="proxima-etiqueta">{t('proximamente.titulo')}</span>
+          <span className="proxima-etiqueta">{t('descargas.market.beta')}</span>
           <h2>{t('descargas.market.titulo')}</h2>
           <p>{t('descargas.market.texto')}</p>
+          <a className="boton boton-secundario" href={t('descargas.market.url')}>
+            {t('descargas.market.boton')} <ExternalLink size={14} />
+          </a>
         </div>
 
         <ul className="descargas-lista">

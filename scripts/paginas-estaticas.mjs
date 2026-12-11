@@ -526,7 +526,7 @@ function cuerpo(pg) {
       const botones = d.archivos.map((a) => `<li><a href="${a.url}">${esc(etiquetaDescarga(a))}</a>${a.nota ? ` · ${esc(a.nota[i])}` : ''}</li>`).join('');
       return `<article id="${x.slug}"><h2>${esc(x.nombre)}</h2><p>${esc(T(i, 'productos.version').replace('{version}', d.version))}</p><ul>${botones}</ul><p><a href="${d.sumas}">${esc(T(i, 'descargas.sumas'))}</a> · <a href="${urlDe(i, `proyectos/${x.slug}`)}">${esc(T(i, 'descargas.ficha').replace('{nombre}', x.nombre))}</a></p></article>`;
     }).join('');
-    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'descargas.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'descargas.intro'))}</p><section><p>${esc(PROXIMAMENTE[i])}</p><h2>${esc(T(i, 'descargas.market.titulo'))}</h2><p>${esc(T(i, 'descargas.market.texto'))}</p></section>${bloques}<p>${esc(T(i, 'descargas.mas'))}</p></main>`;
+    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'descargas.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'descargas.intro'))}</p><section><p>${esc(T(i, 'descargas.market.beta'))}</p><h2>${esc(T(i, 'descargas.market.titulo'))}</h2><p>${esc(T(i, 'descargas.market.texto'))}</p><p><a href="${esc(T(i, 'descargas.market.url'))}">${esc(T(i, 'descargas.market.boton'))}</a></p></section>${bloques}<p>${esc(T(i, 'descargas.mas'))}</p></main>`;
   }
   if (pg.ruta === 'diario') {
     const i = pg.idioma;
