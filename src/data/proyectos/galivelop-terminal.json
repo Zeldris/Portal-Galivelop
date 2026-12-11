@@ -6,6 +6,7 @@
   "estado": "desarrollo",
   "tipo": "herramienta",
   "acento": "#6C5CE7",
+  "icono": "proyectos/galivelop-terminal/icono.svg",
   "actualizado": "2026-12-10",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
