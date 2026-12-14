@@ -190,7 +190,10 @@
     }
   ],
   "privateCheck": {
-    "requireNames": "never"
+    "requireNames": "never",
+    "allowEmails": [
+      "alvarogarciagrana@gmail.com"
+    ]
   },
   "gvsd": {
     "enabled": true
