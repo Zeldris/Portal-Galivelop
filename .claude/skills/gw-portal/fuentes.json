@@ -152,6 +152,14 @@
       },
       "etiquetas": true
     },
+    "Zeldris/galivelop": {
+      "destino": "ignorar",
+      "motivo": "web de empresa, privada; no es un proyecto del taller (2026-12-14)"
+    },
+    "Zeldris/galivelop-social-manage": {
+      "destino": "ignorar",
+      "motivo": "herramienta interna de difusión, privada (2026-12-14)"
+    },
     "Zeldris/galivelop-developer": {
       "destino": "ignorar",
       "motivo": "producto privado, ADR 0005, se mantiene a mano"
