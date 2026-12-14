@@ -9,7 +9,7 @@
   "cabecera": "captura",
   "icono": "proyectos/toveriai/icono.png",
   "contacto": "web.admin.toveriai@gmail.com",
-  "actualizado": "2026-12-07",
+  "actualizado": "2026-12-14",
   "categoria": {
     "es": "Plataforma web · Verificación de noticias con IA",
     "gl": "Plataforma web · Verificación de novas con IA",
@@ -683,6 +683,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-11",
+      "texto": {
+        "es": "Cambiar el correo de una cuenta es más seguro: las sesiones abiertas con el anterior dejan de valer y no puede quedar el mismo correo en dos cuentas.",
+        "gl": "Cambiar o correo dunha conta é máis seguro: as sesións abertas co anterior deixan de valer e non pode quedar o mesmo correo en dúas contas.",
+        "en": "Changing an account’s email is safer: sessions opened with the old one stop working and two accounts cannot end up with the same email."
+      }
+    },
     {
       "fecha": "2026-12-07",
       "texto": {

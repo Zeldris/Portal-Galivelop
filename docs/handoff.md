@@ -14,6 +14,7 @@ Se actualiza en cada commit. Reglas en [`CLAUDE.md`](../CLAUDE.md).
 | **Tests** | `npm run check`: tsc 0 errores, `prettier --check` de `src/`, stylelint (`tools/qa/stylelint.sh`; sin los paquetes de `front.py install` avisa y sigue), vitest y `tools/qa/tests/test-ganchos.sh`. `npm run build` correcto (105 páginas estáticas, sitemap, robots, llms y feeds) |
 
 ### Para la próxima publicación
+  - **Pasada completa (2026-12-14):** por decidir `ignorar` para `galivelop` y `galivelop-social-manage` (privados) y el estado del hito 1.12 de toVeriAI.
   - **`/gw-portal` aplicar (2026-12-14, `claude/portal-aplicar-1210`; contenido y la skill):** Image Generator 0.11.1, Terminal 1.2.5, Voice Generator 0.3.0 (hitos como `docs/plan.md`), Workflow 0.11.0; próximamente con Share Dealer (4/10), Marketplace 3/7 y ADE. Audio pendiente: `docs/records/pedido-voces-2026-12-14.md` (**P-p7yfm1**, 30 audios; guiones sin tocar hasta que lleguen, con cambios de `enfoques` al final).
   - **Galivelop Marketplace (2026-12-11; contenido):** a próximamente (Q-95). Imágenes entregadas: filas 75-76 de `docs/marca.md` y `docs/records/pedido-generador-2026-12-11.md` (**P-1ksw3b**, acento `#1a85c8` confirmado, Q-97). Nota viva del 2026-12-10 (monograma de Terminal) a `pending.md`. Enlace beta en /descargas (P-37qzyb, 2026-12-11): la 0.1.0 y GVTerm en `catalog.json` ya estaban publicados; bloque con «Beta», texto y botón a https://zeldris.github.io/galivelop-marketplace/ en es/gl/en, también en la página estática.
   - **`/gw-portal` aplicar (2026-12-11, `claude/portal-aplicar-1210`; solo contenido):** audio pendiente (guion sin tocar hasta que llegue, `docs/records/pedido-voces-2026-12-11.md`, P-5ggw3p): image-generator 02, terminal 02 y 06 (los de la 1.0.7 recién integrados ya quedan viejos). Tarkor con cabecera de emblema a la derecha e icono en oro; Terminal con icono GVT. La OG de Tarkor en oro llegó el 12-14. Ese pedido de voces queda sustituido por el del 12-14.
@@ -42,6 +43,7 @@ Aquí se apunta lo que está en la rama de trabajo y aún no en `main`. Todo lo 
 
 ## Hecho
 
+- **2026-12-14 · `/gw-portal`, pasada completa:** solo cambia toVeriAI (novedad 2026-12-11); sin pedidos nuevos.
 - **2026-12-14 · `/gw-portal` aplicar (`claude/portal-aplicar-1210`):** fichas, próximamente (entra Share Dealer, traído de `claude/productos-clientes` sin las páginas de clientes) y pedido de 30 audios; check y build en verde.
 - **2026-12-14 · Entregas de imágenes (`claude/portal-aplicar-1210`):** OG de Tarkor en oro (fila 74, q1438 recoloreado; plantilla `tarkor-og.html` y `ogAlt` al oro), icono GVMK y tarjeta q2069 del Marketplace (filas 75-76) enlazados en `proximamente.json`. El icono de la fila 73 ya estaba integrado. OG con Playwright de `~/.local/node-tools` (`NODE_PATH`) y Pillow en un venv. `docs/marca.md` separa «Núcleo común» y «Línea de taller» y menciona la línea de empresa (P-0jr352), sin cambiar valores. `gv-logo.svg` y su PNG, planos y con chaflán como `MarcaGV` (aviso A-bnjn5a). Invitaciones de Discord por origen en la web y el README (P-5j564g, aceptada).
 
