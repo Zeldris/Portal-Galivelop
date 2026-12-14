@@ -16,13 +16,15 @@ En que punto está? Está en desenvolvemento, co código aberto. A última versi
 
 ### `galivelop-image-generator` · `02-vistazo` · en
 
-Where does it stand? It is in development, with open code. The latest published version is zero point nine point one, with the score and discard fine-tuned: each attempt gets a score, and the worst ones can be set aside and brought back later. Next comes the workshop, with assets and delivery, version zero point ten. Important things are still missing, and we tell you anyway: checking by hand on the Steam Deck the full path through the interface, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's### `galivelop-terminal` · `02-vistazo` · es
+Where does it stand? It is in development, with open code. The latest published version is zero point nine point one, with the score and discard fine-tuned: each attempt gets a score, and the worst ones can be set aside and brought back later. Next comes the workshop, with assets and delivery, version zero point ten. Important things are still missing, and we tell you anyway: checking by hand on the Steam Deck the full path through the interface, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's new section, further down.
+
+### `galivelop-terminal` · `02-vistazo` · es
 
 ¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto uno punto uno, del once de diciembre. El instalador estrena una vista de Ayuda, en español y en inglés, y el mod tiene su manual completo. Si tienes grun a mano, la tabla de trabajo en segundo plano dice quién espera la tarjeta gráfica y el procesador. El instalador, los temas y el mod están probados en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente es un barrido del instalador y enseñar datos que hoy faltan. Lo último que ha cambiado lo tienes en las novedades, más abajo.
 
 ### `galivelop-terminal` · `02-vistazo` · gl
 
-En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto un punto un, do once de decembro. O instalador estrea unha vista de Axuda, en español e en inglés, e o mod ten o seu manual completo. Se tes grun á man, a táboa de traballo en segundo plano di quen agarda a tarxeta gráfica e o procesador. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte é un varrido do instalador e amosar datos que hoxe faltan. O último que cambiou tes nas novidades, máis abaixo.
+En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto un punto un, do once de decembro. O instalador estrea unha vista de Axuda, en español e en inglés, e o mod ten o seu manual completo. Se tes grun á man, a táboa de traballo en segundo plano di quen agarda a tarxeta gráfica e o procesador. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte é un varrido do instalador e amosar datos que hoxe faltan. O último que cambiou tenolo nas novidades, máis abaixo.
 
 ### `galivelop-terminal` · `02-vistazo` · en
 

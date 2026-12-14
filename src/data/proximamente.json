@@ -74,6 +74,7 @@
     "tipo": "herramienta",
     "nombre": "Galivelop Marketplace",
     "acento": "#1a85c8",
+    "iconoPropio": "proyectos/galivelop-marketplace/icono.svg",
     "icono": "globe",
     "lema": {
       "es": "Un solo sitio para descargar los productos Galivelop: el instalador de cada proyecto, con su suma de comprobación.",
@@ -89,6 +90,7 @@
       "gl": "todos os produtos no catálogo",
       "en": "all the products in the catalogue"
     },
-    "codigo": "https://github.com/Zeldris/galivelop-marketplace"
+    "codigo": "https://github.com/Zeldris/galivelop-marketplace",
+    "imagen": "proyectos/galivelop-marketplace/proxima.webp"
   }
 ]
