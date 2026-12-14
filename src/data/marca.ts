@@ -10,7 +10,7 @@ export const MARCA = {
   /** Licencia de los textos e imágenes propias (el aviso legal enlaza la misma). */
   licenciaContenido: 'https://creativecommons.org/licenses/by/4.0/',
   github: 'https://github.com/Zeldris',
-  discord: 'https://discord.gg/HWakpsAv3V',
+  discord: 'https://discord.gg/4pEBPb8YNr',
 };
 
 /** Portada de la marca por estado (recurso 6, en `public/`): fondo velado de las fichas con `cabecera: "color"`. */
