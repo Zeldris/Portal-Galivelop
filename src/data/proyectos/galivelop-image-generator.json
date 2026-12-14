@@ -7,7 +7,7 @@
   "tipo": "servicio",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-14",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.9.1 · próxima: taller, recursos y entrega",
-    "gl": "En desenvolvemento · v0.9.1 · próxima: obradoiro, recursos e entrega",
-    "en": "In development · v0.9.1 · next: workshop, assets and delivery"
+    "es": "En desarrollo · v0.11.1 · próxima: instalador",
+    "gl": "En desenvolvemento · v0.11.1 · próxima: instalador",
+    "en": "In development · v0.11.1 · next: installer"
   },
   "etiquetas": [
     {
@@ -77,11 +77,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.9.1",
+      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.11.1",
       "etiqueta": {
-        "es": "Ver la versión 0.9.1",
-        "gl": "Ver a versión 0.9.1",
-        "en": "View version 0.9.1"
+        "es": "Ver la versión 0.11.1",
+        "gl": "Ver a versión 0.11.1",
+        "en": "View version 0.11.1"
       }
     }
   ],
@@ -331,9 +331,9 @@
       "en": "The answer is a per-machine service that knows nothing about any project’s domain: it takes requests (a key and an image profile), generates several attempts, lets you mark a chosen one and delivers it as a PNG with a manifest saying which model, which parameters and which seed produced it, so it can be reproduced. It speaks through a local HTTP API, the gimg command and a three-screen web interface. Its repository and command keep the working name: galivelop-image-generator and gimg."
     },
     {
-      "es": "Hoy el servicio está publicado en su versión 0.9.0, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la medida de marca, la hoja de marca como datos, la pieza de marca, la nota y el descarte de intentos, una API local y una interfaz en el navegador. Falta comprobar a mano en la Steam Deck el recorrido completo de la interfaz y el arranque bajo demanda, y el piloto con World-Maker-Fantasy.",
-      "gl": "Hoxe o servizo está publicado na súa versión 0.9.0, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a medida de marca, a folla de marca como datos, a peza de marca, a nota e o descarte de intentos, unha API local e unha interface no navegador. Falta comprobar a man na Steam Deck o percorrido completo da interface e o arranque baixo demanda, e o piloto con World-Maker-Fantasy.",
-      "en": "Today the service is published as version 0.9.0, with the code open under the MIT licence: requests, attempts, chosen one, delivery, queue and log, the real engine with its installer, text and logo composed over the image, brand measurement, the brand sheet as data, the brand piece, scoring and discarding of attempts, a local API and a browser interface. Still to check by hand on the Steam Deck: the full walk-through of the interface and the on-demand start, plus the pilot with World-Maker-Fantasy."
+      "es": "Hoy el servicio está publicado en su versión 0.11.1, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega por carpetas, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la hoja de marca como datos y editable, el taller, los recursos del proyecto como referencia, la nota y el descarte de intentos, una bandeja para los juicios, una API local y una interfaz en el navegador. Lo que está en marcha es un instalador de la aplicación. Falta probar a mano el recorrido completo de la interfaz y la bandeja, y el piloto con World-Maker-Fantasy.",
+      "gl": "Hoxe o servizo está publicado na súa versión 0.11.1, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega por cartafoles, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a folla de marca como datos e editable, o obradoiro, os recursos do proxecto como referencia, a nota e o descarte de intentos, unha bandexa para os xuízos, unha API local e unha interface no navegador. O que está en marcha é un instalador da aplicación. Falta probar á man o percorrido completo da interface e a bandexa, e o piloto con World-Maker-Fantasy.",
+      "en": "Today the service is published as version 0.11.1, with open source code under the MIT license: orders, attempts, the chosen one, delivery to folders, queue and log, the real engine with its installer, text and logo composed over the image, the brand sheet as editable data, the workshop, project resources as references, grading and discarding of attempts, a tray for the judgements, a local API and a browser interface. An installer for the application is in progress. Still to be tried by hand: the whole interface flow and the tray, and the pilot with World-Maker-Fantasy."
     },
     {
       "es": "Las imágenes e iconos de esta web salen del generador: las portadas por estado de las fichas, los iconos y separadores del inicio, el marco de los retratos, las ilustraciones de la página 404, de los formularios y de «Cómo funciona», las cabeceras del equipo y de novedades, los iconos de los grupos y los marcadores del avance de las fichas, la banda de «¿Quieres participar?», los avisos de lista vacía y de error, las tarjetas de «próximamente» y el icono de Galivelop-workflow. Se pidieron con la hoja de marca del portal, se eligió un intento de cada pedido y los iconos se pasaron a vector con la propia orden gimg.",
@@ -461,9 +461,9 @@
         "en": "Browser interface"
       },
       "texto": {
-        "es": "Tres pantallas, en castellano e inglés: pedidos, comparar y elegir intentos, cola y plantillas.",
-        "gl": "Tres pantallas, en castelán e inglés: pedidos, comparar e elixir intentos, cola e modelos de composición.",
-        "en": "Three screens, in Spanish and English: requests, compare and choose attempts, queue and templates."
+        "es": "En castellano e inglés: pedidos, comparar y elegir intentos, cola, plantillas, marca y bandeja.",
+        "gl": "En castelán e inglés: pedidos, comparar e elixir intentos, cola, patróns, marca e bandexa.",
+        "en": "In Spanish and English: orders, comparing and choosing attempts, queue, templates, brand and tray."
       }
     }
   ],
@@ -610,9 +610,9 @@
             "en": "API and interface"
           },
           "texto": {
-            "es": "Una API local que solo escucha en este equipo y una interfaz de tres pantallas; el servicio arranca al hacer un pedido y se para tras un rato sin uso.",
-            "gl": "Unha API local que só escoita neste equipo e unha interface de tres pantallas; o servizo arranca ao facer un pedido e párase tras un anaco sen uso.",
-            "en": "A local API that only listens on this machine and a three-screen interface; the service starts when a request is made and stops after a while unused."
+            "es": "Una API local que solo escucha en este equipo y una interfaz en el navegador; el servicio arranca al hacer un pedido y se para tras un rato sin uso.",
+            "gl": "Unha API local que só escoita neste equipo e unha interface no navegador; o servizo arranca ao facer un pedido e párase tras un anaco sen uso.",
+            "en": "A local API that only listens on this machine and a browser interface; the service starts when an order is made and stops after a while without use."
           }
         }
       ]
@@ -1117,7 +1117,7 @@
         "gl": "Obradoiro, recursos e entrega",
         "en": "Workshop, resources and delivery"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
         "es": "Pasos del taller por tipo de pieza, recursos del proyecto como referencia, edición de la hoja desde la interfaz y entrega por carpetas.",
         "gl": "Pasos do obradoiro por tipo de peza, recursos do proxecto como referencia, edición da folla desde a interface e entrega por cartafoles.",
@@ -1131,11 +1131,25 @@
         "gl": "Bandexa",
         "en": "Inbox"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
         "es": "Una bandeja donde el servicio deja los juicios que necesita y se contestan sin salir de la interfaz.",
         "gl": "Unha bandexa onde o servizo deixa os xuízos que precisa e se contestan sen saír da interface.",
         "en": "An inbox where the service leaves the judgments it needs and they are answered without leaving the interface."
+      }
+    },
+    {
+      "version": "0.12",
+      "nombre": {
+        "es": "Instalador",
+        "gl": "Instalador",
+        "en": "Installer"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "Instalar, actualizar y desinstalar la aplicación sin clonar el repositorio. En marcha.",
+        "gl": "Instalar, actualizar e desinstalar a aplicación sen clonar o repositorio. En marcha.",
+        "en": "Installing, updating and uninstalling the application without cloning the repository. In progress."
       }
     },
     {
@@ -1179,6 +1193,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-14",
+      "texto": {
+        "es": "Publicadas las versiones 0.10.0, 0.10.3, 0.11.0 y 0.11.1: recursos del proyecto, edición de la hoja de marca, taller enlazado y entrega por carpetas; comprobaciones de las reglas de marca con «gimg check»; y la bandeja, donde el servicio deja los juicios que necesita y se contestan sin salir de la interfaz. La bandeja aún está por probar a mano.",
+        "gl": "Publicadas as versións 0.10.0, 0.10.3, 0.11.0 e 0.11.1: recursos do proxecto, edición da folla de marca, obradoiro ligado e entrega por cartafoles; comprobacións das regras de marca con «gimg check»; e a bandexa, onde o servizo deixa os xuízos que precisa e se contestan sen saír da interface. A bandexa aínda está por probar á man.",
+        "en": "Versions 0.10.0, 0.10.3, 0.11.0 and 0.11.1 are out: project resources, brand sheet editing, a linked workshop and delivery to folders; brand rule checks with “gimg check”; and the tray, where the service leaves the judgements it needs and they are answered without leaving the interface. The tray still has to be tried by hand."
+      }
+    },
     {
       "fecha": "2026-12-10",
       "texto": {
@@ -1282,14 +1304,6 @@
         "gl": "Xa se pode engadir un prompt negativo ao pedido, na liña de ordes, na API e na interface, e queda gardado no intento e no manifesto de entrega. Ademais, o obradoiro de marca escolle só o espazado do nome segundo a tipografía e non pisa arquivos xa feitos sen confirmación.",
         "en": "A negative prompt can now be added to a request, from the command line, the API and the interface, and it is kept in the attempt and in the delivery manifest. The brand workshop also picks the name spacing from the typeface and no longer overwrites existing files without confirmation."
       }
-    },
-    {
-      "fecha": "2026-11-13",
-      "texto": {
-        "es": "Versión 0.5.0: se puede exportar una imagen a WebP, ICO y BMP, con recorte y anclaje declarados; hay una orden para hacer el cuadrado de marca con el símbolo y otra para medir los colores por familia; la cola se puede pausar y reanudar, también desde la interfaz; la interfaz, rediseñada, se adapta a pantallas estrechas.",
-        "gl": "Versión 0.5.0: pódese exportar unha imaxe a WebP, ICO e BMP, con recorte e ancoraxe declarados; hai unha orde para facer o cadrado de marca co símbolo e outra para medir as cores por familia; a cola pódese pausar e retomar, tamén desde a interface; a interface, redeseñada, adáptase a pantallas estreitas.",
-        "en": "Version 0.5.0: an image can be exported to WebP, ICO and BMP, with declared crop and anchor; there is a command to make the brand square from the symbol and another to measure colours by family; the queue can be paused and resumed, also from the interface; the redesigned interface adapts to narrow screens."
-      }
     }
   ],
   "cifras": [
@@ -1318,7 +1332,7 @@
       }
     },
     {
-      "valor": "7 / 12",
+      "valor": "9 / 13",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

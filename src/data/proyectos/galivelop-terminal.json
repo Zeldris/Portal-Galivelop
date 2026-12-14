@@ -7,7 +7,7 @@
   "tipo": "herramienta",
   "acento": "#6C5CE7",
   "icono": "proyectos/galivelop-terminal/icono.svg",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-14",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v1.1.1 · próxima: barrido del instalador y datos que faltan",
-    "gl": "En desenvolvemento · v1.1.1 · próxima: varrido do instalador e datos que faltan",
-    "en": "In development · v1.1.1 · next: installer clean-up and missing data"
+    "es": "En desarrollo · v1.2.5 · próxima: los datos de la máquina",
+    "gl": "En desenvolvemento · v1.2.5 · próxima: os datos da máquina",
+    "en": "In development · v1.2.5 · next: machine data"
   },
   "etiquetas": [
     "Claude Code",
@@ -67,32 +67,32 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.1.1",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.2.5",
       "etiqueta": {
-        "es": "Ver la versión 1.1.1",
-        "gl": "Ver a versión 1.1.1",
-        "en": "View version 1.1.1"
+        "es": "Ver la versión 1.2.5",
+        "gl": "Ver a versión 1.2.5",
+        "en": "View version 1.2.5"
       }
     }
   ],
   "descargas": {
-    "version": "1.1.1",
-    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.1.1/SHA256SUMS",
+    "version": "1.2.5",
+    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/SHA256SUMS",
     "archivos": [
       {
         "sistema": "linux",
         "formato": "appimage",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.1.1/galivelop-terminal-linux.AppImage"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/galivelop-terminal-linux.AppImage"
       },
       {
         "sistema": "linux",
         "formato": "deb",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.1.1/galivelop-terminal-linux.deb"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/galivelop-terminal-linux.deb"
       },
       {
         "sistema": "windows",
         "formato": "exe",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.1.1/galivelop-terminal-windows.exe",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/galivelop-terminal-windows.exe",
         "nota": {
           "es": "Windows puede avisar con SmartScreen porque el instalador aún no está firmado. Puedes comprobar su suma SHA256 antes de abrirlo.",
           "gl": "Windows pode avisar con SmartScreen porque o instalador aínda non está asinado. Podes comprobar a súa suma SHA256 antes de abrilo.",
@@ -292,9 +292,9 @@
         "en": "What the mod shows"
       },
       "intro": {
-        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.1.1.",
-        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.1.1.",
-        "en": "What shows up today in your Claude Code session, as it stands in version 1.1.1."
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.2.5.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.2.5.",
+        "en": "What shows in your Claude Code session today, as of version 1.2.5."
       },
       "items": [
         {
@@ -316,9 +316,9 @@
             "en": "/gvterm panel"
           },
           "texto": {
-            "es": "El estado completo en una pantalla, con la tabla del trabajo en segundo plano incluida. Con /gvterm full, a ventana entera; con /gvterm mini, un resumen de una fila sobre el prompt.",
-            "gl": "O estado completo nunha pantalla, coa táboa do traballo en segundo plano incluída. Con /gvterm full, a ventá enteira; con /gvterm mini, un resumo dunha fila sobre o prompt.",
-            "en": "The full status on one screen, background-work table included. With /gvterm full, full-window; with /gvterm mini, a one-row summary above the prompt."
+            "es": "El panel tiene cinco vistas: General, Sesión, Máquina, Procesos y Ecosistema, con las teclas 1 a 5. Con /gvterm full, a ventana entera; con /gvterm mini, un resumen de una fila sobre el prompt.",
+            "gl": "O panel ten cinco vistas: Xeral, Sesión, Máquina, Procesos e Ecosistema, coas teclas 1 a 5. Con /gvterm full, a ventá enteira; con /gvterm mini, un resumo dunha fila sobre o prompt.",
+            "en": "The panel has five views: Overview, Session, Machine, Processes and Ecosystem, on keys 1 to 5. With /gvterm full, the whole window; with /gvterm mini, a one-row summary above the prompt."
           }
         },
         {
@@ -664,19 +664,41 @@
     {
       "version": "1.2",
       "nombre": {
-        "es": "Barrido del instalador y datos que faltan",
-        "gl": "Varrido do instalador e datos que faltan",
-        "en": "Installer clean-up and missing data"
+        "es": "Vistas del panel y barrido",
+        "gl": "Vistas do panel e varrido",
+        "en": "Panel views and clean-up"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "Repasar detalles del instalador y enseñar en el panel y en la línea de estado datos que hoy no salen, como el uso de los modelos locales.",
-        "gl": "Repasar detalles do instalador e amosar no panel e na liña de estado datos que hoxe non saen, como o uso dos modelos locais.",
-        "en": "Go over the installer's details and show in the panel and the status line data that is missing today, such as the use of local models."
+        "es": "El panel con cinco vistas, más datos (commits por detrás de origin, CI y su commit, ritmo de los límites, tokens hasta compactar y la pregunta abierta más antigua) y arreglos del instalador. Falta verlo en pantalla.",
+        "gl": "O panel con cinco vistas, máis datos (commits por detrás de origin, CI e o seu commit, ritmo dos límites, tokens ata compactar e a pregunta aberta máis antiga) e arranxos do instalador. Falta velo en pantalla.",
+        "en": "The panel with five views, more data (commits behind origin, CI and its commit, limit pace, tokens left before compaction and the oldest open question) and installer fixes. Still to be seen on screen."
+      }
+    },
+    {
+      "version": "1.3",
+      "nombre": {
+        "es": "La máquina",
+        "gl": "A máquina",
+        "en": "The machine"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "Memoria, disco, batería, red y gráfica en el panel y en la línea de estado.",
+        "gl": "Memoria, disco, batería, rede e gráfica no panel e na liña de estado.",
+        "en": "Memory, disk, battery, network and graphics card in the panel and the status line."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-14",
+      "texto": {
+        "es": "Versiones 1.2.0 a 1.2.5: el panel pasa a tener cinco vistas (General, Sesión, Máquina, Procesos y Ecosistema) y enseña más datos, como el ritmo de los límites o los tokens que quedan hasta compactar; el resumen de una fila suma los límites y la rama; y hay arreglos del instalador, del mod y de sus tests. Falta verlo en pantalla.",
+        "gl": "Versións 1.2.0 a 1.2.5: o panel pasa a ter cinco vistas (Xeral, Sesión, Máquina, Procesos e Ecosistema) e amosa máis datos, como o ritmo dos límites ou os tokens que quedan ata compactar; o resumo dunha fila suma os límites e a rama; e hai arranxos do instalador, do mod e dos seus tests. Falta velo en pantalla.",
+        "en": "Versions 1.2.0 to 1.2.5: the panel now has five views (Overview, Session, Machine, Processes and Ecosystem) and shows more data, such as the pace of the limits or the tokens left before compaction; the one-row summary adds limits and branch; and there are fixes to the installer, the mod and its tests. Still to be seen on screen."
+      }
+    },
     {
       "fecha": "2026-12-11",
       "texto": {
@@ -780,14 +802,6 @@
         "gl": "Publicada a versión 0.1.0: o repositorio pártese en mod, instalador e temas, e chega o instalador de escritorio para Linux e Windows.",
         "en": "Version 0.1.0 published: the repository splits into mod, installer and themes, and the desktop installer for Linux and Windows arrives."
       }
-    },
-    {
-      "fecha": "2026-12-04",
-      "texto": {
-        "es": "Temas de terminal Galivelop, oscuro y claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal y Windows Terminal.",
-        "gl": "Temas de terminal Galivelop, escuro e claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal e Windows Terminal.",
-        "en": "Galivelop terminal themes, dark and light, for Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal and Windows Terminal."
-      }
     }
   ],
   "cifras": [
@@ -824,7 +838,7 @@
       }
     },
     {
-      "valor": "6 / 7",
+      "valor": "7 / 8",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

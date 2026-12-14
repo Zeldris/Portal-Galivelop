@@ -8,7 +8,7 @@
   "acento": "#3D6FD9",
   "icono": "proyectos/galivelop-workflow/icono.svg",
   "cabecera": "color",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-14",
   "categoria": {
     "es": "Herramienta · Flujo de trabajo para agentes de IA",
     "gl": "Ferramenta · Fluxo de traballo para axentes de IA",
@@ -37,9 +37,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.10.2 · próxima la 0.11, y luego la 1.0 como versión base",
-    "gl": "En desenvolvemento · v0.10.2 · próxima a 0.11, e logo a 1.0 como versión base",
-    "en": "In development · v0.10.2 · next up: 0.11, then 1.0 as the base version"
+    "es": "En desarrollo · v0.11.0 · próxima la 1.0, versión base",
+    "gl": "En desenvolvemento · v0.11.0 · próxima a 1.0, versión base",
+    "en": "In development · v0.11.0 · next: 1.0, the base version"
   },
   "etiquetas": ["Claude Code", "AGENTS.md", "Agent Skills", "Bash", "Python", "Git hooks"],
   "ogAlt": {
@@ -70,11 +70,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.10.2",
+      "url": "https://github.com/Zeldris/Galivelop-workflow/releases/tag/v0.11.0",
       "etiqueta": {
-        "es": "Ver la versión 0.10.2",
-        "gl": "Ver a versión 0.10.2",
-        "en": "View version 0.10.2"
+        "es": "Ver la versión 0.11.0",
+        "gl": "Ver a versión 0.11.0",
+        "en": "View version 0.11.0"
       }
     }
   ],
@@ -126,9 +126,9 @@
       "en": "Galivelop-workflow extracts that method from Tarkor, this portal and other workshop projects, where it already works, and turns it into a versioned repository: rules in AGENTS.md (an open standard any agent understands), plus skills, scripts, hooks and templates in one place. An improvement is made once and reaches every project, and each one declares its own details in a small config file."
     },
     {
-      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.10.2, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará tras la serie 0.x como versión base; el panel para ver y configurar los proyectos lo cubre Galivelop ADE.",
-      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.10.2, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará tras a serie 0.x como versión base; o panel para ver e configurar os proxectos cóbreo Galivelop ADE.",
-      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.10.2, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive after the 0.x series as the base version; the dashboard to see and configure projects is covered by Galivelop ADE."
+      "es": "Va en dos etapas. En la primera, un agente de IA aplica el flujo a un proyecto leyendo este repositorio; hoy está en ella, con la versión 0.11.0, que ya recoge lo aprendido en los pilotos de este mismo portal, de Tarkor y de su instalador y en los proyectos nuevos. En la segunda, un instalador lo hará sin IA. El repositorio es público y abierto a colaborar; la 1.0 llegará tras la serie 0.x como versión base; el panel para ver y configurar los proyectos lo cubre Galivelop ADE.",
+      "gl": "Vai en dúas etapas. Na primeira, un axente de IA aplica o fluxo a un proxecto lendo este repositorio; hoxe está nela, coa versión 0.11.0, que xa recolle o aprendido nos pilotos deste mesmo portal, de Tarkor e do seu instalador e nos proxectos novos. Na segunda, un instalador farao sen IA. O repositorio é público e aberto a colaborar; a 1.0 chegará tras a serie 0.x como versión base; o panel para ver e configurar os proxectos cóbreo Galivelop ADE.",
+      "en": "It comes in two stages. In the first, an AI agent applies the workflow to a project by reading this repository; that’s where it is today, with version 0.11.0, which already takes in what we learned from the pilots on this very portal, on Tarkor and on its installer and from the new projects. In the second, an installer will do it without AI. The repository is public and open to collaboration; 1.0 will arrive after the 0.x series as the base version; the dashboard to see and configure projects is covered by Galivelop ADE."
     },
     {
       "es": "Lo propio y lo que reutilizamos, separados. Es desarrollo del taller el método (relevos, bitácora, tres fases antes de publicar), las catorce skills propias, los ganchos y scripts que hacen cumplir las reglas, las plantillas y la forma de aplicarlo y actualizarlo. Para pensar antes de programar (interrogar un plan, investigar, prototipar, diagnosticar, diseñar módulos, hacer la retro) incluye quince skills de Matt Pocock, sin cambios en lo que hacen y con su licencia: de ellas aprendimos a trabajar así.",
@@ -2119,6 +2119,51 @@
       "items": [
         {
           "nombre": {
+            "es": "Última menor",
+            "gl": "Última menor",
+            "en": "Last minor"
+          },
+          "valor": "0.11.0 · 2026-12-09",
+          "texto": {
+            "es": "La recogida de la 0.11, con lo aprendido en 19 proyectos: arreglos de la actualización, los avisos, la fusión y los tests. Es la última antes de la 1.0.",
+            "gl": "A recollida da 0.11, co aprendido en 19 proxectos: arranxos da actualización, os avisos, a fusión e os tests. É a última antes da 1.0.",
+            "en": "The 0.11 harvest, with what 19 projects learned: fixes to updating, warnings, merging and tests. It is the last one before 1.0."
+          },
+          "detalle": [
+            {
+              "es": "La actualización se niega a trabajar sobre la rama protegida salvo que se pida: se actualiza desde una rama de trabajo.",
+              "gl": "A actualización négase a traballar sobre a rama protexida salvo que se pida: actualízase desde unha rama de traballo.",
+              "en": "Updating refuses to work on the protected branch unless asked: you update from a working branch."
+            },
+            {
+              "es": "GitHub Actions solo corre en el pull request a la rama principal y en la etiqueta; en el resto se usa el CI local.",
+              "gl": "GitHub Actions só corre no pull request á rama principal e na etiqueta; no resto úsase o CI local.",
+              "en": "GitHub Actions only runs on the pull request to the main branch and on the tag; elsewhere the local CI is used."
+            },
+            {
+              "es": "Menos avisos falsos de los ganchos.",
+              "gl": "Menos avisos falsos dos ganchos.",
+              "en": "Fewer false warnings from the hooks."
+            },
+            {
+              "es": "Arreglos al fusionar ramas y al numerar tareas.",
+              "gl": "Arranxos ao fusionar ramas e ao numerar tarefas.",
+              "en": "Fixes when merging branches and numbering tasks."
+            },
+            {
+              "es": "Los tests que fallan dejan su registro, y se corrige una carrera en macOS.",
+              "gl": "Os tests que fallan deixan o seu rexistro, e corríxese unha carreira en macOS.",
+              "en": "Failing tests keep their log, and a race on macOS is fixed."
+            },
+            {
+              "es": "Se admiten ramas de versión.",
+              "gl": "Admítense ramas de versión.",
+              "en": "Version branches are accepted."
+            }
+          ]
+        },
+        {
+          "nombre": {
             "es": "Alcance y Buzón",
             "gl": "Alcance e Caixa de entrada",
             "en": "Scope and Inbox"
@@ -3428,11 +3473,11 @@
         "gl": "Evolutivos das recollidas",
         "en": "New features from the harvests"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "Las funciones nuevas que salieron de recoger lo aprendido en los proyectos y no cabían en la 0.10, que solo trae correcciones.",
-        "gl": "As funcións novas que saíron de recoller o aprendido nos proxectos e non cabían na 0.10, que só trae correccións.",
-        "en": "The new features that came from harvesting what the projects learned and did not fit in 0.10, which only brings fixes."
+        "es": "Publicada el 9 de diciembre: lo recogido en 19 proyectos, con arreglos de la actualización, los avisos, la fusión y los tests. Es la última menor antes de la 1.0; lo que quedaba abierto pasa al roadmap de la 1.0.",
+        "gl": "Publicada o 9 de decembro: o recollido en 19 proxectos, con arranxos da actualización, os avisos, a fusión e os tests. É a última menor antes da 1.0; o que quedaba aberto pasa á folla de ruta da 1.0.",
+        "en": "Published on 9 December: the harvest of 19 projects, with fixes to updating, warnings, merging and tests. It is the last minor before 1.0; what was left open moves to the 1.0 roadmap."
       }
     },
     {
@@ -3464,6 +3509,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-14",
+      "texto": {
+        "es": "Publicada la 0.11.0, la última menor antes de la 1.0: recoge lo aprendido en 19 proyectos, la actualización ya no trabaja sobre la rama protegida sin pedirlo, hay menos avisos falsos y GitHub Actions corre solo en el pull request a la rama principal y en la etiqueta.",
+        "gl": "Publicada a 0.11.0, a última menor antes da 1.0: recolle o aprendido en 19 proxectos, a actualización xa non traballa sobre a rama protexida sen pedilo, hai menos avisos falsos e GitHub Actions corre só no pull request á rama principal e na etiqueta.",
+        "en": "0.11.0 is out, the last minor before 1.0: it gathers what 19 projects learned, updating no longer works on the protected branch unless asked, there are fewer false warnings and GitHub Actions only runs on the pull request to the main branch and on the tag."
+      }
+    },
     {
       "fecha": "2026-12-08",
       "texto": {
@@ -3567,14 +3620,6 @@
         "gl": "Publicada a 0.6.1, de arranxos: os commits rexeitan trailers mal colocados, a proba de que un test falla sen o seu arranxo xa non perde traballo se se corta e shellcheck revisa os scripts que cambian.",
         "en": "Version 0.6.1 is out, with fixes: commits reject misplaced trailers, the check that a test fails without its fix no longer loses work if cut off, and shellcheck reviews the scripts that change."
       }
-    },
-    {
-      "fecha": "2026-11-13",
-      "texto": {
-        "es": "Publicada la 0.6.0, de medida: el flujo apunta los tokens por sesión y modelo, recomienda modelo y esfuerzo para cada tarea, revisa por bloques las ramas largas y corre el check en paralelo. Llegan el subagente ligero gw-worker, la skill gw-metrics y toda la configuración en un solo archivo.",
-        "gl": "Publicada a 0.6.0, de medida: o fluxo apunta os tokens por sesión e modelo, recomenda modelo e esforzo para cada tarefa, revisa por bloques as ramas longas e corre o check en paralelo. Chegan o subaxente lixeiro gw-worker, a skill gw-metrics e toda a configuración nun só arquivo.",
-        "en": "Version 0.6.0 is out, about measuring: the workflow records tokens per session and model, recommends model and effort for each task, reviews long branches in blocks and runs the check in parallel. It brings the lightweight gw-worker subagent, the gw-metrics skill and all configuration in a single file."
-      }
     }
   ],
   "cifras": [
@@ -3595,7 +3640,7 @@
       }
     },
     {
-      "valor": "4432",
+      "valor": "4476",
       "etiqueta": {
         "es": "pruebas automáticas",
         "gl": "probas automáticas",
@@ -3675,9 +3720,9 @@
         "en": "Open since 0.4; 1.0 as the base version"
       },
       "texto": {
-        "es": "El repositorio es público y admite colaboración desde la 0.4. Después de la 0.10 «Estable», ya publicada, y de la 0.11, llega la 1.0 como versión base, sin panel propio: el panel para ver y configurar los proyectos lo cubre Galivelop ADE. Para darla por madura, el flujo tiene que funcionar al menos cuatro semanas en tres proyectos de tecnologías distintas.",
-        "gl": "O repositorio é público e admite colaboración desde a 0.4. Despois da 0.10 «Estable», xa publicada, e da 0.11, chega a 1.0 como versión base, sen panel propio: o panel para ver e configurar os proxectos cóbreo Galivelop ADE. Para dala por madura, o fluxo ten que funcionar polo menos catro semanas en tres proxectos de tecnoloxías distintas.",
-        "en": "The repository has been public and open to collaboration since 0.4. After 0.10 “Stable”, already out, and 0.11, comes 1.0 as the base version, with no dashboard of its own: the dashboard to see and configure projects is covered by Galivelop ADE. To count as mature, the workflow has to run for at least four weeks on three projects built with different technologies."
+        "es": "El repositorio es público y admite colaboración desde la 0.4. Después de la 0.10 «Estable» y de la 0.11, ya publicadas, llega la 1.0 como versión base, sin panel propio: el panel para ver y configurar los proyectos lo cubre Galivelop ADE. Para darla por madura, el flujo tiene que funcionar al menos cuatro semanas en tres proyectos de tecnologías distintas.",
+        "gl": "O repositorio é público e admite colaboración desde a 0.4. Despois da 0.10 «Estable» e da 0.11, xa publicadas, chega a 1.0 como versión base, sen panel propio: o panel para ver e configurar os proxectos cóbreo Galivelop ADE. Para dala por madura, o fluxo ten que funcionar polo menos catro semanas en tres proxectos de tecnoloxías distintas.",
+        "en": "The repository has been public and open to collaboration since 0.4. After 0.10 “Stable” and 0.11, both already out, comes 1.0 as the base version, with no dashboard of its own: the dashboard to see and configure projects is covered by Galivelop ADE. To count as mature, the workflow has to run for at least four weeks on three projects built with different technologies."
       }
     },
     {

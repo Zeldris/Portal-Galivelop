@@ -169,8 +169,13 @@
       "motivo": "repo de datos de GVSDealer; solo lo escribe su CLI, no es un proyecto"
     },
     "Zeldris/galivelop-shared-dealer": {
-      "destino": "ignorar",
-      "motivo": "En diseño, sin código (2026-12-05): entra en próximamente cuando tenga su primera pieza."
+      "destino": "proximamente",
+      "slug": "galivelop-shared-dealer",
+      "roadmap": {
+        "ruta": "docs/design/roadmap-1.0.md",
+        "seccion": "## Versiones"
+      },
+      "motivo": "La persona decide que entra en próximamente (Q-91) y sigue ahí aunque tenga beta pública (2026-12-14)."
     },
     "Zeldris/Portal-Galivelop": {
       "destino": "ignorar",

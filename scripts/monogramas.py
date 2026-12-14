@@ -31,7 +31,7 @@ PROYECTOS = [
     ("galivelop-evaluator", "GVE", "#B4C424", "Galivelop Evaluator"),
     ("galivelop-client-catcher", "GVCC", "#159A5C", "Galivelop Client Catcher"),
     ("galivelop-client-center", "GVCE", "#1aa6df", "Galivelop Client Center *"),
-    ("galivelop-shared-dealer", "GVSD", "#1aa6df", "Galivelop Shared Dealer *"),
+    ("galivelop-shared-dealer", "GVSD", "#4391d7", "Galivelop Share Dealer"),
 ]
 
 
