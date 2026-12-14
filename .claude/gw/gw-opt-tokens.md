@@ -1,4 +1,4 @@
-<!-- galivelop-workflow v0.10.2 -->
+<!-- galivelop-workflow v0.11.0 -->
 # gw-opt-tokens — notas del proyecto
 
 Las lee la skill `gw-opt-tokens` antes de proponer nada, y se actualizan cuando la persona aprueba un cambio. El flujo

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 """PreToolUse hook on `Read` and `Bash` (B26, E58, E70): warn when a session reads WHOLE a watched file that is larger
 than `wholeReadWarnBytes` in .claude/gw.json. It never blocks: it adds `additionalContext` to the call, so the next
 steps read less (it only blocks the files of `wholeReadDenyPaths`, below); with nothing to say it prints nothing.
@@ -876,13 +876,15 @@ def covers(lines, path):
 
 
 NAME = re.compile(r"[^\s;&|()<>'\"`=]+")
+# E174: `git add|rm|mv|commit` only name their files (they do not print them), so those words are no read.
+GIT_NAMES = re.compile(r"\bgit(?:\s+-[^\s]+(?:\s+[^-\s;&|][^\s;&|]*)?)*\s+(?:add|rm|mv|commit)\b[^;&|\n]*")
 
 
 def named_denied(command, cwd, root, deny):
     """[(rel, command)] of the wholeReadDenyPaths files that a Bash `command` bash_reads cannot split names (D180):
     each word, resolved against `cwd` and against the root (a `cd` before it is not followed), with its glob expanded."""
     found = []
-    for word in NAME.findall(command):
+    for word in NAME.findall(GIT_NAMES.sub(" ", command)):
         word = os.path.expanduser(word)
         for base in (cwd, root):
             path = os.path.join(base, word)

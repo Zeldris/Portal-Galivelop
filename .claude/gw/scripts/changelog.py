@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 """Print only the CHANGELOG entries between two versions, in one language (E138).
 
   python3 changelog.py --from X.Y.Z --to X.Y.Z --lang es|en [--file PATH]
