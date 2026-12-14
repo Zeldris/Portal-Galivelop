@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1920" viewBox="0 0 1600 1920" lang="gl">
+<!-- Lo que enseña Galivelop Terminal, agrupado como en el mod. Idioma: gl. Lo dibuja scripts/diagramas/diario-terminal.py: no se edita a mano. -->
+<defs><pattern id="rejilla" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#eef3f6" stroke-width="2"/></pattern></defs>
+<rect width="1600" height="1920" fill="#fbfcfd"/>
+<rect width="1600" height="1920" fill="url(#rejilla)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M48 48H1512L1552 88V1868H88L48 1828Z" fill="#0d171e" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<path d="M48 128H1552" stroke="#2b3d49" stroke-width="3" stroke-linecap="butt"/>
+<path d="M84 76h24v24h-24z" fill="#2b3d49"/>
+<path d="M128 76h24v24h-24z" fill="#2b3d49"/>
+<path d="M172 76h24v24h-24z" fill="#1aa6df"/>
+<text x="228" y="100" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="32" font-weight="500" fill="#9fb2bf" stroke="none">GVTERM</text>
+<path d="M80 160H1496L1520 184V416H104L80 392Z" fill="#111f29" stroke="#2b3d49" stroke-width="3" stroke-linejoin="miter"/>
+<path d="M80 180V372" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
+<text x="112" y="238" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="56" font-weight="800" fill="#1aa6df" stroke="none">Liña de estado</text>
+<text x="112" y="310" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">proxecto · rama · modelo · contexto · límites</text>
+<text x="112" y="370" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">temperaturas · commits sen subir</text>
+<path d="M80 440H1496L1520 464V756H104L80 732Z" fill="#111f29" stroke="#2b3d49" stroke-width="3" stroke-linejoin="miter"/>
+<path d="M80 460V712" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
+<text x="112" y="518" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="56" font-weight="800" fill="#1aa6df" stroke="none">Traballo en segundo plano</text>
+<text x="112" y="590" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">subaxentes · shells · monitores · workflows</text>
+<text x="112" y="650" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">tarefas programadas</text>
+<text x="112" y="710" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#9fb2bf" stroke="none">estado · tempo · gasto</text>
+<path d="M80 780H1496L1520 804V1036H104L80 1012Z" fill="#111f29" stroke="#2b3d49" stroke-width="3" stroke-linejoin="miter"/>
+<path d="M80 800V992" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
+<text x="112" y="858" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="56" font-weight="800" fill="#1aa6df" stroke="none">Que espera a sesión</text>
+<text x="112" y="930" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">un permiso · unha pregunta</text>
+<text x="112" y="990" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">o límite de uso e a que hora volve</text>
+<path d="M80 1060H1496L1520 1084V1256H104L80 1232Z" fill="#111f29" stroke="#2b3d49" stroke-width="3" stroke-linejoin="miter"/>
+<path d="M80 1080V1212" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
+<text x="112" y="1138" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="56" font-weight="800" fill="#1aa6df" stroke="none">Fluxo de traballo</text>
+<text x="112" y="1210" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">seguinte paso · preguntas abertas · compactacións</text>
+<path d="M80 1280H1496L1520 1304V1404H104L80 1380Z" fill="#111f29" stroke="#2b3d49" stroke-width="3" stroke-linejoin="miter"/>
+<path d="M80 1300V1360" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
+<text x="112" y="1358" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="56" font-weight="800" fill="#1aa6df" stroke="none">CI da rama</text>
+<g transform="translate(1440 1342.0) scale(1.5)"><path d="M-16 1L-5 13L17 -13" fill="none" stroke="#5aa832" stroke-width="7"/></g>
+<path d="M80 1428H1496L1520 1452V1836H104L80 1812Z" fill="#111f29" stroke="#2b3d49" stroke-width="3" stroke-linejoin="miter"/>
+<path d="M80 1448V1792" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
+<text x="112" y="1506" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="56" font-weight="800" fill="#1aa6df" stroke="none">As cores e o que significan</text>
+<g transform="translate(134 1566)"><path d="M-16 1L-5 13L17 -13" fill="none" stroke="#5aa832" stroke-width="7"/></g>
+<text x="184" y="1580" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">Ben ou terminado.</text>
+<g transform="translate(134 1634)"><circle r="14" fill="#1aa6df"/></g>
+<text x="184" y="1648" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">En marcha.</text>
+<g transform="translate(134 1702)"><circle r="14" fill="none" stroke="#e3a008" stroke-width="6" stroke-dasharray="0.1 10.9" /></g>
+<text x="184" y="1716" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">En espera, en cola ou pide a túa atención.</text>
+<g transform="translate(134 1770)"><path d="M-14 -14L14 14M14 -14L-14 14" fill="none" stroke="#f27ab0" stroke-width="7"/></g>
+<text x="184" y="1784" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="40" font-weight="500" fill="#e6eef3" stroke="none">Fallo, detido ou perigo.</text>
+</g>
+</svg>

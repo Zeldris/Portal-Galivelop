@@ -4,9 +4,10 @@
   "orden": 1,
   "colaboracion": "abierta",
   "estado": "desarrollo",
-  "acento": "#E0703A",
+  "tipo": "juego",
+  "acento": "#b8862b",
   "icono": "proyectos/tarkor/icono.svg",
-  "actualizado": "2026-11-29",
+  "actualizado": "2026-12-06",
   "categoria": {
     "es": "Videojuego · RPG narrativo con IA local",
     "gl": "Videoxogo · RPG narrativo con IA local",
@@ -60,12 +61,13 @@
   "portada": {
     "src": "proyectos/tarkor/portada.webp",
     "mini": "proyectos/tarkor/portada-mini.webp",
-    "ancho": 1600,
-    "alto": 900,
+    "ancho": 1500,
+    "alto": 500,
+    "cuadrada": true,
     "alt": {
-      "es": "Dos colmillos de marfil atados por la base con un cordón y una cuenta naranja, a la deriva en el mar grabado, arriba a la derecha.",
-      "gl": "Dous cairos de marfil atados pola base cun cordón e unha conta laranxa, á deriva no mar gravado, arriba á dereita.",
-      "en": "Two ivory fangs tied at the base with a cord and an orange bead, adrift in the engraved sea, top right."
+      "es": "El emblema de Tarkor en oro a la izquierda, sobre un cielo nocturno con la Vía Láctea, una empalizada y dos agujas de piedra en el horizonte.",
+      "gl": "O emblema de Tarkor en ouro á esquerda, sobre un ceo nocturno coa Vía Láctea, unha empalizada e dúas agullas de pedra no horizonte.",
+      "en": "Tarkor's gold emblem on the left, over a night sky with the Milky Way, a palisade and two stone spires on the horizon."
     }
   },
   "ogAlt": {
@@ -3892,9 +3894,9 @@
         "en": "Stable Plains"
       },
       "detalle": {
-        "es": "Casi cerrado: falta medir el rendimiento en la Steam Deck y la pasada de juego final.",
-        "gl": "Case pechado: falta medir o rendemento na Steam Deck e a pasada de xogo final.",
-        "en": "Almost done: Steam Deck performance measurements and the final playthrough remain."
+        "es": "Cerrado salvo lo que espera a decisiones del equipo",
+        "gl": "Pechado salvo o que agarda por decisións do equipo",
+        "en": "Closed except for what is waiting on team decisions"
       }
     },
     {
@@ -4001,6 +4003,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-03",
+      "texto": {
+        "es": "Esta semana el instalador se ha repasado a fondo: su documentación y el flujo de trabajo del proyecto, al día.",
+        "gl": "Esta semana o instalador repasouse a fondo: a súa documentación e o fluxo de traballo do proxecto, ao día.",
+        "en": "This week the installer was reviewed in depth: its documentation and the project's workflow, brought up to date."
+      }
+    },
     {
       "fecha": "2026-11-29",
       "texto": {

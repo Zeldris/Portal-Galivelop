@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.2
 """The commit message rules of the commit-msg hook that need more than grep (D11, D12, D15).
 
   python3 commit-message.py [--root PATH] MSGFILE
@@ -241,10 +241,16 @@ def check_measured(config, message, found, msgfile):
         lines = [l for l in message.splitlines() if re.match(rf"{re.escape(key)}[ \t]*:[ \t]*\d+[ \t]*$", l, re.IGNORECASE)]
         kept = [k for k, _ in found if k.lower() == key]
         if len(lines) > len(kept):
+            loose = [l.strip() for l in lines]
+            block = [f"{k}: {v}" for k, v in found]
+            extra = [l for l in loose if l not in block]
+            nxt = {w.lower() for w in NEXT_TRAILERS.values()}  # the commitNext word of any language
+            at = next((i for i, (k, _) in enumerate(found) if k.lower() in nxt), len(block))  # E121: the next step stays last
+            block[at:at] = extra
             raise Reject(f"a `{word}:` line is outside the trailer block, where change-size.py and metrics.py "
                          f"do not read it (it would be lost silently)\n"
-                         f"commit-msg: move the `{word}: <n>` line to the last paragraph, next to `Refs:`, and commit "
-                         f"again: git commit -e -F {msgfile}")
+                         f"commit-msg: move the `{word}: <n>` line to the last paragraph, next to `Refs:`; the final "
+                         f"trailer block should be:\n  " + "\n  ".join(block) + f"\nand commit again: git commit -e -F {msgfile}")
 
 
 NEGATION = re.compile(r"(?<!\w)(?:sin|ningún|ninguno|no|without|zero|0)\s+$", re.IGNORECASE)  # "sin hallazgos"

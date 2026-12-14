@@ -6,6 +6,7 @@ import {
   entradas,
   minutosLectura,
   miniDe,
+  srcDe,
   textosDe,
   TIPOS_ENTRADA,
   type EntradaDiario,
@@ -61,6 +62,7 @@ function textos(e: EntradaDiario): [string, Texto][] {
   for (const [p, im] of imagenesDe(e)) {
     r.push([`${p}.alt`, im.alt]);
     if (im.pie) r.push([`${p}.pie`, im.pie]);
+    if (im.enlace) r.push([`${p}.enlace.texto`, im.enlace.texto]);
   }
   e.secciones.forEach((s, i) => {
     r.push([`secciones[${i}].etiqueta`, s.etiqueta], [`secciones[${i}].titulo`, s.titulo]);
@@ -174,6 +176,22 @@ describe('diario', () => {
         }
       });
 
+      it('con `idiomas`, las variantes -gl y -en existen y miden lo mismo; todo `enlace` es https', () => {
+        for (const [ruta, im] of imagenesDe(e)) {
+          if (im.idiomas) {
+            for (const i of IDIOMAS) {
+              const src = srcDe(im, i);
+              expect(existsSync(join(PUBLIC, src)), `${ruta} «${src}»`).toBe(true);
+              expect(medidasWebp(src), `${ruta} «${src}»`).toEqual({
+                ancho: im.ancho,
+                alto: im.alto,
+              });
+            }
+          }
+          if (im.enlace) expect(im.enlace.url, `${ruta}.enlace.url`).toMatch(/^https:\/\/\S+$/);
+        }
+      });
+
       it('su tipo, si lo tiene, es taller, proyecto o relato', () => {
         if (e.tipo) expect(TIPOS_ENTRADA).toContain(e.tipo);
       });
@@ -204,6 +222,16 @@ describe('vocabulario del diario', () => {
         ),
       );
     expect(malas).toEqual([]);
+  });
+});
+
+describe('srcDe', () => {
+  it('con idiomas, añade -gl o -en antes de la extensión; el castellano y sin idiomas, el mismo', () => {
+    const im = { src: 'diario/a/captura.webp', idiomas: true };
+    expect(srcDe(im, 'es')).toBe('diario/a/captura.webp');
+    expect(srcDe(im, 'gl')).toBe('diario/a/captura-gl.webp');
+    expect(srcDe(im, 'en')).toBe('diario/a/captura-en.webp');
+    expect(srcDe({ src: im.src }, 'gl')).toBe(im.src);
   });
 });
 

@@ -8,6 +8,15 @@ export type Idioma = (typeof IDIOMAS)[number];
 export type Texto = Record<Idioma, string>;
 
 export type EstadoProyecto = 'publicado' | 'desarrollo' | 'diseno';
+
+/**
+ * Tipo de un proyecto: una sola categoría por proyecto, para agrupar y filtrar las listas (portada, menú, /proyectos).
+ * El orden de la lista es el orden en que salen los grupos. Los nombres visibles viven en src/i18n/textos.ts
+ * (`tipo.<tipo>` en plural y `tipo.<tipo>.uno` en singular).
+ */
+export const TIPOS = ['juego', 'aplicacion', 'servicio', 'herramienta', 'componente'] as const;
+export type TipoProyecto = (typeof TIPOS)[number];
+
 export type EstadoHito = 'hecho' | 'curso' | 'pendiente';
 
 export interface Imagen {
@@ -31,12 +40,36 @@ export interface Enlace {
   etiqueta: Texto;
 }
 
+export type SistemaDescarga = 'linux' | 'windows' | 'mac';
+
+/** Un instalador de un proyecto, para un sistema y en un formato. */
+export interface Descarga {
+  sistema: SistemaDescarga;
+  /** Formato del archivo (appimage, deb, exe, dmg…), en minúsculas. */
+  formato: string;
+  /** Enlace fijo al archivo de la release: `https://github.com/Zeldris/<repo>/releases/download/v<version>/<archivo>`. */
+  url: string;
+  /** Aviso honesto sobre este archivo (p. ej. que no está firmado), opcional. */
+  nota?: Texto;
+}
+
+/** Instaladores de un proyecto en una versión concreta (enlace fijo, nunca `releases/latest`). Ver «Descargas» en docs/desarrollo.md. */
+export interface Descargas {
+  /** Versión de la release, sin la «v» (p. ej. "1.0.5"). */
+  version: string;
+  /** URL del `SHA256SUMS` de esa misma release. */
+  sumas: string;
+  archivos: Descarga[];
+}
+
 export interface Proyecto {
   slug: string;
   nombre: string;
   /** Orden de alta: el siguiente número libre. En el portal sale primero el mayor (el último añadido). */
   orden: number;
   estado: EstadoProyecto;
+  /** Categoría por tipo, una por proyecto (juego, aplicación, servicio, herramienta o componente). */
+  tipo: TipoProyecto;
   /** Color de acento propio del proyecto (hex). */
   acento: string;
   /** Icono o logo del proyecto (ruta en public/), opcional. */
@@ -78,6 +111,8 @@ export interface Proyecto {
    */
   ogAlt?: Texto;
   enlaces: Enlace[];
+  /** Instaladores descargables, opcional: con ellos el proyecto sale en `/descargas` y su ficha lleva «Descargar». */
+  descargas?: Descargas;
   galeria: Imagen[];
   /** Capturas reales del producto (la interfaz del juego, de la web…), en su propia sección. */
   capturas: Imagen[];

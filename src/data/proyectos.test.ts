@@ -8,6 +8,7 @@ import { textosIncompletos } from './textosIncompletos';
 import { textos } from '../i18n/textos';
 import { NOMBRES_ICONOS } from '../components/Icono';
 import { LINEAS } from './lineas';
+import { TIPOS } from './tipos';
 
 const PUBLIC = join(__dirname, '../../public');
 
@@ -59,6 +60,10 @@ describe('proyectos', () => {
     describe(p.slug, () => {
       it('tiene todos los textos en castellano, gallego e inglés', () => {
         expect(textosIncompletos(p, p.slug)).toEqual([]);
+      });
+
+      it('lleva un tipo válido (juego, aplicación, servicio, herramienta o componente)', () => {
+        expect(TIPOS, `tipo «${p.tipo}»`).toContain(p.tipo);
       });
 
       it('su título y descripción para buscadores caben (título ≤ 60, descripción ≤ 160)', () => {
@@ -142,6 +147,18 @@ describe('textos de la interfaz', () => {
     const claves = Object.keys(textos.es).sort();
     expect(Object.keys(textos.gl).sort()).toEqual(claves);
     expect(Object.keys(textos.en).sort()).toEqual(claves);
+  });
+
+  it('cada tipo tiene su nombre en plural y en singular, en los tres idiomas', () => {
+    for (const idioma of ['es', 'gl', 'en'] as const) {
+      for (const tipo of TIPOS) {
+        expect(textos[idioma][`tipo.${tipo}`]?.trim(), `${idioma} tipo.${tipo}`).toBeTruthy();
+        expect(
+          textos[idioma][`tipo.${tipo}.uno`]?.trim(),
+          `${idioma} tipo.${tipo}.uno`,
+        ).toBeTruthy();
+      }
+    }
   });
 });
 

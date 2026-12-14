@@ -11,6 +11,7 @@ export const CAMPOS_RESUMEN = [
   'nombre',
   'orden',
   'estado',
+  'tipo',
   'acento',
   'icono',
   'colaboracion',
@@ -23,6 +24,7 @@ export const CAMPOS_RESUMEN = [
   'presentacion',
   'fase',
   'lineas',
+  'descargas',
 ] as const;
 
 const ID = 'virtual:proyectos-resumen';

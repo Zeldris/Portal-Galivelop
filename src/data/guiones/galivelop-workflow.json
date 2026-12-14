@@ -1,13 +1,13 @@
 {
   "pagina": "/proyectos/galivelop-workflow",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 230, "gl": 247, "en": 244 },
+  "duracion": { "es": 236, "gl": 256, "en": 256 },
   "secciones": 8,
-  "narra": "2026-11-29",
+  "narra": "2026-12-08",
   "notas": [
-    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «workflow» a la inglesa (uórk-flou); «Matt Pocock» a la inglesa (mat po-cok); «Dex Horthy» a la inglesa; «Claude» a la francesa (clod); «GitHub» a la inglesa (guit-jab); «Management Center» a la inglesa (ma-nach-ment sen-ter). Los nombres de skills y archivos (gw-selector, AGENTS.md, bitácora) no se leen: se describen con palabras.",
+    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «workflow» a la inglesa (uórk-flou); «Matt Pocock» a la inglesa (mat po-cok); «Dex Horthy» a la inglesa; «Claude» a la francesa (clod); «GitHub» a la inglesa (guit-jab). «ADE» letra a letra (a-de-e). Los nombres de skills y archivos (gw-selector, AGENTS.md, bitácora) no se leen: se describen con palabras.",
     "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión en curso y la siguiente, no la última novedad (cambia cada semana); las novedades se invitan a leer, no se narran.",
-    "Envejece con cada versión publicada (hoy la cero punto diez, próxima la uno punto cero, el Management Center) y con la hoja de ruta. Sin número de tests ni de pruebas."
+    "Envejece con cada versión publicada (hoy la cero punto diez punto dos; próxima la cero punto once y luego la uno punto cero como versión base, sin panel propio: lo cubre Galivelop ADE) y con la hoja de ruta. Sin número de tests ni de pruebas."
   ],
   "trozos": [
     {
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, en la versión cero punto diez, que se llama «Estable»: solo correcciones y revisiones. La próxima es la uno punto cero, con el Management Center. Falta todavía, y lo decimos claro: un instalador que lo ponga sin inteligencia artificial, un panel para ver y configurar los proyectos, y esa versión uno punto cero. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, na versión cero punto dez, que se chama «Estable»: só correccións e revisións. A próxima é a un punto cero, co Management Center. Falta aínda, e dicímolo claro: un instalador que o poña sen intelixencia artificial, un panel para ver e configurar os proxectos, e esa versión un punto cero. O último que cambiou tenolo nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, at version zero point ten, called «Stable»: fixes and reviews only. The next one is version one point zero, with the Management Center. Work remains, and we say so plainly: an installer that sets it up without artificial intelligence, a panel to view and configure projects, and that version one point zero. What changed most recently is in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, en la versión cero punto diez punto dos, de la serie «Estable»: solo correcciones y revisiones. La próxima es la cero punto once, con las funciones nuevas que salieron de las recogidas, y después llegará la uno punto cero como versión base. El panel para ver y configurar los proyectos ya no va aquí: lo cubre Galivelop ADE. Falta todavía, y lo decimos claro: un instalador que lo ponga sin inteligencia artificial, y esa versión uno punto cero. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, na versión cero punto dez punto dous, da serie «Estable»: só correccións e revisións. A próxima é a cero punto once, coas funcións novas que saíron das recollidas, e despois chegará a un punto cero como versión base. O panel para ver e configurar os proxectos xa non vai aquí: cóbreo Galivelop ADE. Falta aínda, e dicímolo claro: un instalador que o poña sen intelixencia artificial, e esa versión un punto cero. O último que cambiou tenlo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, at version zero point ten point two, part of the «Stable» series: fixes and reviews only. The next one is zero point eleven, with the new features that came out of the harvests, and after that version one point zero will arrive as the base version. The dashboard to see and configure projects no longer belongs here: Galivelop ADE covers it. Work remains, and we say so plainly: an installer that sets it up without artificial intelligence, and that version one point zero. The latest changes are in the What's new section, further down."
     },
     {
       "seccion": "resumen",
@@ -192,9 +192,9 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Las primeras versiones y los pilotos ya están hechos, y también las que añadieron la base, la medida del gasto, las preguntas con otros agentes, la interfaz y, la última, la versión cero punto diez, una versión estable, con un repaso de la documentación, la seguridad y los datos privados. Lo que falta: la uno punto cero, que llegará con un panel local, el Management Center, para consultar y configurar. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. As primeiras versións e os pilotos xa están feitos, e tamén as que engadiron a base, a medida do gasto, as preguntas con outros axentes, a interface e, a última, a versión cero punto dez, unha versión estable, cunha revisión da documentación, da seguridade e dos datos privados. O que falta: a un punto cero, que chegará cun panel local, o Management Center, para consultar e configurar. Debaixo están as novidades, semana a semana.",
-      "en": "In the progress section you see the road. The first versions and the pilots are done, and so are the ones that added the foundation, the spending measurement and the questions with other agents, the interface and, the latest, version zero point ten, a stable version, with a review of the documentation, security and private data. What is missing: version one point zero, which will arrive with a local panel, the Management Center, to browse and configure. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Las primeras versiones y los pilotos ya están hechos, y también las que añadieron la base, la medida del gasto, las preguntas con otros agentes, la interfaz y, la última, una versión estable, con un repaso de la documentación, la seguridad y los datos privados. Lo que falta: las funciones nuevas que salieron de las recogidas y, después, la versión base. Esa versión no trae panel propio: el panel lo cubre Galivelop ADE. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. As primeiras versións e os pilotos xa están feitos, e tamén as que engadiron a base, a medida do gasto, as preguntas con outros axentes, a interface e, a última, unha versión estable, cunha revisión da documentación, da seguridade e dos datos privados. O que falta: as funcións novas que saíron das recollidas e, despois, a versión base. Esa versión non trae panel propio: o panel cóbreo Galivelop ADE. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. The first versions and the pilots are done, and so are the ones that added the foundation, the spending measurement and the questions with other agents, the interface and, the latest, a stable version, with a review of the documentation, security and private data. What is missing: the new features that came out of the harvests and, after that, the base version. That version brings no dashboard of its own: Galivelop ADE covers the dashboard. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "Las primeras versiones y los pilotos",
@@ -227,16 +227,22 @@
           "ver": "hito-0-9-front"
         },
         {
-          "frase": "la última, la versión cero punto diez",
-          "gl": "a última, a versión cero punto dez",
-          "en": "the latest, version zero point ten",
+          "frase": "la última, una versión estable",
+          "gl": "a última, unha versión estable",
+          "en": "the latest, a stable version",
           "ver": "hito-0-10-estable"
         },
         {
-          "frase": "la uno punto cero, que llegará",
-          "gl": "a un punto cero, que chegará",
-          "en": "version one point zero, which will arrive",
-          "ver": "hito-1-0-management-center-consulta"
+          "frase": "las funciones nuevas que salieron de las recogidas",
+          "gl": "as funcións novas que saíron das recollidas",
+          "en": "the new features that came out of the harvests",
+          "ver": "hito-0-11-evolutivos-de-las-recogidas"
+        },
+        {
+          "frase": "la versión base",
+          "gl": "a versión base",
+          "en": "the base version",
+          "ver": "hito-1-0-version-base"
         },
         {
           "frase": "Debajo están las novedades",

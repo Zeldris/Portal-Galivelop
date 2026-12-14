@@ -7,6 +7,7 @@ import { leerAncla } from './utils/ancla';
 // el punto de entrada pueda esperarlos antes del primer render (src/main.tsx) y la página reutilice la misma carga.
 const CARGADORES = {
   Inicio: () => import('./pages/Inicio').then((m) => m.Inicio),
+  Descargas: () => import('./pages/Descargas').then((m) => m.Descargas),
   Diario: () => import('./pages/Diario').then((m) => m.Diario),
   EntradaDiario: () => import('./pages/EntradaDiario').then((m) => m.EntradaDiario),
   Equipo: () => import('./pages/Equipo').then((m) => m.Equipo),
@@ -19,6 +20,7 @@ const CARGADORES = {
   Productos: () => import('./pages/Productos').then((m) => m.Productos),
   Proponer: () => import('./pages/Proponer').then((m) => m.Proponer),
   Proyecto: () => import('./pages/Proyecto').then((m) => m.Proyecto),
+  Proyectos: () => import('./pages/Proyectos').then((m) => m.Proyectos),
   Unirse: () => import('./pages/Unirse').then((m) => m.Unirse),
 } satisfies Record<string, () => Promise<ComponentType<any>>>;
 
@@ -78,6 +80,7 @@ function perezosa<N extends NombrePagina>(nombre: N) {
 }
 
 export const Inicio = perezosa('Inicio');
+export const Descargas = perezosa('Descargas');
 export const Diario = perezosa('Diario');
 export const EntradaDiario = perezosa('EntradaDiario');
 export const Equipo = perezosa('Equipo');
@@ -90,6 +93,7 @@ export const Producto = perezosa('Producto');
 export const Productos = perezosa('Productos');
 export const Proponer = perezosa('Proponer');
 export const Proyecto = perezosa('Proyecto');
+export const Proyectos = perezosa('Proyectos');
 export const Unirse = perezosa('Unirse');
 
 /** Partes de la ruta sin la base de Vite ni el prefijo de idioma (`/gl`, `/en`). */

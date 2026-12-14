@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="10 34 128 128" role="img" aria-labelledby="t">
+  <title id="t">Galivelop ADE</title>
+  <!-- Monograma GVADE en dos líneas: GV sobre ADE. Mismas letras y trazo 12/128 que 62b; interlínea 8; una tinta, sin fondo. -->
+  <defs>
+    <clipPath id="l1"><rect x="10" y="34" width="128" height="60"/></clipPath>
+    <clipPath id="l2"><rect x="96.5" y="34" width="128" height="60"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#0097ac" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+    <g clip-path="url(#l1)">
+      <path d="M55.4 45.6 A24 24 0 1 0 64 64"/>
+      <path d="M50 64 H83.8"/>
+      <path d="M66.6 22 L89.5 78 L112.4 22"/>
+    </g>
+    <g transform="translate(-86.5 68)"><g clip-path="url(#l2)">
+      <path d="M98.03 106 L121 49.85 L143.97 106"/>
+      <path d="M108.6 80 H133.4"/>
+      <path d="M158 40 H166 A24 24 0 0 1 166 88 H158 Z"/>
+      <path d="M231 40 H203 V88 H231"/>
+      <path d="M203 64 H227"/>
+    </g></g>
+  </g>
+</svg>

@@ -6,6 +6,7 @@ import {
   buscarEntrada,
   entradas,
   minutosLectura,
+  srcDe,
   tipoDe,
   type Bloque,
   type EntradaDiario as Entrada,
@@ -55,18 +56,33 @@ function Animacion({ bloque }: { bloque: Extract<Bloque, { tipo: 'animacion' }> 
 
 /** Una imagen del diario con su pie opcional. `width`/`height` reservan el hueco (sin salto de maquetación). */
 function Figura({ imagen, clase }: { imagen: ImagenDiario; clase: string }) {
-  const { tx } = useIdioma();
+  const { tx, idioma } = useIdioma();
+  const src = ruta(srcDe(imagen, idioma));
+  const img = (
+    <img
+      src={src}
+      width={imagen.ancho}
+      height={imagen.alto}
+      alt={tx(imagen.alt)}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+  // Una figura con texto (`idiomas`) va sin tope de alto y enlaza a la imagen entera: en un móvil su letra se lee ampliándola.
   return (
-    <figure className={clase}>
-      <img
-        src={ruta(imagen.src)}
-        width={imagen.ancho}
-        height={imagen.alto}
-        alt={tx(imagen.alt)}
-        loading="lazy"
-        decoding="async"
-      />
+    <figure className={imagen.idiomas ? `${clase} diario-imagen-texto` : clase}>
+      {imagen.idiomas ? <a href={src}>{img}</a> : img}
       {imagen.pie && <figcaption>{tx(imagen.pie)}</figcaption>}
+      {imagen.enlace && (
+        <a
+          className="enlace-flecha diario-imagen-enlace"
+          href={imagen.enlace.url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {tx(imagen.enlace.texto)}
+        </a>
+      )}
     </figure>
   );
 }

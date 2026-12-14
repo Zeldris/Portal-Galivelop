@@ -5,7 +5,7 @@ disable-model-invocation: true
 license: MIT
 compatibility: Claude Code or any Agent Skills agent; git, bash and python3 3.8+; the Galivelop-workflow repo cloned or added to the session
 metadata:
-  version: "0.10.0"
+  version: "0.10.2"
   source: "Galivelop workshop"
 ---
 
@@ -32,8 +32,9 @@ Reply to the user in the language they use; the project's docs language (`langua
 
 When cloning it, take the latest published tag, not the default branch (which may not be `main` and may be an old
 version): `git ls-remote --tags --refs --sort=-v:refname <url>` shows the tags (the first line is the latest), then
-`git clone --branch vX.Y.Z <url>`. Whatever the origin (a new clone, a sibling clone that already exists or a repo
-added with `add_repo`), compare `git -C <workflow> describe --tags` with the latest tag and, if it is behind, run
+`git clone --branch vX.Y.Z <url>`. In the cloud, a subagent clones it in the scratchpad: never `add_repo` in the main
+session (it moves the session out of the project's folder and drops its `.claude/settings.json`). Whatever the origin
+(a new clone or a sibling clone that already exists), compare `git -C <workflow> describe --tags` with the latest tag and, if it is behind, run
 `git -C <workflow> fetch --tags` and `git -C <workflow> checkout vX.Y.Z`.
 
 Done when `python3 <workflow>/scripts/apply.py --help` runs.
@@ -52,6 +53,9 @@ if the user asks).
 
 - Infer `install` and `check` from `package.json`, `pyproject.toml`, `Cargo.toml`, `pom.xml`, `go.mod` or
   `Makefile`, and run the `check` command once.
+- Derive `taskId` from the project's roadmap, never keep the fixed default: if it has a roadmap file (table rows
+  `| D12 |` or items `- AB-3`), add `--task-id-from <roadmap file>` and tell the user the regex written; with no
+  roadmap yet, ask for the id style and pass `--task-id <regex>`.
 - Ask whether the project accepts agent signatures (`Co-Authored-By` of Claude, session links). If not, add
   `--agent-signatures false`: the `commit-msg` hook then rejects them and `apply.py` writes the "No Claude signatures"
   rule into the project's `CLAUDE.md`, which overrides the environment's attribution reminder.
@@ -96,7 +100,11 @@ Done when every fact has an answer the user confirmed.
    project's own part in `.claude/gw/<skill>.md` (guide, "Migrating from an earlier copy").
    The run also carries the user's personal notes from `~/.claude/gw/notas/` (if any) to `.claude/gw/`; a project
    copy that differs is left as is and reported (`diff <source> <target>`); `--no-personal-notes` skips them.
-5. Fill the `_(…)_` gaps of the log with branch, phase and a concrete next step.
+5. GVSDealer (optional, E166): when `python3 .claude/gw/scripts/config.py get gvsd.enabled` prints `true`, run
+   `python3 .claude/gw/scripts/gvsd.py skills-install` (it runs `gvsd skills install --json`: `gvsd-send` and
+   `gvsd-inbox` go to `.claude/skills/`, idempotent). Without `gvsd` it prints the install hint; a `conflict` is
+   a one-line warning (a skill folder not written by gvsd is left untouched): tell the user and go on. Off by default.
+6. Fill the `_(…)_` gaps of the log with branch, phase and a concrete next step.
 
 Done when no `*.gw-new` is left and the log has a next-step line.
 

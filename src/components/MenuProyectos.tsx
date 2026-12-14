@@ -1,31 +1,27 @@
 import { ChevronDown } from 'lucide-react';
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLocation } from 'react-router-dom';
 import { alClicSubmenu, esRaton } from '../utils/interaccion';
 import { Link } from './Enlace';
+import { agruparPorTipo, MENU_COMPACTO_DESDE } from '../data/porTipo';
 import { proyectos, ruta } from '../data/proyectos';
 import { useIdioma } from '../i18n/Idioma';
 import { EstadoEtiqueta } from './EstadoEtiqueta';
 
 /**
- * «Proyectos» con submenú: un enlace a la página de cada proyecto y otro a la lista completa.
- * En escritorio se despliega al pasar el ratón o al pulsar; en el menú móvil se muestra abierto.
+ * «Proyectos» con submenú: los proyectos agrupados por tipo en columnas (con muchos, sin miniaturas) y un enlace a la
+ * página con todos. En escritorio se despliega al pasar el ratón o al pulsar; en el menú móvil va plegado y se abre
+ * con su botón.
  */
-/** El ancho del menú móvil (el mismo `@media` de submenu-proyectos.css): ahí el submenú va siempre abierto. */
-const MOVIL = '(max-width: 68.75em)'; // 1100 px
-const suscribir = (aviso: () => void) => {
-  const m = window.matchMedia(MOVIL);
-  m.addEventListener('change', aviso);
-  return () => m.removeEventListener('change', aviso);
-};
-const esMovil = () => window.matchMedia(MOVIL).matches;
+const GRUPOS = agruparPorTipo(proyectos);
+/** Con muchos proyectos, la entrada va compacta: solo el nombre y el estado, sin miniatura ni categoría. */
+const COMPACTO = proyectos.length > MENU_COMPACTO_DESDE;
 
 export function MenuProyectos({ alNavegar }: { alNavegar: () => void }) {
   const { t, tx } = useIdioma();
   const [abierto, setAbierto] = useState(false);
   const caja = useRef<HTMLDivElement>(null);
   const { pathname, hash } = useLocation();
-  const movil = useSyncExternalStore(suscribir, esMovil, () => false);
 
   useEffect(() => setAbierto(false), [pathname, hash]);
 
@@ -56,7 +52,7 @@ export function MenuProyectos({ alNavegar }: { alNavegar: () => void }) {
     alNavegar();
   };
   const puntero = useRef('');
-  const actual = pathname.startsWith('/proyectos/');
+  const actual = pathname.startsWith('/proyectos');
 
   return (
     <div
@@ -73,7 +69,7 @@ export function MenuProyectos({ alNavegar }: { alNavegar: () => void }) {
       <button
         type="button"
         className={`submenu-boton${actual ? ' actual' : ''}`}
-        aria-expanded={movil || abierto}
+        aria-expanded={abierto}
         aria-controls="submenu-proyectos"
         // El tipo de puntero sale del pointerdown: en algunos WebKit el click no es un PointerEvent. Sin pointerdown
         // (teclado), queda vacío y el clic alterna.
@@ -86,37 +82,52 @@ export function MenuProyectos({ alNavegar }: { alNavegar: () => void }) {
       >
         {t('nav.proyectos')} <ChevronDown size={15} aria-hidden="true" />
       </button>
-      <div id="submenu-proyectos" className="submenu-panel">
-        <ul>
-          {proyectos.map((p) => (
-            <li key={p.slug}>
-              <Link
-                to={`/proyectos/${p.slug}`}
-                onClick={navegar}
-                className="submenu-proyecto"
-                aria-current={
-                  pathname.replace(/\/$/, '') === `/proyectos/${p.slug}` ? 'page' : undefined
-                }
-              >
-                {/* 56×40: la caja de la miniatura en submenu-proyectos.css (.submenu-proyecto img), no las medidas de la imagen. */}
-                <img
-                  src={ruta(p.portada.mini)}
-                  width={56}
-                  height={40}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="submenu-texto">
-                  <strong>{p.nombre}</strong>
-                  <span>{tx(p.categoria)}</span>
-                </span>
-                <EstadoEtiqueta estado={p.estado} />
-              </Link>
-            </li>
+      <div
+        id="submenu-proyectos"
+        className={`submenu-panel${COMPACTO ? ' compacto' : ''}`}
+        style={{ '--columnas': GRUPOS.length } as CSSProperties}
+      >
+        <div className="submenu-grupos">
+          {GRUPOS.map(({ tipo, items }) => (
+            <div key={tipo} className="submenu-grupo">
+              <p className="submenu-tipo" id={`submenu-tipo-${tipo}`}>
+                {t(`tipo.${tipo}`)}
+              </p>
+              <ul aria-labelledby={`submenu-tipo-${tipo}`}>
+                {items.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      to={`/proyectos/${p.slug}`}
+                      onClick={navegar}
+                      className="submenu-proyecto"
+                      aria-current={
+                        pathname.replace(/\/$/, '') === `/proyectos/${p.slug}` ? 'page' : undefined
+                      }
+                    >
+                      {/* 56×40: la caja de la miniatura en submenu-proyectos.css (.submenu-proyecto img), no las medidas de la imagen. */}
+                      {!COMPACTO && (
+                        <img
+                          src={ruta(p.portada.mini)}
+                          width={56}
+                          height={40}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
+                      <span className="submenu-texto">
+                        <strong>{p.nombre}</strong>
+                        {!COMPACTO && <span>{tx(p.categoria)}</span>}
+                      </span>
+                      <EstadoEtiqueta estado={p.estado} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
-        <Link to="/#proyectos" onClick={navegar} className="submenu-todos">
+        </div>
+        <Link to="/proyectos" onClick={navegar} className="submenu-todos">
           {t('nav.proyectos.todos')}
         </Link>
       </div>

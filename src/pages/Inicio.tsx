@@ -1,24 +1,26 @@
 import { ArrowDown, ArrowRight, Check, Lock, Mail } from 'lucide-react';
 import { useEffect, useState, type ComponentType, type CSSProperties } from 'react';
 import { Link } from '../components/Enlace';
+import { FiltroBotones } from '../components/FiltroBotones';
 import { IconoDiscord } from '../components/IconoDiscord';
 import { IconoGitHub } from '../components/IconoGitHub';
 import { IconoMarca, iconoMarca } from '../components/IconoMarca';
 import { MarcaGV } from '../components/Logo';
+import { Pliegue } from '../components/Pliegue';
 import { Separador } from '../components/Separador';
 import { TarjetaProxima } from '../components/TarjetaProxima';
 import { TarjetaProyecto } from '../components/TarjetaProyecto';
 import { LINEAS, type Linea } from '../data/lineas';
 import { MARCA } from '../data/marca';
+import { FICHAS_VISIBLES, PROXIMOS_VISIBLES, tiposPresentes } from '../data/porTipo';
 import { entradas } from '../data/diario';
 import { productos } from '../data/productos';
 import { proximos } from '../data/proximamente';
 import { proyectos, ruta } from '../data/proyectos';
-import type { EstadoProyecto } from '../data/tipos';
+import type { EstadoProyecto, TipoProyecto } from '../data/tipos';
 import { useIdioma } from '../i18n/Idioma';
 import { LectorInvita } from '../components/LectorInvita';
 
-const FILTROS: (EstadoProyecto | 'todos')[] = ['todos', 'publicado', 'desarrollo', 'diseno'];
 /** Con pocos proyectos se ven todos de un vistazo y los filtros sobran. */
 const FILTRAR_DESDE = 5;
 /** Iconos de lucide y propios de la marca (`iconoMarca`) en el mismo hueco. */
@@ -48,11 +50,18 @@ function listar(nombres: string[], idioma: string) {
 export function Inicio() {
   const { t, tx, idioma } = useIdioma();
   const ultimaEntrada = entradas[0];
-  const [filtro, setFiltro] = useState<EstadoProyecto | 'todos'>('todos');
+  const [filtro, setFiltro] = useState<TipoProyecto | 'todos'>('todos');
 
   const conContacto = proyectos.filter((p) => p.contacto);
   const privados = proyectos.filter((p) => p.colaboracion === 'privada');
-  const visibles = proyectos.filter((p) => filtro === 'todos' || p.estado === filtro);
+  // Con «Todos», las primeras fichas a la vista y el resto en un `details` (el lector lo abre: nada va `hidden`);
+  // con un tipo elegido, todas las de ese tipo.
+  const delTipo = proyectos.filter((p) => filtro === 'todos' || p.tipo === filtro);
+  const visibles = filtro === 'todos' ? delTipo.slice(0, FICHAS_VISIBLES) : delTipo;
+  const restantes = filtro === 'todos' ? delTipo.slice(FICHAS_VISIBLES) : [];
+  const proximosDelTipo = proximos.filter((p) => filtro === 'todos' || p.tipo === filtro);
+  const proximosVisibles = proximosDelTipo.slice(0, PROXIMOS_VISIBLES);
+  const proximosRestantes = proximosDelTipo.slice(PROXIMOS_VISIBLES);
   const cuenta = (e: EstadoProyecto) => proyectos.filter((p) => p.estado === e).length;
   // El collage de la portada tiene tres piezas por las que pasan todos los proyectos: cada pocos segundos las imágenes
   // avanzan una posición con un fundido (quieto si el sistema pide menos movimiento o la pestaña no se ve). Cada pieza
@@ -142,33 +151,47 @@ export function Inicio() {
               <p>{t('proyectos.texto')}</p>
             </div>
             {proyectos.length >= FILTRAR_DESDE && (
-              <div className="filtros" role="group" aria-label={t('proyectos.titulo')}>
-                {FILTROS.filter((f) => f === 'todos' || cuenta(f) > 0).map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    aria-pressed={filtro === f}
-                    onClick={() => setFiltro(f)}
-                  >
-                    {f === 'todos' ? t('filtro.todos') : t(`estado.${f}`)}
-                    <span className="filtro-cuenta">
-                      {f === 'todos' ? proyectos.length : cuenta(f)}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              <FiltroBotones
+                etiqueta={t('proyectos.filtroTipo')}
+                valor={filtro}
+                alElegir={setFiltro}
+                opciones={[
+                  { valor: 'todos', texto: t('filtro.todos'), cuenta: proyectos.length },
+                  ...tiposPresentes(proyectos).map((tipo) => ({
+                    valor: tipo,
+                    texto: t(`tipo.${tipo}`),
+                    cuenta: proyectos.filter((p) => p.tipo === tipo).length,
+                  })),
+                ]}
+              />
             )}
           </header>
-          {visibles.length > 0 ? (
-            <div className="rejilla-proyectos">
-              {visibles.map((p) => (
-                <TarjetaProyecto key={p.slug} proyecto={p} />
-              ))}
-            </div>
-          ) : (
-            <p className="vacio">{t('filtro.vacio')}</p>
+          <div className="rejilla-proyectos">
+            {visibles.map((p) => (
+              <TarjetaProyecto key={p.slug} proyecto={p} />
+            ))}
+          </div>
+          {restantes.length > 0 && (
+            <Pliegue
+              resumen={
+                restantes.length === 1
+                  ? t('proyectos.restante')
+                  : t('proyectos.restantes', { n: restantes.length })
+              }
+            >
+              <div className="rejilla-proyectos">
+                {restantes.map((p) => (
+                  <TarjetaProyecto key={p.slug} proyecto={p} />
+                ))}
+              </div>
+            </Pliegue>
           )}
-          {filtro === 'todos' && proximos.length > 0 && (
+          <p className="proyectos-ver-todos">
+            <Link to="/proyectos" className="enlace-flecha">
+              {t('proyectos.verTodos')} <ArrowRight size={14} />
+            </Link>
+          </p>
+          {proximosDelTipo.length > 0 && (
             <>
               <Separador />
               <section
@@ -181,10 +204,25 @@ export function Inicio() {
                   <p>{t('proximamente.texto')}</p>
                 </header>
                 <div className="rejilla-proximos">
-                  {proximos.map((p) => (
+                  {proximosVisibles.map((p) => (
                     <TarjetaProxima key={p.slug} proximo={p} />
                   ))}
                 </div>
+                {proximosRestantes.length > 0 && (
+                  <Pliegue
+                    resumen={
+                      proximosRestantes.length === 1
+                        ? t('proximamente.restante')
+                        : t('proximamente.restantes', { n: proximosRestantes.length })
+                    }
+                  >
+                    <div className="rejilla-proximos">
+                      {proximosRestantes.map((p) => (
+                        <TarjetaProxima key={p.slug} proximo={p} />
+                      ))}
+                    </div>
+                  </Pliegue>
+                )}
               </section>
             </>
           )}

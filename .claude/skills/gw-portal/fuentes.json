@@ -1,82 +1,183 @@
 {
   "_comentario": "Repos que gw-portal mira. Entran todos los de «titular» y los de «extras»; cada uno dice adónde va en el portal (ficha, proximamente o ignorar). Un repo del titular que no esté aquí sale en el informe como nuevo.",
   "titular": "Zeldris",
-  "extras": ["raquelccarreraA/VeriNews_AI"],
+  "extras": [
+    "raquelccarreraA/VeriNews_AI"
+  ],
   "repos": {
     "Zeldris/World-Maker-Fantasy": {
       "destino": "ficha",
       "slug": "tarkor",
       "bitacora": "docs/registros/traspaso.md",
-      "roadmap": { "ruta": "docs/producto/21-roadmap.md", "seccion": "## Hitos de un vistazo" },
-      "vigilar": ["docs/producto/tarkor-contenido-web.md", "backend/uploads/images", "frontend/src/assets/maps"]
+      "roadmap": {
+        "ruta": "docs/producto/21-roadmap.md",
+        "seccion": "## Hitos de un vistazo"
+      },
+      "vigilar": [
+        "docs/producto/tarkor-contenido-web.md",
+        "backend/uploads/images",
+        "frontend/src/assets/maps"
+      ]
     },
-    "Zeldris/Instalador-WMF-Tarkor": { "destino": "ficha", "slug": "tarkor", "bitacora": "docs/traspaso.md" },
+    "Zeldris/Instalador-WMF-Tarkor": {
+      "destino": "ficha",
+      "slug": "tarkor",
+      "bitacora": "docs/traspaso.md"
+    },
     "Zeldris/Galivelop-workflow": {
       "destino": "ficha",
       "slug": "galivelop-workflow",
       "bitacora": "docs/traspaso.md",
-      "roadmap": { "ruta": "docs/plan.md", "seccion": "## 9. Fases de construcción" },
+      "roadmap": {
+        "ruta": "docs/plan.md",
+        "seccion": "## 9. Fases de construcción"
+      },
       "etiquetas": true,
-      "diagramas": ["docs/diagramas/gw-*.svg", "docs/diagramas/galivelop-workflow.svg"]
+      "diagramas": [
+        "docs/diagramas/gw-*.svg",
+        "docs/diagramas/galivelop-workflow.svg"
+      ]
     },
-    "raquelccarreraA/VeriNews_AI": { "destino": "ficha", "slug": "toveriai", "nombre": "toVeriAI", "bitacora": "docs/registros/traspaso.md",
-      "roadmap": { "ruta": "docs/producto/21-roadmap.md", "seccion": "### Qué entra en cada hito" } },
+    "raquelccarreraA/VeriNews_AI": {
+      "destino": "ficha",
+      "slug": "toveriai",
+      "nombre": "toVeriAI",
+      "bitacora": "docs/registros/traspaso.md",
+      "roadmap": {
+        "ruta": "docs/producto/21-roadmap.md",
+        "seccion": "### Qué entra en cada hito"
+      }
+    },
     "Zeldris/galivelop-image-generator": {
       "destino": "ficha",
       "slug": "galivelop-image-generator",
       "bitacora": "docs/traspaso.md",
-      "roadmap": { "ruta": "docs/plan.md", "seccion": "## Fases (aprobadas el 2026-10-25)" },
+      "roadmap": {
+        "ruta": "docs/plan.md",
+        "seccion": "## Fases (aprobadas el 2026-10-25)"
+      },
       "etiquetas": true
     },
     "Zeldris/galivelop-models": {
-      "destino": "proximamente",
+      "destino": "ficha",
       "slug": "galivelop-models",
-      "roadmap": { "ruta": "docs/roadmap.md", "seccion": "# Roadmap" },
+      "roadmap": {
+        "ruta": "docs/roadmap.md",
+        "seccion": "# Roadmap"
+      },
       "etiquetas": true
     },
     "Zeldris/galivelop-voice-generator": {
-      "destino": "proximamente",
+      "destino": "ficha",
       "slug": "galivelop-voice-generator",
       "bitacora": "docs/handoff.md",
-      "roadmap": { "ruta": "docs/plan.md", "seccion": "## Versiones (aprobadas el 2026-11-17)" }
+      "roadmap": {
+        "ruta": "docs/plan.md",
+        "seccion": "## Versiones (aprobadas el 2026-11-17)"
+      }
     },
     "Zeldris/galivelop-forge": {
       "destino": "proximamente",
       "slug": "galivelop-forge",
       "bitacora": "docs/handoff.md",
-      "roadmap": { "ruta": "docs/roadmap.md", "seccion": "# Roadmap de galivelop-forge" },
+      "roadmap": {
+        "ruta": "docs/roadmap.md",
+        "seccion": "# Roadmap de galivelop-forge"
+      },
       "etiquetas": true
     },
     "Zeldris/galivelop-runtime": {
-      "destino": "proximamente",
+      "destino": "ficha",
       "slug": "galivelop-runtime",
       "bitacora": "docs/handoff.md",
-      "roadmap": { "ruta": "docs/roadmap.md", "seccion": "# Roadmap: versiones de `grun`" },
+      "roadmap": {
+        "ruta": "docs/roadmap.md",
+        "seccion": "# Roadmap: versiones de `grun`"
+      },
       "etiquetas": true
     },
     "Zeldris/galivelop-worlds": {
-      "destino": "proximamente",
+      "destino": "ficha",
       "slug": "galivelop-worlds",
       "bitacora": "docs/handoff.md",
-      "roadmap": { "ruta": "docs/plan.md", "seccion": "# Plan: versiones de galivelop-worlds" }
+      "roadmap": {
+        "ruta": "docs/plan.md",
+        "seccion": "# Plan: versiones de galivelop-worlds"
+      }
     },
     "Zeldris/galivelop-artifacts": {
-      "destino": "proximamente",
+      "destino": "ficha",
       "slug": "galivelop-artifacts",
       "bitacora": "docs/handoff.md",
-      "roadmap": { "ruta": "docs/records/ddd-galivelop-artifacts.md", "seccion": "## 7. Escalera de hitos" },
+      "roadmap": {
+        "ruta": "docs/records/ddd-galivelop-artifacts.md",
+        "seccion": "## 7. Escalera de hitos"
+      },
       "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño; 3 de 12 hitos hechos (gart-H1, H2 y H9, PR 1)"
+    },
+    "Zeldris/galivelop-ade": {
+      "destino": "proximamente",
+      "slug": "galivelop-ade",
+      "roadmap": {
+        "ruta": "docs/roadmap.md",
+        "seccion": "# Roadmap"
+      },
+      "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo privado, sin enlace al código"
     },
     "Zeldris/galivelop-watch": {
       "destino": "proximamente",
       "slug": "galivelop-watch",
-      "roadmap": { "ruta": "docs/ddd.md", "seccion": "## 7. Hitos" },
+      "roadmap": {
+        "ruta": "docs/ddd.md",
+        "seccion": "## 7. Hitos"
+      },
       "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño (7 hitos, ninguno hecho)"
     },
-    "Zeldris/galivelop-developer": { "destino": "ignorar", "motivo": "producto privado, ADR 0005, se mantiene a mano" },
-    "Zeldris/Portal-Galivelop": { "destino": "ignorar", "motivo": "es este portal" },
-    "Zeldris/Zeldris": { "destino": "ignorar", "motivo": "README del perfil de GitHub" },
-    "Zeldris/galivelop-evaluator": { "destino": "ignorar", "motivo": "producto privado de Álvaro (ADR 0006); su página se mantiene a mano" },
-    "Zeldris/galivelop-client-catcher": { "destino": "ignorar", "motivo": "inteligencia comercial B2B, en desarrollo (0.1.0); la persona lo quiere oculto por ahora, como el evaluator (2026-11-18)" }
+    "Zeldris/galivelop-terminal": {
+      "destino": "ficha",
+      "slug": "galivelop-terminal",
+      "bitacora": "docs/handoff.md",
+      "roadmap": {
+        "ruta": "docs/roadmap.md",
+        "seccion": "# Roadmap"
+      },
+      "etiquetas": true
+    },
+    "Zeldris/galivelop-developer": {
+      "destino": "ignorar",
+      "motivo": "producto privado, ADR 0005, se mantiene a mano"
+    },
+    "Zeldris/galivelop-ade-private": {
+      "destino": "ignorar",
+      "motivo": "copia privada de trabajo de ADE; el proyecto público es galivelop-ade"
+    },
+    "Zeldris/gvsd-data": {
+      "destino": "ignorar",
+      "motivo": "repo de datos de GVSDealer; solo lo escribe su CLI, no es un proyecto"
+    },
+    "Zeldris/galivelop-shared-dealer": {
+      "destino": "ignorar",
+      "motivo": "En diseño, sin código (2026-12-05): entra en próximamente cuando tenga su primera pieza."
+    },
+    "Zeldris/Portal-Galivelop": {
+      "destino": "ignorar",
+      "motivo": "es este portal"
+    },
+    "Zeldris/Zeldris": {
+      "destino": "ignorar",
+      "motivo": "README del perfil de GitHub"
+    },
+    "Zeldris/galivelop-evaluator": {
+      "destino": "ignorar",
+      "motivo": "producto privado de Álvaro (ADR 0006); su página se mantiene a mano"
+    },
+    "Zeldris/galivelop-client-center": {
+      "destino": "ignorar",
+      "motivo": "gestoría interna con datos de clientes; la persona decide que no entra (Q-64, 2026-12-04)"
+    },
+    "Zeldris/galivelop-client-catcher": {
+      "destino": "ignorar",
+      "motivo": "inteligencia comercial B2B, en desarrollo (0.1.0); la persona lo quiere oculto por ahora, como el evaluator (2026-11-18)"
+    }
   }
 }

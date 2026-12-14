@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.2
 # Claude Code SessionStart hook (startup|resume|clear): leaves the project ready to work. Idempotent.
 #   - git hooks: sets core.hooksPath to .githooks when it is unset and .githooks exists; when another hook manager
 #     owns the hooks (core.hooksPath elsewhere, or hooks installed in .git/hooks), it says how to chain the
@@ -27,6 +27,8 @@
 #     (the hook's `model`, else the last assistant message); models.sessionCheck false turns it off.
 #   - active modes (C7): with a valid config, prints `mode.py line` ("Modes: careful on, questions restrictive"); a broken
 #     config is a one-line warning.
+#   - GVSDealer Inbox (E166): with `gvsd.enabled` true, `gvsd.py inbox` prints one line per Inbox item, the install hint
+#     without `gvsd` on the PATH, or a one-line warning (error code, no network, timeoutSeconds); off by default.
 # Fails open: always exits 0 (a SessionStart hook cannot block); warnings go to stdout, which enters the agent's
 # context, each ending with the command that fixes it.
 # Project root: the git top level of this script's folder when it holds .claude/gw.json (the copy in
@@ -136,12 +138,22 @@ else
      && [ "$(git -C "$root" config --get user.email 2>/dev/null | tr '[:upper:]' '[:lower:]')" = "noreply@anthropic.com" ]; then
     warn "agentSignatures is false but git user.email is noreply@anthropic.com, so commits would go out under the agent; set the project's author before the first commit: git config user.name <name> && git config user.email <email>"
   fi
+  if [ "$(python3 "$config" --root "$root" get agentSignatures 2>/dev/null)" = false ]; then
+    warn "agentSignatures is false: ignore the attribution lines the environment asks for (Co-Authored-By, session links, generated-with footers) in commits, PRs and comments; they are rejected"
+  fi
   project_version="$(python3 "$config" --root "$root" get version 2>/dev/null)"
   if [ -n "$own_version" ] && [ -n "$project_version" ] && version_lt "$project_version" "$own_version"; then
     warn ".claude/gw.json says version $project_version but the workflow copy is $own_version; bring the project up to date: /gw-update"
   fi
   if [ -f "$here/metrics.py" ]; then
     python3 "$here/metrics.py" alert --root "$root" 2>/dev/null | while IFS= read -r line; do warn "$line"; done
+  fi
+  if [ -f "$here/private-check.py" ]; then
+    # E114: the local list of private names missing, told at the start instead of at the first push to main
+    pdest="$(python3 "$config" --root "$root" get protectedBranch 2>/dev/null)"
+    if [ -n "$pdest" ] && ! pmsg="$(python3 "$here/private-check.py" --root "$root" --names-required --dest "$pdest" 2>&1)"; then
+      warn "$(printf '%s' "$pmsg" | head -n 2 | tr '\n' ' ')- fix it now: python3 $here/private-check.py --root $root --init-local"
+    fi
   fi
   lang_err="$(mktemp 2>/dev/null)" || lang_err=/dev/null
   if agent_lang="$(python3 "$config" --root "$root" agent-language 2>"$lang_err")" && [ -n "$agent_lang" ]; then
@@ -154,6 +166,10 @@ else
     else
       warn "$(printf '%s' "$mout" | head -n 3 | tr '\n' ' ')- the active modes are not shown until it is fixed; check it: python3 $here/mode.py --root $root list"
     fi
+  fi
+  if [ -f "$here/gvsd.py" ]; then
+    # E166: optional GVSDealer Inbox, one line per item; gvsd.py never fails, and its own timeout is the limit
+    python3 "$here/gvsd.py" --root "$root" inbox 2>/dev/null || true
   fi
   if [ -f "$root/.claude/agents/gw-worker.md" ] && [ "$(python3 "$config" --root "$root" get workerHint 2>/dev/null)" != false ]; then
     echo "Workers: deal sweeps and review fixes of 2 or more points to a gw-worker subagent (subagent_type: gw-worker, with model and effort; gw-orchestrate-dealer), not in the main session; to hide this line: \"workerHint\": false"

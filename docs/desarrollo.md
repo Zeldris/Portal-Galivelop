@@ -94,6 +94,12 @@ página de ese miembro (`colabora`), en una banda discreta de Participa, en «C�
    - `orden`: el siguiente número libre (el mayor de los existentes más uno). El portal muestra
      primero el último añadido, el de mayor `orden`.
    - `estado`: `publicado`, `desarrollo` o `diseno`.
+   - `tipo`: **obligatorio**, uno de `juego`, `aplicacion`, `servicio`, `herramienta` o `componente`
+     (`TIPOS` de [`src/data/tipos.ts`](../src/data/tipos.ts); su nombre en los tres idiomas está en `tipo.*` de
+     `src/i18n/textos.ts`). Agrupa el proyecto en la portada, en el menú y en `/proyectos`. Lo mismo vale para cada
+     entrada de `src/data/proximamente.json` y para las fichas preparadas de `docs/records/pendiente-*/ficha.json`;
+     un test falla si falta o no es uno de los cinco. Al publicar un borrador (moverlo a `src/data/`), comprueba
+     los tests que leen `pendiente-*`: no deben exigir que quede alguno.
    - `colaboracion`: `abierta` (se puede participar) o `privada` (solo se aceptan propuestas e
      interesados; hoy, solo toVeriAI).
    - `cabecera`: `"captura"` si la portada es una captura de web o app (se enmarca en una ventana);
@@ -131,7 +137,17 @@ página de ese miembro (`colabora`), en una banda discreta de Participa, en «C�
    - Las secciones que dejes vacías (`[]`) no se muestran.
 5. `npm run check`: los tests avisan si falta un texto en algún idioma, una imagen o un icono.
 
-No hay que tocar código: cualquier `.json` de esa carpeta aparece solo en la portada.
+No hay que tocar código: cualquier `.json` de esa carpeta aparece solo en la portada, en el menú y en `/proyectos`.
+
+**Muchos proyectos** (`src/data/porTipo.ts`): la portada filtra por tipo (desde 5 proyectos, `FILTRAR_DESDE` de `Inicio.tsx`), enseña
+las `FICHAS_VISIBLES` primeras fichas y el resto, plegado, con un enlace a `/proyectos` (todos, agrupados por tipo,
+con filtros por tipo y estado); los próximos van en tarjetas compactas y los que pasan de `PROXIMOS_VISIBLES`, plegados;
+y el menú pasa a columnas por tipo, sin miniaturas desde `MENU_COMPACTO_DESDE`, y en móvil va plegado.
+**Regla: lo que se pliega, solo con `<details>` (`src/components/Pliegue.tsx`), nunca con `hidden`, `display:none` por
+clase ni un render condicional de lo que se ve por defecto.** El lector de voz busca las secciones por `data-guion`
+y abre los `<details>` que las contienen (`abrirPliegues`); en un elemento oculto de otra manera no puede
+enfocarlas y el guion se salta o se desfasa. `src/pages/guion.test.tsx` falla si una sección o enfoque de cualquier
+guion queda dentro de un elemento oculto en el render por defecto. `/proyectos` no tiene guion de voz.
 
 Correo (recibe los formularios), Discord y GitHub de la marca: [`src/data/marca.ts`](../src/data/marca.ts). El
 JSON-LD de `scripts/paginas-estaticas.mjs` y el README los repiten, y `src/data/marca.test.ts` exige que coincidan.
@@ -175,6 +191,35 @@ La invitación de Discord se crea con «Caducar: nunca»: una de 7 o 30 días de
 
 `npm run check` comprueba todo esto (`src/data/productos.test.ts`) y `scripts/paginas-estaticas.mjs` lista los
 productos en la página estática de cada miembro; `/productos` (2026-11-24) es el índice de los productos, con un enlace gris en la cabecera y una banda al final del inicio; `DE_PASO` quedó vacío.
+
+## Descargas
+
+La página `/descargas` lista los instaladores de los proyectos. Los datos viven en la ficha, en el campo opcional
+`descargas` de `src/data/proyectos/<slug>.json` (tipo `Descargas` de [`src/data/tipos.ts`](../src/data/tipos.ts)): un
+proyecto sale en `/descargas` solo si lo tiene, y su ficha lleva entonces el botón «Descargar» (a `/descargas#<slug>`).
+
+```json
+"descargas": {
+  "version": "1.0.5",
+  "sumas": "https://github.com/Zeldris/<repo>/releases/download/v1.0.5/SHA256SUMS",
+  "archivos": [
+    { "sistema": "linux", "formato": "appimage", "url": "https://github.com/Zeldris/<repo>/releases/download/v1.0.5/<archivo>" },
+    { "sistema": "windows", "formato": "exe", "url": "…", "nota": { "es": "…", "gl": "…", "en": "…" } }
+  ]
+}
+```
+
+- Siempre la **versión fija** (`releases/download/v<version>/…`), nunca `releases/latest`, con su `SHA256SUMS`.
+- `sistema`: `linux`, `windows` o `mac`; `formato`: en minúsculas (`appimage`, `deb`, `exe`, `msi`, `dmg`…). Un
+  formato nuevo se añade a `FORMATOS` de `src/data/descargas.test.ts` y, si su nombre no es la cadena tal cual, a
+  `NOMBRE_FORMATO` de `src/data/descargas.ts`. `nota` (opcional, en los tres idiomas) es un aviso honesto, p. ej. que
+  el `.exe` no está firmado y Windows puede avisar con SmartScreen.
+- `src/data/descargas.test.ts` comprueba: `https` y repo de `github.com/Zeldris/`, la misma versión en todas las URLs,
+  que casa (mayor.menor) con el último hito `hecho`, sistema y formato válidos y sin repetir, y las notas en es/gl/en.
+- En la página, el botón del sistema del visitante (`navigator.userAgentData` o `userAgent`) va primero y destacado;
+  la página estática sin JS los pone todos iguales. Arriba lleva el bloque «Próximamente: Galivelop Marketplace»
+  (texto propio de la página, no está en `proximamente.json`); cuando tenga release, será una ficha más con `descargas`.
+- `gw-portal` pone `descargas` al día cada domingo con la última release de cada repo (`gh release view`).
 
 ## Añadir una página
 
@@ -325,6 +370,10 @@ código. La más nueva sale primero. Campos:
   pinta como `<code>`), `decision` (`texto` y `cita`), `lista` (`titulo` e `items`) y `animacion` (`proyecto`, `id` de una
   de las `animaciones` de su ficha, y `pie`; se ve quieta y se puede reproducir), `imagen` (`src`, `ancho`, `alto`, `alt` y `pie`
   opcional: un `<figure>`) y `galeria` (`imagenes`: lista de `{ src, ancho, alto, alt, pie? }`; rejilla de 2 columnas en móvil y 3 en escritorio).
+- Imagen por idioma: `idiomas: true` (en `imagen`, `galeria` y sus imágenes) hace de `src` la versión en castellano y exige
+  las hermanas `<nombre>-gl.webp` y `<nombre>-en.webp` (mismo directorio y medidas; el test lo comprueba); cada idioma pinta
+  la suya (`srcDe` de `src/data/diario.ts`). Enlace bajo la imagen: `enlace: { url, texto }` (solo `https://`, `texto` en los
+  tres idiomas) se pinta dentro del `<figure>`, tras el pie, como enlace externo; su texto cuenta en los minutos de lectura.
 - Imágenes: `src` es una ruta bajo `public/` sin barra inicial (`proyectos/tarkor/portada.webp`) y `alt` un texto en los tres
   idiomas. **Toda imagen lleva `ancho` y `alto`** (enteros, píxeles del archivo real; `src/data/diario.test.ts` los compara con la
   cabecera del WebP). `portada` (opcional, `{ src, ancho, alto, alt }`) sale bajo la cabecera, como miniatura en la tarjeta del índice y como

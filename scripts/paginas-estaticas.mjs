@@ -7,6 +7,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { estiloAcento } from '../src/data/tonos.ts';
 import { ANCHO_ESTADO, MARCA, MEDIA_CUADRADA, PORTADA_ESTADO, SIZES_CABECERA, SIZES_PORTADA_PRODUCTO, cuadradaDe, srcsetCabecera, srcsetPortadaProducto } from '../src/data/marca.ts';
 import { muroVisible } from '../src/data/muro-umbral.ts';
+import { etiquetaDescarga } from '../src/data/descargas.ts';
+import { TIPOS } from '../src/data/tipos.ts';
 import { textos } from '../src/i18n/textos.ts';
 import { agruparPorMes, delDiario } from '../src/data/diario-indice.ts';
 import { mesCompleto } from '../src/i18n/meses.ts';
@@ -92,6 +94,13 @@ const proyectos = readdirSync('src/data/proyectos')
   .map((f) => JSON.parse(readFileSync(`src/data/proyectos/${f}`, 'utf8')))
   .sort((a, b) => b.orden - a.orden);
 
+// Los que aún no tienen ficha (src/data/proximamente.json), en el orden del archivo, como src/data/proximamente.ts.
+const proximos = JSON.parse(readFileSync('src/data/proximamente.json', 'utf8'));
+// Lista agrupada por tipo, en el orden de `TIPOS` y sin los grupos vacíos, como `agruparPorTipo` de src/data/porTipo.ts.
+const agruparPorTipo = (lista) => TIPOS.map((tipo) => ({ tipo, items: lista.filter((x) => x.tipo === tipo) })).filter((g) => g.items.length > 0);
+// Con más proyectos que estos, el menú va sin miniaturas (MENU_COMPACTO_DESDE de src/data/porTipo.ts).
+const MENU_COMPACTO_DESDE = 8;
+
 // Publicaciones del muro (src/data/muro/<proyecto>/<pieza>.json), la más reciente primero, como src/data/muro.ts.
 const publicaciones = readdirSync('src/data/muro', { withFileTypes: true })
   .filter((d) => d.isDirectory())
@@ -125,8 +134,8 @@ const minutosLectura = (e, i) => {
       if (b.tipo === 'parrafo') t.push(b.texto[i]);
       else if (b.tipo === 'decision') t.push(b.texto[i], b.cita[i]);
       else if (b.tipo === 'lista') t.push(b.titulo[i], ...b.items.map((x) => x[i]));
-      else if (b.tipo === 'imagen') { if (b.pie) t.push(b.pie[i]); }
-      else if (b.tipo === 'galeria') { for (const g of b.imagenes) if (g.pie) t.push(g.pie[i]); }
+      else if (b.tipo === 'imagen') { if (b.pie) t.push(b.pie[i]); if (b.enlace) t.push(b.enlace.texto[i]); }
+      else if (b.tipo === 'galeria') { for (const g of b.imagenes) { if (g.pie) t.push(g.pie[i]); if (g.enlace) t.push(g.enlace.texto[i]); } }
       else t.push(b.pie[i]);
     }
   }
@@ -163,10 +172,20 @@ const FIJAS = {
     gl: ['Equipo · Galivelop', 'As persoas que fan Galivelop. Cada unha co seu camiño, todas con ganas de construír e aprender.'],
     en: ['Team · Galivelop', 'The people who make Galivelop. Each with their own path, all eager to build and learn.'],
   },
+  proyectos: {
+    es: ['Proyectos · Galivelop', 'Todos los proyectos del taller de Galivelop, agrupados por tipo: juegos, aplicaciones, servicios, herramientas y componentes, con su estado.'],
+    gl: ['Proxectos · Galivelop', 'Todos os proxectos do obradoiro de Galivelop, agrupados por tipo: xogos, aplicacións, servizos, ferramentas e compoñentes, co seu estado.'],
+    en: ['Projects · Galivelop', 'Every project in the Galivelop workshop, grouped by type: games, apps, services, tools and components, with their status.'],
+  },
   productos: {
     es: ['Productos · Galivelop', 'Lo que hacen por su cuenta quienes forman el taller de Galivelop: Galivelop Developer (GalivelopCode) y Galivelop Evaluator (GVE). El taller no los vende; cada responsable los atiende.'],
     gl: ['Produtos · Galivelop', 'O que fan pola súa conta quen forma o obradoiro de Galivelop: Galivelop Developer (GalivelopCode) e Galivelop Evaluator (GVE). O obradoiro non os vende; cada responsable atende os seus.'],
     en: ['Products · Galivelop', 'What the people who make up the Galivelop workshop do on their own: Galivelop Developer (GalivelopCode) and Galivelop Evaluator (GVE). The workshop does not sell them; each lead looks after theirs.'],
+  },
+  descargas: {
+    es: ['Descargas · Galivelop', 'Instaladores de los proyectos de Galivelop para Linux y Windows, con su versión y sus sumas SHA256. Pronto, Galivelop Marketplace reunirá todos los instaladores.'],
+    gl: ['Descargas · Galivelop', 'Instaladores dos proxectos de Galivelop para Linux e Windows, coa súa versión e as súas sumas SHA256. Pronto, Galivelop Marketplace reunirá todos os instaladores.'],
+    en: ['Downloads · Galivelop', 'Installers for the Galivelop projects on Linux and Windows, with their version and SHA256 sums. Soon, Galivelop Marketplace will bring all the installers together.'],
   },
   diario: {
     es: ['Diario del taller · Galivelop', 'El diario de Galivelop: cómo trabajamos, qué probamos en cada proyecto y alguna curiosidad, de un consejo de voz a un relato de Tarkor.'],
@@ -223,8 +242,10 @@ if (hayMuro) {
 const D = 'src/data/';
 const FECHA_FIJA = {
   '': masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`, `${D}lineas.ts`, `${D}marca.ts`), ...proyectos.map((p) => p.actualizado)),
+  proyectos: masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`), ...proyectos.map((p) => p.actualizado)),
   equipo: fechaGit(`${D}equipo.json`, `${D}proyectos`),
   productos: masReciente(...productos.map((x) => x.pagina?.actualizado)),
+  descargas: masReciente(...proyectos.filter((p) => p.descargas).map((p) => p.actualizado)),
   diario: masReciente(...entradas.map((e) => e.fecha)),
   'participa/proponer': fechaGit(`${D}marca.ts`),
   'participa/unirse': fechaGit(`${D}marca.ts`, `${D}proyectos`),
@@ -353,6 +374,7 @@ const ICONOS = {
   luna: ICONO(18, '<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>'),
   sol: ICONO(18, '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
   menu: ICONO(18, '<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>'),
+  descarga: (tamano) => ICONO(tamano, '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>'),
   correo: ICONO(18, '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>'),
 };
 // Discord y GitHub: los de src/components/IconoDiscord.tsx e IconoGitHub.tsx.
@@ -369,25 +391,30 @@ const ICONO_DISCORD = leerIcono('IconoDiscord.tsx');
 const ICONO_GITHUB = leerIcono('IconoGitHub.tsx');
 
 function cabecera(i, ruta) {
-  const proyectosMenu = proyectos
-    .map((p) => `<li><a href="${hrefDe(i, `proyectos/${p.slug}`)}" class="submenu-proyecto"><img src="${BASE_404}${p.portada.mini}" width="56" height="40" alt="" loading="lazy" decoding="async" /><span class="submenu-texto"><strong>${esc(p.nombre)}</strong><span>${esc(p.categoria[i])}</span></span></a></li>`)
+  // Como src/components/MenuProyectos.tsx: por tipo, en columnas y, con muchos proyectos, sin miniaturas.
+  const compacto = proyectos.length > MENU_COMPACTO_DESDE;
+  const grupos = agruparPorTipo(proyectos);
+  const proyectosMenu = grupos
+    .map(({ tipo, items }) => `<div class="submenu-grupo"><p class="submenu-tipo" id="submenu-tipo-${tipo}">${esc(T(i, `tipo.${tipo}`))}</p><ul aria-labelledby="submenu-tipo-${tipo}">${items
+      .map((p) => `<li><a href="${hrefDe(i, `proyectos/${p.slug}`)}" class="submenu-proyecto">${compacto ? '' : `<img src="${BASE_404}${p.portada.mini}" width="56" height="40" alt="" loading="lazy" decoding="async" />`}<span class="submenu-texto"><strong>${esc(p.nombre)}</strong>${compacto ? '' : `<span>${esc(p.categoria[i])}</span>`}</span></a></li>`)
+      .join('')}</ul></div>`)
     .join('');
   const idiomas = IDIOMAS.map((j) => `<a lang="${j}"${j === i ? ' aria-current="page"' : ''} href="${hrefDe(j, ruta)}">${j.toUpperCase()}</a>`).join('');
   return `<header class="cabecera"><a class="saltar" href="#contenido">${esc(T(i, 'nav.saltar'))}</a><div class="contenedor cabecera-fila">`
     + `<a class="cabecera-logo" aria-label="Galivelop" href="${hrefDe(i, '')}">${LOGO(36)}</a>`
     + `<nav id="menu-principal" class="cabecera-nav" aria-label="${esc(T(i, 'nav.menu'))}"><div class="nav-grupo nav-taller" role="group" aria-labelledby="nav-taller-etiqueta"><span class="nav-etiqueta" id="nav-taller-etiqueta">${esc(T(i, 'nav.taller'))}</span>`
-    + `<div class="submenu"><button type="button" class="submenu-boton" aria-expanded="false" aria-controls="submenu-proyectos">${esc(T(i, 'nav.proyectos'))} ${ICONOS.chevron}</button><div id="submenu-proyectos" class="submenu-panel"><ul>${proyectosMenu}</ul><a class="submenu-todos" href="${hrefDe(i, '')}#proyectos">${esc(T(i, 'nav.proyectos.todos'))}</a></div></div>`
-    + enlace(`${hrefDe(i, '')}#lineas`, T(i, 'nav.lineas'))
-    + enlace(`${hrefDe(i, '')}#sobre`, T(i, 'nav.sobre'))
+    + `<div class="submenu"><button type="button" class="submenu-boton" aria-expanded="false" aria-controls="submenu-proyectos">${esc(T(i, 'nav.proyectos'))} ${ICONOS.chevron}</button><div id="submenu-proyectos" class="submenu-panel${compacto ? ' compacto' : ''}" style="--columnas:${grupos.length}"><div class="submenu-grupos">${proyectosMenu}</div><a class="submenu-todos" href="${hrefDe(i, 'proyectos')}">${esc(T(i, 'nav.proyectos.todos'))}</a></div></div>`
     + enlace(hrefDe(i, 'novedades'), T(i, 'sec.novedades'))
     + enlace(hrefDe(i, 'equipo'), T(i, 'nav.equipo'))
     + enlace(`${hrefDe(i, '')}#participa`, T(i, 'nav.contacto'))
     + '</div>' + enlace(hrefDe(i, 'productos'), T(i, 'productos.titulo'), ' class="nav-productos"')
     + enlace(hrefDe(i, 'diario'), T(i, 'nav.diario'), ' class="nav-diario"')
+    + `<a class="nav-descargas" href="${hrefDe(i, 'descargas')}">${ICONOS.descarga(16)}${esc(T(i, 'descargas.titulo'))}</a>`
     + `</nav><div class="cabecera-ajustes"><div class="idiomas" role="group" aria-label="${esc(T(i, 'idioma.etiqueta'))}">${idiomas}</div>`
     // Los dos estados del botón; el CSS de index.html muestra el que toca según html[data-tema] (lo fija el script inline).
     + `<button type="button" class="boton-icono tema-estatico tema-estatico-oscuro" aria-label="${esc(T(i, 'tema.oscuro'))}">${ICONOS.luna}</button>`
     + `<button type="button" class="boton-icono tema-estatico tema-estatico-claro" aria-label="${esc(T(i, 'tema.claro'))}">${ICONOS.sol}</button>`
+    + `<a class="boton-icono descargas-movil" href="${hrefDe(i, 'descargas')}" aria-label="${esc(T(i, 'descargas.titulo'))}" title="${esc(T(i, 'descargas.titulo'))}">${ICONOS.descarga(18)}</a>`
     + `<button type="button" class="boton-icono boton-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="${esc(T(i, 'nav.menu'))}">${ICONOS.menu}</button></div></div></header>`;
 }
 
@@ -401,8 +428,10 @@ function pie(i) {
     + columna('pie-taller', T(i, 'nav.taller'), proyectos.map((p) => enlace(hrefDe(i, `proyectos/${p.slug}`), p.nombre)))
     + columna('pie-galivelop', 'Galivelop', [
       enlace(hrefDe(i, 'equipo'), T(i, 'nav.equipo')),
+      enlace(`${hrefDe(i, '')}#lineas`, T(i, 'nav.lineas')),
       enlace(`${hrefDe(i, '')}#sobre`, T(i, 'nav.sobre')),
       enlace(hrefDe(i, 'novedades'), T(i, 'sec.novedades')),
+      enlace(hrefDe(i, 'descargas'), T(i, 'descargas.titulo')),
       ...(hayMuro ? [enlace(hrefDe(i, 'muro'), T(i, 'nav.muro'))] : []),
     ])
     + columna('pie-participa', T(i, 'nav.contacto'), [enlace(hrefDe(i, 'participa/proponer'), T(i, 'prop.titulo')), enlace(hrefDe(i, 'participa/unirse'), T(i, 'unir.titulo'))])
@@ -418,8 +447,10 @@ const ESTILO_ESTATICO = `<style>.idiomas a{padding:4px 10px;font:var(--datos);fo
 // h1 de la app en las páginas cuyo título del <title> lleva «· Galivelop» (src/pages/Inicio, Equipo, Muro, Proponer, Unirse).
 const H1 = {
   '': (i) => `${T(i, 'hero.titulo1')} ${T(i, 'hero.titulo2')}`,
+  proyectos: (i) => T(i, 'proyectos.titulo'),
   equipo: (i) => T(i, 'equipo.titulo'),
   productos: (i) => T(i, 'productos.titulo'),
+  descargas: (i) => T(i, 'descargas.titulo'),
   muro: (i) => T(i, 'muro.titulo'),
   'participa/proponer': (i) => T(i, 'prop.titulo'),
   'participa/unirse': (i) => T(i, 'unir.titulo'),
@@ -469,6 +500,12 @@ function cuerpo(pg) {
       + '</section>').join('');
     return `<main id="contenido" class="contenedor" data-estatico><h1>${esc(legal.titulo[i])}</h1><p>${legal.actualizado}</p>${secciones}<ul>${enlaces}</ul></main>`;
   }
+  if (pg.ruta === 'proyectos') {
+    const i = pg.idioma;
+    const grupos = agruparPorTipo(proyectos).map(({ tipo, items }) => `<section><h2>${esc(T(i, `tipo.${tipo}`))}</h2><ul>${items.map((x) => `<li><a href="${urlDe(i, `proyectos/${x.slug}`)}">${esc(x.nombre)}</a> (${esc(T(i, `estado.${x.estado}`))}): ${esc(x.lema[i])}</li>`).join('')}</ul></section>`).join('');
+    const proximas = proximos.length ? `<section><h2>${esc(T(i, 'proximamente.titulo'))}</h2><p>${esc(T(i, 'proximamente.texto'))}</p><ul>${proximos.map((x) => `<li>${esc(x.nombre)} (${esc(T(i, `tipo.${x.tipo}.uno`))}): ${esc(x.lema[i])}</li>`).join('')}</ul></section>` : '';
+    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'proyectos.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'proyectos.pagina.intro'))}</p>${grupos}${proximas}</main>`;
+  }
   if (pg.ruta === 'equipo') {
     const miembros = equipo.map((x) => `<li><a href="${urlDe(pg.idioma, `equipo/${x.id}`)}">${esc(x.nombre)}</a>: ${esc(x.rol[pg.idioma])}</li>`).join('');
     return `<main id="contenido" class="contenedor" data-estatico><h1>${h1De(pg)}</h1><p>${esc(pg.descripcion)}</p><ul>${miembros}</ul><ul>${enlaces}</ul></main>`;
@@ -481,6 +518,15 @@ function cuerpo(pg) {
       return `<li><h2>${x.pagina ? `<a href="${urlDe(i, `productos/${x.slug}`)}">${esc(nombre)}</a>` : esc(nombre)}</h2>${x.estado === 'proximamente' ? `<p>${esc(PROXIMAMENTE[i])}</p>` : ''}<p>${esc(x.queOfrece[i])}</p>${r ? `<p>${esc(T(i, 'productos.responsable'))}: <a href="${urlDe(i, `equipo/${r.id}`)}">${esc(r.nombre)}</a></p>` : ''}</li>`;
     }).join('');
     return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'productos.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'productos.intro'))}</p><ul>${tarjetas}</ul><p>${esc(T(i, 'productos.nota'))}</p></main>`;
+  }
+  if (pg.ruta === 'descargas') {
+    const i = pg.idioma;
+    const bloques = proyectos.filter((x) => x.descargas).map((x) => {
+      const d = x.descargas;
+      const botones = d.archivos.map((a) => `<li><a href="${a.url}">${esc(etiquetaDescarga(a))}</a>${a.nota ? ` · ${esc(a.nota[i])}` : ''}</li>`).join('');
+      return `<article id="${x.slug}"><h2>${esc(x.nombre)}</h2><p>${esc(T(i, 'productos.version').replace('{version}', d.version))}</p><ul>${botones}</ul><p><a href="${d.sumas}">${esc(T(i, 'descargas.sumas'))}</a> · <a href="${urlDe(i, `proyectos/${x.slug}`)}">${esc(T(i, 'descargas.ficha').replace('{nombre}', x.nombre))}</a></p></article>`;
+    }).join('');
+    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'descargas.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'descargas.intro'))}</p><section><p>${esc(PROXIMAMENTE[i])}</p><h2>${esc(T(i, 'descargas.market.titulo'))}</h2><p>${esc(T(i, 'descargas.market.texto'))}</p></section>${bloques}<p>${esc(T(i, 'descargas.mas'))}</p></main>`;
   }
   if (pg.ruta === 'diario') {
     const i = pg.idioma;
@@ -496,7 +542,7 @@ function cuerpo(pg) {
     const autor = equipo.find((m) => m.id === entrada.autor);
     const ficha = proyectos.find((x) => x.slug === entrada.proyecto);
     // La portada es la imagen LCP: sin lazy y con prioridad alta; las del cuerpo, lazy. Con width/height, como en la app.
-    const figura = (g, portada = false) => `<figure><img src="${BASE_404}${g.src}" width="${g.ancho}" height="${g.alto}" alt="${esc(g.alt[i])}"${portada ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />${g.pie ? `<figcaption>${esc(g.pie[i])}</figcaption>` : ''}</figure>`;
+    const figura = (g, portada = false) => `<figure><img src="${BASE_404}${g.idiomas && i !== 'es' ? g.src.replace(/\.([a-z0-9]+)$/i, `-${i}.$1`) : g.src}" width="${g.ancho}" height="${g.alto}" alt="${esc(g.alt[i])}"${portada ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />${g.pie ? `<figcaption>${esc(g.pie[i])}</figcaption>` : ''}${g.enlace ? `<a href="${esc(g.enlace.url)}" target="_blank" rel="noreferrer">${esc(g.enlace.texto[i])}</a>` : ''}</figure>`;
     const bloque = (b) => {
       if (b.tipo === 'imagen') return figura(b);
       if (b.tipo === 'galeria') return b.imagenes.map(figura).join('');
@@ -550,7 +596,8 @@ function cuerpo(pg) {
     return `<main id="contenido"><section class="hero" data-guion="cabecera" data-cabecera-estatica><img class="hero-fondo" src="${BASE_404}marca/isobatas.svg" alt="" aria-hidden="true" /><div class="contenedor" data-estatico><h1>${h1De(pg)}</h1><p>${esc(pg.descripcion)}</p><ul>${enlaces}</ul></div></section></main>`;
   }
   if (!p) return `<main id="contenido" class="contenedor" data-estatico><h1>${h1De(pg)}</h1><p>${esc(pg.descripcion)}</p><ul>${enlaces}</ul></main>`;
-  const ext = p.enlaces.map((e) => `<li><a href="${e.url}">${esc(e.etiqueta[pg.idioma])}</a></li>`).join('');
+  const descargar = p.descargas ? `<li><a href="${urlDe(pg.idioma, 'descargas')}#${p.slug}">${esc(T(pg.idioma, 'descargas.boton'))}</a></li>` : '';
+  const ext = descargar + p.enlaces.map((e) => `<li><a href="${e.url}">${esc(e.etiqueta[pg.idioma])}</a></li>`).join('');
   // Animaciones paso a paso: sin JS no hay dibujo, pero cada paso queda leído (título y narración) en una lista.
   const anim = (p.animaciones ?? []).map((a) => `<section><h2>${esc(a.titulo[pg.idioma])}</h2><ol>${a.pasos.map((x) => `<li><strong>${esc(x.titulo[pg.idioma])}</strong>: ${esc(x.narracion[pg.idioma])}</li>`).join('')}</ol></section>`).join('');
   // La imagen de la cabecera va FUERA de lo oculto (`data-estatico`) y con la misma estructura y clases que la de
@@ -583,6 +630,21 @@ function datos(pg, url) {
       mainEntity: { '@type': 'Person', name: m.nombre, jobTitle: m.rol[pg.idioma], description: m.bio[pg.idioma], ...(m.foto ? { image: `${SITIO}/${m.foto}` } : {}), sameAs: m.redes.filter((r) => r.tipo !== 'correo').map((r) => r.url), memberOf: ORG },
     };
   }
+  if (pg.ruta === 'proyectos') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: pg.titulo,
+      description: pg.descripcion,
+      url,
+      inLanguage: pg.idioma,
+      ...(pg.fecha ? { dateModified: pg.fecha } : {}),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: proyectos.map((x, n) => ({ '@type': 'ListItem', position: n + 1, name: x.nombre, url: urlDe(pg.idioma, `proyectos/${x.slug}`) })),
+      },
+    };
+  }
   if (pg.ruta === 'productos') {
     return {
       '@context': 'https://schema.org',
@@ -595,6 +657,36 @@ function datos(pg, url) {
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: productos.filter((x) => x.pagina).map((x, n) => ({ '@type': 'ListItem', position: n + 1, name: x.nombre, url: urlDe(pg.idioma, `productos/${x.slug}`) })),
+      },
+    };
+  }
+  if (pg.ruta === 'descargas') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: pg.titulo,
+      description: pg.descripcion,
+      url,
+      inLanguage: pg.idioma,
+      ...(pg.fecha ? { dateModified: pg.fecha } : {}),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: proyectos.filter((x) => x.descargas).map((x, n) => ({
+          '@type': 'ListItem',
+          position: n + 1,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: x.nombre,
+            url: `${urlDe(pg.idioma, 'descargas')}#${x.slug}`,
+            description: x.resumen[pg.idioma],
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: [...new Set(x.descargas.archivos.map((a) => ({ linux: 'Linux', windows: 'Windows', mac: 'macOS' })[a.sistema]))].join(', '),
+            softwareVersion: x.descargas.version,
+            downloadUrl: x.descargas.archivos.map((a) => a.url),
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+            creator: ORG,
+          },
+        })),
       },
     };
   }
@@ -817,7 +909,7 @@ writeFileSync(
     .map((x) => `- [${x.nombre}](${urlDe('es', `productos/${x.slug}`)}): ${x.pagina.seo.descripcion.es}`)
     .join('\n')}\n\n## Diario\n\n${entradas
     .map((e) => `- [${e.titulo.es}](${urlDe('es', `diario/${e.slug}`)}): ${e.descripcion.es}`)
-    .join('\n')}\n\n## Más\n\n${hayMuro ? `- [Muro](${urlDe('es', 'muro')}): publicaciones de los proyectos\n` : ''}- [Novedades](${urlDe('es', 'novedades')}): lo último de cada proyecto\n- [Productos](${urlDe('es', 'productos')}): lo que hacen por su cuenta quienes forman el taller, sin precios\n- [Equipo](${urlDe('es', 'equipo')}): las personas y, en su perfil, los productos que lleva cada una (Galivelop Developer y Galivelop Evaluator, privados, sin precios)\n- [Únete al taller](${urlDe('es', 'participa/unirse')})\n- [Propón un proyecto](${urlDe('es', 'participa/proponer')})\n- Versiones: [galego](${urlDe('gl', '')}), [English](${urlDe('en', '')})\n`,
+    .join('\n')}\n\n## Más\n\n- [Proyectos](${urlDe('es', 'proyectos')}): todos los proyectos agrupados por tipo, con filtros por tipo y por estado\n${hayMuro ? `- [Muro](${urlDe('es', 'muro')}): publicaciones de los proyectos\n` : ''}- [Novedades](${urlDe('es', 'novedades')}): lo último de cada proyecto\n- [Descargas](${urlDe('es', 'descargas')}): los instaladores de los proyectos, con su versión y sus sumas SHA256\n- [Productos](${urlDe('es', 'productos')}): lo que hacen por su cuenta quienes forman el taller, sin precios\n- [Equipo](${urlDe('es', 'equipo')}): las personas y, en su perfil, los productos que lleva cada una (Galivelop Developer y Galivelop Evaluator, privados, sin precios)\n- [Únete al taller](${urlDe('es', 'participa/unirse')})\n- [Propón un proyecto](${urlDe('es', 'participa/proponer')})\n- Versiones: [galego](${urlDe('gl', '')}), [English](${urlDe('en', '')})\n`,
 );
 // Feed Atom de /novedades por idioma, con lo mismo que la página y en su orden. Los `id` son URI `tag:` que no
 // dependen de la dirección del sitio (no cambian con un dominio propio) ni del orden: salen del contenido de cada

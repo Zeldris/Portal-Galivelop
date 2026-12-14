@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.2
 """Hand-off log rules. The branch-row rules need `"logRows": true` in .claude/gw.json (a no-op otherwise); the
 size and "Done" rules of `check`, and the `done` subcommand, work on any log.
 
@@ -79,8 +79,8 @@ contradicting "Next" lines, so each branch writes only in its own row and the ro
                                                  (the pre-commit hook, so the failure comes before the commit, not at
                                                  the push); passes at once if the log is not staged or is new, on a
                                                  detached HEAD (WARNING) and while a merge, cherry-pick or rebase is closing
-  handoff.py set-row TEXT [--branch BRANCH]     rewrite the text of BRANCH's row (default: the current branch) without
-                                                 closing it; fails, and writes nothing, if the row is missing, TEXT is
+  handoff.py set-row TEXT [--branch BRANCH] [--create]     rewrite the text of BRANCH's row (default: the current branch) without
+                                                 closing it; fails, and writes nothing, if the row is missing (--create adds it), TEXT is
                                                  empty or has a newline, or it passes 600 characters; prints the
                                                  row as written and n/limit (set-row and close-row); both also set
                                                  today's date in the "Updated" row, if the log has one (D154)
@@ -117,7 +117,8 @@ contradicting "Next" lines, so each branch writes only in its own row and the ro
                                                  index; the pre-commit hook); passes when no merge is in progress
   handoff.py next-id PREFIX [--fetch]           print the next free task id with PREFIX ("D" -> "D49", "QA-" or
                                                  "QA" -> "QA-8"): one past the highest that the plan opens in the work
-                                                 tree, the index or any local or remote-tracking branch, so a new task
+                                                 tree, the index or any local or remote-tracking branch, or that the commits there name in a scope or `Refs:`
+                                                 (E143; dotted ids: `next-id R` -> "R9.3"), so a new task
                                                  does not take an id another branch already took (`clash` finds that
                                                  only at the push). --fetch runs `git fetch --all` first and fails if
                                                  it fails. Also skips the ids named in `pendingFile` (D157). Works
@@ -381,10 +382,11 @@ def done_problems(text, add, recheck, limit):
         glued = GLUED_ITEM.search(line)
         if glued:
             out.append(f"an item is glued to the end of another one (\"…{line[max(glued.start() - 15, 0):glued.end() + 10]}…\"); "
-                       f"put each item on its own line, as \"N. \", then rerun: {recheck}")
+                       f"put each item on its own line, as \"N. \", then rerun: {recheck}; do not edit the Done section by hand, "
+                       f"add entries with: {add}")
     if numbers and numbers != list(range(1, len(numbers) + 1)):
         out.append("the Done items are numbered " + ", ".join(map(str, numbers)) + "; number them 1..n in order "
-                   f"(the next entry renumbers them: {add})")
+                   f"(do not edit the Done section by hand: the next entry renumbers them: {add})")
     if len(numbers) > limit:
         out.append(f"the Done section has {len(numbers)} items (limit {limit}); delete the oldest ones, the history "
                    f"is in git (the next entry drops them: {add})")
@@ -764,11 +766,12 @@ def clashes(ctx, a, b):
 
 
 ID_NUMBER = re.compile(r"(?P<sep>-?)(?P<num>\d+)[a-z]?")
+DOTTED = re.compile(r"(?P<major>\d+)\.(?P<minor>\d+)[a-z]?")  # E143: the part after the prefix of "R9.2"
 
 
 def id_prefix(taken):
     """The prefix of a task id, without its separator: "INS-3" -> "INS", "D12" -> "D", "QA-7b" -> "QA"."""
-    m = re.match(r"(.*?)-?\d+[a-z]?$", taken)
+    m = re.match(r"(.*?)-?\d+(?:\.\d+)?[a-z]?$", taken)  # "R9.2" -> "R" (E143)
     return m.group(1) if m else taken
 
 
@@ -776,14 +779,21 @@ def free_id(ctx, revs, taken, ids=(), sep=None, any_cell=False):
     """The next id after the highest one with `taken`'s prefix that any of `revs` (or `ids`) opens, with the separator
     those ids use ("INS-4", "D49"); with none of them, `sep` (default: the one `taken` has)."""
     prefix = taken[:-1] if taken.endswith("-") else id_prefix(taken)
+    names = [i for rev in revs for i in ctx.titles(rev, any_cell)] + list(ids)
+    dotted = [DOTTED.fullmatch(i[len(prefix):]) for i in names if i.startswith(prefix)]
+    dotted = [(int(m.group("major")), int(m.group("minor"))) for m in dotted if m]
+    needs_dot = ctx.id.fullmatch(f"{prefix}1.1") and not ctx.id.fullmatch(f"{prefix}1")  # E147: `R\d+(\.\d+)?` takes the plain path
+    if dotted and needs_dot and not taken.endswith("."):  # E143: "R9.2" is taken: the next is "R9.3", not "R1"
+        major, minor = max(dotted)
+        return f"{prefix}{major}.{minor + 1}"
     top = 0
     if sep is None:
         sep = "-" if taken[len(prefix):].startswith("-") else ""
-    for i in [i for rev in revs for i in ctx.titles(rev, any_cell)] + list(ids):
+    for i in names:
         m = ID_NUMBER.fullmatch(i[len(prefix):]) if i.startswith(prefix) else None
         if m and int(m.group("num")) >= top:
             top, sep = int(m.group("num")), m.group("sep")
-    return f"{prefix}{sep}{top + 1}"
+    return f"{prefix}{sep}1" if sep == "1." else f"{prefix}{sep}{top + 1}"
 
 
 def quote(titles):
@@ -861,6 +871,30 @@ def pending_ids(ctx):
     return {m.group(0) for m in re.finditer(rf"(?<![A-Za-z0-9_]){ctx.id_src}", text)}  # "abcD99" is not D99; works for ids starting with a non-word char
 
 
+def commit_ids(ctx, refs):
+    """E143: ids the commits of `refs` (every branch, main included) name in their scope (`feat(D12): …`) or `Refs:`
+    trailer, so an id whose plan row was archived or never merged is not proposed again. A shallow clone gives what it has."""
+    if not refs:
+        return set()
+    out = ctx.git("log", "--format=%x00%s%n%b", *refs).stdout
+    found = set()
+    for msg in out.split("\0"):
+        lines = msg.splitlines()
+        subject = lines[0] if lines else ""
+        wip = gwconfig.commit_wip_prefix(ctx.config)
+        if wip and subject.startswith(wip):
+            subject = subject[len(wip):].lstrip()  # E147: `WIP: feat(E150): …` names E150 too
+        scope = re.match(r"[\w-]+\(([^)]*)\)", subject)
+        # E147: each piece of the scope has to be an id by itself (`perf(H264)` names no H264 for prefix H)
+        for piece in re.split(r"[,\s]+", scope.group(1)) if scope else []:
+            if ctx.id.fullmatch(piece):
+                found.add(piece)
+        for line in lines[1:]:
+            if line.startswith("Refs:"):
+                found.update(ctx.ids(line))
+    return found
+
+
 def cmd_next_id(ctx, args):
     if not ctx.plans:
         raise Usage("no plan to read task ids from; set `plan` in .claude/gw.json or pass --plan PATH")
@@ -875,11 +909,13 @@ def cmd_next_id(ctx, args):
     revs = refs + ([INDEX] if ctx.git("rev-parse", "-q", "--verify", "HEAD").stdout.strip() else [])
     prefix = args.prefix
     sep = "-" if prefix.endswith("-") or (ctx.id.fullmatch(f"{prefix}-1") and not ctx.id.fullmatch(f"{prefix}1")) else ""
-    used = worktree_ids(ctx) | pending_ids(ctx)
+    if not prefix.endswith(".") and ctx.id.fullmatch(f"{prefix}1.1") and not ctx.id.fullmatch(f"{prefix}1"):
+        sep = "1."  # E143: a taskId ending in \.\d+: `next-id R` with no id yet gives R1.1
+    used = worktree_ids(ctx) | pending_ids(ctx) | commit_ids(ctx, refs)
     nxt = free_id(ctx, revs, prefix, used, sep, any_cell=True)
     if not ctx.id.fullmatch(nxt):
         known = {id_prefix(i) for i in used | {i for rev in revs for i in ctx.titles(rev, True)}}
-        known = sorted(k for k in known if ctx.id.fullmatch(f"{k}1") or ctx.id.fullmatch(f"{k}-1"))
+        known = sorted(k for k in known if any(ctx.id.fullmatch(f"{k}{x}") for x in ("1", "-1", "1.1")))
         seen = (f"the prefixes this plan accepts: {', '.join(known)}; for example: handoff.py next-id {known[0]}"
                 if known else "no id in the plan matches that pattern")
         raise Usage(f"{nxt} does not match the task id pattern ({ctx.id.pattern}); {seen}. If the plan's ids follow "
@@ -1122,8 +1158,10 @@ def write_atomic(path, data):
             pass
 
 
-def rewrite_row(ctx, branch, text):
-    """Replace the text of `branch`'s row in the log file. Returns (rows found, the new row); writes only if exactly 1."""
+def rewrite_row(ctx, branch, text, create=False):
+    """Replace the text of `branch`'s row in the log file. Returns (rows found, the new row); writes only if exactly 1.
+    With `create` and no row for the branch, the row is added under the last branch row (E113), with that row's label
+    (else the Spanish or English default), and 1 is returned."""
     path = ctx.root / ctx.log
     try:
         with open(path, encoding="utf-8", newline="") as f:  # Path.read_text(newline=) is Python 3.13+
@@ -1138,6 +1176,28 @@ def rewrite_row(ctx, branch, text):
         if m and m.group("branch") == branch:
             lines[i] = new = f"| **{m.group('label')} · `{branch}`** | {text} |"
             hit += 1
+    if hit == 0 and create:
+        rows = [(i, ROW.match(l)) for i, l in enumerate(lines) if ROW.match(l)]
+        if rows:
+            at, last = rows[-1]
+            label = last.group("label")
+        else:
+            at = next((i for i, l in enumerate(lines) if STATE_HEADING.match(l)), None)
+            if at is None:
+                return 0, None
+            end = next((j for j in range(at + 1, len(lines)) if lines[j].startswith("#")), len(lines))
+            table = [j for j in range(at + 1, end) if lines[j].startswith("|")]  # only the state section's own table
+            english = log_is_english(ctx)
+            if table:
+                at = table[-1]
+            else:  # E121: no table there: make one, never put the row in another section's table
+                head = ["", "| Field | Value |", "|---|---|"] if english else ["", "| Campo | Valor |", "|---|---|"]
+                lines[at + 1:at + 1] = head
+                at += len(head)
+            label = "Task in progress" if english else "Tarea en curso"
+        new = f"| **{label} · `{branch}`** | {text} |"
+        lines.insert(at + 1, new)
+        hit = 1
     if hit == 1:
         day = today()  # D154: the commit-msg rejects a stale "Updated" row
         for i, line in enumerate(lines):
@@ -1357,9 +1417,10 @@ def cmd_set_row(ctx, args):
         print(f"handoff: the text has {len(text)} characters (limit {limit}); shorten it, or move what is done to the Done "
               f"section: python3 {HERE / 'handoff.py'} done \"<text>\"")
         return 1
-    hit, row = rewrite_row(ctx, branch, text)
+    hit, row = rewrite_row(ctx, branch, text, create=args.create)
     if hit != 1:
-        print(f"handoff: found {hit} rows for {branch}, expected 1; add the row first: edit {ctx.log}")
+        print(f"handoff: found {hit} rows for {branch}, expected 1; add the row: python3 {HERE / 'handoff.py'} set-row "
+              f"--create \"<text>\" --branch {branch}")
         return 1
     print(f"handoff: row of {branch} updated in {ctx.log} ({len(text)} characters); commit it together with the work")
     show_row(ctx, row, text)
@@ -1779,6 +1840,7 @@ def main(argv=None):
     w = sub.add_parser("set-row")
     w.add_argument("text")
     w.add_argument("--branch", dest="branch_opt")
+    w.add_argument("--create", action="store_true")
     args = p.parse_args(argv)
     if args.cmd == "own-row" and (args.staged == (args.commit is not None) or (args.commit is None) != (args.branch is None)):
         print("handoff: own-row takes COMMIT BRANCH, or --staged alone; run: handoff.py own-row --staged", file=sys.stderr)

@@ -33,7 +33,8 @@ describe('Inicio (reintento tras un fallo)', () => {
     const segunda = cargarPagina('Inicio');
     expect(segunda).not.toBe(primera);
     await expect(segunda).resolves.toBeTypeOf('function');
-  });
+    // El import real de Inicio, en frío, pasa de los 5 s por defecto en la Deck con la suite entera.
+  }, 20_000);
 });
 
 const BASE = import.meta.env.BASE_URL;
@@ -66,7 +67,10 @@ describe('paginaDeRuta (qué chunk se espera antes del primer render)', () => {
     ['aviso-legal/', 'Legal'],
     ['privacidad/', 'Legal'],
     ['terminos/', 'Legal'],
-    ['proyectos/', 'NoEncontrado'],
+    ['proyectos/', 'Proyectos'],
+    ['proyectos', 'Proyectos'],
+    ['gl/proyectos/', 'Proyectos'],
+    ['proyectos/tarkor/otra/', 'NoEncontrado'],
     ['muro/otra/', 'NoEncontrado'],
     ['no-existe/', 'NoEncontrado'],
   ])('%s -> %s', (ruta, pagina) => {

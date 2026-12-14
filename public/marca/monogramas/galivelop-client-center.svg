@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="Monograma GVCE de Galivelop Client Center *">
+  <path d="M0 0H100L128 28V128H0Z" fill="#1aa6df"/>
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58.7 30.1 A17 17 0 1 0 62.6 41 H46.5"/>
+    <path d="M72.8 24 L86.1 58 L99.4 24"/>
+    <path d="M56.6 76.1 A10.9 14 0 1 0 56.6 95.9"/>
+    <path d="M90 72 H68.2 V100 H90 M68.2 86 H85.7"/>
+  </g>
+</svg>

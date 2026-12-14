@@ -14,6 +14,7 @@ import {
   type ZonaLibre,
 } from '../utils/guion';
 import { tomarAudio, type PropsLector } from './LectorCarga';
+import { crearAlmacenAudio, type AlmacenAudio } from '../utils/audioEntero';
 import { Icono } from './Icono';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
@@ -115,7 +116,9 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
   // El `Audio` se toma al primer play, no al montar: si la invitación se pulsa con el lector ya montado, es el que
   // ella desbloqueó dentro del gesto (iOS). `elAudio` engancha sus eventos en cuanto existe.
   const [elAudio, setElAudio] = useState<HTMLAudioElement | null>(null);
-  const precarga = useRef<HTMLAudioElement | null>(null);
+  // Cada MP3 suena ya descargado entero (`audioEntero.ts`); `turno` descarta la descarga de un trozo que ya no toca.
+  const almacen = useRef<AlmacenAudio | null>(null);
+  const turno = useRef(0);
   const hayGuion = guion !== null;
   const trozos = guion?.trozos ?? [];
 
@@ -143,13 +146,11 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
   }, [clave, idioma, pathname, alFallar]);
 
   const liberar = useCallback(() => {
-    if (precarga.current) {
-      precarga.current.removeAttribute('src');
-      precarga.current.load();
-    }
+    almacen.current?.liberar();
   }, []);
 
   const parar = useCallback(() => {
+    turno.current++;
     audio.current?.pause();
     quitarResaltado();
     setSonando(false);
@@ -220,15 +221,25 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
       if (!colocar(i, 0) && el) mostrar(el);
       const a = (audio.current ??= tomarAudio());
       setElAudio(a);
-      a.src = rutaAudio(BASE, idioma, clave, i, trozo.seccion);
-      void a.play().then(() => setSonando(true), alRechazar);
-      // Solo el siguiente MP3 se precarga.
+      // Mientras baja, nada suena y sin `src` (con `load()`: sin la duración ni el instante del trozo anterior), y se
+      // cuenta como sonando: pausar (botón o scroll) sube el `turno` y la descarga ya no arranca; reanudar vuelve aquí.
+      a.pause();
+      a.removeAttribute('src');
+      a.load();
+      setSonando(true);
+      const mio = ++turno.current;
+      const alm = (almacen.current ??= crearAlmacenAudio());
+      const url = rutaAudio(BASE, idioma, clave, i, trozo.seccion);
+      // Solo el siguiente MP3 se precarga; lo demás se cancela y se suelta.
       const sig = trozos[i + 1];
-      if (sig) {
-        const p = (precarga.current ??= new Audio());
-        p.preload = 'auto';
-        p.src = rutaAudio(BASE, idioma, clave, i + 1, sig.seccion);
-      }
+      const urlSig = sig ? rutaAudio(BASE, idioma, clave, i + 1, sig.seccion) : null;
+      alm.soltarSalvo(urlSig ? [url, urlSig] : [url]);
+      void alm.traer(url).then((src) => {
+        if (mio !== turno.current) return;
+        a.src = src;
+        void a.play().then(() => setSonando(true), alRechazar);
+      });
+      if (urlSig) void alm.traer(urlSig);
       setIndice(i);
     },
     [trozos, idioma, clave, colocar, alRechazar],
@@ -252,17 +263,23 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
       a.pause();
       a.removeAttribute('src');
       a.load();
-      if (precarga.current) {
-        precarga.current.removeAttribute('src');
-        precarga.current.load();
-      }
     };
   }, [elAudio]);
+
+  // Al desmontarse, ninguna descarga pendiente arranca el audio y se sueltan las URL de objeto.
+  useEffect(
+    () => () => {
+      turno.current++;
+      almacen.current?.liberar();
+    },
+    [],
+  );
 
   // Un gesto de scroll de la persona pausa la lectura (el scroll del propio lector no cuenta: no es un gesto).
   useEffect(() => {
     if (!abierto || !sonando) return;
     const pausar = () => {
+      turno.current++;
       audio.current?.pause();
       setSonando(false);
     };
@@ -300,6 +317,7 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
   if (!guion || !abierto) return null;
   const alternar = () => {
     if (sonando) {
+      turno.current++;
       audio.current?.pause();
       setSonando(false);
     } else if (audio.current?.src && !audio.current.ended) {

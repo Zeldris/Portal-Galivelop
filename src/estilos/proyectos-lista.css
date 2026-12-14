@@ -1,0 +1,44 @@
+/* ---------- /proyectos: todas las fichas agrupadas por tipo, con filtros ---------- */
+
+.proyectos-pagina .seccion-cabecera {
+  margin-bottom: var(--espacio-24);
+}
+
+.proyectos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-12) var(--espacio-32);
+  margin-bottom: var(--espacio-40);
+}
+
+.proyectos-grupo + .proyectos-grupo,
+.proyectos-grupo + .proximamente {
+  margin-top: var(--espacio-56);
+}
+
+.proyectos-grupo h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-8) var(--espacio-16);
+  margin-bottom: var(--espacio-20);
+  padding-bottom: var(--espacio-10);
+  border-bottom: 1px solid var(--borde);
+  font-size: var(--letra-200);
+}
+
+.proyectos-grupo-cuenta {
+  font: var(--datos);
+  font-size: var(--letra-80);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+
+.proyectos-pagina .proximamente h2 {
+  font-size: var(--letra-200);
+}
+
+.proyectos-pagina .vacio {
+  margin-bottom: var(--espacio-40);
+}

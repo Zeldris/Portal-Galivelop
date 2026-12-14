@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.2
 """Get back what a compaction or a /clear dropped, without reading the whole session transcript.
 
   recover.py --state          what the SessionStart hook (clear|compact) puts back into the context: the log's
@@ -59,7 +59,6 @@ FALLBACK_LIMITS = {"logLines": 25, "statusLines": 15, "worktrees": 10, "otherBra
                    "worktreeRow": 200, "outputCap": 9500, "gitWait": 5, "searchMax": 10, "searchWidth": 300}
 
 
-FILLER_IDS = {"", "—", "–", "-"}  # an empty roadmap table has one filler row; its id is not a task
 
 
 def defaults():
@@ -604,7 +603,7 @@ def open_rows_line(root, branch):
             return []
     if rows is None:
         return []
-    rows = [r for r in rows if r[0].strip() not in FILLER_IDS]  # the «—» filler row is not a task
+    rows = [r for r in rows if r[0].strip() not in roadmap.FILLER_IDS]  # the «—» filler row is not a task
     label = shown if section == shown else f"{shown} (no section of its own; using {section})"
     if not rows:
         return [f"- Roadmap {label}: no open rows"]
@@ -707,7 +706,7 @@ def state(root, transcript, out, logs, source="startup"):
                 try:
                     import context_guard
                     if context_guard.system_is_largest(None, None, None, measure=measure()):
-                        advice = context_guard.SYSTEM_ADVICE  # D122: a /clear does not shrink what weighs most
+                        advice = context_guard.system_advice(measure().cfg)  # D122: a /clear does not shrink what weighs most
                 except Exception:  # a warning must not cost the whole state
                     advice = None
                 if advice:

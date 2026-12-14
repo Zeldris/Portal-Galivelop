@@ -25,6 +25,13 @@
   }
 }
 
+/* Con «Descargas» como botón, en pantallas anchas tampoco cabe el inglés con 12 px por lado: 10. */
+@media (min-width: 90.0625em) {
+  .cabecera-nav a {
+    padding-inline: var(--espacio-10);
+  }
+}
+
 @media (min-width: 68.8125em) and (max-width: 77em) {
   .cabecera-nav {
     gap: 0;
@@ -335,12 +342,24 @@
   border: 1px solid var(--borde);
 }
 
+/* Figuras con texto: a todo el ancho de la columna, para que su letra se lea. */
+.diario-imagen-texto img {
+  max-height: none;
+  width: 100%;
+}
+
 .diario-imagen figcaption,
 .diario-galeria-figura figcaption {
   margin-top: var(--espacio-8);
   font-size: var(--letra-90);
   line-height: 1.5;
   color: var(--texto-2);
+}
+
+.diario-imagen-enlace {
+  display: inline-block;
+  margin-top: var(--espacio-8);
+  font-size: var(--letra-90);
 }
 
 .diario-galeria {

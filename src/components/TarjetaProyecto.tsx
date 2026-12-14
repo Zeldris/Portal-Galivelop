@@ -6,6 +6,7 @@ import type { ResumenProyecto } from '../data/proyectos';
 import { useIdioma } from '../i18n/Idioma';
 import { EtiquetaColaboracion } from './Colaboracion';
 import { EstadoEtiqueta } from './EstadoEtiqueta';
+import { EtiquetaTipo } from './EtiquetaTipo';
 
 export function TarjetaProyecto({ proyecto: p }: { proyecto: ResumenProyecto }) {
   const { t, tx } = useIdioma();
@@ -23,7 +24,9 @@ export function TarjetaProyecto({ proyecto: p }: { proyecto: ResumenProyecto }) 
         <EstadoEtiqueta estado={p.estado} />
       </div>
       <div className="tarjeta-cuerpo">
-        <p className="tarjeta-categoria">{tx(p.categoria)}</p>
+        <p className="tarjeta-categoria">
+          <EtiquetaTipo tipo={p.tipo} /> {tx(p.categoria)}
+        </p>
         <h3>
           <Link to={`/proyectos/${p.slug}`} className="tarjeta-enlace">
             {p.icono && <img src={ruta(p.icono)} alt="" className="tarjeta-icono" />}

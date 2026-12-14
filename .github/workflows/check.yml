@@ -1,4 +1,4 @@
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.2
 # The project's check in CI: each `ciInstall` command (else each `install` command), then each `check` command of
 # .claude/gw.json, on every push outside the protected branch and on every pull request (`ciOnPush`: false, only on
 # pull requests: apply.py renders the push filter as ['**'], which matches every branch). On a pull request it also
@@ -133,7 +133,7 @@ jobs:
           while IFS= read -r cmd; do
             [ -n "$cmd" ] || continue
             echo "== $cmd"
-            bash -c "$cmd"
+            bash -c "$cmd" </dev/null
           done <<<"$cmds"
       - name: Install actionlint (actionlintVersion of .claude/gw.json)
         # E71: `ci-local.py --validate` (in `check`) lints the workflows with it unless `ciActionlint` is off. Only on
@@ -159,7 +159,7 @@ jobs:
           while IFS= read -r cmd; do
             [ -n "$cmd" ] || continue
             echo "== $cmd"
-            bash -c "$cmd"
+            bash -c "$cmd" </dev/null
           done <<<"$cmds"
       - name: Front (E7) - front.py run full
         # Only with front.tokens: the packages of front.dir outside the tree, every browser of the matrix with its
@@ -171,6 +171,22 @@ jobs:
       # Portal: el build de la web tras el check.
       - name: Build
         run: npm run build
+      # Portal: la prueba del audio del lector (tools/qa/probar-audio.cjs, 2026-12-03), solo si el cambio frente a la
+      # rama base toca el lector, sus audios, el idioma o la propia prueba. Playwright no es dependencia: se instala aquí,
+      # sin guardar; 1.63.0 es la de /opt/node-tools con la que se validó en verde y en rojo (2026-12-03).
+      - name: Audio del lector
+        run: |
+          base=origin/main
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then base="origin/$GITHUB_BASE_REF"; fi
+          if git diff --quiet "$(git merge-base "$base" HEAD)" HEAD -- 'src/components/Lector*' 'src/utils/audioEntero*' \
+              'src/utils/formatoMp3*' 'src/utils/guion*' 'src/i18n/Idioma*' src/data/guiones src/data/guiones-indice.json \
+              scripts/duracion-audios.mjs public/audio tools/qa/probar-audio.cjs; then
+            echo "el cambio no toca el lector ni sus audios; sin prueba de audio"
+            exit 0
+          fi
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          npm run probar:audio
       - name: Base branch's pre-commit over the pull request
         if: github.event_name == 'pull_request'
         run: |

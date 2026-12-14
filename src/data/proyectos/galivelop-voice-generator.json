@@ -1,0 +1,780 @@
+{
+  "slug": "galivelop-voice-generator",
+  "nombre": "Galivelop Voice Generator",
+  "orden": 6,
+  "colaboracion": "abierta",
+  "estado": "desarrollo",
+  "tipo": "servicio",
+  "acento": "#D9467A",
+  "actualizado": "2026-12-05",
+  "categoria": {
+    "es": "Generador de voces con IA local",
+    "gl": "Xerador de voces con IA local",
+    "en": "Local AI voice generator"
+  },
+  "lema": {
+    "es": "Voces generadas con IA local para los proyectos del taller.",
+    "gl": "Voces xeradas con IA local para os proxectos do obradoiro.",
+    "en": "Voices generated with local AI for the workshop’s projects."
+  },
+  "resumen": {
+    "es": "Un servicio local por máquina para diseñar, fijar y producir voces con IA, que comparten varios proyectos del taller. Cada voz se diseña con tomas que se pueden comparar, se elige una y las frases se generan con ella, sin enviar nada a ningún servidor.",
+    "gl": "Un servizo local por máquina para deseñar, fixar e producir voces con IA, que comparten varios proxectos do obradoiro. Cada voz deséñase con tomas que se poden comparar, elíxese unha e as frases xéranse con ela, sen enviar nada a ningún servidor.",
+    "en": "A local service per machine to design, fix and produce voices with AI, shared by several workshop projects. Each voice is designed through takes you can compare, one is chosen and the lines are generated with it, without sending anything to a server."
+  },
+  "seo": {
+    "descripcion": {
+      "es": "Generador de voces con IA local: diseña una voz, compara tomas, elige una y produce frases con ella, en una Steam Deck o un equipo propio. Código público.",
+      "gl": "Xerador de voces con IA local: deseña unha voz, compara tomas, elixe unha e produce frases con ela, nunha Steam Deck ou nun equipo propio. Código público.",
+      "en": "Local AI voice generator: design a voice, compare takes, choose one and produce lines with it, on a Steam Deck or your own computer. Public code."
+    }
+  },
+  "fase": {
+    "es": "En desarrollo · v0.2.0 · próxima: voz desde muestra y escucha",
+    "gl": "En desenvolvemento · v0.2.0 · próxima: voz desde mostra e escoita",
+    "en": "In development · v0.2.0 · next: voice from a sample and listening"
+  },
+  "etiquetas": [
+    {
+      "es": "IA local",
+      "gl": "IA local",
+      "en": "Local AI"
+    },
+    {
+      "es": "Voz",
+      "gl": "Voz",
+      "en": "Voice"
+    },
+    "Python",
+    "qwentts.cpp",
+    "Vulkan",
+    "Steam Deck",
+    "CLI"
+  ],
+  "portada": {
+    "src": "proyectos/galivelop-voice-generator/portada.webp",
+    "mini": "proyectos/galivelop-voice-generator/portada-mini.webp",
+    "ancho": 1600,
+    "alto": 900,
+    "alt": {
+      "es": "Portada de Galivelop Voice Generator: una boya de campana con ondas de sonido y un banderín rosa, grabada sobre el mar.",
+      "gl": "Portada de Galivelop Voice Generator: unha boia de campá con ondas de son e un banderín rosa, gravada sobre o mar.",
+      "en": "Galivelop Voice Generator cover: a bell buoy with sound waves and a pink pennant, engraved over the sea."
+    }
+  },
+  "enlaces": [
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-voice-generator",
+      "etiqueta": {
+        "es": "Ver el código en GitHub",
+        "gl": "Ver o código en GitHub",
+        "en": "View the code on GitHub"
+      }
+    },
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-voice-generator/releases/tag/v0.2.0",
+      "etiqueta": {
+        "es": "Ver la versión 0.2.0",
+        "gl": "Ver a versión 0.2.0",
+        "en": "View version 0.2.0"
+      }
+    }
+  ],
+  "galeria": [],
+  "capturas": [],
+  "descripcion": [
+    {
+      "es": "Hacen falta voces para las páginas, los juegos y las herramientas del taller, y las voces generadas con IA tienen un problema: la misma semilla no da la misma toma en cualquier máquina, y una voz que gusta hoy cuesta repetirla mañana. Sin un proceso, cada proyecto acaba con voces sueltas que nadie sabe rehacer.",
+      "gl": "Fan falta voces para as páxinas, os xogos e as ferramentas do obradoiro, e as voces xeradas con IA teñen un problema: a mesma semente non dá a mesma toma en calquera máquina, e unha voz que gusta hoxe custa repetila mañá. Sen un proceso, cada proxecto remata con voces soltas que ninguén sabe refacer.",
+      "en": "Voices are needed for the workshop’s pages, games and tools, and voices generated with AI have a problem: the same seed does not give the same take on every machine, and a voice you like today is hard to repeat tomorrow. Without a process, each project ends up with loose voices nobody knows how to redo."
+    },
+    {
+      "es": "Galivelop Voice Generator da ese proceso. Un pedido de voz produce varias tomas; se escuchan, se comparan y se elige una, que queda fijada. Las frases se generan con esa voz, y si la voz cambia, las frases ya hechas se marcan como desfasadas en lugar de regenerarse solas. Todo queda guardado: dispositivo, semilla, motor y modelos.",
+      "gl": "Galivelop Voice Generator dá ese proceso. Un pedido de voz produce varias tomas; escóitanse, compáranse e elíxese unha, que queda fixada. As frases xéranse con esa voz, e se a voz cambia, as frases xa feitas márcanse como desfasadas en lugar de rexenerarse soas. Todo queda gardado: dispositivo, semente, motor e modelos.",
+      "en": "Galivelop Voice Generator provides that process. A voice request produces several takes; you listen, compare and choose one, which gets fixed. Lines are generated with that voice, and if the voice changes, the lines already made are marked as stale instead of being regenerated on their own. Everything is recorded: device, seed, engine and models."
+    },
+    {
+      "es": "No conoce el dominio: sabe de voces, efectos y frases; qué personaje usa qué voz lo decide cada proyecto. Es una herramienta de desarrollo, no de juego: prepara las voces y el juego las reproduce. Funciona con IA local en la Steam Deck, la máquina de referencia, y es hermana del generador de imágenes del taller.",
+      "gl": "Non coñece o dominio: sabe de voces, efectos e frases; que personaxe usa que voz decídeo cada proxecto. É unha ferramenta de desenvolvemento, non de xogo: prepara as voces e o xogo reprodúceas. Funciona con IA local na Steam Deck, a máquina de referencia, e é irmá do xerador de imaxes do obradoiro.",
+      "en": "It does not know the domain: it knows about voices, effects and lines; which character uses which voice is up to each project. It is a development tool, not a game one: it prepares the voices and the game plays them. It runs local AI on the Steam Deck, the reference machine, and is a sibling of the workshop’s image generator."
+    },
+    {
+      "es": "Hoy está publicada la versión 0.2.0, con el motor de voz real conectado, la línea de órdenes y la interfaz web, y las voces de lectura del portal salen de aquí. En la rama principal ya hay más: la voz desde una muestra y las pruebas de escucha. Falta la comprobación final a mano en la Steam Deck, el paquete de voces para los juegos y el servicio con API.",
+      "gl": "Hoxe está publicada a versión 0.2.0, co motor de voz real conectado, a liña de ordes e a interface web, e as voces de lectura do portal saen de aquí. Na rama principal xa hai máis: a voz desde unha mostra e as probas de escoita. Falta a comprobación final a man na Steam Deck, o paquete de voces para os xogos e o servizo con API.",
+      "en": "Version 0.2.0 is published today, with the real voice engine connected, the command line and the web interface, and the portal’s reading voices come from here. The main branch already has more: voice from a sample and the listening checks. Still to come are the final hands-on check on the Steam Deck, the voice package for games and the service with an API."
+    }
+  ],
+  "lineas": [
+    "ia-local"
+  ],
+  "aprendizajes": [
+    {
+      "es": "Una voz diseñada con IA no es reproducible entre máquinas: la misma semilla suena distinta en la CPU y en la gráfica. Por eso el generador guarda el dispositivo con cada toma y la fuente de verdad es el audio elegido.",
+      "gl": "Unha voz deseñada con IA non é reproducible entre máquinas: a mesma semente soa distinta na CPU e na gráfica. Por iso o xerador garda o dispositivo con cada toma e a fonte de verdade é o audio elixido.",
+      "en": "A voice designed with AI is not reproducible across machines: the same seed sounds different on the CPU and on the graphics card. That is why the generator records the device with each take and the source of truth is the chosen audio."
+    },
+    {
+      "es": "Una descripción de voz no basta para el acento: el castellano de España sale de una muestra, no de la instrucción. De ahí las dos vías, una rápida por descripción y otra de calidad desde una muestra.",
+      "gl": "Unha descrición de voz non basta para o acento: o castelán de España sae dunha mostra, non da instrución. De aí as dúas vías, unha rápida por descrición e outra de calidade desde unha mostra.",
+      "en": "A voice description is not enough for the accent: Spain’s Spanish comes from a sample, not from the instruction. Hence the two routes, a fast one by description and a quality one from a sample."
+    },
+    {
+      "es": "Lo que se puede medir sin oído se mide con un script: velocidad, silencios, recortes y nivel. Solo lo que exige oído, como el acento o la naturalidad, se deja a una ficha de escucha de una persona.",
+      "gl": "O que se pode medir sen oído mídese cun script: velocidade, silencios, recortes e nivel. Só o que esixe oído, como o acento ou a naturalidade, déixase a unha ficha de escoita dunha persoa.",
+      "en": "What can be measured without listening is measured with a script: speed, silences, clipping and level. Only what needs ears, like accent or naturalness, is left to a person’s listening sheet."
+    }
+  ],
+  "caracteristicas": [
+    {
+      "icono": "audio",
+      "titulo": {
+        "es": "Diseñar y elegir",
+        "gl": "Deseñar e elixir",
+        "en": "Design and choose"
+      },
+      "texto": {
+        "es": "Cada voz se describe en una ficha, produce varias tomas con su semilla y se elige una. Se puede volver a la anterior.",
+        "gl": "Cada voz descríbese nunha ficha, produce varias tomas coa súa semente e elíxese unha. Pódese volver á anterior.",
+        "en": "Each voice is described on a sheet, produces several takes with their seed and one is chosen. You can go back to the previous one."
+      }
+    },
+    {
+      "icono": "users",
+      "titulo": {
+        "es": "Voz desde una muestra",
+        "gl": "Voz desde unha mostra",
+        "en": "Voice from a sample"
+      },
+      "texto": {
+        "es": "Un pedido puede partir de un clip de voz humana, o de una huella sola, con su origen y su licencia anotados, en lugar de una descripción.",
+        "gl": "Un pedido pode partir dun clip de voz humana, ou dunha pegada soa, co seu orixe e a súa licenza anotados, en lugar dunha descrición.",
+        "en": "A request can start from a human-voice clip, or from a print alone, with its source and licence recorded, instead of a description."
+      }
+    },
+    {
+      "icono": "highlighter",
+      "titulo": {
+        "es": "Leer y partir textos",
+        "gl": "Ler e partir textos",
+        "en": "Reading and splitting texts"
+      },
+      "texto": {
+        "es": "Una frase puede leerse con un texto distinto del que se ve, o partirse y leerse trozo a trozo con una pausa entre ellos.",
+        "gl": "Unha frase pode lerse cun texto distinto do que se ve, ou partirse e lerse anaco a anaco cunha pausa entre eles.",
+        "en": "A line can be read with a text different from the one shown, or split and read piece by piece with a pause between them."
+      }
+    },
+    {
+      "icono": "highlighter",
+      "titulo": {
+        "es": "Frases que no se desfasan en silencio",
+        "gl": "Frases que non se desfasan en silencio",
+        "en": "Lines that never go stale silently"
+      },
+      "texto": {
+        "es": "Si se cambia la voz elegida, las frases ya hechas se marcan como desfasadas. Regenerarlas lo decide la persona.",
+        "gl": "Se se cambia a voz elixida, as frases xa feitas márcanse como desfasadas. Rexeneralas decídeo a persoa.",
+        "en": "If the chosen voice changes, the lines already made are marked as stale. Regenerating them is up to the person."
+      }
+    },
+    {
+      "icono": "gauge",
+      "titulo": {
+        "es": "Pruebas sin oído y ficha de escucha",
+        "gl": "Probas sen oído e ficha de escoita",
+        "en": "Checks without listening, and a listening sheet"
+      },
+      "texto": {
+        "es": "Cada toma se revisa sola: velocidad, silencios, recortes y nivel. Después, una ficha de escucha para el acento y la naturalidad.",
+        "gl": "Cada toma revísase soa: velocidade, silencios, recortes e nivel. Despois, unha ficha de escoita para o acento e a naturalidade.",
+        "en": "Each take is checked automatically: speed, silences, clipping and level. Then a listening sheet for accent and naturalness."
+      }
+    },
+    {
+      "icono": "cpu",
+      "titulo": {
+        "es": "Cuida la máquina",
+        "gl": "Coida a máquina",
+        "en": "Looks after the machine"
+      },
+      "texto": {
+        "es": "Una sola generación a la vez, vigilancia de la memoria libre y perfil propio para la Steam Deck. Libera los modelos que Ollama tenga cargados.",
+        "gl": "Unha soa xeración á vez, vixilancia da memoria libre e perfil propio para a Steam Deck. Libera os modelos que Ollama teña cargados.",
+        "en": "One generation at a time, free-memory watching and a dedicated Steam Deck profile. It frees the models Ollama has loaded."
+      }
+    },
+    {
+      "icono": "sparkles",
+      "titulo": {
+        "es": "Cadenas de efectos",
+        "gl": "Cadeas de efectos",
+        "en": "Effect chains"
+      },
+      "texto": {
+        "es": "Una voz se limpia o se transforma con una cadena de efectos descrita como datos, por ejemplo la que prepara las voces de lectura.",
+        "gl": "Unha voz límpase ou transfórmase cunha cadea de efectos descrita como datos, por exemplo a que prepara as voces de lectura.",
+        "en": "A voice is cleaned or transformed with an effect chain described as data, for example the one that prepares the reading voices."
+      }
+    },
+    {
+      "icono": "languages",
+      "titulo": {
+        "es": "Castellano e inglés",
+        "gl": "Castelán e inglés",
+        "en": "Spanish and English"
+      },
+      "texto": {
+        "es": "Los pedidos fijan el idioma de la voz (español de España o de América, inglés de EE. UU. o británico) y la interfaz está en castellano e inglés.",
+        "gl": "Os pedidos fixan o idioma da voz (español de España ou de América, inglés dos EE. UU. ou británico) e a interface está en castelán e inglés.",
+        "en": "Requests set the voice language (Spanish from Spain or Latin America, US or British English) and the interface is in Spanish and English."
+      }
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": {
+        "es": "Pedir una voz",
+        "gl": "Pedir unha voz",
+        "en": "Request a voice"
+      },
+      "texto": {
+        "es": "Un proyecto envía un pedido con la ficha de la voz, o con una muestra. Ya funciona.",
+        "gl": "Un proxecto envía un pedido coa ficha da voz, ou cunha mostra. Xa funciona.",
+        "en": "A project sends a request with the voice sheet, or with a sample. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Generar tomas",
+        "gl": "Xerar tomas",
+        "en": "Generate takes"
+      },
+      "texto": {
+        "es": "El servicio produce varias tomas con el motor local y las revisa sin oído. Ya funciona.",
+        "gl": "O servizo produce varias tomas co motor local e revísaas sen oído. Xa funciona.",
+        "en": "The service produces several takes with the local engine and checks them without listening. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Escuchar y elegir",
+        "gl": "Escoitar e elixir",
+        "en": "Listen and choose"
+      },
+      "texto": {
+        "es": "Se comparan las tomas, se rellena la ficha de escucha y se elige una, que fija la voz. Ya funciona.",
+        "gl": "Compáranse as tomas, énchese a ficha de escoita e elíxese unha, que fixa a voz. Xa funciona.",
+        "en": "The takes are compared, the listening sheet is filled in and one is chosen, which fixes the voice. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Producir las frases",
+        "gl": "Producir as frases",
+        "en": "Produce the lines"
+      },
+      "texto": {
+        "es": "Las frases se generan con la voz fijada, con sus efectos. Ya funciona.",
+        "gl": "As frases xéranse coa voz fixada, cos seus efectos. Xa funciona.",
+        "en": "The lines are generated with the fixed voice, with its effects. This already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Entregar el paquete",
+        "gl": "Entregar o paquete",
+        "en": "Deliver the package"
+      },
+      "texto": {
+        "es": "Las voces y sus ajustes se reúnen en un paquete que el juego reproduce sin el generador. Todavía en camino.",
+        "gl": "As voces e os seus axustes reúnense nun paquete que o xogo reproduce sen o xerador. Aínda en camiño.",
+        "en": "The voices and their settings are gathered into a package the game plays without the generator. Still on the way."
+      }
+    }
+  ],
+  "apartados": [
+    {
+      "id": "que-hay",
+      "titulo": {
+        "es": "Qué hay hoy",
+        "gl": "Que hai hoxe",
+        "en": "What there is today"
+      },
+      "intro": {
+        "es": "Lo que ya está hecho en la versión 0.2.0 y en la rama principal.",
+        "gl": "O que xa está feito na versión 0.2.0 e na rama principal.",
+        "en": "What is already done in version 0.2.0 and on the main branch."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "Línea de órdenes",
+            "gl": "Liña de ordes",
+            "en": "Command line"
+          },
+          "texto": {
+            "es": "La orden gvoice cubre proyectos, pedidos, tomas, elegir y deshacer, cola, modelos, banco de pruebas y efectos.",
+            "gl": "A orde gvoice cobre proxectos, pedidos, tomas, elixir e desfacer, cola, modelos, banco de probas e efectos.",
+            "en": "The gvoice command covers projects, requests, takes, choosing and undoing, queue, models, benchmark and effects."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Motor de voz",
+            "gl": "Motor de voz",
+            "en": "Voice engine"
+          },
+          "texto": {
+            "es": "Qwen3-TTS en qwentts.cpp, con instalador propio y catálogo de modelos con tamaño y huella; gráfica Vulkan primero y CPU de respaldo.",
+            "gl": "Qwen3-TTS en qwentts.cpp, con instalador propio e catálogo de modelos con tamaño e pegada; gráfica Vulkan primeiro e CPU de respaldo.",
+            "en": "Qwen3-TTS on qwentts.cpp, with its own installer and a model catalogue with size and fingerprint; Vulkan graphics first and CPU as fallback."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Interfaz web",
+            "gl": "Interface web",
+            "en": "Web interface"
+          },
+          "texto": {
+            "es": "Proyectos, pedidos, galería de tomas, comparación A/B, ficha de escucha y barra de cola. Hoy se prueba con un simulador: se conectará al servicio con la API.",
+            "gl": "Proxectos, pedidos, galería de tomas, comparación A/B, ficha de escoita e barra de cola. Hoxe próbase cun simulador: conectarase ao servizo coa API.",
+            "en": "Projects, requests, take gallery, A/B comparison, listening sheet and queue bar. Today it is tried with a simulator: it will connect to the service with the API."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Tests automáticos",
+            "gl": "Tests automáticos",
+            "en": "Automated tests"
+          },
+          "valor": "880",
+          "texto": {
+            "es": "Las pruebas automáticas del repositorio, según su bitácora.",
+            "gl": "As probas automáticas do repositorio, segundo a súa bitácora.",
+            "en": "The repository’s automated tests, according to its log."
+          }
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "titulo": {
+        "es": "Dónde acaba",
+        "gl": "Onde remata",
+        "en": "Where it ends"
+      },
+      "intro": {
+        "es": "Lo que el generador no hace.",
+        "gl": "O que o xerador non fai.",
+        "en": "What the generator does not do."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "No es un reproductor de juego",
+            "gl": "Non é un reprodutor de xogo",
+            "en": "It is not a game player"
+          },
+          "texto": {
+            "es": "Prepara las voces; reproducirlas dentro de un juego es cosa del juego.",
+            "gl": "Prepara as voces; reproducilas dentro dun xogo é cousa do xogo.",
+            "en": "It prepares the voices; playing them inside a game is the game’s job."
+          }
+        },
+        {
+          "nombre": {
+            "es": "No decide quién habla",
+            "gl": "Non decide quen fala",
+            "en": "It does not decide who speaks"
+          },
+          "texto": {
+            "es": "Qué personaje usa qué voz lo decide cada proyecto en su configuración.",
+            "gl": "Que personaxe usa que voz decídeo cada proxecto na súa configuración.",
+            "en": "Which character uses which voice is decided by each project in its configuration."
+          }
+        },
+        {
+          "nombre": {
+            "es": "No oye por ti",
+            "gl": "Non oe por ti",
+            "en": "It does not listen for you"
+          },
+          "texto": {
+            "es": "Las pruebas automáticas avisan, pero el acento y la naturalidad los juzga una persona.",
+            "gl": "As probas automáticas avisan, pero o acento e a naturalidade xúlgaos unha persoa.",
+            "en": "The automated checks warn, but accent and naturalness are judged by a person."
+          }
+        }
+      ]
+    }
+  ],
+  "ficha": [
+    {
+      "capa": {
+        "es": "Motor",
+        "gl": "Motor",
+        "en": "Engine"
+      },
+      "tecnologias": [
+        "qwentts.cpp",
+        "Qwen3-TTS (GGUF)",
+        "Vulkan",
+        {
+          "es": "CPU de respaldo",
+          "gl": "CPU de respaldo",
+          "en": "CPU fallback"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Servicio",
+        "gl": "Servizo",
+        "en": "Service"
+      },
+      "tecnologias": [
+        {
+          "es": "Python 3, solo biblioteca estándar",
+          "gl": "Python 3, só biblioteca estándar",
+          "en": "Python 3, standard library only"
+        },
+        {
+          "es": "Orden gvoice y cola persistente",
+          "gl": "Orde gvoice e cola persistente",
+          "en": "gvoice command and persistent queue"
+        },
+        "ffmpeg"
+      ]
+    },
+    {
+      "capa": {
+        "es": "Máquina",
+        "gl": "Máquina",
+        "en": "Machine"
+      },
+      "tecnologias": [
+        "Steam Deck",
+        {
+          "es": "Perfil de máquina con límites de memoria",
+          "gl": "Perfil de máquina con límites de memoria",
+          "en": "Machine profile with memory limits"
+        }
+      ]
+    }
+  ],
+  "hitos": [
+    {
+      "version": "0.1",
+      "nombre": {
+        "es": "Núcleo, motor y primera interfaz",
+        "gl": "Núcleo, motor e primeira interface",
+        "en": "Core, engine and first interface"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Pedidos, cola, trabajador y línea de órdenes; motor real con su instalador y el banco de pruebas; interfaz web de proyectos, tomas y comparación. Publicada el 16 de noviembre de 2026.",
+        "gl": "Pedidos, cola, traballador e liña de ordes; motor real co seu instalador e o banco de probas; interface web de proxectos, tomas e comparación. Publicada o 16 de novembro de 2026.",
+        "en": "Requests, queue, worker and command line; real engine with its installer and the benchmark; web interface for projects, takes and comparison. Published on 16 November 2026."
+      }
+    },
+    {
+      "version": "0.2",
+      "nombre": {
+        "es": "Voz de lectura y efectos",
+        "gl": "Voz de lectura e efectos",
+        "en": "Reading voice and effects"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Idioma por pedido, cadenas de efectos con el ajuste de lectura y la orden para aplicarlas a un audio. Publicada el 17 de noviembre de 2026.",
+        "gl": "Idioma por pedido, cadeas de efectos co axuste de lectura e a orde para aplicalas a un audio. Publicada o 17 de novembro de 2026.",
+        "en": "Language per request, effect chains with the reading preset and the command to apply them to an audio file. Published on 17 November 2026."
+      }
+    },
+    {
+      "version": "0.3",
+      "nombre": {
+        "es": "Voz desde muestra",
+        "gl": "Voz desde mostra",
+        "en": "Voice from a sample"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "Hecho en la rama principal: voces desde un clip de voz humana o desde una huella sola, y frases que se leen con otro texto o se parten en trozos. Falta el filtro automático de tomas, probarlo a mano en la Steam Deck y publicar la versión.",
+        "gl": "Feito na rama principal: voces desde un clip de voz humana ou desde unha pegada soa, e frases que se len con outro texto ou se parten en anacos. Falta o filtro automático de tomas, probalo a man na Steam Deck e publicar a versión.",
+        "en": "Done on the main branch: voices from a human-voice clip or from a print alone, and lines read with another text or split into pieces. Still missing: the automatic take filter, testing by hand on the Steam Deck and publishing the version."
+      }
+    },
+    {
+      "version": "0.4",
+      "nombre": {
+        "es": "Muestreo y escucha",
+        "gl": "Mostraxe e escoita",
+        "en": "Sampling and listening"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "Hecho en la rama principal: ajustes de generación por toma, pruebas sin oído, regenerar una toma para comprobarla y ficha de escucha. Falta la comprobación a mano en la Steam Deck.",
+        "gl": "Feito na rama principal: axustes de xeración por toma, probas sen oído, rexenerar unha toma para comprobala e ficha de escoita. Falta a comprobación a man na Steam Deck.",
+        "en": "Done on the main branch: generation settings per take, checks without listening, regenerating a take to verify it, and the listening sheet. Still to check by hand on the Steam Deck."
+      }
+    },
+    {
+      "version": "0.5",
+      "nombre": {
+        "es": "Paquete de voces",
+        "gl": "Paquete de voces",
+        "en": "Voice package"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "El paquete que el juego reproduce sin el generador, con una guía de integración y más efectos.",
+        "gl": "O paquete que o xogo reproduce sen o xerador, cunha guía de integración e máis efectos.",
+        "en": "The package the game plays without the generator, with an integration guide and more effects."
+      }
+    },
+    {
+      "version": "0.6",
+      "nombre": {
+        "es": "Conversión de voz",
+        "gl": "Conversión de voz",
+        "en": "Voice conversion"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Voces como receta: una muestra, un destino de timbre y una cadena de efectos.",
+        "gl": "Voces como receita: unha mostra, un destino de timbre e unha cadea de efectos.",
+        "en": "Voices as a recipe: a sample, a timbre target and an effect chain."
+      }
+    },
+    {
+      "version": "0.7",
+      "nombre": {
+        "es": "Servicio local",
+        "gl": "Servizo local",
+        "en": "Local service"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "API en el propio equipo y arranque bajo demanda.",
+        "gl": "API no propio equipo e arranque baixo demanda.",
+        "en": "An API on the machine itself and on-demand start."
+      }
+    },
+    {
+      "version": "0.8",
+      "nombre": {
+        "es": "Interfaz completa",
+        "gl": "Interface completa",
+        "en": "Complete interface"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "La interfaz conectada al servicio, con efectos y escucha previa.",
+        "gl": "A interface conectada ao servizo, con efectos e escoita previa.",
+        "en": "The interface connected to the service, with effects and preview."
+      }
+    },
+    {
+      "version": "0.9",
+      "nombre": {
+        "es": "Piloto en un proyecto del taller",
+        "gl": "Piloto nun proxecto do obradoiro",
+        "en": "Pilot in a workshop project"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Un proyecto del taller reproduce una voz del paquete sin el generador.",
+        "gl": "Un proxecto do obradoiro reproduce unha voz do paquete sen o xerador.",
+        "en": "A workshop project plays a voice from the package without the generator."
+      }
+    },
+    {
+      "version": "0.10",
+      "nombre": {
+        "es": "Fauna",
+        "gl": "Fauna",
+        "en": "Fauna"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Sonidos de animales a partir de fuentes libres, con la licencia de cada archivo registrada.",
+        "gl": "Sons de animais a partir de fontes libres, coa licenza de cada ficheiro rexistrada.",
+        "en": "Animal sounds from free sources, with each file’s licence recorded."
+      }
+    },
+    {
+      "version": "1.0",
+      "nombre": {
+        "es": "Contrato estable",
+        "gl": "Contrato estable",
+        "en": "Stable contract"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Configuración, pedido y API estables tras el piloto.",
+        "gl": "Configuración, pedido e API estables tras o piloto.",
+        "en": "Configuration, request and API stable after the pilot."
+      }
+    }
+  ],
+  "novedades": [
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Voces desde un clip de voz humana o desde una huella sola, también desde la interfaz, donde llevan su distintivo de «clonada».",
+        "gl": "Voces desde un clip de voz humana ou desde unha pegada soa, tamén desde a interface, onde levan o seu distintivo de «clonada».",
+        "en": "Voices from a human-voice clip or from a print alone, also from the interface, where they carry a “cloned” badge."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Una frase puede leerse con otro texto del que se muestra, o partirse y leerse trozo a trozo, con una pausa entre ellos.",
+        "gl": "Unha frase pode lerse con outro texto do que se mostra, ou partirse e lerse anaco a anaco, cunha pausa entre eles.",
+        "en": "A line can be read with a different text from the one shown, or split and read piece by piece, with a pause between them."
+      }
+    },
+    {
+      "fecha": "2026-11-27",
+      "texto": {
+        "es": "Antes de generar, el servicio libera los modelos que Ollama tenga cargados en memoria, para que la voz quepa en la Steam Deck.",
+        "gl": "Antes de xerar, o servizo libera os modelos que Ollama teña cargados en memoria, para que a voz caiba na Steam Deck.",
+        "en": "Before generating, the service frees the models Ollama has loaded in memory, so the voice fits on the Steam Deck."
+      }
+    },
+    {
+      "fecha": "2026-11-26",
+      "texto": {
+        "es": "Ajustes de generación por toma, pruebas sin oído (velocidad, silencios, recortes y nivel), regenerar una toma para comprobarla y ficha de escucha, también en la interfaz.",
+        "gl": "Axustes de xeración por toma, probas sen oído (velocidade, silencios, recortes e nivel), rexenerar unha toma para comprobala e ficha de escoita, tamén na interface.",
+        "en": "Generation settings per take, checks without listening (speed, silences, clipping and level), regenerating a take to verify it, and a listening sheet, also in the interface."
+      }
+    },
+    {
+      "fecha": "2026-11-25",
+      "texto": {
+        "es": "Voz desde una muestra: un pedido puede partir de un audio con su origen y su licencia, también desde la interfaz.",
+        "gl": "Voz desde unha mostra: un pedido pode partir dun audio co seu orixe e a súa licenza, tamén desde a interface.",
+        "en": "Voice from a sample: a request can start from an audio file with its source and licence, also from the interface."
+      }
+    },
+    {
+      "fecha": "2026-11-17",
+      "texto": {
+        "es": "Publicada la versión 0.2.0: idioma por pedido, cadenas de efectos con el ajuste de lectura y la orden para aplicarlas a un audio.",
+        "gl": "Publicada a versión 0.2.0: idioma por pedido, cadeas de efectos co axuste de lectura e a orde para aplicalas a un audio.",
+        "en": "Version 0.2.0 published: language per request, effect chains with the reading preset and the command to apply them to an audio file."
+      }
+    },
+    {
+      "fecha": "2026-11-16",
+      "texto": {
+        "es": "Publicada la versión 0.1.0: pedidos, cola, línea de órdenes, motor de voz real con su instalador, banco de pruebas e interfaz web.",
+        "gl": "Publicada a versión 0.1.0: pedidos, cola, liña de ordes, motor de voz real co seu instalador, banco de probas e interface web.",
+        "en": "Version 0.1.0 published: requests, queue, command line, real voice engine with its installer, benchmark and web interface."
+      }
+    }
+  ],
+  "cifras": [
+    {
+      "valor": "880",
+      "etiqueta": {
+        "es": "tests automáticos",
+        "gl": "tests automáticos",
+        "en": "automated tests"
+      }
+    },
+    {
+      "valor": "4",
+      "etiqueta": {
+        "es": "variantes de idioma admitidas",
+        "gl": "variantes de idioma admitidas",
+        "en": "language variants per voice"
+      }
+    },
+    {
+      "valor": "2 / 14",
+      "etiqueta": {
+        "es": "fases hechas",
+        "gl": "fases feitas",
+        "en": "phases done"
+      }
+    }
+  ],
+  "decisiones": [
+    {
+      "titulo": {
+        "es": "Herramienta de desarrollo, no de juego",
+        "gl": "Ferramenta de desenvolvemento, non de xogo",
+        "en": "A development tool, not a game one"
+      },
+      "texto": {
+        "es": "Diseña, fija y prepara las voces; el juego las reproduce con su propio backend. Sin Python en la máquina del jugador.",
+        "gl": "Deseña, fixa e prepara as voces; o xogo reprodúceas co seu propio backend. Sen Python na máquina do xogador.",
+        "en": "It designs, fixes and prepares the voices; the game plays them with its own backend. No Python on the player’s machine."
+      }
+    },
+    {
+      "titulo": {
+        "es": "No conoce el dominio",
+        "gl": "Non coñece o dominio",
+        "en": "It does not know the domain"
+      },
+      "texto": {
+        "es": "Sabe de voces, efectos y frases. Razas, narrador y quién usa qué voz lo decide cada proyecto en su configuración.",
+        "gl": "Sabe de voces, efectos e frases. Razas, narrador e quen usa que voz decídeo cada proxecto na súa configuración.",
+        "en": "It knows about voices, effects and lines. Races, narrator and who uses which voice is decided by each project in its configuration."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Reproducible solo en el mismo dispositivo",
+        "gl": "Reproducible só no mesmo dispositivo",
+        "en": "Reproducible only on the same device"
+      },
+      "texto": {
+        "es": "Cada toma guarda dispositivo, semilla, motor y modelos, porque la misma semilla suena distinta en CPU y en gráfica. La fuente de verdad es el audio elegido.",
+        "gl": "Cada toma garda dispositivo, semente, motor e modelos, porque a mesma semente soa distinta en CPU e en gráfica. A fonte de verdade é o audio elixido.",
+        "en": "Each take records device, seed, engine and models, because the same seed sounds different on CPU and on graphics. The source of truth is the chosen audio."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Dos vías de voz",
+        "gl": "Dúas vías de voz",
+        "en": "Two voice routes"
+      },
+      "texto": {
+        "es": "Una rápida, por descripción y con un proceso determinista, y otra de calidad, desde una muestra de acento peninsular.",
+        "gl": "Unha rápida, por descrición e cun proceso determinista, e outra de calidade, desde unha mostra de acento peninsular.",
+        "en": "A fast one, by description with a deterministic process, and a quality one, from a sample with a peninsular Spanish accent."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Motores como candidatos",
+        "gl": "Motores como candidatos",
+        "en": "Engines as candidates"
+      },
+      "texto": {
+        "es": "El motor actual es el primer candidato, no el definitivo: cada motor es una pieza intercambiable y un banco de pruebas mide a todos con la misma tabla.",
+        "gl": "O motor actual é o primeiro candidato, non o definitivo: cada motor é unha peza intercambiable e un banco de probas mide a todos coa mesma táboa.",
+        "en": "The current engine is the first candidate, not the final one: each engine is an interchangeable piece and a benchmark measures all of them with the same table."
+      }
+    }
+  ],
+  "equipo": [
+    {
+      "nombre": "Álvaro García Graña",
+      "rol": {
+        "es": "Creador",
+        "gl": "Creador",
+        "en": "Creator"
+      }
+    }
+  ]
+}

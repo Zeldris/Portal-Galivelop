@@ -25,6 +25,49 @@ function faltan(html: string, g: Guion) {
   return [...new Set(pedidos)].filter((v) => !hay(v));
 }
 
+const VACIOS = new Set([
+  'img',
+  'br',
+  'hr',
+  'input',
+  'meta',
+  'link',
+  'source',
+  'area',
+  'col',
+  'embed',
+  'wbr',
+]);
+
+/**
+ * Lo que el lector busca (`id` o `data-guion`) y queda dentro de un elemento oculto (atributo `hidden` o
+ * `display:none`/`visibility:hidden` en línea) en el render por defecto. Lo que se pliega va en `<details>`: el lector
+ * lo abre (`abrirPliegues`), pero no puede enfocar lo que está `hidden`.
+ */
+export function anclasOcultas(html: string, valores: string[]): string[] {
+  const oculto = /(?:^|\s)hidden(?:[\s=]|$)|style="[^"]*(?:display:\s*none|visibility:\s*hidden)/i;
+  const pila: boolean[] = [];
+  const halladas = new Set<string>();
+  for (const m of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*)>/g)) {
+    const [, cierre, nombre, atributos] = m;
+    const etiqueta = nombre.toLowerCase();
+    if (cierre) {
+      if (!VACIOS.has(etiqueta)) pila.pop();
+      continue;
+    }
+    const vacio = VACIOS.has(etiqueta) || atributos.endsWith('/');
+    const escondido = pila.some(Boolean) || oculto.test(atributos);
+    if (escondido) {
+      for (const v of valores) {
+        if (atributos.includes(`id="${v}"`) || atributos.includes(`data-guion="${v}"`))
+          halladas.add(v);
+      }
+    }
+    if (!vacio) pila.push(oculto.test(atributos));
+  }
+  return [...halladas];
+}
+
 const envolver = (pagina: React.ReactNode, ubicacion = '/') =>
   renderToString(
     <StaticRouter location={ubicacion}>
@@ -79,6 +122,35 @@ function paginaDe(clave: string): string {
     `El guion «${clave}» no tiene página conocida en guion.test.tsx: añádela (estática, proyecto, miembro o producto)`,
   );
 }
+
+/** Lo que el lector busca en un guion: sus secciones y los elementos de los enfoques. */
+const anclasDe = (g: Guion) => [
+  ...new Set(g.trozos.flatMap((t) => [t.seccion, ...(t.enfoques ?? []).map((e) => e.ver)])),
+];
+
+describe('anclasOcultas (el detector del test de abajo)', () => {
+  it('encuentra lo que cuelga de un elemento con `hidden`, aunque sea de más arriba', () => {
+    const html =
+      '<div><section hidden=""><p>a</p><img src="x"/><div data-guion="uno"></div></section><p id="dos"></p></div>';
+    expect(anclasOcultas(html, ['uno', 'dos'])).toEqual(['uno']);
+  });
+  it('lo plegado en un `<details>` cerrado no cuenta como oculto: el lector lo abre', () => {
+    const html =
+      '<details class="pliegue"><summary>Ver</summary><article data-guion="uno"></article></details>';
+    expect(anclasOcultas(html, ['uno'])).toEqual([]);
+  });
+  it('también detecta `display:none` en línea', () => {
+    expect(anclasOcultas('<div style="display:none"><b id="uno"></b></div>', ['uno'])).toEqual([
+      'uno',
+    ]);
+  });
+});
+
+describe('anclas de los guiones fuera de lo oculto (render por defecto)', () => {
+  it.each(claves)('%s', (clave) => {
+    expect(anclasOcultas(paginaDe(clave), anclasDe(guion(clave)))).toEqual([]);
+  });
+});
 
 describe('secciones y enfoques de los guiones en la página', () => {
   it('hay guiones que comprobar', () => {

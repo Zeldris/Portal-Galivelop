@@ -17,8 +17,10 @@ import {
   Novedades,
   Producto,
   Productos,
+  Descargas,
   Proponer,
   Proyecto,
+  Proyectos,
   Unirse,
 } from './paginas';
 import { leerAncla } from './utils/ancla';
@@ -65,6 +67,7 @@ function Rutas() {
   return (
     <Routes>
       <Route path="/" element={<Inicio />} />
+      <Route path="/proyectos" element={<Proyectos />} />
       <Route path="/proyectos/:slug" element={<Proyecto />} />
       <Route path="/novedades" element={<Novedades />} />
       <Route path="/muro" element={<Muro />} />
@@ -72,6 +75,7 @@ function Rutas() {
       <Route path="/equipo/:id" element={<Miembro />} />
       <Route path="/productos" element={<Productos />} />
       <Route path="/productos/:slug" element={<Producto />} />
+      <Route path="/descargas" element={<Descargas />} />
       <Route path="/diario" element={<Diario />} />
       <Route path="/diario/:slug" element={<EntradaDiario />} />
       <Route path="/participa/proponer" element={<Proponer />} />

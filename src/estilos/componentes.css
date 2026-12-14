@@ -64,6 +64,41 @@
   border-bottom-color: var(--celeste);
 }
 
+/* Descargas: lo único destacado de la cabecera (botón primario con icono); su padding gana a los apretados de
+   diario.css para que siga pareciendo un botón en el ancho más justo. */
+.cabecera-nav a.nav-descargas {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-6);
+  margin-left: var(--espacio-10);
+  padding-inline: var(--espacio-10);
+  background: var(--celeste-hondo);
+  color: var(--blanco);
+  border-bottom-color: transparent;
+}
+
+/* Hover: el celeste hondo oscurecido con la noche (igual en los dos temas); con la tinta, en oscuro, el blanco
+   quedaba sobre casi blanco. */
+.cabecera-nav a.nav-descargas:hover {
+  background: color-mix(in srgb, var(--celeste-hondo) 65%, var(--noche));
+  color: var(--blanco);
+}
+
+/* En la barra del móvil, Descargas a la vista sin abrir el menú; en escritorio ya está en el menú. */
+.cabecera-ajustes .descargas-movil {
+  display: none;
+  background: var(--celeste-hondo);
+  border-color: var(--celeste-hondo);
+  color: var(--blanco);
+}
+
+/* El color se repite: `.boton-icono:hover`, más abajo, lo pasaría a la tinta, el mismo que el fondo. */
+.cabecera-ajustes .descargas-movil:hover {
+  background: color-mix(in srgb, var(--celeste-hondo) 65%, var(--noche));
+  border-color: color-mix(in srgb, var(--celeste-hondo) 65%, var(--noche));
+  color: var(--blanco);
+}
+
 .cabecera-ajustes {
   display: flex;
   align-items: center;
@@ -167,6 +202,13 @@
   .cabecera-nav a {
     padding: var(--espacio-12) var(--espacio-14);
     font-size: var(--letra-100);
+  }
+  .cabecera-nav a.nav-descargas {
+    margin: var(--espacio-6) 0 0;
+    padding: var(--espacio-12) var(--espacio-14);
+  }
+  .cabecera-ajustes .descargas-movil {
+    display: grid;
   }
 }
 

@@ -54,7 +54,7 @@
   background: var(--superficie);
 }
 
-/* Portada del producto a sangre arriba de la tarjeta, bajo el filete del acento (como `.proxima-imagen`). */
+/* Portada del producto a sangre arriba de la tarjeta, bajo el filete del acento. */
 .producto-imagen {
   display: block;
   width: calc(100% + 2 * var(--relleno-tarjeta));

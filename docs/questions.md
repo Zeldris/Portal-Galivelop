@@ -523,3 +523,309 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: Sí: taller en primera persona, «ningún proyecto nace solo», con las cadenas que consten en los repos; lo de próximamente como planes
 - Answer: ok (la propone la persona, 2026-11-28)
 - Answered: 2026-11-28
+
+## Q-59
+- Refs:
+- Status: answered
+- Asked: 2026-12-03
+- Question: Audio del lector que suena mal en la primera visita: ¿en qué aparato y navegador pasa?
+- Recommendation: Dime el aparato y el navegador exactos (p. ej. iPhone 13, Safari)
+- Answer: Android Chrome
+- Answered: 2026-12-03
+
+## Q-60
+- Refs:
+- Status: answered
+- Asked: 2026-12-03
+- Question: ¿Cómo suena mal? a) entrecortado, con cortes o saltos; b) distorsionado o metálico, como un teléfono; c) más rápido, lento o con otro tono; d) dos voces a la vez o con eco
+- Recommendation: a, b, c o d; si es otra cosa, descríbela
+- Answer: con eco, como en un baño y con la voz de fondo; al recargar suena bien
+- Answered: 2026-12-03
+
+## Q-61
+- Refs:
+- Status: answered
+- Asked: 2026-12-03
+- Question: ¿Suena mal toda la lectura o solo el principio (la primera sección)?
+- Recommendation: Indica si pasa en todas las secciones o solo en la primera
+- Answer: solo la cabecera; también al cambiar de idioma sin recargar
+- Answered: 2026-12-03
+
+## Q-62
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: galivelop-terminal (GVTerm: mod de Claude Code con línea de estado, panel, subagentes y CI de la rama, temas de terminal e instalador Tauri; público, v0.1.0 cerrada el 2026-12-04): ¿ficha, próximamente o ignorar?
+- Recommendation: ficha (pública, v0.1.0 publicada y se instala; pedido de imágenes y voz)
+- Answer: ficha
+- Answered: 2026-12-04
+
+## Q-63
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: galivelop-ade (privado, 1 commit del 2026-12-04, fase F0 de diseño sin empezar): ¿ignorar hasta que tenga algo, o próximamente?
+- Recommendation: ignorar por ahora (sin README ni código; solo el flujo instalado)
+- Answer: entra (próximamente: un commit y sin README)
+- Answered: 2026-12-04
+
+## Q-64
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: galivelop-client-center (privado, gestoría interna de Galivelop con contratos y facturas; 60 commits, fase 2): ¿ignorar, o producto privado con página a mano (ADR nuevo, como Developer y Evaluator)?
+- Recommendation: ignorar: herramienta interna con datos de clientes
+- Answer: ignorar, no entra
+- Answered: 2026-12-04
+
+## Q-65
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: Saul-BT/mayoral-harness (privado, otra cuenta: harness de Claude Code para los repos de Mayoral, plugins y biblioteca de contexto): ¿entra en extras o se ignora?
+- Recommendation: ignorar: harness de Mayoral, ajeno a Galivelop
+- Answer: ignorar, no entra
+- Answered: 2026-12-04
+
+## Q-66
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: IBM-i-Logistica (privado, otra cuenta: mini WMS en RPG IV para IBM i, preparado para una entrevista; parado desde el 2026-11-05): ¿entra o se ignora?
+- Recommendation: ignorar: ejercicio de entrevista de Raquel
+- Answer: ignorar, no entra
+- Answered: 2026-12-04
+
+## Q-67
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: Labs-Log-Detective (privado, otra cuenta: laboratorio para diagnosticar fallos reales con evaluación determinista, FastAPI + Angular, portfolio; solo diseño y ADR, parado desde el 2026-10-24): ¿próximamente o ignorar?
+- Recommendation: ignorar por ahora: parado desde el 2026-10-24 y aún en diseño
+- Answer: ignorar, no entra
+- Answered: 2026-12-04
+
+## Q-68
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: Acento de Galivelop Terminal: ¿#6C5CE7 (el de su repo, casi igual que el violeta del generador #7C5CD6) o #3B5BDB?
+- Recommendation: #3B5BDB (índigo): se distingue del violeta del generador y da 5,52 en claro
+- Answer: #6C5CE7, el de la marca de Terminal
+- Answered: 2026-12-04
+
+## Q-69
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: Voice Generator es público pero sin LICENSE y su ficha dice «código abierto»: ¿se cambia a «código público» o le pones licencia al repo antes de publicar?
+- Recommendation: quitar «código abierto» y dejar «código público» hasta que tenga LICENSE
+- Answer: ok
+- Answered: 2026-12-04
+
+## Q-70
+- Refs: gw-portal
+- Status: answered
+- Asked: 2026-12-04
+- Question: Pedido de voces: ¿cómo se llaman las voces de gallego e inglés del portal? El pedido pone lectora-gl y lectora-en, supuestos.
+- Recommendation: dime los nombres que usas en el generador de voces
+- Answer: ok
+- Answered: 2026-12-04
+
+## Q-71
+- Refs:
+- Status: answered
+- Asked: 2026-12-05
+- Question: Portada, fichas: ¿cuántas se ven y qué pasa con el resto?
+- Recommendation: a) mostrar 6 fichas (dos filas en escritorio) y el resto plegado en un <details> «Ver los N restantes»; con un filtro activo se ven todas las de ese filtro
+- Answer: a
+- Answered: 2026-12-05
+
+## Q-72
+- Refs:
+- Status: answered
+- Asked: 2026-12-05
+- Question: Portada, próximamente: ¿cómo se compacta?
+- Recommendation: a) tarjetas compactas (monograma, nombre, una línea y la barra de avance) en rejilla densa; mismas anclas data-guion
+- Answer: a
+- Answered: 2026-12-05
+
+## Q-73
+- Refs:
+- Status: answered
+- Asked: 2026-12-05
+- Question: Menú «Proyectos»: ¿cómo se compacta en escritorio y en móvil?
+- Recommendation: a) escritorio: panel a dos columnas agrupado por estado, sin miniaturas a partir de 8; móvil: «Proyectos» plegado por defecto (hoy va siempre abierto)
+- Answer: a
+- Answered: 2026-12-05
+
+## Q-74
+- Refs:
+- Status: answered
+- Asked: 2026-12-05
+- Question: ¿Página propia /proyectos con la lista entera?
+- Recommendation: a) no todavía: con el plegado basta; una página /proyectos cuando pasen de ~15 (ruta nueva, no toca las indexadas)
+- Answer: sustituida por Q-77
+- Answered: 2026-12-05
+
+## Q-75
+- Refs:
+- Status: answered
+- Asked: 2026-12-05
+- Question: ¿Prototipo antes de implementar?
+- Recommendation: a) sí: prototipo con 2-3 variantes publicado como Artifact para verlo en el móvil antes de tocar el código
+- Answer: no: aplicar ya sin prototipo
+- Answered: 2026-12-05
+
+## Q-76
+- Refs:
+- Status: answered
+- Asked: 2026-12-05
+- Question: Categorías: ¿usamos las líneas de trabajo o una categoría nueva, y cuáles?
+- Recommendation: a) un campo nuevo «familia» con UNA por proyecto (las líneas se solapan: ia-local y producto están en 3 de 4 fichas); propuesta: Juegos y mundos · IA en tu equipo · Información verificable · Método y herramientas del taller
+- Answer: por tipo (Herramientas, Juegos, Servicios…); una por proyecto; la lista concreta, en Q-78
+- Answered: 2026-12-05
+
+## Q-77
+- Refs:
+- Status: answered
+- Asked: 2026-12-05
+- Question: Con 30+ proyectos, ¿página /proyectos con todo (cambia la recomendación de Q-74)?
+- Recommendation: a) sí, ahora que se esperan 30+: portada con destacados por familia (3 por familia + «ver los N de esta familia») y /proyectos con todo, filtrable por familia y estado; el menú agrupa por familia
+- Answer: a
+- Answered: 2026-12-05
+
+## Q-78
+- Refs:
+- Status: answered
+- Asked: 2026-12-05
+- Question: ¿Valen estos cinco tipos y este reparto de los repos?
+- Recommendation: a) cinco tipos: Juegos (Tarkor, Worlds) · Aplicaciones (toVeriAI, Client Catcher, Log Detective) · Servicios (Image Generator, Voice Generator) · Herramientas (Workflow, Terminal, ADE, Watch; Developer y Evaluator si pasan a ficha) · Componentes (Runtime, Artifacts, Models, Forge, Shared Dealer); gl Xogos/Aplicacións/Servizos/Ferramentas/Compoñentes, en Games/Apps/Services/Tools/Components
+- Answer: a
+- Answered: 2026-12-05
+
+## Q-79
+- Refs: P-w9kr3m
+- Status: answered
+- Asked: 2026-12-08
+- Question: Petición P-w9kr3m (image-generator): OG de Developer con q1756 en lugar de q1146 (fila 35 de docs/marca.md). a) aceptar, b) rechazar
+- Recommendation: a) aceptar: el material ya existe (q1756) y la fila 35 cita una imagen descartada; cuesta copiar la base, regenerar el OG de Developer y corregir la fila
+- Answer: a
+- Answered: 2026-12-08
+
+## Q-80
+- Refs: P-t07fgf
+- Status: answered
+- Asked: 2026-12-08
+- Question: Petición P-t07fgf (image-generator): icono GVADE (fila 62) y tarjeta proxima.webp (fila 63) del ADE. a) aceptar, b) rechazar
+- Recommendation: a) aceptar: icono y tarjeta ya aprobados por la persona (5 y 6 de diciembre); cuesta crear public/proyectos/galivelop-ade/ con icono.svg y proxima.webp y marcar las filas 62-63
+- Answer: a
+- Answered: 2026-12-08
+
+## Q-81
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Dónde viven los datos de cada descarga?
+- Recommendation: En la ficha de cada proyecto (campo nuevo descargas); /descargas las junta, y gw-portal las pone al día cada domingo
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-82
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Entran solo los proyectos con instalador (hoy, solo Terminal) o también los que se instalan con una orden?
+- Recommendation: Sí: binarios y, para lo que no tiene binario, la orden de instalación (pip, npx, git clone + script)
+- Answer: Solo instaladores: todo lo instalable tendrá el suyo; hoy solo Terminal. Llegará un marketplace, un instalador que reúne todos los instaladores
+- Answered: 2026-12-08
+
+## Q-83
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Enlace fijo a la versión (v1.0.5) o a releases/latest?
+- Recommendation: Enlace fijo a la versión, con su SHA256SUMS; lo actualiza gw-portal el domingo
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-84
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Detectamos el sistema del visitante (Linux/Windows) para destacar su botón?
+- Recommendation: Sí: el botón del sistema del visitante destacado y el resto debajo
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-85
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Guion de voz e imagen de portada para /descargas desde el principio?
+- Recommendation: No por ahora: ni guion de voz ni foto nueva; se añaden si la página se queda
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-86
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿El marketplace (el instalador de todos los instaladores) sale ya en /descargas como próximo? ¿Tiene nombre y repo?
+- Recommendation: Sí: arriba del todo, como entrada «Próximamente» si se añade a proximamente.json con nombre y repo; cuando tenga release, pasa a ficha y su botón encabeza la página
+- Answer: ok: sale como Próximamente; repo local galivelop-marketplace, vacío (sin commits ni remoto) hasta que haya más instaladores
+- Answered: 2026-12-08
+
+## Q-87
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Publicamos /descargas ya con solo Terminal, o esperamos a que haya dos o tres instaladores?
+- Recommendation: Ahora, con Terminal sola y un texto de que irán llegando más; así el botón de la ficha y la tarea semanal ya funcionan cuando salga el siguiente
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-88
+- Refs: P-veb0hz
+- Status: answered
+- Asked: 2026-12-09
+- Question: Portada E2 de Tarkor (P-veb0hz): en la ficha el emblema queda detrás del título (en escritorio la cabecera recorta 3:1 a ~2,3:1 por los dos lados y corta el emblema; en móvil va centrado detrás del texto). a) dejarlo así, b) anclar la imagen a la izquierda (emblema entero, pero pegado al título), c) pedir una variante con el emblema a la derecha para la cabecera, d) seguir con la portada de antes
+- Recommendation: c) pedir al generador una variante de E2 con el emblema a la derecha para la cabecera; E2 tal cual en la tarjeta (miniatura recortada por la izquierda)
+- Answer: c
+- Answered: 2026-12-09
+
+## Q-89
+- Refs: P-j0ckw7
+- Status: answered
+- Asked: 2026-12-10
+- Question: ¿Aceptas P-j0ckw7 (Tarkor en oro #b8862b y Cinzel)? a) aceptar b) rechazar
+- Recommendation: a, aceptar: ya está hecho en la rama; se entrega al publicar en main
+- Answer: a
+- Answered: 2026-12-10
+
+## Q-90
+- Refs: P-9qprhr
+- Status: answered
+- Asked: 2026-12-10
+- Question: ¿Aceptas P-9qprhr (93 audios del 2026-12-06, ya copiados salvo los sustituidos después)? a) aceptar b) rechazar
+- Recommendation: a, aceptar y entregar con el commit de la rama
+- Answer: a
+- Answered: 2026-12-10
+
+## Q-91
+- Refs: P-56k88a
+- Status: answered
+- Asked: 2026-12-10
+- Question: ¿Aceptas P-56k88a (número de versión solo en vistazo y guiones adelantados)? a) aceptar b) rechazar
+- Recommendation: a, aceptar: coste pequeño (regla en AGENTS.md o gw-portal, quitar números de los avance y pedir voces de los que cambien)
+- Answer: a
+- Answered: 2026-12-10
+
+## Q-92
+- Refs: P-3nvy3g, P-r7h664
+- Status: answered
+- Asked: 2026-12-10
+- Question: ¿Cierro los pedidos de voces entregados P-3nvy3g y P-r7h664? a) sí b) no
+- Recommendation: a, cerrar: los 48 MP3 están en final-mp3
+- Answer: a
+- Answered: 2026-12-10

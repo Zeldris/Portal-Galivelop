@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.0
+# galivelop-workflow v0.10.2
 """The only reader of a project's .claude/gw.json (one fact, one place).
 
 Validates the config against schema/gw.schema.json (a stdlib validator for the subset the schema uses) and fills the
@@ -685,6 +685,26 @@ def ci_green_conclusions(config):
     return _string_list_key(config, "ciGreenConclusions")
 
 
+def ci_wait_timeout(config):
+    """The `ciWaitTimeout` key (E108): seconds `ci-status.py --wait` polls a pending CI before giving up."""
+    return _int_key(config, "ciWaitTimeout")
+
+
+def ci_wait_interval(config):
+    """The `ciWaitInterval` key (E108): seconds between two polls of `ci-status.py --wait`."""
+    return _int_key(config, "ciWaitInterval")
+
+
+def ci_wait_none_grace(config):
+    """The `ciWaitNoneGrace` key (E121): seconds `ci-status.py --wait` waits for a commit no CI has reported on."""
+    return _int_key(config, "ciWaitNoneGrace")
+
+
+def ci_wait_errors(config):
+    """The `ciWaitErrors` key (E121): consecutive failed polls of `ci-status.py --wait` that make it give up."""
+    return _int_key(config, "ciWaitErrors")
+
+
 def ci_status_timeout(config):
     """The `ciStatusTimeout` key (A13): seconds a gh or curl call of ci-status.py may take (0 = no limit)."""
     return _int_key(config, "ciStatusTimeout")
@@ -732,6 +752,11 @@ def ci_local_pass_env(config):
 def doctor_scan_bytes(config):
     """The `doctorScanBytes` key (A13): the size under which doctor.py reads a file that a `check` command names."""
     return _int_key(config, "doctorScanBytes")
+
+
+def apply_fetch_timeout(config):
+    """The `applyFetchTimeout` key (E121): seconds apply.py waits for `git fetch` of a workflow tag (0 = no limit)."""
+    return _int_key(config, "applyFetchTimeout")
 
 
 def apply_diff_lines(config):
@@ -816,7 +841,7 @@ def doctor_test_dirs_ignore(config):
 
 def context_guard(config):
     """The `contextGuard` key as a dict (cutoff, window, autocompactShare, warn, alarm,
-    charsPerToken, bigWindow, systemAdvice, nearRatio, warnedMax, clearAfterTask)."""
+    charsPerToken, bigWindow, systemAdvice, remoteSystemAdvice, nearRatio, warnedMax, clearAfterTask)."""
     return _section(config, "contextGuard")
 
 
@@ -829,6 +854,11 @@ def questions(config):
     """The `questions` key as a dict (path, isCodeTimeout) (C1, E30): the questions file and the seconds the git/is-code.sh
     calls of questions-guard.py may take."""
     return _section(config, "questions")
+
+
+def gvsd(config):
+    """The `gvsd` key as a dict (enabled, timeoutSeconds, installRef, fieldMaxChars) (E166): the optional GVSDealer integration, off by default."""
+    return _section(config, "gvsd")
 
 
 def modes(config):
@@ -1120,6 +1150,23 @@ def whole_read_short_lines(config):
     if isinstance(given, int) and not isinstance(given, bool) and given >= 0:
         return given
     return _schema()["properties"]["wholeReadShortLines"]["default"]
+
+
+def roadmap_edit_guard(config):
+    """The `roadmapEditGuard` key (E123): what whole-read.py does with a Bash command that edits a `roadmapFiles` file
+    in place (`sed -i`, `perl -i`): "deny", "warn" or "off"; the schema default when absent or invalid."""
+    given = config.get("roadmapEditGuard")
+    prop = _schema()["properties"]["roadmapEditGuard"]
+    return given if given in prop["enum"] else prop["default"]
+
+
+def roadmap_destination_words(config):
+    """The `roadmapDestinationWords` key (E125): the phrases that, right before a backticked version in a roadmap task
+    cell, name it as the row's destination (roadmap.py list); the schema default when absent or invalid."""
+    given = config.get("roadmapDestinationWords")
+    if isinstance(given, list) and given and all(isinstance(w, str) and w.strip() for w in given):
+        return given
+    return list(_schema()["properties"]["roadmapDestinationWords"]["default"])
 
 
 def hook_stdin_wait(root=None):
@@ -2066,7 +2113,7 @@ def main(argv=None):
     value = dict(config, metrics=metrics(config), models=models(config), measure=measure(config), mediaContent=media_content(config),
                  selector=_section(config, "selector"),
                  recover=recover(config), handoff=handoff(config), harvest=harvest(config),
-                 contextGuard=context_guard(config), modes=modes(config),
+                 contextGuard=context_guard(config), modes=modes(config), gvsd=gvsd(config),
                  stopSeverity=stop_severity(config), changeSize=change_size(config),
                  retro=retro(config), redWithoutFix=red_without_fix(config), branchPrefixes=branch_prefixes(config),
                  taskRecord=task_record(config), languages=languages(config))  # inner keys fill from the schema too

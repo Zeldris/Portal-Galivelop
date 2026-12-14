@@ -4,6 +4,12 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Leves de la revisión de /descargas** (85e1ce1..6c22889, 2026-12-08):
+  (1) El JSON-LD de `scripts/paginas-estaticas.mjs` (~680) lleva `applicationCategory` fijo en `DeveloperApplication`:
+  sacarlo del `tipo` de la ficha. (2) El título y la descripción estáticos de /descargas nombran «Linux y Windows» a
+  mano (~186 y `llms.txt`). (3) `sistemaDeAgente` (`src/data/descargas.ts:35`) deja `cros` sin anclar y trata iPadOS
+  (que se presenta como Mac) como `mac`. (4) `Descargas.tsx` (64 y 96) usa `.replace('{version}')` y `.replace('{nombre}')`
+  en vez de `t(clave, vars)`. (5) `var(--acento-proyecto)` sin respaldo en `src/estilos/descargas.css:16`.
 - **Leves de la revisión del índice del diario a dos columnas** (ba422a3, 2026-12-02):
   (1) Un móvil de densidad 3 baja el original de la portada (117-280 KB frente a 25-58 KB de la miniatura), también en
   la primera tarjeta de `/diario`: falta una versión `-movil.webp` de 960 px como la de `srcsetCabecera` (`src/data/marca.ts`).
@@ -138,6 +144,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 - **Leves del `/code-review` de la página de GalivelopCode** (2026-11-22, no se vuelven a revisar en este cambio): el JSON-LD `SoftwareApplication` lleva fijos `DeveloperApplication` y `Linux` en `scripts/paginas-estaticas.mjs` (no salen de los datos); `llms.txt` repite el producto en la línea de Equipo y en «Productos»; `public/img/productos/galivelop-developer/icono.svg` no lo usa nada.
 
 - **Barrido de `scripts/paginas-estaticas.mjs`** (retro 2026-11-22, P4, para la próxima versión): `llms.txt` repite el producto en la línea de Equipo y en «Productos». El JSON-LD fijo se queda (la persona, 2026-11-22).
+  - Retro 2026-12-08 (P5, aplazada por la persona): junta aquí los leves de `/descargas` en ese script (su JSON-LD y la descripción con «Linux y Windows» a mano); la persona elige cuáles entran.
 - **Herramientas de front del flujo 0.9.0** (2026-11-24, retro P6): activadas en la rama (`front/`, ver la bitácora). Queda: capturas de webkit y firefox (sin red aquí; `browsers.main` está vacío), (la escala de tokens de espaciado y letra ya está, 2026-11-24) y las transparencias `rgb(…)`/`color-mix()` sueltas como tokens. Decidido (2026-11-24): las tres, más adelante y como tareas aparte;
   las 11 reglas de estilo de Stylelint siguen desactivadas y el logotipo fuera de axe.
 - **Leves del /code-review de front (2026-11-24)**: (a) `front/helpers/a11y.ts` + `front/tests/portal.spec.ts`: `exclude: ['.logo']` quita todas las reglas de axe del logo; mejor descartar solo `color-contrast` dentro de `.logo`.
@@ -163,3 +170,11 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   (8) Con el lector abierto y en pausa, pulsar la invitación no reanuda. (9) El nombre accesible de `.lector-invita` es largo (mejor `aria-label` y `aria-describedby`). (10) En el hero de inicio, el icono no cambia con hover.
 - **Invitación del lector cortada en escritorio bajo (2026-12-01)**: en el inicio a 1440×900 la invitación de la cabecera queda cortada por abajo sin bajar la vista (se vio al hacer la tarjeta de LinkedIn); revisar alto del hero o subir la invitación.
 - **Sin tests de DOM del lector (2026-12-01)**: el orden «clic en la invitación con el lector ya montado» se comprobó con un script Playwright de un solo uso (mismo `Audio` para el silencio y el MP3; falla sin el arreglo). Si se añade jsdom o un e2e, convertirlo en test.
+- **Leves de la revisión de `claude/publicar-fichas` (2026-12-06)**, no se vuelven a revisar:
+  (1) `inicio.json` trozo 02-proyectos dice «siete proyectos debajo» (regrabar con las voces).
+  (2) `MENU_COMPACTO_DESDE` y `agruparPorTipo` duplicados en `scripts/paginas-estaticas.mjs` y `src/data/porTipo.ts`.
+  (3) `porTipo.test.ts` y el test del menú aceptan el caso vacío/compacto.
+  (4) `Proyecto.tsx` «Todos los proyectos» va a `/#proyectos` y el menú a `/proyectos`.
+  (5) `filtro.vacio` sin uso en `textos.ts`.
+  (6) `TarjetaProxima` ya no pinta `imagen`: quitar el campo, `proxima*.webp` y su pedido.
+- **Diario, imagen por idioma (revisión 2026-12-08, `ccr-365f3b87-34eiag`; leve):** `scripts/paginas-estaticas.mjs` repite el sufijo de idioma de `srcDe` (`src/data/diario.ts`) sin test que compare las dos; la figura estática no lleva clases ni el enlace a la imagen entera (es el HTML sin JS). Unificar «subaxentes» en la ficha gallega de Terminal.
