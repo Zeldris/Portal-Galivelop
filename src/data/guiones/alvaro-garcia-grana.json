@@ -1,8 +1,16 @@
 {
   "pagina": "/equipo/alvaro-garcia-grana",
-  "audio": ["es", "gl", "en"],
-  "duracion": { "es": 137, "gl": 140, "en": 134 },
-  "secciones": 7,
+  "audio": [
+    "es",
+    "gl",
+    "en"
+  ],
+  "duracion": {
+    "es": 112,
+    "gl": 111,
+    "en": 109
+  },
+  "secciones": 6,
   "narra": "2026-11-24",
   "notas": [
     "Pronunciación: «Galivelop» como ga-li-ve-LOP; «IG» letra a letra, «i-ge»; «Orienteed» a la inglesa (orien-tid); «Plexus Tech» a la inglesa (plé-xus tek); «Claude Code» a la inglesa (clod coud); «OpenCode» a la inglesa (ou-pen coud); «Ollama» como «o-la-ma»; «Node» a la inglesa (noud); «Docker» a la inglesa (dó-ker); «Voice Generator» a la inglesa (vois yé-ne-rei-ter); «full stack» a la inglesa (ful stak); «Sergas» como una palabra, «sér-gas».",
@@ -65,26 +73,6 @@
       "es": "Trabaja en todo el recorrido: React, Angular y TypeScript en la parte que se ve; Java, Spring, Python y Node en el servidor; y bases de datos como MySQL, Oracle o MongoDB. Para desarrollar con inteligencia artificial usa Claude Code, OpenCode y Ollama, y se apoya en Git, Docker y Linux.",
       "gl": "Traballa en todo o percorrido: React, Angular e TypeScript na parte que se ve; Java, Spring, Python e Node no servidor; e bases de datos como MySQL, Oracle ou MongoDB. Para desenvolver con intelixencia artificial usa Claude Code, OpenCode e Ollama, e apóiase en Git, Docker e Linux.",
       "en": "He works across the whole stack: React, Angular and TypeScript on the visible side; Java, Spring, Python and Node on the server; and databases such as MySQL, Oracle or MongoDB. To develop with artificial intelligence he uses Claude Code, OpenCode and Ollama, and he relies on Git, Docker and Linux."
-    },
-    {
-      "seccion": "productos",
-      "es": "Del taller salen también dos productos, y Álvaro los lleva. Galivelop Developer, también llamado GalivelopCode, conecta el flujo del taller con agentes de inteligencia artificial que funcionan en tu máquina. Y Galivelop Evaluator, o GVE, mide si un cambio en un sistema de inteligencia artificial lo mejora de verdad. Los dos llegan pronto, son privados, y para saber más se habla con él por correo.",
-      "gl": "Do obradoiro saen tamén dous produtos, e Álvaro lévaos el. Galivelop Developer, tamén chamado GalivelopCode, conecta o fluxo do obradoiro con axentes de intelixencia artificial que funcionan na túa máquina. E Galivelop Evaluator, ou GVE, mide se un cambio nun sistema de intelixencia artificial o mellora de verdade. Os dous chegan pronto, son privados, e para saber máis fálase con el por correo.",
-      "en": "The workshop also produces two products, and Álvaro leads them. Galivelop Developer, also called GalivelopCode, connects the workshop’s workflow to artificial intelligence agents that run on your machine. And Galivelop Evaluator, or GVE, measures whether a change to an artificial intelligence system really improves it. Both are coming soon, both are private, and to know more you can talk to him by email.",
-      "enfoques": [
-        {
-          "frase": "Galivelop Developer, también llamado",
-          "gl": "Galivelop Developer, tamén chamado",
-          "en": "Galivelop Developer, also called",
-          "ver": "producto-galivelop-developer"
-        },
-        {
-          "frase": "Galivelop Evaluator, o",
-          "gl": "Galivelop Evaluator, ou",
-          "en": "Galivelop Evaluator, or",
-          "ver": "producto-galivelop-evaluator"
-        }
-      ]
     },
     {
       "seccion": "colabora",

@@ -4,6 +4,24 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Leves de la revisión de bloque** (origin/main..8f9c5a3, 2026-12-15; ninguno grave ni medio):
+  (1) `scripts/paginas-estaticas.mjs` ~186: título y descripción estáticos de /descargas dicen «Pronto, Galivelop
+  Marketplace…» y la página ya lo enlaza en beta (mismo hallazgo que (2) de /descargas).
+  (2) Comentarios obsoletos: `DE_PASO` (~222), `Cabecera.tsx:46`, `productos-taller.css:25`.
+  (3) Código muerto tras P-9h2jzm: `src/data/productos.ts`, `TarjetaProducto`, banda de Inicio:447, sección de
+  Miembro:192, `productos*.css`, claves `productos.banda.*` y las ramas `productos` del generador (295-318,
+  510-526, 587, 645-660, 782); sus `<Link to="/productos">` no resuelven.
+  (4) `llms.txt`: la línea de Productos del taller y la de Equipo (~918) aún nombran Developer y Evaluator.
+  (5) El enlace al marketplace en /descargas no lleva `target`/`rel` ni icono externo, y Marketplace es a la vez
+  «próximamente» (3/7) y beta en /descargas: decidir uno.
+  (6) Comprobar que el monograma y la ficha de Share Dealer coinciden con su repo.
+- **Pide código: monograma de Terminal (gw-portal 2026-12-10):** `public/marca/monogramas/galivelop-terminal.svg` (de `scripts/monogramas.py`, 2026-12-06) es el que el repo de Terminal descarta; el aprobado es el GVT de la fila 59 (`public/proyectos/galivelop-terminal/icono.svg`). Además, sin comprobar: la OG de Tarkor puede usar la portada vieja hasta que llegue la fila 74.
+- **Leves de la revisión de /descargas** (85e1ce1..6c22889, 2026-12-08):
+  (1) El JSON-LD de `scripts/paginas-estaticas.mjs` (~680) lleva `applicationCategory` fijo en `DeveloperApplication`:
+  sacarlo del `tipo` de la ficha. (2) El título y la descripción estáticos de /descargas nombran «Linux y Windows» a
+  mano (~186 y `llms.txt`). (3) `sistemaDeAgente` (`src/data/descargas.ts:35`) deja `cros` sin anclar y trata iPadOS
+  (que se presenta como Mac) como `mac`. (4) `Descargas.tsx` (64 y 96) usa `.replace('{version}')` y `.replace('{nombre}')`
+  en vez de `t(clave, vars)`. (5) `var(--acento-proyecto)` sin respaldo en `src/estilos/descargas.css:16`.
 - **Leves de la revisión del índice del diario a dos columnas** (ba422a3, 2026-12-02):
   (1) Un móvil de densidad 3 baja el original de la portada (117-280 KB frente a 25-58 KB de la miniatura), también en
   la primera tarjeta de `/diario`: falta una versión `-movil.webp` de 960 px como la de `srcsetCabecera` (`src/data/marca.ts`).
@@ -138,6 +156,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 - **Leves del `/code-review` de la página de GalivelopCode** (2026-11-22, no se vuelven a revisar en este cambio): el JSON-LD `SoftwareApplication` lleva fijos `DeveloperApplication` y `Linux` en `scripts/paginas-estaticas.mjs` (no salen de los datos); `llms.txt` repite el producto en la línea de Equipo y en «Productos»; `public/img/productos/galivelop-developer/icono.svg` no lo usa nada.
 
 - **Barrido de `scripts/paginas-estaticas.mjs`** (retro 2026-11-22, P4, para la próxima versión): `llms.txt` repite el producto en la línea de Equipo y en «Productos». El JSON-LD fijo se queda (la persona, 2026-11-22).
+  - Retro 2026-12-08 (P5, aplazada por la persona): junta aquí los leves de `/descargas` en ese script (su JSON-LD y la descripción con «Linux y Windows» a mano); la persona elige cuáles entran.
 - **Herramientas de front del flujo 0.9.0** (2026-11-24, retro P6): activadas en la rama (`front/`, ver la bitácora). Queda: capturas de webkit y firefox (sin red aquí; `browsers.main` está vacío), (la escala de tokens de espaciado y letra ya está, 2026-11-24) y las transparencias `rgb(…)`/`color-mix()` sueltas como tokens. Decidido (2026-11-24): las tres, más adelante y como tareas aparte;
   las 11 reglas de estilo de Stylelint siguen desactivadas y el logotipo fuera de axe.
 - **Leves del /code-review de front (2026-11-24)**: (a) `front/helpers/a11y.ts` + `front/tests/portal.spec.ts`: `exclude: ['.logo']` quita todas las reglas de axe del logo; mejor descartar solo `color-contrast` dentro de `.logo`.
@@ -171,3 +190,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   (5) `filtro.vacio` sin uso en `textos.ts`.
   (6) `TarjetaProxima` ya no pinta `imagen`: quitar el campo, `proxima*.webp` y su pedido.
 - **Diario, imagen por idioma (revisión 2026-12-08, `ccr-365f3b87-34eiag`; leve):** `scripts/paginas-estaticas.mjs` repite el sufijo de idioma de `srcDe` (`src/data/diario.ts`) sin test que compare las dos; la figura estática no lleva clases ni el enlace a la imagen entera (es el HTML sin JS). Unificar «subaxentes» en la ficha gallega de Terminal.
+- **Leves de la revisión del bloque de `claude/portal-aplicar-1210` (2026-12-11)**, enlace «Ver el código» de próximamente; no se vuelven a revisar:
+  (1) `src/estilos/inicio.css` (~485): el comentario de `.tarjeta-proxima` dice «sin hover: no se puede abrir», y ahora lleva un enlace.
+  (2) `.proxima-codigo` (~565) sin `padding-block`: objetivo táctil por debajo de 24 px en móvil (WCAG 2.5.8).
+  (3) `scripts/paginas-estaticas.mjs` (~506): la lista estática de próximamente no pinta el enlace `codigo` (sin JS no se ve el repo de ADE).

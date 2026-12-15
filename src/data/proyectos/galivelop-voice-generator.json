@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "servicio",
   "acento": "#D9467A",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-14",
   "categoria": {
     "es": "Generador de voces con IA local",
     "gl": "Xerador de voces con IA local",
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.2.0 · próxima: voz desde muestra y escucha",
-    "gl": "En desenvolvemento · v0.2.0 · próxima: voz desde mostra e escoita",
-    "en": "In development · v0.2.0 · next: voice from a sample and listening"
+    "es": "En desarrollo · v0.3.0 · próxima: muestreo y escucha",
+    "gl": "En desenvolvemento · v0.3.0 · próxima: mostraxe e escoita",
+    "en": "In development · v0.3.0 · next: sampling and listening"
   },
   "etiquetas": [
     {
@@ -74,11 +74,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-voice-generator/releases/tag/v0.2.0",
+      "url": "https://github.com/Zeldris/galivelop-voice-generator/releases/tag/v0.3.0",
       "etiqueta": {
-        "es": "Ver la versión 0.2.0",
-        "gl": "Ver a versión 0.2.0",
-        "en": "View version 0.2.0"
+        "es": "Ver la versión 0.3.0",
+        "gl": "Ver a versión 0.3.0",
+        "en": "View version 0.3.0"
       }
     }
   ],
@@ -101,9 +101,9 @@
       "en": "It does not know the domain: it knows about voices, effects and lines; which character uses which voice is up to each project. It is a development tool, not a game one: it prepares the voices and the game plays them. It runs local AI on the Steam Deck, the reference machine, and is a sibling of the workshop’s image generator."
     },
     {
-      "es": "Hoy está publicada la versión 0.2.0, con el motor de voz real conectado, la línea de órdenes y la interfaz web, y las voces de lectura del portal salen de aquí. En la rama principal ya hay más: la voz desde una muestra y las pruebas de escucha. Falta la comprobación final a mano en la Steam Deck, el paquete de voces para los juegos y el servicio con API.",
-      "gl": "Hoxe está publicada a versión 0.2.0, co motor de voz real conectado, a liña de ordes e a interface web, e as voces de lectura do portal saen de aquí. Na rama principal xa hai máis: a voz desde unha mostra e as probas de escoita. Falta a comprobación final a man na Steam Deck, o paquete de voces para os xogos e o servizo con API.",
-      "en": "Version 0.2.0 is published today, with the real voice engine connected, the command line and the web interface, and the portal’s reading voices come from here. The main branch already has more: voice from a sample and the listening checks. Still to come are the final hands-on check on the Steam Deck, the voice package for games and the service with an API."
+      "es": "Hoy está publicada la versión 0.3.0, con el motor de voz real, la línea de órdenes, la interfaz web, la voz desde una muestra, un filtro que juzga cada toma y una auditoría fonética del gallego; las voces de lectura del portal salen de aquí. Falta la comprobación a mano en la Steam Deck, el paquete de voces para los juegos y el servicio con API.",
+      "gl": "Hoxe está publicada a versión 0.3.0, co motor de voz real, a liña de ordes, a interface web, a voz desde unha mostra, un filtro que xulga cada toma e unha auditoría fonética do galego; as voces de lectura do portal saen de aquí. Falta a comprobación á man na Steam Deck, o paquete de voces para os xogos e o servizo con API.",
+      "en": "Version 0.3.0 is out today, with the real voice engine, the command line, the web interface, voice from a sample, a filter that judges every take and a phonetic audit for Galician; the portal's reading voices come from it. Still missing: the hands-on check on the Steam Deck, the voice package for games and the API service."
     }
   ],
   "lineas": [
@@ -303,9 +303,9 @@
         "en": "What there is today"
       },
       "intro": {
-        "es": "Lo que ya está hecho en la versión 0.2.0 y en la rama principal.",
-        "gl": "O que xa está feito na versión 0.2.0 e na rama principal.",
-        "en": "What is already done in version 0.2.0 and on the main branch."
+        "es": "Lo que ya está hecho en la versión 0.3.0.",
+        "gl": "O que xa está feito na versión 0.3.0.",
+        "en": "What is done as of version 0.3.0."
       },
       "items": [
         {
@@ -501,11 +501,11 @@
         "gl": "Voz desde mostra",
         "en": "Voice from a sample"
       },
-      "estado": "curso",
+      "estado": "hecho",
       "detalle": {
-        "es": "Hecho en la rama principal: voces desde un clip de voz humana o desde una huella sola, y frases que se leen con otro texto o se parten en trozos. Falta el filtro automático de tomas, probarlo a mano en la Steam Deck y publicar la versión.",
-        "gl": "Feito na rama principal: voces desde un clip de voz humana ou desde unha pegada soa, e frases que se len con outro texto ou se parten en anacos. Falta o filtro automático de tomas, probalo a man na Steam Deck e publicar a versión.",
-        "en": "Done on the main branch: voices from a human-voice clip or from a print alone, and lines read with another text or split into pieces. Still missing: the automatic take filter, testing by hand on the Steam Deck and publishing the version."
+        "es": "Voces desde un clip de voz humana o desde una huella sola, frases que se leen con otro texto o se parten en trozos, un filtro que juzga cada toma y una auditoría fonética del gallego. Publicada el 12 de diciembre de 2026. Falta probarlo a mano en la Steam Deck.",
+        "gl": "Voces desde un clip de voz humana ou desde unha pegada soa, frases que se len con outro texto ou se parten en anacos, un filtro que xulga cada toma e unha auditoría fonética do galego. Publicada o 12 de decembro de 2026. Falta probalo á man na Steam Deck.",
+        "en": "Voices from a human voice clip or from a print alone, lines read with a different text or split into pieces, a filter that judges every take and a phonetic audit for Galician. Published on 12 December 2026. Still to be tried by hand on the Steam Deck."
       }
     },
     {
@@ -525,6 +525,20 @@
     {
       "version": "0.5",
       "nombre": {
+        "es": "Auditoría fonética",
+        "gl": "Auditoría fonética",
+        "en": "Phonetic audit"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "Reglas fonéticas por idioma que comparan el guion con lo que se oye. La del gallego ya sale en la 0.3.0; solo avisa.",
+        "gl": "Regras fonéticas por idioma que comparan o guión co que se oe. A do galego xa sae na 0.3.0; só avisa.",
+        "en": "Phonetic rules per language that compare the script with what is heard. The Galician one is already in 0.3.0; it only warns."
+      }
+    },
+    {
+      "version": "0.6",
+      "nombre": {
         "es": "Paquete de voces",
         "gl": "Paquete de voces",
         "en": "Voice package"
@@ -537,7 +551,7 @@
       }
     },
     {
-      "version": "0.6",
+      "version": "0.7",
       "nombre": {
         "es": "Conversión de voz",
         "gl": "Conversión de voz",
@@ -551,7 +565,7 @@
       }
     },
     {
-      "version": "0.7",
+      "version": "0.8",
       "nombre": {
         "es": "Servicio local",
         "gl": "Servizo local",
@@ -565,21 +579,21 @@
       }
     },
     {
-      "version": "0.8",
+      "version": "0.9",
       "nombre": {
-        "es": "Interfaz completa",
-        "gl": "Interface completa",
-        "en": "Complete interface"
+        "es": "Cierre de la interfaz",
+        "gl": "Peche da interface",
+        "en": "Interface wrap-up"
       },
       "estado": "pendiente",
       "detalle": {
-        "es": "La interfaz conectada al servicio, con efectos y escucha previa.",
-        "gl": "A interface conectada ao servizo, con efectos e escoita previa.",
-        "en": "The interface connected to the service, with effects and preview."
+        "es": "Los pasos que quedan de la primera interfaz, con los efectos y la prueba a mano.",
+        "gl": "Os pasos que quedan da primeira interface, cos efectos e a proba á man.",
+        "en": "The remaining steps of the first interface, with effects and the hands-on test."
       }
     },
     {
-      "version": "0.9",
+      "version": "0.10",
       "nombre": {
         "es": "Piloto en un proyecto del taller",
         "gl": "Piloto nun proxecto do obradoiro",
@@ -593,7 +607,21 @@
       }
     },
     {
-      "version": "0.10",
+      "version": "0.11",
+      "nombre": {
+        "es": "Interfaz completa",
+        "gl": "Interface completa",
+        "en": "Complete interface"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "La interfaz conectada al servicio, con efectos y escucha previa.",
+        "gl": "A interface conectada ao servizo, con efectos e escoita previa.",
+        "en": "The interface connected to the service, with effects and preview."
+      }
+    },
+    {
+      "version": "0.12",
       "nombre": {
         "es": "Fauna",
         "gl": "Fauna",
@@ -604,6 +632,20 @@
         "es": "Sonidos de animales a partir de fuentes libres, con la licencia de cada archivo registrada.",
         "gl": "Sons de animais a partir de fontes libres, coa licenza de cada ficheiro rexistrada.",
         "en": "Animal sounds from free sources, with each file’s licence recorded."
+      }
+    },
+    {
+      "version": "0.13",
+      "nombre": {
+        "es": "Instalador",
+        "gl": "Instalador",
+        "en": "Installer"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Instalar, actualizar y desinstalar la orden y su interfaz sin clonar el repositorio.",
+        "gl": "Instalar, actualizar e desinstalar a orde e a súa interface sen clonar o repositorio.",
+        "en": "Installing, updating and uninstalling the command and its interface without cloning the repository."
       }
     },
     {
@@ -622,6 +664,30 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-14",
+      "texto": {
+        "es": "Publicada la versión 0.3.0: voces desde un clip o una huella, un filtro que juzga cada toma generada y no deja elegir las que fallan, la primera auditoría fonética, para el gallego, y licencia MIT. Falta probarla a mano en la Steam Deck.",
+        "gl": "Publicada a versión 0.3.0: voces desde un clip ou unha pegada, un filtro que xulga cada toma xerada e non deixa elixir as que fallan, a primeira auditoría fonética, para o galego, e licenza MIT. Falta probala á man na Steam Deck.",
+        "en": "Version 0.3.0 is out: voices from a clip or a print, a filter that judges every generated take and does not let failing ones be chosen, the first phonetic audit, for Galician, and an MIT license. Still to be tried by hand on the Steam Deck."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "texto": {
+        "es": "Con este generador se han producido y revisado de oído las voces de lectura nuevas del Portal, en castellano, gallego e inglés.",
+        "gl": "Con este xerador producíronse e revisáronse de oído as voces de lectura novas do Portal, en castelán, galego e inglés.",
+        "en": "This generator produced the Portal's new reading voices, in Spanish, Galician and English, and they were reviewed by ear."
+      }
+    },
+    {
+      "fecha": "2026-12-08",
+      "texto": {
+        "es": "El generador de voces usa ya el núcleo común de ejecución local, y «grun status» y «grun doctor» ven su interfaz en marcha.",
+        "gl": "O xerador de voces usa xa o núcleo común de execución local, e «grun status» e «grun doctor» ven a súa interface en marcha.",
+        "en": "The voice generator now uses the shared local execution core, and \"grun status\" and \"grun doctor\" can see its running interface."
+      }
+    },
     {
       "fecha": "2026-12-05",
       "texto": {
@@ -697,7 +763,7 @@
       }
     },
     {
-      "valor": "2 / 14",
+      "valor": "3 / 14",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

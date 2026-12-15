@@ -6,7 +6,8 @@
   "estado": "desarrollo",
   "tipo": "herramienta",
   "acento": "#6C5CE7",
-  "actualizado": "2026-12-06",
+  "icono": "proyectos/galivelop-terminal/icono.svg",
+  "actualizado": "2026-12-14",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -30,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v1.0.0 · próxima: barrido del instalador",
-    "gl": "En desenvolvemento · v1.0.0 · próxima: varrido do instalador",
-    "en": "In development · v1.0.0 · next: installer clean-up"
+    "es": "En desarrollo · v1.2.5 · próxima: los datos de la máquina",
+    "gl": "En desenvolvemento · v1.2.5 · próxima: os datos da máquina",
+    "en": "In development · v1.2.5 · next: machine data"
   },
   "etiquetas": [
     "Claude Code",
@@ -66,14 +67,40 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.0.0",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.2.5",
       "etiqueta": {
-        "es": "Ver la versión 1.0.0",
-        "gl": "Ver a versión 1.0.0",
-        "en": "View version 1.0.0"
+        "es": "Ver la versión 1.2.5",
+        "gl": "Ver a versión 1.2.5",
+        "en": "View version 1.2.5"
       }
     }
   ],
+  "descargas": {
+    "version": "1.2.5",
+    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/SHA256SUMS",
+    "archivos": [
+      {
+        "sistema": "linux",
+        "formato": "appimage",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/galivelop-terminal-linux.AppImage"
+      },
+      {
+        "sistema": "linux",
+        "formato": "deb",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/galivelop-terminal-linux.deb"
+      },
+      {
+        "sistema": "windows",
+        "formato": "exe",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/galivelop-terminal-windows.exe",
+        "nota": {
+          "es": "Windows puede avisar con SmartScreen porque el instalador aún no está firmado. Puedes comprobar su suma SHA256 antes de abrirlo.",
+          "gl": "Windows pode avisar con SmartScreen porque o instalador aínda non está asinado. Podes comprobar a súa suma SHA256 antes de abrilo.",
+          "en": "Windows may warn you with SmartScreen because the installer is not signed yet. You can check its SHA256 sum before opening it."
+        }
+      }
+    ]
+  },
   "galeria": [],
   "capturas": [],
   "descripcion": [
@@ -200,9 +227,9 @@
         "en": "Desktop installer"
       },
       "texto": {
-        "es": "Una aplicación para Linux y Windows que detecta tus emuladores, instala y actualiza el mod y aplica o quita los temas que marques. Sigue el tema claro u oscuro del sistema y se descarga como AppImage, .deb o .exe; el icono es provisional.",
-        "gl": "Unha aplicación para Linux e Windows que detecta os teus emuladores, instala e actualiza o mod e aplica ou quita os temas que marques. Segue o tema claro ou escuro do sistema e descárgase como AppImage, .deb ou .exe; a icona é provisional.",
-        "en": "An app for Linux and Windows that detects your emulators, installs and updates the mod and applies or removes the themes you tick. It follows the system’s light or dark theme and is downloaded as an AppImage, .deb or .exe; the icon is provisional."
+        "es": "Una aplicación para Linux y Windows que detecta tus emuladores, instala y actualiza el mod y aplica o quita los temas que marques. Sigue el tema claro u oscuro del sistema y se descarga como AppImage, .deb o .exe.",
+        "gl": "Unha aplicación para Linux e Windows que detecta os teus emuladores, instala e actualiza o mod e aplica ou quita os temas que marques. Segue o tema claro ou escuro do sistema e descárgase como AppImage, .deb ou .exe.",
+        "en": "An app for Linux and Windows that detects your emulators, installs and updates the mod and applies or removes the themes you tick. It follows the system’s light or dark theme and is downloaded as an AppImage, .deb or .exe."
       }
     }
   ],
@@ -265,9 +292,9 @@
         "en": "What the mod shows"
       },
       "intro": {
-        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.0.0.",
-        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.0.0.",
-        "en": "What shows up today in your Claude Code session, as it stands in version 1.0.0."
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.2.5.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.2.5.",
+        "en": "What shows in your Claude Code session today, as of version 1.2.5."
       },
       "items": [
         {
@@ -289,9 +316,9 @@
             "en": "/gvterm panel"
           },
           "texto": {
-            "es": "El estado completo en una pantalla, con la tabla del trabajo en segundo plano incluida. Con /gvterm full, a ventana entera; con /gvterm mini, un resumen de una fila sobre el prompt.",
-            "gl": "O estado completo nunha pantalla, coa táboa do traballo en segundo plano incluída. Con /gvterm full, a ventá enteira; con /gvterm mini, un resumo dunha fila sobre o prompt.",
-            "en": "The full status on one screen, background-work table included. With /gvterm full, full-window; with /gvterm mini, a one-row summary above the prompt."
+            "es": "El panel tiene cinco vistas: General, Sesión, Máquina, Procesos y Ecosistema, con las teclas 1 a 5. Con /gvterm full, a ventana entera; con /gvterm mini, un resumen de una fila sobre el prompt.",
+            "gl": "O panel ten cinco vistas: Xeral, Sesión, Máquina, Procesos e Ecosistema, coas teclas 1 a 5. Con /gvterm full, a ventá enteira; con /gvterm mini, un resumo dunha fila sobre o prompt.",
+            "en": "The panel has five views: Overview, Session, Machine, Processes and Ecosystem, on keys 1 to 5. With /gvterm full, the whole window; with /gvterm mini, a one-row summary above the prompt."
           }
         },
         {
@@ -510,13 +537,8 @@
         "en": "Installer"
       },
       "tecnologias": [
-        "Tauri v2",
         "Rust",
-        {
-          "es": "Interfaz con React y Vite",
-          "gl": "Interface con React e Vite",
-          "en": "Interface with React and Vite"
-        },
+        "Freya",
         {
           "es": "Linux y Windows",
           "gl": "Linux e Windows",
@@ -628,19 +650,95 @@
     {
       "version": "1.1",
       "nombre": {
-        "es": "Barrido del instalador",
-        "gl": "Varrido do instalador",
-        "en": "Installer clean-up"
+        "es": "Vista Ayuda y estado de grun",
+        "gl": "Vista Axuda e estado de grun",
+        "en": "Help view and grun status"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "Repasar y arreglar detalles menores del instalador, los que elija la persona que lo cuida.",
-        "gl": "Repasar e arranxar detalles menores do instalador, os que escolla a persoa que o coida.",
-        "en": "Go over and fix minor details of the installer, the ones chosen by the person who looks after it."
+        "es": "Publicada el 11 de diciembre de 2026: una vista de Ayuda en el instalador, en español e inglés, el manual completo del mod en el README y, con grun a mano, la tabla de trabajo en segundo plano dice quién espera la GPU y la CPU.",
+        "gl": "Publicada o 11 de decembro de 2026: unha vista de Axuda no instalador, en español e inglés, o manual completo do mod no README e, con grun á man, a táboa de traballo en segundo plano di quen agarda a GPU e a CPU.",
+        "en": "Published on 11 December 2026: a Help view in the installer, in Spanish and English, the full manual of the mod in the README and, with grun at hand, the background work table says who is waiting for the GPU and the CPU."
+      }
+    },
+    {
+      "version": "1.2",
+      "nombre": {
+        "es": "Vistas del panel y barrido",
+        "gl": "Vistas do panel e varrido",
+        "en": "Panel views and clean-up"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "El panel con cinco vistas, más datos (commits por detrás de origin, CI y su commit, ritmo de los límites, tokens hasta compactar y la pregunta abierta más antigua) y arreglos del instalador. Falta verlo en pantalla.",
+        "gl": "O panel con cinco vistas, máis datos (commits por detrás de origin, CI e o seu commit, ritmo dos límites, tokens ata compactar e a pregunta aberta máis antiga) e arranxos do instalador. Falta velo en pantalla.",
+        "en": "The panel with five views, more data (commits behind origin, CI and its commit, limit pace, tokens left before compaction and the oldest open question) and installer fixes. Still to be seen on screen."
+      }
+    },
+    {
+      "version": "1.3",
+      "nombre": {
+        "es": "La máquina",
+        "gl": "A máquina",
+        "en": "The machine"
+      },
+      "estado": "curso",
+      "detalle": {
+        "es": "Memoria, disco, batería, red y gráfica en el panel y en la línea de estado.",
+        "gl": "Memoria, disco, batería, rede e gráfica no panel e na liña de estado.",
+        "en": "Memory, disk, battery, network and graphics card in the panel and the status line."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-14",
+      "texto": {
+        "es": "Versiones 1.2.0 a 1.2.5: el panel pasa a tener cinco vistas (General, Sesión, Máquina, Procesos y Ecosistema) y enseña más datos, como el ritmo de los límites o los tokens que quedan hasta compactar; el resumen de una fila suma los límites y la rama; y hay arreglos del instalador, del mod y de sus tests. Falta verlo en pantalla.",
+        "gl": "Versións 1.2.0 a 1.2.5: o panel pasa a ter cinco vistas (Xeral, Sesión, Máquina, Procesos e Ecosistema) e amosa máis datos, como o ritmo dos límites ou os tokens que quedan ata compactar; o resumo dunha fila suma os límites e a rama; e hai arranxos do instalador, do mod e dos seus tests. Falta velo en pantalla.",
+        "en": "Versions 1.2.0 to 1.2.5: the panel now has five views (Overview, Session, Machine, Processes and Ecosystem) and shows more data, such as the pace of the limits or the tokens left before compaction; the one-row summary adds limits and branch; and there are fixes to the installer, the mod and its tests. Still to be seen on screen."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "texto": {
+        "es": "Versiones 1.1.0 y 1.1.1: el instalador estrena una vista de Ayuda, en español e inglés, con qué es Galivelop Terminal, qué toca en tu equipo, preguntas frecuentes, privacidad y licencias; el README trae el manual completo del mod. Y si tienes grun de galivelop-runtime, la tabla de trabajo en segundo plano dice quién tiene la GPU y la CPU, quién espera y qué modelos de Ollama están cargados sin GPU. El mod pasa a grun la dirección de Ollama de OLLAMA_HOST. Falta verlo en pantalla.",
+        "gl": "Versións 1.1.0 e 1.1.1: o instalador estrea unha vista de Axuda, en español e inglés, con que é Galivelop Terminal, que toca no teu equipo, preguntas frecuentes, privacidade e licenzas; o README trae o manual completo do mod. E se tes grun de galivelop-runtime, a táboa de traballo en segundo plano di quen ten a GPU e a CPU, quen espera e que modelos de Ollama están cargados sen GPU. O mod pasa a grun o enderezo de Ollama de OLLAMA_HOST. Falta velo en pantalla.",
+        "en": "Versions 1.1.0 and 1.1.1: the installer gets a Help view, in Spanish and English, covering what Galivelop Terminal is, what it touches on your machine, frequently asked questions, privacy and licences; the README carries the full manual of the mod. And if you have galivelop-runtime's grun, the background work table says who holds the GPU and the CPU, who is waiting and which Ollama models are loaded without a GPU. The mod passes the Ollama address from OLLAMA_HOST on to grun. Still to be seen on screen."
+      }
+    },
+    {
+      "fecha": "2026-12-10",
+      "texto": {
+        "es": "Versiones 1.0.8 a 1.0.12: arreglos y pruebas por debajo. El instalador avisa de las carpetas de proyecto que no existen o no contestan, y lo dice también en inglés; y lo que se ve en GitHub (README, notas de versión) va primero en inglés. Medida indicativa en Konsole: Claude Code ocupa 144 MiB sin el mod y 173 MiB con él.",
+        "gl": "Versións 1.0.8 a 1.0.12: arranxos e probas por debaixo. O instalador avisa dos cartafoles de proxecto que non existen ou non contestan, e dío tamén en inglés; e o que se ve en GitHub (README, notas de versión) vai primeiro en inglés. Medida indicativa en Konsole: Claude Code ocupa 144 MiB sen o mod e 173 MiB con el.",
+        "en": "Versions 1.0.8 to 1.0.12: fixes and tests under the hood. The installer warns about project folders that no longer exist or do not answer, and says so in English too; and what you see on GitHub (README, release notes) now comes in English first. Indicative measure in Konsole: Claude Code takes 144 MiB without the mod and 173 MiB with it."
+      }
+    },
+    {
+      "fecha": "2026-12-09",
+      "texto": {
+        "es": "Publicada la versión 1.0.7: el instalador y sus paquetes estrenan el monograma GVT en lugar del icono provisional, incluyen los avisos de licencias de terceros y actualizan un mod antiguo llegado de otra fuente cambiándolo por el de GitHub.",
+        "gl": "Publicada a versión 1.0.7: o instalador e os seus paquetes estrean o monograma GVT no canto da icona provisional, inclúen os avisos de licenzas de terceiros e actualizan un mod antigo chegado doutra fonte cambiándoo polo de GitHub.",
+        "en": "Version 1.0.7 is out: the installer and its packages now carry the GVT monogram instead of the placeholder icon, include third-party licence notices, and update an old mod that came from another source by switching it to the GitHub one."
+      }
+    },
+    {
+      "fecha": "2026-12-08",
+      "texto": {
+        "es": "Versiones 1.0.5 y 1.0.6: parches internos, sin cambios que se noten al usar el mod o el instalador.",
+        "gl": "Versións 1.0.5 e 1.0.6: parches internos, sen cambios que se noten ao usar o mod ou o instalador.",
+        "en": "Versions 1.0.5 and 1.0.6: internal patches, with no changes you will notice when using the mod or the installer."
+      }
+    },
+    {
+      "fecha": "2026-12-07",
+      "texto": {
+        "es": "Versiones 1.0.1 a 1.0.4: arreglos de las pruebas a mano. El instalador abierto desde el escritorio encuentra claude en ~/.local/bin, reconoce un mod puesto a mano y no ofrece instalarlo otra vez, y el proyecto ocupa mucho menos disco.",
+        "gl": "Versións 1.0.1 a 1.0.4: arranxos das probas a man. O instalador aberto desde o escritorio atopa claude en ~/.local/bin, recoñece un mod posto a man e non ofrece instalalo outra vez, e o proxecto ocupa moito menos disco.",
+        "en": "Versions 1.0.1 to 1.0.4: fixes from the hands-on tests. The installer opened from the desktop finds claude in ~/.local/bin, recognises a mod installed by hand and no longer offers to install it again, and the project takes up much less disk space."
+      }
+    },
     {
       "fecha": "2026-12-06",
       "texto": {
@@ -704,30 +802,6 @@
         "gl": "Publicada a versión 0.1.0: o repositorio pártese en mod, instalador e temas, e chega o instalador de escritorio para Linux e Windows.",
         "en": "Version 0.1.0 published: the repository splits into mod, installer and themes, and the desktop installer for Linux and Windows arrives."
       }
-    },
-    {
-      "fecha": "2026-12-04",
-      "texto": {
-        "es": "Temas de terminal Galivelop, oscuro y claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal y Windows Terminal.",
-        "gl": "Temas de terminal Galivelop, escuro e claro, para Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal e Windows Terminal.",
-        "en": "Galivelop terminal themes, dark and light, for Konsole, Kitty, Alacritty, Ghostty, GNOME Terminal and Windows Terminal."
-      }
-    },
-    {
-      "fecha": "2026-12-04",
-      "texto": {
-        "es": "La temperatura de la máquina también sale con CPU Intel y con GPU AMD antiguas.",
-        "gl": "A temperatura da máquina tamén sae con CPU Intel e con GPU AMD antigas.",
-        "en": "Machine temperature now also shows with Intel CPUs and older AMD GPUs."
-      }
-    },
-    {
-      "fecha": "2026-12-04",
-      "texto": {
-        "es": "El instalador estrena interfaz con la marca Galivelop, en castellano e inglés.",
-        "gl": "O instalador estrea interface coa marca Galivelop, en castelán e inglés.",
-        "en": "The installer gets an interface with the Galivelop brand, in Spanish and English."
-      }
     }
   ],
   "cifras": [
@@ -764,7 +838,7 @@
       }
     },
     {
-      "valor": "5 / 6",
+      "valor": "7 / 8",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

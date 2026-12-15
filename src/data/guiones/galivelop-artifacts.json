@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-artifacts",
-  "audio": [],
-  "duracion": {},
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 129, "gl": 132, "en": 126 },
   "secciones": 7,
   "narra": "2026-12-06",
   "notas": [

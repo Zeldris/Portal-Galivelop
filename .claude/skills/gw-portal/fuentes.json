@@ -51,7 +51,7 @@
     "Zeldris/galivelop-image-generator": {
       "destino": "ficha",
       "slug": "galivelop-image-generator",
-      "bitacora": "docs/traspaso.md",
+      "bitacora": "docs/handoff.md",
       "roadmap": {
         "ruta": "docs/plan.md",
         "seccion": "## Fases (aprobadas el 2026-10-25)"
@@ -113,7 +113,7 @@
         "ruta": "docs/records/ddd-galivelop-artifacts.md",
         "seccion": "## 7. Escalera de hitos"
       },
-      "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño; 3 de 12 hitos hechos (gart-H1, H2 y H9, PR 1)"
+      "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño; 13 de 15 hitos hechos (faltan gart-H7 y H8, de los repos consumidores)"
     },
     "Zeldris/galivelop-ade": {
       "destino": "proximamente",
@@ -122,7 +122,16 @@
         "ruta": "docs/roadmap.md",
         "seccion": "# Roadmap"
       },
-      "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo privado, sin enlace al código"
+      "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo público, enlazado en su entrada de proximamente.json"
+    },
+    "Zeldris/galivelop-marketplace": {
+      "destino": "proximamente",
+      "slug": "galivelop-marketplace",
+      "roadmap": {
+        "ruta": "docs/roadmap.md",
+        "seccion": "# Roadmap"
+      },
+      "motivo": "la persona decide que entra en próximamente (Q-95, 2026-12-11); repo público, enlazado en su entrada de proximamente.json"
     },
     "Zeldris/galivelop-watch": {
       "destino": "proximamente",
@@ -143,6 +152,14 @@
       },
       "etiquetas": true
     },
+    "Zeldris/galivelop": {
+      "destino": "ignorar",
+      "motivo": "web de empresa, privada; no es un proyecto del taller (2026-12-14)"
+    },
+    "Zeldris/galivelop-social-manage": {
+      "destino": "ignorar",
+      "motivo": "herramienta interna de difusión, privada (2026-12-14)"
+    },
     "Zeldris/galivelop-developer": {
       "destino": "ignorar",
       "motivo": "producto privado, ADR 0005, se mantiene a mano"
@@ -151,13 +168,22 @@
       "destino": "ignorar",
       "motivo": "copia privada de trabajo de ADE; el proyecto público es galivelop-ade"
     },
+    "Zeldris/repo-notes": {
+      "destino": "ignorar",
+      "motivo": "notas personales privadas, no es un proyecto"
+    },
     "Zeldris/gvsd-data": {
       "destino": "ignorar",
       "motivo": "repo de datos de GVSDealer; solo lo escribe su CLI, no es un proyecto"
     },
     "Zeldris/galivelop-shared-dealer": {
-      "destino": "ignorar",
-      "motivo": "En diseño, sin código (2026-12-05): entra en próximamente cuando tenga su primera pieza."
+      "destino": "proximamente",
+      "slug": "galivelop-shared-dealer",
+      "roadmap": {
+        "ruta": "docs/design/roadmap-1.0.md",
+        "seccion": "## Versiones"
+      },
+      "motivo": "La persona decide que entra en próximamente (Q-91) y sigue ahí aunque tenga beta pública (2026-12-14)."
     },
     "Zeldris/Portal-Galivelop": {
       "destino": "ignorar",

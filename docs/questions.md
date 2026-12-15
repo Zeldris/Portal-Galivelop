@@ -703,3 +703,172 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a) cinco tipos: Juegos (Tarkor, Worlds) · Aplicaciones (toVeriAI, Client Catcher, Log Detective) · Servicios (Image Generator, Voice Generator) · Herramientas (Workflow, Terminal, ADE, Watch; Developer y Evaluator si pasan a ficha) · Componentes (Runtime, Artifacts, Models, Forge, Shared Dealer); gl Xogos/Aplicacións/Servizos/Ferramentas/Compoñentes, en Games/Apps/Services/Tools/Components
 - Answer: a
 - Answered: 2026-12-05
+
+## Q-79
+- Refs: P-w9kr3m
+- Status: answered
+- Asked: 2026-12-08
+- Question: Petición P-w9kr3m (image-generator): OG de Developer con q1756 en lugar de q1146 (fila 35 de docs/marca.md). a) aceptar, b) rechazar
+- Recommendation: a) aceptar: el material ya existe (q1756) y la fila 35 cita una imagen descartada; cuesta copiar la base, regenerar el OG de Developer y corregir la fila
+- Answer: a
+- Answered: 2026-12-08
+
+## Q-80
+- Refs: P-t07fgf
+- Status: answered
+- Asked: 2026-12-08
+- Question: Petición P-t07fgf (image-generator): icono GVADE (fila 62) y tarjeta proxima.webp (fila 63) del ADE. a) aceptar, b) rechazar
+- Recommendation: a) aceptar: icono y tarjeta ya aprobados por la persona (5 y 6 de diciembre); cuesta crear public/proyectos/galivelop-ade/ con icono.svg y proxima.webp y marcar las filas 62-63
+- Answer: a
+- Answered: 2026-12-08
+
+## Q-81
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Dónde viven los datos de cada descarga?
+- Recommendation: En la ficha de cada proyecto (campo nuevo descargas); /descargas las junta, y gw-portal las pone al día cada domingo
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-82
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Entran solo los proyectos con instalador (hoy, solo Terminal) o también los que se instalan con una orden?
+- Recommendation: Sí: binarios y, para lo que no tiene binario, la orden de instalación (pip, npx, git clone + script)
+- Answer: Solo instaladores: todo lo instalable tendrá el suyo; hoy solo Terminal. Llegará un marketplace, un instalador que reúne todos los instaladores
+- Answered: 2026-12-08
+
+## Q-83
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Enlace fijo a la versión (v1.0.5) o a releases/latest?
+- Recommendation: Enlace fijo a la versión, con su SHA256SUMS; lo actualiza gw-portal el domingo
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-84
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Detectamos el sistema del visitante (Linux/Windows) para destacar su botón?
+- Recommendation: Sí: el botón del sistema del visitante destacado y el resto debajo
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-85
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Guion de voz e imagen de portada para /descargas desde el principio?
+- Recommendation: No por ahora: ni guion de voz ni foto nueva; se añaden si la página se queda
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-86
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿El marketplace (el instalador de todos los instaladores) sale ya en /descargas como próximo? ¿Tiene nombre y repo?
+- Recommendation: Sí: arriba del todo, como entrada «Próximamente» si se añade a proximamente.json con nombre y repo; cuando tenga release, pasa a ficha y su botón encabeza la página
+- Answer: ok: sale como Próximamente; repo local galivelop-marketplace, vacío (sin commits ni remoto) hasta que haya más instaladores
+- Answered: 2026-12-08
+
+## Q-87
+- Refs: descargas
+- Status: answered
+- Asked: 2026-12-08
+- Question: ¿Publicamos /descargas ya con solo Terminal, o esperamos a que haya dos o tres instaladores?
+- Recommendation: Ahora, con Terminal sola y un texto de que irán llegando más; así el botón de la ficha y la tarea semanal ya funcionan cuando salga el siguiente
+- Answer: ok
+- Answered: 2026-12-08
+
+## Q-88
+- Refs: P-veb0hz
+- Status: answered
+- Asked: 2026-12-09
+- Question: Portada E2 de Tarkor (P-veb0hz): en la ficha el emblema queda detrás del título (en escritorio la cabecera recorta 3:1 a ~2,3:1 por los dos lados y corta el emblema; en móvil va centrado detrás del texto). a) dejarlo así, b) anclar la imagen a la izquierda (emblema entero, pero pegado al título), c) pedir una variante con el emblema a la derecha para la cabecera, d) seguir con la portada de antes
+- Recommendation: c) pedir al generador una variante de E2 con el emblema a la derecha para la cabecera; E2 tal cual en la tarjeta (miniatura recortada por la izquierda)
+- Answer: c
+- Answered: 2026-12-09
+
+## Q-89
+- Refs: P-j0ckw7
+- Status: answered
+- Asked: 2026-12-10
+- Question: ¿Aceptas P-j0ckw7 (Tarkor en oro #b8862b y Cinzel)? a) aceptar b) rechazar
+- Recommendation: a, aceptar: ya está hecho en la rama; se entrega al publicar en main
+- Answer: a
+- Answered: 2026-12-10
+
+## Q-90
+- Refs: P-9qprhr
+- Status: answered
+- Asked: 2026-12-10
+- Question: ¿Aceptas P-9qprhr (93 audios del 2026-12-06, ya copiados salvo los sustituidos después)? a) aceptar b) rechazar
+- Recommendation: a, aceptar y entregar con el commit de la rama
+- Answer: a
+- Answered: 2026-12-10
+
+## Q-91
+- Refs: P-56k88a
+- Status: answered
+- Asked: 2026-12-10
+- Question: ¿Aceptas P-56k88a (número de versión solo en vistazo y guiones adelantados)? a) aceptar b) rechazar
+- Recommendation: a, aceptar: coste pequeño (regla en AGENTS.md o gw-portal, quitar números de los avance y pedir voces de los que cambien)
+- Answer: a
+- Answered: 2026-12-10
+
+## Q-92
+- Refs: P-3nvy3g, P-r7h664
+- Status: answered
+- Asked: 2026-12-10
+- Question: ¿Cierro los pedidos de voces entregados P-3nvy3g y P-r7h664? a) sí b) no
+- Recommendation: a, cerrar: los 48 MP3 están en final-mp3
+- Answer: a
+- Answered: 2026-12-10
+
+## Q-93
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: Iconos 67, 70 y 71 de P-v6t8a8 (Client Center, Client Catcher, Shared Dealer): ¿los integro en la rama claude/productos-clientes, donde viven esas páginas, y cierro P-v6t8a8? Recomiendo: sí.
+- Answer: sí
+- Answered: 2026-12-11
+
+## Q-94
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: Repo nuevo galivelop-marketplace (vacío, sin README): ¿lo pongo a ignorar en fuentes.json con motivo «repo vacío, sin README ni plan»? Recomiendo: sí, hasta que tenga contenido.
+- Answer: revisar otra vez el repo
+- Answered: 2026-12-11
+
+## Q-95
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: galivelop-marketplace ya tiene contenido (0.1.0 beta del 2026-12-11: catálogo de instaladores de los productos, web en zeldris.github.io/galivelop-marketplace con el catálogo aún vacío). ¿Destino? a) próximamente b) ficha c) ignorar por ahora
+- Recommendation: a: tiene README, página publicada y hoja de ruta hasta la 1.0, pero aún sin etiqueta, sin productos en el catálogo y sin 3 novedades; no da para ficha
+- Answer: a
+- Answered: 2026-12-11
+
+## Q-96
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: P-37qzyb (el marketplace pide un enlace visible desde el portal, marcado beta; espera a su etiqueta 0.1.0): a) aceptar, y enlazar desde /descargas cuando exista la etiqueta y el catálogo tenga al menos un producto b) aceptar y enlazar ya, en el menú c) rechazar
+- Recommendation: a: enlazar a un catálogo vacío queda mal, y /descargas ya enseña las descargas de cada producto
+- Answer: a
+- Answered: 2026-12-11
+
+## Q-97
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: Acento de Galivelop Marketplace en próximamente y en su pedido de imágenes (filas 75-76, sin enviar): a) celeste #1a85c8 b) otro (dime cuál)
+- Recommendation: a: lo eligió el portal porque el marketplace no declara acento; no se repite y pasa el contraste, pero es vecino del azul de Share Dealer (#4391d7)
+- Answer: a
+- Answered: 2026-12-11

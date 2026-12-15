@@ -75,24 +75,31 @@ describe('páginas estáticas', () => {
     expect(html).toContain('<a lang="en" href="/Portal-Galivelop/en/equipo/">EN</a>');
   });
 
-  it('/productos es una página real (índice indexable, no un paso a /equipo) con sus productos y su lista JSON-LD', () => {
+  it('los productos viven en galivelop.com: /productos y las rutas de Developer y Evaluator son un paso con canónica y refresh', () => {
+    const destino = {
+      es: 'https://galivelop.com/es/productos',
+      gl: 'https://galivelop.com/gl/produtos',
+      en: 'https://galivelop.com/products',
+    } as const;
     for (const [prefijo, idioma] of [
       ['', 'es'],
       ['gl/', 'gl'],
       ['en/', 'en'],
     ] as const) {
-      const html = leer(`${prefijo}productos`);
-      expect(html).not.toContain('noindex');
-      expect(html).not.toContain('http-equiv="refresh"');
-      expect(html).toContain(`<h1>${textos[idioma]['productos.titulo']}</h1>`);
-      expect(html).toContain(textos[idioma]['productos.nota']);
-      expect(html).toContain(`/${prefijo}productos/galivelop-developer/">`);
-      expect(html).toContain(`/${prefijo}productos/galivelop-evaluator/">`);
-      // El enlace de la cabecera, en cualquier página estática.
+      for (const ruta of [
+        'productos',
+        'productos/galivelop-developer',
+        'productos/galivelop-evaluator',
+      ]) {
+        const html = leer(`${prefijo}${ruta}`);
+        expect(html).toContain('<meta name="robots" content="noindex" />');
+        expect(html).toContain(`<link rel="canonical" href="${destino[idioma]}" />`);
+        expect(html).toContain(`<meta http-equiv="refresh" content="0; url=${destino[idioma]}" />`);
+      }
+      // El enlace de la cabecera, en cualquier página estática, va a la web de empresa.
       expect(leer(`${prefijo}equipo`)).toContain(
-        `<a class="nav-productos" href="/Portal-Galivelop/${prefijo}productos/">`,
+        `<a class="nav-productos" href="${destino[idioma]}">`,
       );
-      expect(html).toContain('"@type":"ItemList"');
     }
   });
 
@@ -145,7 +152,7 @@ describe('páginas estáticas', () => {
       ficha.indexOf('</header>', ficha.indexOf('<header data-guion="cabecera"')),
     );
     expect(cab).toContain(
-      '<img class="proyecto-fondo" src="/Portal-Galivelop/proyectos/tarkor/portada.webp" srcset="/Portal-Galivelop/proyectos/tarkor/portada-movil.webp 960w, /Portal-Galivelop/proyectos/tarkor/portada.webp 1600w" sizes="100vw" alt="" fetchpriority="high" />',
+      '<img class="proyecto-fondo" src="/Portal-Galivelop/proyectos/tarkor/portada.webp" srcset="/Portal-Galivelop/proyectos/tarkor/portada-movil.webp 960w, /Portal-Galivelop/proyectos/tarkor/portada.webp 1500w" sizes="100vw" alt="" fetchpriority="high" />',
     );
     // La imagen no está dentro de ningún trozo oculto; el texto de la cabecera sí.
     expect(cab.indexOf('data-estatico')).toBeGreaterThan(cab.indexOf('<img'));
@@ -168,16 +175,10 @@ describe('páginas estáticas', () => {
     }
   });
 
-  it('la precarga de la portada de producto lleva el mismo srcset y sizes que la app', () => {
-    expect(leer('productos/galivelop-developer')).toContain(
-      '<link rel="preload" as="image" href="/Portal-Galivelop/proyectos/galivelop-developer/portada.webp" imagesrcset="/Portal-Galivelop/proyectos/galivelop-developer/portada-mini.webp 720w, /Portal-Galivelop/proyectos/galivelop-developer/portada-movil.webp 960w, /Portal-Galivelop/proyectos/galivelop-developer/portada.webp 1600w" imagesizes="(min-width: 860px) 560px, calc(100vw - 32px)" fetchpriority="high" />',
-    );
-  });
-
   it('precargan la imagen de cabecera, y el trozo de la ficha', () => {
     const ficha = leer('proyectos/tarkor');
     expect(ficha).toContain(
-      '<link rel="preload" as="image" href="/Portal-Galivelop/proyectos/tarkor/portada.webp" imagesrcset="/Portal-Galivelop/proyectos/tarkor/portada-movil.webp 960w, /Portal-Galivelop/proyectos/tarkor/portada.webp 1600w" imagesizes="100vw" fetchpriority="high" />',
+      '<link rel="preload" as="image" href="/Portal-Galivelop/proyectos/tarkor/portada.webp" imagesrcset="/Portal-Galivelop/proyectos/tarkor/portada-movil.webp 960w, /Portal-Galivelop/proyectos/tarkor/portada.webp 1500w" imagesizes="100vw" media="not all and (max-width: 480px)" fetchpriority="high" />',
     );
     expect(ficha).toContain('href="/Portal-Galivelop/assets/Proyecto-AbCd1234.js"');
     expect(ficha).toContain('href="/Portal-Galivelop/assets/tarkor-AbCd1234.js"');
@@ -227,7 +228,7 @@ describe('páginas estáticas', () => {
     expect(b.toString('ascii', 12, 16)).toBe('VP8 ');
     expect([b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]).toEqual([540, 540]);
     // Sin `cuadrada`, ni <source> ni `media`.
-    expect(leer('proyectos/tarkor')).not.toMatch(/<source|media="/);
+    expect(leer('proyectos/galivelop-workflow')).not.toMatch(/<source|media="/);
   });
 
   it('el ancho que declara el preload es el del original (no el de la versión móvil)', () => {

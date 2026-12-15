@@ -1,13 +1,13 @@
 {
   "pagina": "/proyectos/galivelop-terminal",
-  "audio": [],
-  "duracion": {},
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 195, "gl": 199, "en": 200 },
   "secciones": 7,
-  "narra": "2026-12-06",
+  "narra": "2026-12-08",
   "notas": [
     "Pronunciación: «Galivelop» como ga-li-ve-LOP; «GVTerm» letra a letra y luego «term», «ge-uve-term»; «Terminal» a la inglesa en «Galivelop Terminal» (tárminal); «Claude Code» a la inglesa (clod koud); «Rust» a la inglesa (rast); «Freya» (fréi-a); «Linux» (línux); «Windows» a la inglesa (uíndous); «CI» letra a letra, «si-ai»; «mod» a la inglesa (mod). «MIT» no se lee.",
     "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran.",
-    "Envejece con cada versión (hoy la uno punto cero publicada, con las pruebas reales hechas; lo siguiente, un barrido del instalador). Sin número de tests ni de emuladores contados con cifra de la semana."
+    "Envejece con cada versión (hoy la uno punto uno punto uno publicada; lo siguiente, un barrido del instalador y datos que faltan). Sin número de tests ni de emuladores contados con cifra de la semana."
   ],
   "trozos": [
     {
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto cero, del seis de diciembre, la primera versión completa. El instalador, los temas y el mod están probados en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente es un barrido de detalles del instalador. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto cero, do seis de decembro, a primeira versión completa. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte é un varrido de detalles do instalador. O último que cambiou telo nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with open code. The latest published version is one point zero, from the sixth of December, the first complete version. The installer, the themes and the mod are tested on real machines, with Linux and with Windows, and can be downloaded. Next is a clean-up of installer details. What changed most recently is in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto dos punto cinco, del trece de diciembre. El panel tiene cinco vistas, para lo general, la sesión, la máquina, los procesos y el ecosistema, aunque aún falta verlas en pantalla. El instalador, los temas y el mod se han probado en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente son los datos de la máquina: memoria, disco, batería, red y gráfica. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto dous punto cinco, do trece de decembro. O panel ten cinco vistas, para o xeral, a sesión, a máquina, os procesos e o ecosistema, aínda que falta velas en pantalla. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte son os datos da máquina: memoria, disco, batería, rede e gráfica. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The latest published version is one point two point five, from the thirteenth of December. The panel has five views, for the overview, the session, the machine, the processes and the ecosystem, although they are still to be seen on screen. The installer, the themes and the mod have been tested on real machines, with Linux and with Windows, and can be downloaded. Next comes the machine data: memory, disk, battery, network and graphics card. The latest changes are in the What's new section, further down."
     },
     {
       "seccion": "resumen",
@@ -156,14 +156,14 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Está hecho todo lo previsto: el diseño, el instalador, el lenguaje y la marca dentro del mod, saber qué se espera, y las pruebas reales con la publicación de la uno punto cero. Lo que viene es un barrido del instalador. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. Está feito todo o previsto: o deseño, o instalador, a linguaxe e a marca dentro do mod, saber que se espera, e as probas reais coa publicación da un punto cero. O que vén é un varrido do instalador. Debaixo están as novidades, semana a semana.",
-      "en": "In the roadmap you see the path. Everything planned is done. The design, the installer, the language and the brand inside the mod, knowing what is awaited, and the real tests with the release of one point zero. What comes next is an installer clean-up. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Está hecho todo lo previsto para la primera versión completa: el diseño, el instalador, el lenguaje y la marca dentro del mod, saber qué se espera y las pruebas reales. Después llegaron la vista de Ayuda del instalador y las vistas del panel, con un barrido. Lo que está en marcha es enseñar cómo va la máquina. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Está feito todo o previsto para a primeira versión completa: o deseño, o instalador, a linguaxe e a marca dentro do mod, saber que se espera e as probas reais. Despois chegaron a vista de Axuda do instalador e as vistas do panel, cun varrido. O que está en marcha é amosar como vai a máquina. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. Everything planned for the first complete version is done: the design, the installer, the language and the brand inside the mod, knowing what is awaited and the real tests. Then came the installer's Help view and the panel views, with a clean-up. What is in progress is showing how the machine is doing. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "el diseño, el instalador",
           "gl": "o deseño, o instalador",
-          "en": "The design, the installer",
+          "en": "the design, the installer",
           "ver": "hito-0-1-instalador"
         },
         {
@@ -183,6 +183,24 @@
           "gl": "as probas reais",
           "en": "the real tests",
           "ver": "hito-1-0-pruebas-reales-y-publicacion"
+        },
+        {
+          "frase": "la vista de Ayuda del instalador",
+          "gl": "a vista de Axuda do instalador",
+          "en": "the installer's Help view",
+          "ver": "hito-1-1-vista-ayuda-y-estado-de-grun"
+        },
+        {
+          "frase": "las vistas del panel",
+          "gl": "as vistas do panel",
+          "en": "the panel views",
+          "ver": "hito-1-2-vistas-del-panel-y-barrido"
+        },
+        {
+          "frase": "cómo va la máquina",
+          "gl": "como vai a máquina",
+          "en": "how the machine is doing",
+          "ver": "hito-1-3-la-maquina"
         }
       ]
     },

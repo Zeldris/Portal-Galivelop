@@ -1,5 +1,5 @@
 import { estiloAcento } from '../data/tonos';
-import { ArrowLeft, ArrowRight, ExternalLink, Lock, Mail, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, ExternalLink, Lock, Mail, Sparkles } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ErrorBoundary } from '../components/ErrorBoundary';
@@ -266,6 +266,11 @@ export function FichaProyecto({ p }: { p: TipoProyecto }) {
             </div>
             <div className="lector-fila">
               <div className="proyecto-acciones">
+                {p.descargas && (
+                  <Link className="boton boton-primario" to={`/descargas#${p.slug}`}>
+                    <Download size={16} /> {t('descargas.boton')}
+                  </Link>
+                )}
                 {p.enlaces.length > 0 ? (
                   p.enlaces.map((e) => (
                     <a

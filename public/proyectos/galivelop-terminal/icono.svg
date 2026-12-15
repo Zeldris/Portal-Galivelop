@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="219" viewBox="10 34 140 60" role="img" aria-labelledby="t">
+  <title id="t">Galivelop Terminal</title>
+  <!-- Monograma GVT. Trazo 12/128 como el GV de la familia; una tinta, sin fondo; remates rectos y uniones a inglete (sin esquinas redondeadas). -->
+  <defs><clipPath id="caja"><rect x="10" y="34" width="140" height="60"/></clipPath></defs>
+  <g fill="none" stroke="#6C5CE7" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" clip-path="url(#caja)">
+    <!-- G: arco abierto arriba a la derecha; su travesaño llega al brazo izquierdo de la V -->
+    <path d="M55.4 45.6 A24 24 0 1 0 64 64"/>
+    <path d="M50 64 H83.8"/>
+    <!-- V: brazos recortados a la altura de la G, vértice a inglete -->
+    <path d="M66.6 22 L89.5 78 L112.4 22"/>
+    <!-- T: su barra nace del brazo derecho de la V -->
+    <path d="M107.5 40 H150"/>
+    <path d="M131 40 V94"/>
+  </g>
+</svg>

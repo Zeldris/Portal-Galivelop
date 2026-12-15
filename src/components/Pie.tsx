@@ -70,10 +70,16 @@ export function Pie() {
               <Link to="/equipo">{t('nav.equipo')}</Link>
             </li>
             <li>
+              <Link to="/#lineas">{t('nav.lineas')}</Link>
+            </li>
+            <li>
               <Link to="/#sobre">{t('nav.sobre')}</Link>
             </li>
             <li>
               <Link to="/novedades">{t('sec.novedades')}</Link>
+            </li>
+            <li>
+              <Link to="/descargas">{t('descargas.titulo')}</Link>
             </li>
             {hayMuro && (
               <li>

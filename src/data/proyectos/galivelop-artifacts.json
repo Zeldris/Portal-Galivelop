@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#b0683a",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-12-10",
   "categoria": {
     "es": "Formato común y validador de archivos entre proyectos",
     "gl": "Formato común e validador de ficheiros entre proxectos",
@@ -460,6 +460,14 @@
   ],
   "novedades": [
     {
+      "fecha": "2026-12-08",
+      "texto": {
+        "es": "Trabajo de mantenimiento: puesto al día con la versión 0.10.2 del flujo de trabajo del taller y retirada una comprobación duplicada.",
+        "gl": "Traballo de mantemento: posto ao día coa versión 0.10.2 do fluxo de traballo do obradoiro e retirada unha comprobación duplicada.",
+        "en": "Maintenance work: brought up to date with version 0.10.2 of the workshop’s workflow, and a duplicated check removed."
+      }
+    },
+    {
       "fecha": "2026-12-03",
       "texto": {
         "es": "La versión 0.1.0 llega a la rama principal y queda etiquetada, con su release pública y la tabla de comprobación de la copia.",
@@ -534,7 +542,7 @@
       }
     },
     {
-      "valor": "12 / 15",
+      "valor": "13 / 15",
       "etiqueta": {
         "es": "pasos del plan hechos; dos esperan a otros proyectos",
         "gl": "pasos do plan feitos; dous agardan por outros proxectos",

@@ -8,8 +8,7 @@ import { proyectos } from './proyectos';
 import { textosIncompletos } from './textosIncompletos';
 
 describe('productos', () => {
-  it('hay productos y sus slugs no se repiten', () => {
-    expect(productos.length).toBeGreaterThan(0);
+  it('sus slugs no se repiten (hoy no hay ninguno: viven en galivelop.com, P-9h2jzm)', () => {
     const slugs = productos.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
