@@ -4,6 +4,17 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Leves de la revisión de bloque** (origin/main..8f9c5a3, 2026-12-15; ninguno grave ni medio):
+  (1) `scripts/paginas-estaticas.mjs` ~186: título y descripción estáticos de /descargas dicen «Pronto, Galivelop
+  Marketplace…» y la página ya lo enlaza en beta (mismo hallazgo que (2) de /descargas).
+  (2) Comentarios obsoletos: `DE_PASO` (~222), `Cabecera.tsx:46`, `productos-taller.css:25`.
+  (3) Código muerto tras P-9h2jzm: `src/data/productos.ts`, `TarjetaProducto`, banda de Inicio:447, sección de
+  Miembro:192, `productos*.css`, claves `productos.banda.*` y las ramas `productos` del generador (295-318,
+  510-526, 587, 645-660, 782); sus `<Link to="/productos">` no resuelven.
+  (4) `llms.txt`: la línea de Productos del taller y la de Equipo (~918) aún nombran Developer y Evaluator.
+  (5) El enlace al marketplace en /descargas no lleva `target`/`rel` ni icono externo, y Marketplace es a la vez
+  «próximamente» (3/7) y beta en /descargas: decidir uno.
+  (6) Comprobar que el monograma y la ficha de Share Dealer coinciden con su repo.
 - **Pide código: monograma de Terminal (gw-portal 2026-12-10):** `public/marca/monogramas/galivelop-terminal.svg` (de `scripts/monogramas.py`, 2026-12-06) es el que el repo de Terminal descarta; el aprobado es el GVT de la fila 59 (`public/proyectos/galivelop-terminal/icono.svg`). Además, sin comprobar: la OG de Tarkor puede usar la portada vieja hasta que llegue la fila 74.
 - **Leves de la revisión de /descargas** (85e1ce1..6c22889, 2026-12-08):
   (1) El JSON-LD de `scripts/paginas-estaticas.mjs` (~680) lleva `applicationCategory` fijo en `DeveloperApplication`:
