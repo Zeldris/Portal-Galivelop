@@ -12,7 +12,6 @@ const PAGINAS = [
     titulo: /Galivelop · Marca de software/,
     h1: /Hacemos reales los proyectos/,
   },
-  { nombre: 'productos', ruta: 'productos', titulo: /^Productos · Galivelop/, h1: /^Productos$/ },
   { nombre: 'ficha', ruta: 'proyectos/tarkor', titulo: /Tarkor/, h1: /Tarkor/ },
   { nombre: 'equipo', ruta: 'equipo', titulo: /^Equipo · Galivelop/, h1: /^Equipo$/ },
 ];
