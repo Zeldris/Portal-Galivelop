@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-workflow",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 236, "gl": 256, "en": 256 },
+  "duracion": { "es": 240, "gl": 257, "en": 252 },
   "secciones": 8,
   "narra": "2026-12-08",
   "notas": [
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, en la versión cero punto diez punto dos, de la serie «Estable»: solo correcciones y revisiones. La próxima es la cero punto once, con las funciones nuevas que salieron de las recogidas, y después llegará la uno punto cero como versión base. El panel para ver y configurar los proyectos ya no va aquí: lo cubre Galivelop ADE. Falta todavía, y lo decimos claro: un instalador que lo ponga sin inteligencia artificial, y esa versión uno punto cero. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, na versión cero punto dez punto dous, da serie «Estable»: só correccións e revisións. A próxima é a cero punto once, coas funcións novas que saíron das recollidas, e despois chegará a un punto cero como versión base. O panel para ver e configurar os proxectos xa non vai aquí: cóbreo Galivelop ADE. Falta aínda, e dicímolo claro: un instalador que o poña sen intelixencia artificial, e esa versión un punto cero. O último que cambiou tenlo nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, at version zero point ten point two, part of the «Stable» series: fixes and reviews only. The next one is zero point eleven, with the new features that came out of the harvests, and after that version one point zero will arrive as the base version. The dashboard to see and configure projects no longer belongs here: Galivelop ADE covers it. Work remains, and we say so plainly: an installer that sets it up without artificial intelligence, and that version one point zero. The latest changes are in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, en la versión cero punto once punto cero, la última antes de la versión base: recoge lo aprendido en diecinueve proyectos, con arreglos al actualizar, al fusionar y en los avisos. La próxima es la uno punto cero, esa versión base. El panel para ver y configurar los proyectos ya no va aquí: lo cubre Galivelop ADE. Falta todavía, y lo decimos claro: un instalador que lo ponga sin inteligencia artificial, y la propia uno punto cero. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, na versión cero punto once punto cero, a última antes da versión base: recolle o aprendido en dezanove proxectos, con arranxos ao actualizar, ao fusionar e nos avisos. A próxima é a un punto cero, esa versión base. O panel para ver e configurar os proxectos xa non vai aquí: cóbreo Galivelop ADE. Falta aínda, e dicímolo claro: un instalador que o poña sen intelixencia artificial, e a propia un punto cero. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, at version zero point eleven point zero, the last one before the base version: it gathers what nineteen projects learned, with fixes to updating, merging and warnings. The next one is one point zero, that base version. The dashboard to see and configure projects no longer belongs here: Galivelop ADE covers it. Work remains, and we say so plainly: an installer that sets it up without artificial intelligence, and one point zero itself. The latest changes are in the What's new section, further down."
     },
     {
       "seccion": "resumen",
@@ -192,9 +192,9 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Las primeras versiones y los pilotos ya están hechos, y también las que añadieron la base, la medida del gasto, las preguntas con otros agentes, la interfaz y, la última, una versión estable, con un repaso de la documentación, la seguridad y los datos privados. Lo que falta: las funciones nuevas que salieron de las recogidas y, después, la versión base. Esa versión no trae panel propio: el panel lo cubre Galivelop ADE. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. As primeiras versións e os pilotos xa están feitos, e tamén as que engadiron a base, a medida do gasto, as preguntas con outros axentes, a interface e, a última, unha versión estable, cunha revisión da documentación, da seguridade e dos datos privados. O que falta: as funcións novas que saíron das recollidas e, despois, a versión base. Esa versión non trae panel propio: o panel cóbreo Galivelop ADE. Debaixo están as novidades, semana a semana.",
-      "en": "In the progress section you see the road. The first versions and the pilots are done, and so are the ones that added the foundation, the spending measurement and the questions with other agents, the interface and, the latest, a stable version, with a review of the documentation, security and private data. What is missing: the new features that came out of the harvests and, after that, the base version. That version brings no dashboard of its own: Galivelop ADE covers the dashboard. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Las primeras versiones y los pilotos ya están hechos, y también las que añadieron la base, la medida del gasto, las preguntas con otros agentes, la interfaz y, después, una versión estable, con un repaso de la documentación, la seguridad y los datos privados, y las funciones que salieron de las recogidas. Lo que falta es la versión base. Esa versión no trae panel propio: el panel lo cubre Galivelop ADE. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. As primeiras versións e os pilotos xa están feitos, e tamén as que engadiron a base, a medida do gasto, as preguntas con outros axentes, a interface e, despois, unha versión estable, cunha revisión da documentación, da seguridade e dos datos privados, e as funcións que saíron das recollidas. O que falta é a versión base. Esa versión non trae panel propio: o panel cóbreo Galivelop ADE. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. The first versions and the pilots are done, and so are the ones that added the foundation, the spending measurement and the questions with other agents, the interface and, after that, a stable version, with a review of the documentation, security and private data, and the features that came out of the harvests. What is missing is the base version. That version brings no dashboard of its own: Galivelop ADE covers the dashboard. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "Las primeras versiones y los pilotos",
@@ -227,15 +227,15 @@
           "ver": "hito-0-9-front"
         },
         {
-          "frase": "la última, una versión estable",
-          "gl": "a última, unha versión estable",
-          "en": "the latest, a stable version",
+          "frase": "una versión estable",
+          "gl": "unha versión estable",
+          "en": "a stable version",
           "ver": "hito-0-10-estable"
         },
         {
-          "frase": "las funciones nuevas que salieron de las recogidas",
-          "gl": "as funcións novas que saíron das recollidas",
-          "en": "the new features that came out of the harvests",
+          "frase": "las funciones que salieron de las recogidas",
+          "gl": "as funcións que saíron das recollidas",
+          "en": "the features that came out of the harvests",
           "ver": "hito-0-11-evolutivos-de-las-recogidas"
         },
         {

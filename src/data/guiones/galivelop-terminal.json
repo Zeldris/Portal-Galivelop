@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-terminal",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 189, "gl": 194, "en": 191 },
+  "duracion": { "es": 195, "gl": 199, "en": 200 },
   "secciones": 7,
   "narra": "2026-12-08",
   "notas": [
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto cero punto siete, del nueve de diciembre. El instalador estrena el monograma de la marca, incluye los avisos de licencias y actualiza desde GitHub un mod antiguo. El instalador, los temas y el mod están probados en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente son unos arreglos y un barrido de los detalles del instalador. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto cero punto sete, do nove de decembro. O instalador estrea o monograma da marca, inclúe os avisos de licenzas e actualiza desde GitHub un mod antigo. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte son uns arranxos e un varrido dos detalles do instalador. O último que cambiou tes nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with open code. The latest published version is one point zero point seven, from the ninth of December. The installer now carries the brand monogram, includes the licence notices and updates an old mod from GitHub. The installer, the themes and the mod are tested on real machines, with Linux and with Windows, and can be downloaded. Next come some fixes and a sweep of the installer's details. The latest changes are in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la uno punto dos punto cinco, del trece de diciembre. El panel tiene cinco vistas, para lo general, la sesión, la máquina, los procesos y el ecosistema, aunque aún falta verlas en pantalla. El instalador, los temas y el mod se han probado en máquinas reales, con Linux y con Windows, y se pueden descargar. Lo siguiente son los datos de la máquina: memoria, disco, batería, red y gráfica. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a un punto dous punto cinco, do trece de decembro. O panel ten cinco vistas, para o xeral, a sesión, a máquina, os procesos e o ecosistema, aínda que falta velas en pantalla. O instalador, os temas e o mod están probados en máquinas reais, con Linux e con Windows, e pódense descargar. O seguinte son os datos da máquina: memoria, disco, batería, rede e gráfica. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The latest published version is one point two point five, from the thirteenth of December. The panel has five views, for the overview, the session, the machine, the processes and the ecosystem, although they are still to be seen on screen. The installer, the themes and the mod have been tested on real machines, with Linux and with Windows, and can be downloaded. Next comes the machine data: memory, disk, battery, network and graphics card. The latest changes are in the What's new section, further down."
     },
     {
       "seccion": "resumen",
@@ -156,14 +156,14 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Está hecho todo lo previsto para la primera versión completa: el diseño, el instalador, el lenguaje y la marca dentro del mod, saber qué se espera, y las pruebas reales con esa versión publicada, más sus arreglos. Lo que viene son más arreglos y un barrido del instalador. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. Está feito todo o previsto para a primeira versión completa: o deseño, o instalador, a linguaxe e a marca dentro do mod, saber que se espera, e as probas reais con esa versión publicada, máis os seus arranxos. O que vén son máis arranxos e un varrido do instalador. Debaixo están as novidades, semana a semana.",
-      "en": "In the roadmap you see the path. Everything planned for the first complete version is done. The design, the installer, the language and the brand inside the mod, knowing what is awaited, and the real tests with that published version, plus its fixes. What comes next is more fixes and an installer clean-up. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Está hecho todo lo previsto para la primera versión completa: el diseño, el instalador, el lenguaje y la marca dentro del mod, saber qué se espera y las pruebas reales. Después llegaron la vista de Ayuda del instalador y las vistas del panel, con un barrido. Lo que está en marcha es enseñar cómo va la máquina. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Está feito todo o previsto para a primeira versión completa: o deseño, o instalador, a linguaxe e a marca dentro do mod, saber que se espera e as probas reais. Despois chegaron a vista de Axuda do instalador e as vistas do panel, cun varrido. O que está en marcha é amosar como vai a máquina. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. Everything planned for the first complete version is done: the design, the installer, the language and the brand inside the mod, knowing what is awaited and the real tests. Then came the installer's Help view and the panel views, with a clean-up. What is in progress is showing how the machine is doing. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "el diseño, el instalador",
           "gl": "o deseño, o instalador",
-          "en": "The design, the installer",
+          "en": "the design, the installer",
           "ver": "hito-0-1-instalador"
         },
         {
@@ -183,6 +183,24 @@
           "gl": "as probas reais",
           "en": "the real tests",
           "ver": "hito-1-0-pruebas-reales-y-publicacion"
+        },
+        {
+          "frase": "la vista de Ayuda del instalador",
+          "gl": "a vista de Axuda do instalador",
+          "en": "the installer's Help view",
+          "ver": "hito-1-1-vista-ayuda-y-estado-de-grun"
+        },
+        {
+          "frase": "las vistas del panel",
+          "gl": "as vistas do panel",
+          "en": "the panel views",
+          "ver": "hito-1-2-vistas-del-panel-y-barrido"
+        },
+        {
+          "frase": "cómo va la máquina",
+          "gl": "como vai a máquina",
+          "en": "how the machine is doing",
+          "ver": "hito-1-3-la-maquina"
         }
       ]
     },
