@@ -5,8 +5,8 @@
 <rect width="1600" height="960" fill="url(#rejilla)"/>
 <g stroke-linecap="round" stroke-linejoin="round">
 <path d="M48 96h976v528h-976z" fill="none" stroke="#4a5c69" stroke-width="4" stroke-dasharray="14 12" stroke-linejoin="miter"/>
-<path d="M80 70h362.0v52h-362.0z" fill="#fbfcfd" stroke="none"/>
-<text x="96" y="112" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="44" font-weight="800" fill="#13212b" stroke="none">O teu ordenador</text>
+<path d="M80 70h333.2v52h-333.2z" fill="#fbfcfd" stroke="none"/>
+<text x="96" y="112" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="44" font-weight="800" fill="#13212b" stroke="none">O meu ordenador</text>
 <path d="M96 168H472L496 192V312H120L96 288Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
 <path d="M96 188V268" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
 <text x="128" y="232" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#13212b" stroke="none">Proxecto A</text>
@@ -37,7 +37,7 @@
 <text x="536.0" y="463.0" text-anchor="middle" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="44" font-weight="800" fill="#ffffff" stroke="none">3</text>
 <circle cx="122" cy="716" r="26" fill="#13212b"/>
 <text x="122" y="730" text-anchor="middle" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="40" font-weight="800" fill="#ffffff" stroke="none">1</text>
-<text x="176" y="728" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="34" font-weight="500" fill="#13212b" stroke="none">O proxecto A pide algo e queda apuntado na copia.</text>
+<text x="176" y="728" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="34" font-weight="500" fill="#13212b" stroke="none">O proxecto A pide algo e prepárase na copia.</text>
 <circle cx="122" cy="780" r="26" fill="#13212b"/>
 <text x="122" y="794" text-anchor="middle" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="40" font-weight="800" fill="#ffffff" stroke="none">2</text>
 <text x="176" y="792" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="34" font-weight="500" fill="#13212b" stroke="none">A copia súbese ao rexistro e ponse ao día con el.</text>

@@ -45,7 +45,7 @@
           "tipo": "parrafo",
           "texto": {
             "es": "Esta web no dibuja sus imágenes ni graba sus voces: se las pide a otros dos proyectos del taller, el generador de imágenes y el de voces. Y a veces es al revés, y es otro proyecto el que necesita algo de la web. Cada uno lo trabajo por separado, con su propio asistente de inteligencia artificial, y ninguno toca lo del otro.",
-            "gl": "Esta web non debuxa as súas imaxes nin grava as súas voces: pídellas a outros dous proxectos do obradoiro, o xerador de imaxes e o de voces. E ás veces é ao revés, e é outro proxecto o que precisa algo da web. Cada un tráballoo por separado, co seu propio asistente de intelixencia artificial, e ningún toca o do outro.",
+            "gl": "Esta web non debuxa as súas imaxes nin grava as súas voces: pídellas a outros dous proxectos do obradoiro, o xerador de imaxes e o de voces. E ás veces é ao revés, e é outro proxecto o que precisa algo da web. Cada un trabálloo por separado, co seu propio asistente de intelixencia artificial, e ningún toca o do outro.",
             "en": "This website doesn't draw its own images or record its own voices: it asks two other projects in the workshop for them, the image generator and the voice generator. And sometimes it's the other way round, and another project needs something from the website. I work on each one separately, with its own artificial intelligence assistant, and none of them touches another's work."
           }
         },
@@ -203,7 +203,7 @@
           "texto": {
             "es": "Con varios equipos o varias personas, la idea es la misma: cada uno tiene su copia del mismo registro, y cada persona tiene sus permisos para decidir qué puede pedir y a quién. Está hecho, pero todavía no lo he probado con alguien de fuera, ni en la Steam Deck ni en Windows. Lo cuento cuando lo haya hecho.",
             "gl": "Con varios equipos ou varias persoas, a idea é a mesma: cada un ten a súa copia do mesmo rexistro, e cada persoa ten os seus permisos para decidir que pode pedir e a quen. Está feito, pero aínda non o probei con alguén de fóra, nin na Steam Deck nin en Windows. Contareino cando o faga.",
-            "en": "With several machines or several people, the idea is the same: each has its own copy of the same record, and each person has permissions that decide what they can ask for, and of whom. It's built, but I haven't tried it yet with someone outside, nor on the Steam Deck or Windows. I'll tell you when I have."
+            "en": "With several machines or several people, the idea is the same: each has its own copy of the same record, and each person has permissions that decide what they can ask for, and of whom. It's built, but I haven't tried it yet with someone outside, or on the Steam Deck or Windows. I'll tell you when I have."
           }
         },
         {

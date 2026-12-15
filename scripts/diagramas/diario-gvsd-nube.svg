@@ -5,7 +5,7 @@
 <rect width="1600" height="960" fill="url(#rejilla)"/>
 <g stroke-linecap="round" stroke-linejoin="round">
 <path d="M48 96h976v528h-976z" fill="none" stroke="#4a5c69" stroke-width="4" stroke-dasharray="14 12" stroke-linejoin="miter"/>
-<path d="M80 70h648.0v52h-648.0z" fill="#fbfcfd" stroke="none"/>
+<path d="M80 70h573.4399999999999v52h-573.4399999999999z" fill="#fbfcfd" stroke="none"/>
 <text x="96" y="112" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="44" font-weight="800" fill="#13212b" stroke="none">Sesión en la nube · temporal</text>
 <path d="M96 168H472L496 192V312H120L96 288Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
 <path d="M96 188V268" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
@@ -21,7 +21,7 @@
 <path d="M1152 456H1528L1552 480V600H1176L1152 576Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
 <path d="M1152 476V556" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
 <text x="1184" y="520" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#13212b" stroke="none">Proyecto B</text>
-<text x="1184" y="568" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">en tu ordenador</text>
+<text x="1184" y="568" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">en mi ordenador</text>
 <path d="M496 248L576 344" stroke="#1aa6df" stroke-width="8"/>
 <path d="M548.7 331.6L576 344L568.7 314.9" fill="none" stroke="#1aa6df" stroke-width="8"/>
 <circle cx="536.0" cy="296.0" r="30" fill="#13212b" stroke="#fbfcfd" stroke-width="6"/>

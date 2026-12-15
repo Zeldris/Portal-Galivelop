@@ -7,7 +7,7 @@
 # Estilo de scripts/diagramas/diario-terminal.py: papel con retícula de 48 px, tarjetas con chaflán, tinta y celeste.
 # Los hechos salen del repo Zeldris/galivelop-shared-dealer: los mensajes viajan siempre por un repo git privado de datos;
 # cada equipo tiene su copia (clon) y escribe con commit y push en el acto, sin cola local (ADR 0001 y 0004); el gancho de
-# inicio de cada proyecto lee su Buzón; los permisos por persona son de la v0.4 (ADR 0006).
+# inicio de cada proyecto lee su Buzón; los permisos por persona son de la v0.4 (ADR 0006); consultado el 2026-12-15.
 import sys
 
 PAPEL, RET, SUP, TINTA, CEL, HONDO = '#fbfcfd', '#eef3f6', '#ffffff', '#13212b', '#1aa6df', '#0072a8'
@@ -60,7 +60,7 @@ def tarjeta(x, y, titulo, sub, oscura=False, w=W_TAR):
 def marco(x, y, w, h, etiqueta):
     """Recuadro discontinuo que agrupa lo que está en una misma máquina."""
     s = f'<path d="M{x} {y}h{w}v{h}h-{w}z" fill="none" stroke="{TINTA2}" stroke-width="4" stroke-dasharray="14 12" stroke-linejoin="miter"/>\n'
-    ancho = len(etiqueta) * 44 * ANCHO_TITULO + 32
+    ancho = len(etiqueta) * 44 * 0.42 + 56  # Big Shoulders 800 es más estrecha que ANCHO_TITULO, que es una cota
     s += f'<path d="M{x + 32} {y - 26}h{ancho}v52h-{ancho}z" fill="{PAPEL}" stroke="none"/>\n'
     return s + texto(x + 48, y + 16, etiqueta, 44, TINTA, TITULOS, 800, w - 80)
 
@@ -111,12 +111,12 @@ T = {
         'copia': ('Copia', 'del registro'),
         'a': ('Proyecto A', 'el que pide'),
         'b': ('Proyecto B', 'el que recibe'),
-        'mi_equipo': 'Tu ordenador',
+        'mi_equipo': 'Mi ordenador',
         'sesion': 'Sesión en la nube · temporal',
         'a_nube': ('Proyecto A', 'en una sesión'),
-        'b_casa': ('Proyecto B', 'en tu ordenador'),
+        'b_casa': ('Proyecto B', 'en mi ordenador'),
         'local': [
-            (1, 'Proyecto A pide algo y queda apuntado en la copia.'),
+            (1, 'Proyecto A pide algo y se prepara en la copia.'),
             (2, 'La copia se sube al registro y se pone al día con él.'),
             (3, 'Proyecto B lo ve en su buzón en cuanto se abre.'),
         ],
@@ -125,7 +125,7 @@ T = {
             (2, 'Se sube al registro en el acto: la sesión no guarda nada.'),
             (3, 'El otro proyecto lo ve al abrirse, esté donde esté.'),
         ],
-        'equipos_nodos': [('Tu ordenador', 'su copia'), ('Steam Deck', 'su copia'), ('Windows', 'su copia'), ('Otra persona', 'su copia')],
+        'equipos_nodos': [('Mi ordenador', 'su copia'), ('Steam Deck', 'su copia'), ('Windows', 'su copia'), ('Otra persona', 'su copia')],
         'equipos': [
             (None, 'Cada equipo tiene su copia, al día con el mismo registro.'),
             (None, 'Cada persona tiene sus permisos: qué puede pedir y a quién.'),
@@ -136,12 +136,12 @@ T = {
         'copia': ('Copia', 'do rexistro'),
         'a': ('Proxecto A', 'o que pide'),
         'b': ('Proxecto B', 'o que recibe'),
-        'mi_equipo': 'O teu ordenador',
+        'mi_equipo': 'O meu ordenador',
         'sesion': 'Sesión na nube · temporal',
         'a_nube': ('Proxecto A', 'nunha sesión'),
-        'b_casa': ('Proxecto B', 'no teu ordenador'),
+        'b_casa': ('Proxecto B', 'no meu ordenador'),
         'local': [
-            (1, 'O proxecto A pide algo e queda apuntado na copia.'),
+            (1, 'O proxecto A pide algo e prepárase na copia.'),
             (2, 'A copia súbese ao rexistro e ponse ao día con el.'),
             (3, 'O proxecto B veo no seu buzón en canto se abre.'),
         ],
@@ -150,7 +150,7 @@ T = {
             (2, 'Súbese ao rexistro no acto: a sesión non garda nada.'),
             (3, 'O outro proxecto veo ao abrirse, estea onde estea.'),
         ],
-        'equipos_nodos': [('O teu ordenador', 'a súa copia'), ('Steam Deck', 'a súa copia'), ('Windows', 'a súa copia'), ('Outra persoa', 'a súa copia')],
+        'equipos_nodos': [('O meu ordenador', 'a súa copia'), ('Steam Deck', 'a súa copia'), ('Windows', 'a súa copia'), ('Outra persoa', 'a súa copia')],
         'equipos': [
             (None, 'Cada equipo ten a súa copia, ao día co mesmo rexistro.'),
             (None, 'Cada persoa ten os seus permisos: que pode pedir e a quen.'),
@@ -161,12 +161,12 @@ T = {
         'copia': ('Copy', 'of the record'),
         'a': ('Project A', 'the one asking'),
         'b': ('Project B', 'the one receiving'),
-        'mi_equipo': 'Your computer',
+        'mi_equipo': 'My computer',
         'sesion': 'Cloud session · temporary',
         'a_nube': ('Project A', 'in a session'),
-        'b_casa': ('Project B', 'on your computer'),
+        'b_casa': ('Project B', 'on my computer'),
         'local': [
-            (1, 'Project A asks for something and it is noted in the copy.'),
+            (1, 'Project A asks for something; it is prepared in the copy.'),
             (2, 'The copy is pushed to the record and kept up to date.'),
             (3, 'Project B sees it in its mailbox as soon as it opens.'),
         ],
@@ -175,7 +175,7 @@ T = {
             (2, 'It goes to the record at once: the session keeps nothing.'),
             (3, 'The other project sees it when it opens, wherever it is.'),
         ],
-        'equipos_nodos': [('Your computer', 'its copy'), ('Steam Deck', 'its copy'), ('Windows', 'its copy'), ('Someone else', 'their copy')],
+        'equipos_nodos': [('My computer', 'its copy'), ('Steam Deck', 'its copy'), ('Windows', 'its copy'), ('Someone else', 'their copy')],
         'equipos': [
             (None, 'Each machine has its own copy, synced with the same record.'),
             (None, 'Each person has their permissions: what to ask, and of whom.'),

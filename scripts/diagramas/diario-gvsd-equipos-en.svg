@@ -9,7 +9,7 @@
 <text x="632" y="388" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#d7ecf7" stroke="none">private, online</text>
 <path d="M64 96H500L524 120V240H88L64 216Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
 <path d="M64 116V196" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
-<text x="96" y="160" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#13212b" stroke="none">Your computer</text>
+<text x="96" y="160" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#13212b" stroke="none">My computer</text>
 <text x="96" y="208" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">its copy</text>
 <path d="M1076 96H1512L1536 120V240H1100L1076 216Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
 <path d="M1076 116V196" stroke="#1aa6df" stroke-width="8" stroke-linecap="butt"/>
