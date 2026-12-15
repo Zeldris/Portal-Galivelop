@@ -75,24 +75,31 @@ describe('páginas estáticas', () => {
     expect(html).toContain('<a lang="en" href="/Portal-Galivelop/en/equipo/">EN</a>');
   });
 
-  it('/productos es una página real (índice indexable, no un paso a /equipo) con sus productos y su lista JSON-LD', () => {
+  it('los productos viven en galivelop.com: /productos y las rutas de Developer y Evaluator son un paso con canónica y refresh', () => {
+    const destino = {
+      es: 'https://galivelop.com/es/productos',
+      gl: 'https://galivelop.com/gl/produtos',
+      en: 'https://galivelop.com/products',
+    } as const;
     for (const [prefijo, idioma] of [
       ['', 'es'],
       ['gl/', 'gl'],
       ['en/', 'en'],
     ] as const) {
-      const html = leer(`${prefijo}productos`);
-      expect(html).not.toContain('noindex');
-      expect(html).not.toContain('http-equiv="refresh"');
-      expect(html).toContain(`<h1>${textos[idioma]['productos.titulo']}</h1>`);
-      expect(html).toContain(textos[idioma]['productos.nota']);
-      expect(html).toContain(`/${prefijo}productos/galivelop-developer/">`);
-      expect(html).toContain(`/${prefijo}productos/galivelop-evaluator/">`);
-      // El enlace de la cabecera, en cualquier página estática.
+      for (const ruta of [
+        'productos',
+        'productos/galivelop-developer',
+        'productos/galivelop-evaluator',
+      ]) {
+        const html = leer(`${prefijo}${ruta}`);
+        expect(html).toContain('<meta name="robots" content="noindex" />');
+        expect(html).toContain(`<link rel="canonical" href="${destino[idioma]}" />`);
+        expect(html).toContain(`<meta http-equiv="refresh" content="0; url=${destino[idioma]}" />`);
+      }
+      // El enlace de la cabecera, en cualquier página estática, va a la web de empresa.
       expect(leer(`${prefijo}equipo`)).toContain(
-        `<a class="nav-productos" href="/Portal-Galivelop/${prefijo}productos/">`,
+        `<a class="nav-productos" href="${destino[idioma]}">`,
       );
-      expect(html).toContain('"@type":"ItemList"');
     }
   });
 
@@ -166,12 +173,6 @@ describe('páginas estáticas', () => {
       );
       expect(hero.indexOf('data-estatico')).toBeGreaterThan(hero.indexOf('<img'));
     }
-  });
-
-  it('la precarga de la portada de producto lleva el mismo srcset y sizes que la app', () => {
-    expect(leer('productos/galivelop-developer')).toContain(
-      '<link rel="preload" as="image" href="/Portal-Galivelop/proyectos/galivelop-developer/portada.webp" imagesrcset="/Portal-Galivelop/proyectos/galivelop-developer/portada-mini.webp 720w, /Portal-Galivelop/proyectos/galivelop-developer/portada-movil.webp 960w, /Portal-Galivelop/proyectos/galivelop-developer/portada.webp 1600w" imagesizes="(min-width: 860px) 560px, calc(100vw - 32px)" fetchpriority="high" />',
-    );
   });
 
   it('precargan la imagen de cabecera, y el trozo de la ficha', () => {

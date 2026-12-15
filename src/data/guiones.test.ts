@@ -176,7 +176,7 @@ function fechas(carpeta: string): Record<string, string> {
 describe('fecha de los guiones', () => {
   it('avisa (sin fallar) de cada guion más viejo que la página que narra', () => {
     const proy = fechas('proyectos');
-    const prod = fechas('productos');
+    const prod = existsSync(join(__dirname, 'productos')) ? fechas('productos') : {};
     // Ficha de proyecto o producto: su `actualizado`; inicio y productos: el más nuevo de lo que listan. Sin fecha
     // en los datos (equipo, proponer, unirse, novedades y los miembros): se omiten.
     const fechaDe = (clave: string): string | undefined =>

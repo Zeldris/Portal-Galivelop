@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { Link } from './Enlace';
 import { IDIOMAS } from '../data/tipos';
 import { useIdioma } from '../i18n/Idioma';
+import { PRODUCTOS_WEB } from '../data/productosWeb';
 import { Logo } from './Logo';
 import { MenuProyectos } from './MenuProyectos';
 import { useTema } from './Tema';
@@ -59,9 +60,14 @@ export function Cabecera() {
               {t('nav.contacto')}
             </Link>
           </div>
-          <Link to="/productos" className="nav-productos" onClick={() => setMenuAbierto(false)}>
+          {/* Los productos viven en la web de empresa (galivelop.com): enlace externo. */}
+          <a
+            href={PRODUCTOS_WEB[idioma]}
+            className="nav-productos"
+            onClick={() => setMenuAbierto(false)}
+          >
             {t('productos.titulo')}
-          </Link>
+          </a>
           <Link to="/diario" className="nav-diario" onClick={() => setMenuAbierto(false)}>
             {t('nav.diario')}
           </Link>

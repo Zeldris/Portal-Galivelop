@@ -12,9 +12,7 @@ export type PaginaDeRuta =
   | 'Muro'
   | 'Novedades'
   | 'Equipo'
-  | 'Productos'
   | 'Descargas'
-  | 'Producto'
   | 'Diario'
   | 'EntradaDiario'
   | 'Legal'
@@ -26,7 +24,6 @@ const PAGINA_DE_PRIMER_SEGMENTO: Record<string, PaginaDeRuta> = {
   muro: 'Muro',
   novedades: 'Novedades',
   equipo: 'Equipo',
-  productos: 'Productos',
   descargas: 'Descargas',
   diario: 'Diario',
   'aviso-legal': 'Legal',
@@ -40,8 +37,7 @@ export function paginaDeSegmentos(partes: readonly string[]): PaginaDeRuta {
   if (partes.length === 0) return 'Inicio';
   if (primera === 'proyectos' && segunda && mas.length === 0) return 'Proyecto';
   if (primera === 'equipo' && segunda && mas.length === 0) return 'Miembro';
-  // `/productos` es el índice (fija, abajo); `/productos/<slug>` es la página de cada producto (ADR 0005).
-  if (primera === 'productos' && segunda && mas.length === 0) return 'Producto';
+  // `/productos` y `/productos/<slug>` ya no existen en el Portal: son un paso estático a galivelop.com (P-9h2jzm).
   if (primera === 'diario' && segunda && mas.length === 0) return 'EntradaDiario';
   if (primera === 'participa' && mas.length === 0) {
     if (segunda === 'proponer') return 'Proponer';

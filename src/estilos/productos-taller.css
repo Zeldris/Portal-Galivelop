@@ -48,21 +48,6 @@
   color: var(--texto-2);
 }
 
-.productos-indice {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.productos-indice > li {
-  display: flex;
-}
-
-.productos-indice .tarjeta-producto {
-  flex: 1;
-  min-width: 0;
-}
-
 .producto-responsable {
   color: var(--texto-2);
   font-size: var(--letra-95);

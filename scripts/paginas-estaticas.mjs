@@ -113,7 +113,7 @@ const umbralDeTest = /^[1-9]\d*$/.test(process.env.MURO_UMBRAL ?? '') && process
 const hayMuro = muroVisible(publicaciones.length, umbralDeTest);
 
 // Productos de la marca (src/data/productos/<slug>.json), en el mismo orden que src/data/productos.ts.
-const productos = readdirSync('src/data/productos')
+const productos = (existsSync('src/data/productos') ? readdirSync('src/data/productos') : [])
   .filter((f) => f.endsWith('.json'))
   .map((f) => ({ ...JSON.parse(readFileSync(`src/data/productos/${f}`, 'utf8')), archivo: `src/data/productos/${f}` }))
   .sort((a, b) => a.orden - b.orden);
@@ -177,11 +177,6 @@ const FIJAS = {
     gl: ['Proxectos · Galivelop', 'Todos os proxectos do obradoiro de Galivelop, agrupados por tipo: xogos, aplicacións, servizos, ferramentas e compoñentes, co seu estado.'],
     en: ['Projects · Galivelop', 'Every project in the Galivelop workshop, grouped by type: games, apps, services, tools and components, with their status.'],
   },
-  productos: {
-    es: ['Productos · Galivelop', 'Lo que hacen por su cuenta quienes forman el taller de Galivelop: Galivelop Developer (GalivelopCode) y Galivelop Evaluator (GVE). El taller no los vende; cada responsable los atiende.'],
-    gl: ['Produtos · Galivelop', 'O que fan pola súa conta quen forma o obradoiro de Galivelop: Galivelop Developer (GalivelopCode) e Galivelop Evaluator (GVE). O obradoiro non os vende; cada responsable atende os seus.'],
-    en: ['Products · Galivelop', 'What the people who make up the Galivelop workshop do on their own: Galivelop Developer (GalivelopCode) and Galivelop Evaluator (GVE). The workshop does not sell them; each lead looks after theirs.'],
-  },
   descargas: {
     es: ['Descargas · Galivelop', 'Instaladores de los proyectos de Galivelop para Linux y Windows, con su versión y sus sumas SHA256. Pronto, Galivelop Marketplace reunirá todos los instaladores.'],
     gl: ['Descargas · Galivelop', 'Instaladores dos proxectos de Galivelop para Linux e Windows, coa súa versión e as súas sumas SHA256. Pronto, Galivelop Marketplace reunirá todos os instaladores.'],
@@ -227,6 +222,10 @@ const FIJAS = {
 // sin JS, un meta refresh; con JS, el `<Navigate>` de su página en src/pages/. Hoy no hay ninguna (`/productos` lo fue
 // de ADR 0004 a 2026-11-24, y ahora es el índice de los productos).
 const DE_PASO = {};
+// Los productos viven en la web de empresa (P-9h2jzm): las rutas que tuvieron en el Portal se quedan como página mínima
+// con canónica y meta refresh hacia galivelop.com (noindex, fuera del sitemap). Developer y Evaluator ya no existen aquí.
+const PRODUCTOS_WEB = { es: 'https://galivelop.com/es/productos', gl: 'https://galivelop.com/gl/produtos', en: 'https://galivelop.com/products' };
+const A_WEB_DE_EMPRESA = ['productos', 'productos/galivelop-developer', 'productos/galivelop-evaluator'];
 // El muro solo tiene página (y entra en el sitemap) con el mínimo de publicaciones.
 if (hayMuro) {
   FIJAS.muro = {
@@ -244,7 +243,6 @@ const FECHA_FIJA = {
   '': masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`, `${D}lineas.ts`, `${D}marca.ts`), ...proyectos.map((p) => p.actualizado)),
   proyectos: masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`), ...proyectos.map((p) => p.actualizado)),
   equipo: fechaGit(`${D}equipo.json`, `${D}proyectos`),
-  productos: masReciente(...productos.map((x) => x.pagina?.actualizado)),
   descargas: masReciente(...proyectos.filter((p) => p.descargas).map((p) => p.actualizado)),
   diario: masReciente(...entradas.map((e) => e.fecha)),
   'participa/proponer': fechaGit(`${D}marca.ts`),
@@ -407,7 +405,7 @@ function cabecera(i, ruta) {
     + enlace(hrefDe(i, 'novedades'), T(i, 'sec.novedades'))
     + enlace(hrefDe(i, 'equipo'), T(i, 'nav.equipo'))
     + enlace(`${hrefDe(i, '')}#participa`, T(i, 'nav.contacto'))
-    + '</div>' + enlace(hrefDe(i, 'productos'), T(i, 'productos.titulo'), ' class="nav-productos"')
+    + '</div>' + enlace(PRODUCTOS_WEB[i], T(i, 'productos.titulo'), ' class="nav-productos"')
     + enlace(hrefDe(i, 'diario'), T(i, 'nav.diario'), ' class="nav-diario"')
     + `<a class="nav-descargas" href="${hrefDe(i, 'descargas')}">${ICONOS.descarga(16)}${esc(T(i, 'descargas.titulo'))}</a>`
     + `</nav><div class="cabecera-ajustes"><div class="idiomas" role="group" aria-label="${esc(T(i, 'idioma.etiqueta'))}">${idiomas}</div>`
@@ -449,7 +447,6 @@ const H1 = {
   '': (i) => `${T(i, 'hero.titulo1')} ${T(i, 'hero.titulo2')}`,
   proyectos: (i) => T(i, 'proyectos.titulo'),
   equipo: (i) => T(i, 'equipo.titulo'),
-  productos: (i) => T(i, 'productos.titulo'),
   descargas: (i) => T(i, 'descargas.titulo'),
   muro: (i) => T(i, 'muro.titulo'),
   'participa/proponer': (i) => T(i, 'prop.titulo'),
@@ -894,6 +891,18 @@ for (const idioma of IDIOMAS) {
   }
 }
 
+for (const idioma of IDIOMAS) {
+  const url = PRODUCTOS_WEB[idioma];
+  const titulo = esc({ es: 'Productos · Galivelop', gl: 'Produtos · Galivelop', en: 'Products · Galivelop' }[idioma]);
+  for (const ruta of A_WEB_DE_EMPRESA) {
+    mkdirSync(`dist/${prefijo(idioma)}${ruta}`, { recursive: true });
+    writeFileSync(
+      `dist/${prefijo(idioma)}${ruta}/index.html`,
+      `<!doctype html>\n<html lang="${idioma}">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <title>${titulo}</title>\n    <meta name="robots" content="noindex" />\n    <link rel="canonical" href="${url}" />\n    <meta http-equiv="refresh" content="0; url=${url}" />\n  </head>\n  <body>\n    <p><a href="${url}">${titulo}</a></p>\n  </body>\n</html>\n`,
+    );
+  }
+}
+
 writeFileSync(
   'dist/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas
@@ -904,10 +913,7 @@ writeFileSync(
   'dist/llms.txt',
   `# Galivelop\n\n> ${FIJAS[''].es[1]}\n\n## Proyectos\n\n${proyectos
     .map((p) => `- [${p.nombre}](${urlDe('es', `proyectos/${p.slug}`)}): ${p.resumen.es}`)
-    .join('\n')}\n\n## Productos\n\n${productos
-    .filter((x) => x.pagina)
-    .map((x) => `- [${x.nombre}](${urlDe('es', `productos/${x.slug}`)}): ${x.pagina.seo.descripcion.es}`)
-    .join('\n')}\n\n## Diario\n\n${entradas
+    .join('\n')}\n\n## Productos\n\n- [Productos](${PRODUCTOS_WEB.es}): los productos de Galivelop, en la web de empresa\n\n## Diario\n\n${entradas
     .map((e) => `- [${e.titulo.es}](${urlDe('es', `diario/${e.slug}`)}): ${e.descripcion.es}`)
     .join('\n')}\n\n## Más\n\n- [Proyectos](${urlDe('es', 'proyectos')}): todos los proyectos agrupados por tipo, con filtros por tipo y por estado\n${hayMuro ? `- [Muro](${urlDe('es', 'muro')}): publicaciones de los proyectos\n` : ''}- [Novedades](${urlDe('es', 'novedades')}): lo último de cada proyecto\n- [Descargas](${urlDe('es', 'descargas')}): los instaladores de los proyectos, con su versión y sus sumas SHA256\n- [Productos](${urlDe('es', 'productos')}): lo que hacen por su cuenta quienes forman el taller, sin precios\n- [Equipo](${urlDe('es', 'equipo')}): las personas y, en su perfil, los productos que lleva cada una (Galivelop Developer y Galivelop Evaluator, privados, sin precios)\n- [Únete al taller](${urlDe('es', 'participa/unirse')})\n- [Propón un proyecto](${urlDe('es', 'participa/proponer')})\n- Versiones: [galego](${urlDe('gl', '')}), [English](${urlDe('en', '')})\n`,
 );

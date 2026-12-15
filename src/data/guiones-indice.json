@@ -7,11 +7,11 @@
       "en"
     ],
     "duracion": {
-      "es": 137,
-      "gl": 139,
-      "en": 134
+      "es": 112,
+      "gl": 111,
+      "en": 109
     },
-    "secciones": 7
+    "secciones": 6
   },
   "equipo": {
     "pagina": "/equipo",
@@ -40,34 +40,6 @@
       "en": 126
     },
     "secciones": 7
-  },
-  "galivelop-developer": {
-    "pagina": "/productos/galivelop-developer",
-    "audio": [
-      "es",
-      "gl",
-      "en"
-    ],
-    "duracion": {
-      "es": 113,
-      "gl": 127,
-      "en": 122
-    },
-    "secciones": 5
-  },
-  "galivelop-evaluator": {
-    "pagina": "/productos/galivelop-evaluator",
-    "audio": [
-      "es",
-      "gl",
-      "en"
-    ],
-    "duracion": {
-      "es": 78,
-      "gl": 75,
-      "en": 77
-    },
-    "secciones": 4
   },
   "galivelop-image-generator": {
     "pagina": "/proyectos/galivelop-image-generator",
@@ -175,11 +147,11 @@
       "en"
     ],
     "duracion": {
-      "es": 256,
-      "gl": 265,
-      "en": 264
+      "es": 243,
+      "gl": 253,
+      "en": 252
     },
-    "secciones": 6
+    "secciones": 5
   },
   "novedades": {
     "pagina": "/novedades",
@@ -192,20 +164,6 @@
       "es": 49,
       "gl": 50,
       "en": 49
-    },
-    "secciones": 3
-  },
-  "productos": {
-    "pagina": "/productos",
-    "audio": [
-      "es",
-      "gl",
-      "en"
-    ],
-    "duracion": {
-      "es": 46,
-      "gl": 47,
-      "en": 45
     },
     "secciones": 3
   },

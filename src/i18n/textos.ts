@@ -12,7 +12,7 @@ const es = {
   'hero.titulo1': 'Hacemos reales',
   'hero.titulo2': 'los proyectos que parecen imposibles',
   'hero.texto':
-    'Galivelop es un taller que crea, investiga y aprende a la vista y con la puerta abierta: puedes seguir cada proyecto, proponer uno nuevo o sumarte. Lo que sale de él, nuestros productos Galivelop Developer y Galivelop Evaluator, están en el perfil de quien los hace.',
+    'Galivelop es un taller que crea, investiga y aprende a la vista y con la puerta abierta: puedes seguir cada proyecto, proponer uno nuevo o sumarte. Los productos de Galivelop están en la web de empresa, galivelop.com.',
   'hero.cta.taller': 'Conocer el taller',
   'hero.resumen.proyectos': 'proyectos',
   'hero.resumen.publicados': 'publicados',
@@ -451,7 +451,7 @@ const gl: Record<Clave, string> = {
   'hero.titulo1': 'Facemos reais',
   'hero.titulo2': 'os proxectos que semellan imposibles',
   'hero.texto':
-    'Galivelop é un obradoiro que crea, investiga e aprende á vista e coa porta aberta: podes seguir cada proxecto, propor un novo ou sumarte. O que sae del, os nosos produtos Galivelop Developer e Galivelop Evaluator, están no perfil de quen os fai.',
+    'Galivelop é un obradoiro que crea, investiga e aprende á vista e coa porta aberta: podes seguir cada proxecto, propor un novo ou sumarte. Os produtos de Galivelop están na web da empresa, galivelop.com.',
   'hero.cta.taller': 'Coñecer o obradoiro',
   'hero.resumen.proyectos': 'proxectos',
   'hero.resumen.publicados': 'publicados',
@@ -888,7 +888,7 @@ const en: Record<Clave, string> = {
   'hero.titulo1': 'We make seemingly',
   'hero.titulo2': 'impossible projects real',
   'hero.texto':
-    'Galivelop is a workshop that creates, researches and learns in the open, with the door open: you can follow every project, propose a new one or join in. What comes out of it, our products Galivelop Developer and Galivelop Evaluator, are on the profile of whoever makes them.',
+    'Galivelop is a workshop that creates, researches and learns in the open, with the door open: you can follow every project, propose a new one or join in. Galivelop’s products are on the company website, galivelop.com.',
   'hero.cta.taller': 'Meet the workshop',
   'hero.resumen.proyectos': 'projects',
   'hero.resumen.publicados': 'live',

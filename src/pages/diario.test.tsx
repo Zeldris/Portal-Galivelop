@@ -125,9 +125,9 @@ describe('EntradaDiario', () => {
 });
 
 describe('enlaces al diario', () => {
-  it('la cabecera lleva el enlace «Diario» tras «Productos»', () => {
+  it('la cabecera lleva el enlace «Diario» tras «Productos» (que va a galivelop.com)', () => {
     const html = envolver(<Cabecera />, '/');
-    const productos = html.indexOf('href="/productos/"');
+    const productos = html.indexOf('href="https://galivelop.com/es/productos"');
     const diario = html.indexOf('href="/diario/"');
     expect(productos).toBeGreaterThan(-1);
     expect(diario).toBeGreaterThan(productos);

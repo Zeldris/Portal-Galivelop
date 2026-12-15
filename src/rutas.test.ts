@@ -12,7 +12,7 @@ const rutasFijas = [...leer('src/App.tsx').matchAll(/<Route path="([^"]*)"/g)]
 
 describe('rutas fijas de App.tsx', () => {
   it('hay rutas fijas que comprobar', () => {
-    expect(rutasFijas).toContain('productos');
+    expect(rutasFijas).toContain('novedades');
   });
 
   it('tienen página estática en FIJAS de paginas-estaticas.mjs', () => {
