@@ -138,6 +138,95 @@
     },
     {
       "etiqueta": {
+        "es": "Cómo viaja",
+        "gl": "Como viaxa",
+        "en": "How it travels"
+      },
+      "titulo": {
+        "es": "Un registro y una copia en cada sitio",
+        "gl": "Un rexistro e unha copia en cada sitio",
+        "en": "One record and a copy everywhere"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Los mensajes no van de un proyecto a otro directamente. Todos pasan por un registro privado que vive en la nube, y cada ordenador guarda una copia que pone al día cada vez que escribe o lee. Cuando los dos proyectos están en mi ordenador, el camino es corto.",
+            "gl": "As mensaxes non van dun proxecto a outro directamente. Todas pasan por un rexistro privado que vive na nube, e cada ordenador garda unha copia que pon ao día cada vez que escribe ou le. Cando os dous proxectos están no meu ordenador, o camiño é curto.",
+            "en": "Messages don't go straight from one project to another. They all go through a private record that lives in the cloud, and each computer keeps a copy that it brings up to date every time it writes or reads. When both projects are on my computer, the path is short."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-gvsd-local.webp",
+          "ancho": 1600,
+          "alto": 960,
+          "idiomas": true,
+          "alt": {
+            "es": "Dos proyectos en el mismo ordenador se pasan un encargo a través de una copia local y del registro en la nube",
+            "gl": "Dous proxectos no mesmo ordenador pásanse un encargo a través dunha copia local e do rexistro na nube",
+            "en": "Two projects on the same computer pass a request through a local copy and the record in the cloud"
+          },
+          "pie": {
+            "es": "En el mismo ordenador.",
+            "gl": "No mesmo ordenador.",
+            "en": "On the same computer."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Muchas veces trabajo en sesiones en la nube que desaparecen al acabar. Por eso cada mensaje se sube en el momento de escribirlo: si la sesión se cierra, el encargo ya está a salvo y el otro proyecto lo encuentra al abrirse en mi ordenador.",
+            "gl": "Moitas veces traballo en sesións na nube que desaparecen ao acabar. Por iso cada mensaxe súbese no momento de escribila: se a sesión se pecha, o encargo xa está a salvo e o outro proxecto atópao ao abrirse no meu ordenador.",
+            "en": "I often work in cloud sessions that disappear when they end. That's why each message is sent the moment it's written: if the session closes, the request is already safe, and the other project finds it when it opens on my computer."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-gvsd-nube.webp",
+          "ancho": 1600,
+          "alto": 960,
+          "idiomas": true,
+          "alt": {
+            "es": "Un proyecto en una sesión temporal en la nube envía un encargo al registro, y otro proyecto en el ordenador lo recibe",
+            "gl": "Un proxecto nunha sesión temporal na nube envía un encargo ao rexistro, e outro proxecto no ordenador recíbeo",
+            "en": "A project in a temporary cloud session sends a request to the record, and another project on the computer receives it"
+          },
+          "pie": {
+            "es": "Desde una sesión en la nube.",
+            "gl": "Desde unha sesión na nube.",
+            "en": "From a cloud session."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Con varios equipos o varias personas, la idea es la misma: cada uno tiene su copia del mismo registro, y cada persona tiene sus permisos para decidir qué puede pedir y a quién. Está hecho, pero todavía no lo he probado con alguien de fuera, ni en la Steam Deck ni en Windows. Lo cuento cuando lo haya hecho.",
+            "gl": "Con varios equipos ou varias persoas, a idea é a mesma: cada un ten a súa copia do mesmo rexistro, e cada persoa ten os seus permisos para decidir que pode pedir e a quen. Está feito, pero aínda non o probei con alguén de fóra, nin na Steam Deck nin en Windows. Contareino cando o faga.",
+            "en": "With several machines or several people, the idea is the same: each has its own copy of the same record, and each person has permissions that decide what they can ask for, and of whom. It's built, but I haven't tried it yet with someone outside, nor on the Steam Deck or Windows. I'll tell you when I have."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-gvsd-equipos.webp",
+          "ancho": 1600,
+          "alto": 864,
+          "idiomas": true,
+          "alt": {
+            "es": "Cuatro equipos, entre ellos una Steam Deck, un Windows y el de otra persona, conectados al mismo registro en la nube",
+            "gl": "Catro equipos, entre eles unha Steam Deck, un Windows e o doutra persoa, conectados ao mesmo rexistro na nube",
+            "en": "Four machines, including a Steam Deck, a Windows PC and someone else's, connected to the same record in the cloud"
+          },
+          "pie": {
+            "es": "Entre equipos y personas.",
+            "gl": "Entre equipos e persoas.",
+            "en": "Between machines and people."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
         "es": "Lo que gané",
         "gl": "O que gañei",
         "en": "What I gained"
