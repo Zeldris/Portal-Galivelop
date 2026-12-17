@@ -8,7 +8,7 @@
 # Los hechos salen de la hoja de la pieza de LinkedIn del 2026-12-23 (foto del 2026-12-16): narrador y cronista de
 # Tarkor (World-Maker-Fantasy, docs/scout/propuestas.md P-001 a P-007), catálogo de imágenes (galivelop-image-generator,
 # gimg/models.json y docs/plan.md), voces (galivelop-voice-generator, docs/investigacion) y programar (repo privado: solo
-# los dos nombres). Los tiempos: 55 s y 181 s por turno (P-002); FLUX.3 en CPU, 59 min y ~15 veces FLUX.2 (plan.md).
+# los dos nombres). Los tiempos: 55 s y 181 s por turno (P-002); FLUX.3 solo en el procesador, 59 min y ~15 veces FLUX.2 (plan.md).
 import sys
 
 PAPEL, RET, SUP, TINTA, CEL, HONDO, GRIS = '#fbfcfd', '#eef3f6', '#ffffff', '#13212b', '#1aa6df', '#0072a8', '#e4ebf0'
@@ -96,7 +96,7 @@ def pieza(cx, cy, lado, estado, fill=SUP):
 
 def portada():
     columnas = [  # (centro, pictograma, [estados de lo que queda], cuántos no pasaron)
-        (232, pic_narrar, ['queda'], 5),
+        (232, pic_narrar, ['queda', 'queda'], 6),
         (616, pic_imagen, ['queda', 'queda'], 1),
         (1000, pic_voz, ['queda'], 1),
         (1384, pic_codigo, ['pruebas'], 1),
@@ -126,8 +126,8 @@ T = {
         'queda': 'Se queda', 'no': 'No pasó',
         'tareas': ['Narrar', 'Imágenes', 'Voces', 'Programar'],
         'filas': [
-            (['Llama 3.1 8B', 'Qwen 2.5 1.5B (cronista)'], ['Mistral Nemo 12B', 'Celeste 12B', 'Gemma 3 4B · Qwen 3.5 4B', 'Gemma 4 E2B']),
-            (['FLUX.2 klein 4B', 'Z-Image Turbo'], ['FLUX.3 klein (solo en CPU)']),
+            (['Llama 3.1 8B', 'Qwen 2.5 1.5B (cronista)'], ['Mistral Nemo 12B', 'Celeste 12B', 'Gemma 3 4B · Qwen 3.5 4B', 'Gemma 4 E2B', 'Qwen 2.5 3B (cronista)']),
+            (['FLUX.2 klein 4B', 'Z-Image Turbo'], ['FLUX.3 klein (59 min)']),
             (['Qwen3-TTS'], ['Chatterbox (en revisión)']),
             (['Qwen 3.5 9B (en pruebas)'], ['Qwen 2.5 Coder 7B']),
         ],
@@ -138,8 +138,8 @@ T = {
         'queda': 'Queda', 'no': 'Non pasou',
         'tareas': ['Narrar', 'Imaxes', 'Voces', 'Programar'],
         'filas': [
-            (['Llama 3.1 8B', 'Qwen 2.5 1.5B (cronista)'], ['Mistral Nemo 12B', 'Celeste 12B', 'Gemma 3 4B · Qwen 3.5 4B', 'Gemma 4 E2B']),
-            (['FLUX.2 klein 4B', 'Z-Image Turbo'], ['FLUX.3 klein (só na CPU)']),
+            (['Llama 3.1 8B', 'Qwen 2.5 1.5B (cronista)'], ['Mistral Nemo 12B', 'Celeste 12B', 'Gemma 3 4B · Qwen 3.5 4B', 'Gemma 4 E2B', 'Qwen 2.5 3B (cronista)']),
+            (['FLUX.2 klein 4B', 'Z-Image Turbo'], ['FLUX.3 klein (59 min)']),
             (['Qwen3-TTS'], ['Chatterbox (en revisión)']),
             (['Qwen 3.5 9B (en probas)'], ['Qwen 2.5 Coder 7B']),
         ],
@@ -150,8 +150,8 @@ T = {
         'queda': 'Stays', 'no': 'Did not pass',
         'tareas': ['Narrate', 'Images', 'Voices', 'Code'],
         'filas': [
-            (['Llama 3.1 8B', 'Qwen 2.5 1.5B (note-taker)'], ['Mistral Nemo 12B', 'Celeste 12B', 'Gemma 3 4B · Qwen 3.5 4B', 'Gemma 4 E2B']),
-            (['FLUX.2 klein 4B', 'Z-Image Turbo'], ['FLUX.3 klein (CPU only)']),
+            (['Llama 3.1 8B', 'Qwen 2.5 1.5B (note-taker)'], ['Mistral Nemo 12B', 'Celeste 12B', 'Gemma 3 4B · Qwen 3.5 4B', 'Gemma 4 E2B', 'Qwen 2.5 3B (note-taker)']),
+            (['FLUX.2 klein 4B', 'Z-Image Turbo'], ['FLUX.3 klein (59 min)']),
             (['Qwen3-TTS'], ['Chatterbox (under review)']),
             (['Qwen 3.5 9B (in testing)'], ['Qwen 2.5 Coder 7B']),
         ],

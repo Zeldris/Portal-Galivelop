@@ -36,4 +36,12 @@ describe('rutas fijas de App.tsx', () => {
     const medidas = [...paginas.matchAll(/'([^']*)'/g)].map((m) => m[1]);
     expect(rutasFijas.filter((r) => !medidas.includes(r))).toEqual([]);
   });
+
+  it('se prueban sin desborde en RUTAS_SIN_DESBORDE de front/tests/portal.spec.ts', () => {
+    const lista =
+      leer('front/tests/portal.spec.ts').match(/const RUTAS_SIN_DESBORDE = \[([^\]]*)\]/)?.[1] ??
+      '';
+    const probadas = [...lista.matchAll(/'([^']*)'/g)].map((m) => m[1]);
+    expect(rutasFijas.filter((r) => !probadas.includes(r))).toEqual([]);
+  });
 });

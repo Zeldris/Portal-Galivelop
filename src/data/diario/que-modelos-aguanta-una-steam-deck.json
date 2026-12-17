@@ -9,9 +9,9 @@
     "en": "Which AI models a Steam Deck can handle"
   },
   "bajada": {
-    "es": "181 segundos por respuesta y 59 minutos por imagen: los modelos de IA que probé en local, tarea por tarea, y por qué se quedan o no.",
-    "gl": "181 segundos por resposta e 59 minutos por imaxe: os modelos de IA que probei en local, tarefa por tarefa, e por que quedan ou non.",
-    "en": "181 seconds per answer and 59 minutes per image: the AI models I tried locally, task by task, and why they stay or not."
+    "es": "181 segundos por turno y 59 minutos por imagen: los modelos de IA que probé en local, tarea por tarea, y por qué se quedan o no.",
+    "gl": "181 segundos por quenda e 59 minutos por imaxe: os modelos de IA que probei en local, tarefa por tarefa, e por que quedan ou non.",
+    "en": "181 seconds per turn and 59 minutes per image: the AI models I tried locally, task by task, and why they stay or not."
   },
   "descripcion": {
     "es": "Qué modelos de IA locales aguantan 16 GB de memoria compartida en una Steam Deck para narrar, crear imágenes, voces y programar, y cuáles no.",
@@ -153,9 +153,9 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "FLUX.3 klein solo cabe en el procesador. Una imagen de 1280×640 tardó 59 minutos, unas quince veces lo que FLUX.2, y sin una mejora clara.",
-            "gl": "FLUX.3 klein só cabe no procesador. Unha imaxe de 1280×640 tardou 59 minutos, unhas quince veces o que FLUX.2, e sen unha mellora clara.",
-            "en": "FLUX.3 klein only fits on the processor. A 1280×640 image took 59 minutes, about fifteen times what FLUX.2 takes, with no clear improvement."
+            "es": "FLUX.3 klein solo cabe en el procesador. Una imagen de 1280×640 tardó 59 minutos, unas quince veces lo que FLUX.2, y se iba del estilo de mi marca.",
+            "gl": "FLUX.3 klein só cabe no procesador. Unha imaxe de 1280×640 tardou 59 minutos, unhas quince veces o que FLUX.2, e íase do estilo da miña marca.",
+            "en": "FLUX.3 klein only fits on the processor. A 1280×640 image took 59 minutes, about fifteen times what FLUX.2 takes, and it drifted from my brand's style."
           }
         }
       ]
@@ -175,9 +175,9 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "Qwen3-TTS genera casi en tiempo real y cumplió desde el primer momento.",
-            "gl": "Qwen3-TTS xera case en tempo real e cumpriu desde o primeiro momento.",
-            "en": "Qwen3-TTS generates almost in real time and delivered from the very first moment."
+            "es": "Qwen3-TTS genera casi en tiempo real y es el que uso; en trozos largos con enumeraciones a veces se salta frases.",
+            "gl": "Qwen3-TTS xera case en tempo real e é o que uso; en anacos longos con enumeracións ás veces sáltase frases.",
+            "en": "Qwen3-TTS generates almost in real time and is the one I use; on long passages with lists it sometimes skips sentences."
           }
         },
         {
@@ -185,7 +185,7 @@
           "texto": {
             "es": "Con Chatterbox me equivoqué yo. Di por buenas varias tomas mirando solo su duración, sin escucharlas. Eran un pitido. Todavía no sé si el fallo es del modelo o de mi montaje.",
             "gl": "Con Chatterbox equivoqueime eu. Dei por boas varias tomas mirando só a súa duración, sen escoitalas. Eran un pito. Aínda non sei se o fallo é do modelo ou da miña montaxe.",
-            "en": "With Chatterbox the mistake was mine. I accepted several takes judging only by their length, without listening. They were a shriek. I still do not know whether the fault is in the model or in my setup."
+            "en": "With Chatterbox the mistake was mine. I accepted several takes judging only by their length, without listening. They were just a beep. I still do not know whether the fault is in the model or in my setup."
           }
         },
         {
@@ -244,7 +244,7 @@
           "tipo": "imagen",
           "src": "marca/diario-modelos-tabla.webp",
           "ancho": 1600,
-          "alto": 960,
+          "alto": 1008,
           "alt": {
             "es": "Tabla con cuatro tareas, narrar, imágenes, voces y programar: el modelo que se queda y los que no pasaron en cada una",
             "gl": "Táboa con catro tarefas, narrar, imaxes, voces e programar: o modelo que queda e os que non pasaron en cada unha",

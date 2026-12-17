@@ -66,11 +66,10 @@ for (const p of PAGINAS) {
   });
 }
 
-// Colores forzados (Windows Alto contraste): el foco de un campo era un `box-shadow` con `outline: none`, que el
-// navegador descarta; el contorno tiene que seguir ahí.
 // Ninguna página se sale de la pantalla en móvil (2026-12-17: los filtros de /diario medían 484 px a 390 y dejaban
-// ampliar). Antes solo se probaban tres páginas. Las rutas son las de `PAGINAS` de tools/qa/medir-paginas.cjs: una
-// ruta nueva se añade en las dos. A 320 px es el reflow de WCAG 1.4.10.
+// ampliar). Antes solo se probaban tres páginas. Es una lista aparte de `PAGINAS` de tools/qa/medir-paginas.cjs (que
+// es CJS y no se importa): `src/rutas.test.ts` comprueba que cada ruta fija está en las dos. A 320 px es el reflow
+// de WCAG 1.4.10.
 const RUTAS_SIN_DESBORDE = [
   '',
   'proyectos',
@@ -81,6 +80,11 @@ const RUTAS_SIN_DESBORDE = [
   'descargas',
   'diario',
   'diario/railes-no-solo-instrucciones',
+  'diario/que-modelos-aguanta-una-steam-deck',
+  'proyectos/toveriai',
+  'proyectos/galivelop-workflow',
+  'privacidad',
+  'terminos',
   'participa/proponer',
   'participa/unirse',
   'muro',
@@ -93,12 +97,16 @@ for (const idioma of ['', 'gl/', 'en/']) {
       for (const ancho of [390, 320]) {
         await page.setViewportSize({ width: ancho, height: 844 });
         await gotoStable(page, idioma + ruta);
+        // Los filtros de /diario solo salen con 10 entradas o más: si faltan, la prueba no protegería nada.
+        if (ruta === 'diario') await expect(page.locator('.diario-filtros')).toBeVisible();
         await expectNoOverflow(page);
       }
     });
   }
 }
 
+// Colores forzados (Windows Alto contraste): el foco de un campo era un `box-shadow` con `outline: none`, que el
+// navegador descarta; el contorno tiene que seguir ahí.
 test('proponer: el foco de un campo se ve con colores forzados', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   await gotoStable(page, 'participa/proponer');

@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1008" viewBox="0 0 1600 1008" lang="en">
 <!-- Qué modelo se queda y cuáles no pasaron, por tarea. Idioma: en. Lo dibuja scripts/diagramas/diario-modelos.py: no se edita a mano. -->
 <defs><pattern id="rejilla" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#eef3f6" stroke-width="2"/></pattern></defs>
-<rect width="1600" height="960" fill="#fbfcfd"/>
-<rect width="1600" height="960" fill="url(#rejilla)"/>
+<rect width="1600" height="1008" fill="#fbfcfd"/>
+<rect width="1600" height="1008" fill="url(#rejilla)"/>
 <g stroke-linecap="round" stroke-linejoin="round">
 <text x="440" y="76" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="44" font-weight="800" fill="#0072a8" stroke="none">Stays</text>
 <text x="1010" y="76" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="44" font-weight="800" fill="#4a5c69" stroke="none">Did not pass</text>
-<path d="M64 112H368L392 136V352H88L64 328Z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
-<text x="96" y="250.0" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#ffffff" stroke="none">Narrate</text>
+<path d="M64 112H368L392 136V400H88L64 376Z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<text x="96" y="274.0" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#ffffff" stroke="none">Narrate</text>
 <path d="M440 136h22v22h-22z" fill="#1aa6df"/>
 <text x="480" y="160" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">Llama 3.1 8B</text>
 <path d="M440 184h22v22h-22z" fill="#1aa6df"/>
@@ -20,25 +20,27 @@
 <text x="1050" y="256" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">Gemma 3 4B · Qwen 3.5 4B</text>
 <path d="M1012 284L1030 302M1030 284L1012 302" fill="none" stroke="#4a5c69" stroke-width="5"/>
 <text x="1050" y="304" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">Gemma 4 E2B</text>
-<path d="M64 376H368L392 400V520H88L64 496Z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
-<text x="96" y="466.0" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#ffffff" stroke="none">Images</text>
-<path d="M440 400h22v22h-22z" fill="#1aa6df"/>
-<text x="480" y="424" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">FLUX.2 klein 4B</text>
+<path d="M1012 332L1030 350M1030 332L1012 350" fill="none" stroke="#4a5c69" stroke-width="5"/>
+<text x="1050" y="352" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">Qwen 2.5 3B (note-taker)</text>
+<path d="M64 424H368L392 448V568H88L64 544Z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<text x="96" y="514.0" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#ffffff" stroke="none">Images</text>
 <path d="M440 448h22v22h-22z" fill="#1aa6df"/>
-<text x="480" y="472" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">Z-Image Turbo</text>
-<path d="M1012 404L1030 422M1030 404L1012 422" fill="none" stroke="#4a5c69" stroke-width="5"/>
-<text x="1050" y="424" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">FLUX.3 klein (CPU only)</text>
-<path d="M64 544H368L392 568V688H88L64 664Z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
-<text x="96" y="634.0" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#ffffff" stroke="none">Voices</text>
-<path d="M440 568h22v22h-22z" fill="#1aa6df"/>
-<text x="480" y="592" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">Qwen3-TTS</text>
-<path d="M1012 572L1030 590M1030 572L1012 590" fill="none" stroke="#4a5c69" stroke-width="5"/>
-<text x="1050" y="592" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">Chatterbox (under review)</text>
-<path d="M64 712H368L392 736V856H88L64 832Z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
-<text x="96" y="802.0" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#ffffff" stroke="none">Code</text>
-<path d="M440 736h22v22h-22z" fill="#1aa6df"/>
-<text x="480" y="760" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">Qwen 3.5 9B (in testing)</text>
-<path d="M1012 740L1030 758M1030 740L1012 758" fill="none" stroke="#4a5c69" stroke-width="5"/>
-<text x="1050" y="760" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">Qwen 2.5 Coder 7B</text>
+<text x="480" y="472" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">FLUX.2 klein 4B</text>
+<path d="M440 496h22v22h-22z" fill="#1aa6df"/>
+<text x="480" y="520" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">Z-Image Turbo</text>
+<path d="M1012 452L1030 470M1030 452L1012 470" fill="none" stroke="#4a5c69" stroke-width="5"/>
+<text x="1050" y="472" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">FLUX.3 klein (59 min)</text>
+<path d="M64 592H368L392 616V736H88L64 712Z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<text x="96" y="682.0" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#ffffff" stroke="none">Voices</text>
+<path d="M440 616h22v22h-22z" fill="#1aa6df"/>
+<text x="480" y="640" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">Qwen3-TTS</text>
+<path d="M1012 620L1030 638M1030 620L1012 638" fill="none" stroke="#4a5c69" stroke-width="5"/>
+<text x="1050" y="640" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">Chatterbox (under review)</text>
+<path d="M64 760H368L392 784V904H88L64 880Z" fill="#13212b" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<text x="96" y="850.0" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="52" font-weight="800" fill="#ffffff" stroke="none">Code</text>
+<path d="M440 784h22v22h-22z" fill="#1aa6df"/>
+<text x="480" y="808" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">Qwen 3.5 9B (in testing)</text>
+<path d="M1012 788L1030 806M1030 788L1012 806" fill="none" stroke="#4a5c69" stroke-width="5"/>
+<text x="1050" y="808" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="500" fill="#4a5c69" stroke="none">Qwen 2.5 Coder 7B</text>
 </g>
 </svg>

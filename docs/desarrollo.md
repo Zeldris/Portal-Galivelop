@@ -234,7 +234,7 @@ Una ruta nueva toca siempre los mismos sitios; al hacer `/productos` se olvidaro
   solo lleva título y descripción (se olvidó con los textos legales, 2026-10-31).
 - `PAGINAS` de `tools/qa/medir-paginas.cjs`, para que `npm run medir` la mida; si trae una rejilla nueva, sus
   columnas en `COLUMNAS` del mismo archivo.
-- `RUTAS_SIN_DESBORDE` de `front/tests/portal.spec.ts`: la prueba que falla si la página se sale de la pantalla a 390 o
+- `RUTAS_SIN_DESBORDE` de `front/tests/portal.spec.ts` (`src/rutas.test.ts` exige las rutas fijas): la prueba que falla si la página se sale de la pantalla a 390 o
   320 px en es, gl y en (el `pre-push` y el CI la corren). Se añadió el 2026-12-17: el desborde de los filtros de
   `/diario` se coló porque esa prueba solo cubría tres páginas. **Una rejilla con `grid`/`flex` que contenga una fila
   desplazable (`overflow-x: auto`) necesita `minmax(0, 1fr)` o `min-width: 0` en la columna.**
@@ -343,6 +343,10 @@ cada proyecto, no aquí. Normas (la persona, 2026-11-27; fuentes en [`investigac
 - En primera persona del singular y firmada: habla quien firma («hice», no «hicimos»; la persona, 2026-11-28),
   salvo un `relato`, que tiene su propio narrador. Una sola idea por entrada; de 2 a 5 minutos de lectura.
 - Sin jerga, sin cifras de rendimiento y sin nombres de versiones ni de archivos. La única fecha es la de publicación.
+  **Excepción** (2026-12-17, «Qué modelos de IA aguanta una Steam Deck»): cuando el tema es qué modelos funcionan, el
+  nombre de cada modelo con su versión es el contenido, y las pocas cifras que sostienen la historia (181 s y ~55 s por
+  turno, 59 min y ~15 veces por imagen) se dejan. Sin puntuaciones ni factores de tiempo real. Cualquier otra entrada
+  sigue la regla.
 - Cuenta el porqué y lo que salió mal, no la lista de lo hecho; no vende. El detalle, con un enlace a la ficha.
 - Solo hechos que consten en el repo o en el del proyecto (ADR, retros, bitácora, sus documentos): no se inventan
   anécdotas ni citas de quien firma, y lo que no se ha medido se dice que no se ha medido.
