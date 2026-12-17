@@ -477,6 +477,8 @@
 /* Índice con muchas entradas: filtros, meses, años plegados y «Ver más» */
 .diario-filtros {
   display: grid;
+  /* Sin esto la columna crece hasta el ancho de todos los chips y la página se sale (y se puede ampliar) en móvil. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-12);
   margin-bottom: var(--espacio-16);
 }
