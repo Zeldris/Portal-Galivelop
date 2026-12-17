@@ -1,0 +1,288 @@
+{
+  "slug": "que-modelos-aguanta-una-steam-deck",
+  "fecha": "2026-12-17",
+  "autor": "alvaro-garcia-grana",
+  "tipo": "taller",
+  "titulo": {
+    "es": "Qué modelos de IA aguanta una Steam Deck",
+    "gl": "Que modelos de IA aguanta unha Steam Deck",
+    "en": "Which AI models a Steam Deck can handle"
+  },
+  "bajada": {
+    "es": "181 segundos por respuesta y 59 minutos por imagen: los modelos de IA que probé en local, tarea por tarea, y por qué se quedan o no.",
+    "gl": "181 segundos por resposta e 59 minutos por imaxe: os modelos de IA que probei en local, tarefa por tarefa, e por que quedan ou non.",
+    "en": "181 seconds per answer and 59 minutes per image: the AI models I tried locally, task by task, and why they stay or not."
+  },
+  "descripcion": {
+    "es": "Qué modelos de IA locales aguantan 16 GB de memoria compartida en una Steam Deck para narrar, crear imágenes, voces y programar, y cuáles no.",
+    "gl": "Que modelos de IA locais aguantan 16 GB de memoria compartida nunha Steam Deck para narrar, crear imaxes, voces e programar, e cales non.",
+    "en": "Which local AI models fit in a Steam Deck's 16 GB of shared memory for narrating, images, voices and coding, and which do not."
+  },
+  "portada": {
+    "src": "marca/diario-modelos.webp",
+    "ancho": 1600,
+    "alto": 900,
+    "alt": {
+      "es": "Cuatro tarjetas, narrar, imágenes, voces y programar; debajo de cada una, lo que se queda y, tachado, lo que no pasó. La de programar, de puntos, sigue en pruebas",
+      "gl": "Catro tarxetas, narrar, imaxes, voces e programar; debaixo de cada unha, o que queda e, riscado, o que non pasou. A de programar, de puntos, segue en probas",
+      "en": "Four cards, narrating, images, voices and coding; under each one, what stays and, crossed out, what did not pass. The coding one, dotted, is still on trial"
+    }
+  },
+  "secciones": [
+    {
+      "etiqueta": {
+        "es": "El balance",
+        "gl": "O balance",
+        "en": "The balance"
+      },
+      "titulo": {
+        "es": "Que quepa es solo el primer filtro",
+        "gl": "Que caiba é só o primeiro filtro",
+        "en": "Fitting is only the first filter"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "181 segundos por respuesta. 59 minutos por imagen. Los dos modelos funcionan en mi Steam Deck y no me quedé con ninguno.",
+            "gl": "181 segundos por resposta. 59 minutos por imaxe. Os dous modelos funcionan na miña Steam Deck e non me quedei con ningún.",
+            "en": "181 seconds per answer. 59 minutes per image. Both models run on my Steam Deck and I kept neither."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Llevo meses probando modelos de IA en local, con 16 GB de memoria compartida entre el procesador y la gráfica. Que un modelo quepa es solo el primer filtro: luego tiene que llegar a tiempo, hacerlo bien y no decir que ha terminado cuando no es así. Esto es lo que probé, tarea por tarea.",
+            "gl": "Levo meses probando modelos de IA en local, con 16 GB de memoria compartida entre o procesador e a gráfica. Que un modelo caiba é só o primeiro filtro: despois ten que chegar a tempo, facelo ben e non dicir que rematou cando non é así. Isto é o que probei, tarefa por tarefa.",
+            "en": "I have spent months trying AI models locally, with 16 GB of memory shared between the processor and the graphics. Fitting is only the first filter: after that a model has to arrive on time, do the job well and not say it has finished when it has not. This is what I tried, task by task."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-modelos-tiempos.webp",
+          "ancho": 1600,
+          "alto": 576,
+          "alt": {
+            "es": "Barras de tiempo: Mistral Nemo tarda unas tres veces más por turno que Llama 3.1, y FLUX.3 unas quince veces más por imagen que FLUX.2",
+            "gl": "Barras de tempo: Mistral Nemo tarda unhas tres veces máis por quenda ca Llama 3.1, e FLUX.3 unhas quince veces máis por imaxe ca FLUX.2",
+            "en": "Time bars: Mistral Nemo takes about three times longer per turn than Llama 3.1, and FLUX.3 about fifteen times longer per image than FLUX.2"
+          },
+          "idiomas": true,
+          "pie": {
+            "es": "Más corto es mejor. FLUX.3 solo cabe en el procesador.",
+            "gl": "Máis curto é mellor. FLUX.3 só cabe no procesador.",
+            "en": "Shorter is better. FLUX.3 only fits on the processor."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Narrar",
+        "gl": "Narrar",
+        "en": "Narrating"
+      },
+      "titulo": {
+        "es": "Llama 3.1 gana a los que parecían mejores",
+        "gl": "Llama 3.1 gaña aos que parecían mellores",
+        "en": "Llama 3.1 beats the ones that looked better"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "En Tarkor, mi juego, narra Llama 3.1 8B, y un Qwen 2.5 pequeño, de 1.5B, toma nota de lo que pasa. Probé otros y ninguno le ganó.",
+            "gl": "En Tarkor, o meu xogo, narra Llama 3.1 8B, e un Qwen 2.5 pequeno, de 1.5B, toma nota do que pasa. Probei outros e ningún lle gañou.",
+            "en": "In Tarkor, my game, Llama 3.1 8B narrates, and a small Qwen 2.5, 1.5B, takes notes on what happens. I tried others and none beat it."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Mistral Nemo 12B tardaba 181 segundos por turno, frente a unos 55, y encima partía las palabras cuando le pedía un formato concreto. Celeste 12B era peor: dejaba a la vista datos internos e inventaba personajes.",
+            "gl": "Mistral Nemo 12B tardaba 181 segundos por quenda, fronte a uns 55, e ademais partía as palabras cando lle pedía un formato concreto. Celeste 12B era peor: deixaba á vista datos internos e inventaba personaxes.",
+            "en": "Mistral Nemo 12B took 181 seconds per turn, against about 55, and on top of that it split words when I asked for a specific format. Celeste 12B was worse: it left internal data in view and made up characters."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Los modelos pequeños de Gemma y Qwen (Gemma 3 4B, Qwen 3.5 4B y Gemma 4 E2B) parecían la salida lógica para una Deck. Perdieron los tres contra Llama en mi banco de pruebas: inventaban personajes, contradecían las tiradas de dados o ignoraban lo que hacía el jugador.",
+            "gl": "Os modelos pequenos de Gemma e Qwen (Gemma 3 4B, Qwen 3.5 4B e Gemma 4 E2B) parecían a saída lóxica para unha Deck. Perderon os tres contra Llama no meu banco de probas: inventaban personaxes, contradicían as tiradas de dados ou ignoraban o que facía o xogador.",
+            "en": "The small Gemma and Qwen models (Gemma 3 4B, Qwen 3.5 4B and Gemma 4 E2B) looked like the obvious way out for a Deck. All three lost to Llama on my test bench: they made up characters, contradicted the dice rolls or ignored what the player did."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Para tomar nota probé también un Qwen 2.5 de 3B: era más lento, porque se carga de nuevo en cada llamada, y no ganaba nada en calidad. Me quedé con el pequeño.",
+            "gl": "Para tomar nota probei tamén un Qwen 2.5 de 3B: era máis lento, porque se carga de novo en cada chamada, e non gañaba nada en calidade. Quedei co pequeno.",
+            "en": "For note-taking I also tried a 3B Qwen 2.5: it was slower, because it loads again on every call, and gained nothing in quality. I kept the small one."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Imágenes",
+        "gl": "Imaxes",
+        "en": "Images"
+      },
+      "titulo": {
+        "es": "Lo difícil no es la máquina, es el prompt",
+        "gl": "O difícil non é a máquina, é o prompt",
+        "en": "The hard part is not the machine, it is the prompt"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Se quedan dos. FLUX.2 klein 4B para iconos, bocetos y dibujos que luego vectorizo; Z-Image Turbo para banners, componentes y para mejorar bocetos.",
+            "gl": "Quedan dous. FLUX.2 klein 4B para iconas, bosquexos e debuxos que despois vectorizo; Z-Image Turbo para banners, compoñentes e para mellorar bosquexos.",
+            "en": "Two stay. FLUX.2 klein 4B for icons, sketches and drawings that I later vectorize; Z-Image Turbo for banners, components and for improving sketches."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Lo más difícil de FLUX no ha sido que funcione, sino el prompt: dar con las palabras exactas para un contraste, un brillo o un color.",
+            "gl": "O máis difícil de FLUX non foi que funcione, senón o prompt: dar coas palabras exactas para un contraste, un brillo ou unha cor.",
+            "en": "The hardest part of FLUX has not been getting it to run but the prompt: finding the exact words for a contrast, a brightness or a colour."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "FLUX.3 klein solo cabe en el procesador. Una imagen de 1280×640 tardó 59 minutos, unas quince veces lo que FLUX.2, y sin una mejora clara.",
+            "gl": "FLUX.3 klein só cabe no procesador. Unha imaxe de 1280×640 tardou 59 minutos, unhas quince veces o que FLUX.2, e sen unha mellora clara.",
+            "en": "FLUX.3 klein only fits on the processor. A 1280×640 image took 59 minutes, about fifteen times what FLUX.2 takes, with no clear improvement."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Voces",
+        "gl": "Voces",
+        "en": "Voices"
+      },
+      "titulo": {
+        "es": "Una voz se oye antes de darla por buena",
+        "gl": "Unha voz óese antes de dala por boa",
+        "en": "Listen to a voice before you accept it"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Qwen3-TTS genera casi en tiempo real y cumplió desde el primer momento.",
+            "gl": "Qwen3-TTS xera case en tempo real e cumpriu desde o primeiro momento.",
+            "en": "Qwen3-TTS generates almost in real time and delivered from the very first moment."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Con Chatterbox me equivoqué yo. Di por buenas varias tomas mirando solo su duración, sin escucharlas. Eran un pitido. Todavía no sé si el fallo es del modelo o de mi montaje.",
+            "gl": "Con Chatterbox equivoqueime eu. Dei por boas varias tomas mirando só a súa duración, sen escoitalas. Eran un pito. Aínda non sei se o fallo é do modelo ou da miña montaxe.",
+            "en": "With Chatterbox the mistake was mine. I accepted several takes judging only by their length, without listening. They were a shriek. I still do not know whether the fault is in the model or in my setup."
+          }
+        },
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Otros motores que clonan voces, como F5-TTS o Fish Speech, ni siquiera los probé en la Deck: sus pesos no permiten un uso comercial.",
+            "gl": "Outros motores que clonan voces, como F5-TTS ou Fish Speech, nin sequera os probei na Deck: os seus pesos non permiten un uso comercial.",
+            "en": "Other engines that clone voices, such as F5-TTS or Fish Speech, I did not even try on the Deck: their weights do not allow commercial use."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Programar",
+        "gl": "Programar",
+        "en": "Coding"
+      },
+      "titulo": {
+        "es": "El que escribe código, todavía a prueba",
+        "gl": "O que escribe código, aínda a proba",
+        "en": "The one that writes code is still on trial"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Qwen 3.5 9B es el que escribe código ahora. Sigue en pruebas, pero es el mejor candidato hasta el momento. Qwen 2.5 Coder 7B no pasó: de tres tareas no resolvió ninguna. Escribía el plan, decía que había terminado y no había escrito ni una línea.",
+            "gl": "Qwen 3.5 9B é o que escribe código agora. Segue en probas, pero é o mellor candidato ata o momento. Qwen 2.5 Coder 7B non pasou: de tres tarefas non resolveu ningunha. Escribía o plan, dicía que rematara e non escribira nin unha liña.",
+            "en": "Qwen 3.5 9B is the one writing code now. It is still being tested, but it is the best candidate so far. Qwen 2.5 Coder 7B did not pass: it solved none of three tasks. It wrote the plan, said it had finished and had not written a single line."
+          }
+        }
+      ]
+    },
+    {
+      "etiqueta": {
+        "es": "Lo aprendido",
+        "gl": "O aprendido",
+        "en": "What I learned"
+      },
+      "titulo": {
+        "es": "Un «no» no es una sentencia",
+        "gl": "Un «non» non é unha sentenza",
+        "en": "A “no” is not a verdict"
+      },
+      "bloques": [
+        {
+          "tipo": "parrafo",
+          "texto": {
+            "es": "Un «no» aquí no dice que el modelo sea malo. Dice que no me sirvió para esa tarea, en esta máquina y con mi configuración.",
+            "gl": "Un «non» aquí non di que o modelo sexa malo. Di que non me serviu para esa tarefa, nesta máquina e coa miña configuración.",
+            "en": "A “no” here does not say the model is bad. It says it did not work for me on that task, on this machine and with my setup."
+          }
+        },
+        {
+          "tipo": "imagen",
+          "src": "marca/diario-modelos-tabla.webp",
+          "ancho": 1600,
+          "alto": 960,
+          "alt": {
+            "es": "Tabla con cuatro tareas, narrar, imágenes, voces y programar: el modelo que se queda y los que no pasaron en cada una",
+            "gl": "Táboa con catro tarefas, narrar, imaxes, voces e programar: o modelo que queda e os que non pasaron en cada unha",
+            "en": "Table with four tasks, narrating, images, voices and coding: the model that stays and those that did not pass in each"
+          },
+          "idiomas": true,
+          "pie": {
+            "es": "Lo que se queda y lo que no pasó, por tarea.",
+            "gl": "O que queda e o que non pasou, por tarefa.",
+            "en": "What stays and what did not pass, by task."
+          }
+        },
+        {
+          "tipo": "lista",
+          "titulo": {
+            "es": "Lo que me ha costado",
+            "gl": "O que me custou",
+            "en": "What it has cost me"
+          },
+          "items": [
+            {
+              "es": "Fiarme del tamaño: que un modelo quepa no dice nada de lo bien que narra, dibuja o programa.",
+              "gl": "Fiarme do tamaño: que un modelo caiba non di nada de como narra, debuxa ou programa.",
+              "en": "Trusting size: a model fitting says nothing about how well it narrates, draws or codes."
+            },
+            {
+              "es": "Dar por buenas unas voces sin oírlas.",
+              "gl": "Dar por boas unhas voces sen escoitalas.",
+              "en": "Accepting voices without listening to them."
+            },
+            {
+              "es": "Descubrir tarde que un modelo decía «hecho» sin haber hecho nada.",
+              "gl": "Descubrir tarde que un modelo dicía «feito» sen ter feito nada.",
+              "en": "Finding out late that a model said “done” without having done anything."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

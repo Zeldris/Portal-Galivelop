@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- Portada: cuatro tareas; arriba lo que se queda (de puntos, en pruebas) y abajo lo que no pasó. Lo dibuja scripts/diagramas/diario-modelos.py: no se edita a mano. -->
+<defs><pattern id="rejilla" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#eef3f6" stroke-width="2"/></pattern></defs>
+<rect width="1600" height="900" fill="#fbfcfd"/>
+<rect width="1600" height="900" fill="url(#rejilla)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M102 70H328L362 104V330H136L102 296Z" fill="#ffffff" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/>
+<path d="M102 90V280" stroke="#1aa6df" stroke-width="10" stroke-linecap="butt"/>
+<g transform="translate(232 200) scale(1.4)"><path d="M-56 -44H56V28H-8L-34 54V28H-56Z" fill="#ffffff" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/><path d="M-34 -18H34M-34 4H12" fill="none" stroke="#1aa6df" stroke-width="7"/></g>
+<path d="M170.0 388.0H275.0L294.0 407.0V512.0H189.0L170.0 493.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<path d="M207.2 450L225.8 469.8L256.8 430.2" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M82 560H382" stroke="#4a5c69" stroke-width="4" stroke-dasharray="14 12"/>
+<path d="M80.0 592.0H155.0L168.0 605.0V680.0H93.0L80.0 667.0Z" fill="#e4ebf0" stroke="#4a5c69" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M106.4 618.4L141.6 653.6M141.6 618.4L106.4 653.6" fill="none" stroke="#4a5c69" stroke-width="7"/>
+<path d="M188.0 592.0H263.0L276.0 605.0V680.0H201.0L188.0 667.0Z" fill="#e4ebf0" stroke="#4a5c69" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M214.4 618.4L249.6 653.6M249.6 618.4L214.4 653.6" fill="none" stroke="#4a5c69" stroke-width="7"/>
+<path d="M296.0 592.0H371.0L384.0 605.0V680.0H309.0L296.0 667.0Z" fill="#e4ebf0" stroke="#4a5c69" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M322.4 618.4L357.6 653.6M357.6 618.4L322.4 653.6" fill="none" stroke="#4a5c69" stroke-width="7"/>
+<path d="M134.0 700.0H209.0L222.0 713.0V788.0H147.0L134.0 775.0Z" fill="#e4ebf0" stroke="#4a5c69" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M160.4 726.4L195.6 761.6M195.6 726.4L160.4 761.6" fill="none" stroke="#4a5c69" stroke-width="7"/>
+<path d="M242.0 700.0H317.0L330.0 713.0V788.0H255.0L242.0 775.0Z" fill="#e4ebf0" stroke="#4a5c69" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M268.4 726.4L303.6 761.6M303.6 726.4L268.4 761.6" fill="none" stroke="#4a5c69" stroke-width="7"/>
+<path d="M486 70H712L746 104V330H520L486 296Z" fill="#ffffff" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/>
+<path d="M486 90V280" stroke="#1aa6df" stroke-width="10" stroke-linecap="butt"/>
+<g transform="translate(616 200) scale(1.4)"><path d="M-58 -48H40L58 -30V48H-40L-58 30Z" fill="#1aa6df" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/><path d="M-44 34L-12 -8L8 18L24 0L44 34" fill="none" stroke="#fff" stroke-width="6"/></g>
+<path d="M479.0 388.0H584.0L603.0 407.0V512.0H498.0L479.0 493.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<path d="M516.2 450L534.8 469.8L565.8 430.2" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M629.0 388.0H734.0L753.0 407.0V512.0H648.0L629.0 493.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<path d="M666.2 450L684.8 469.8L715.8 430.2" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M466 560H766" stroke="#4a5c69" stroke-width="4" stroke-dasharray="14 12"/>
+<path d="M572.0 592.0H647.0L660.0 605.0V680.0H585.0L572.0 667.0Z" fill="#e4ebf0" stroke="#4a5c69" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M598.4 618.4L633.6 653.6M633.6 618.4L598.4 653.6" fill="none" stroke="#4a5c69" stroke-width="7"/>
+<path d="M870 70H1096L1130 104V330H904L870 296Z" fill="#ffffff" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/>
+<path d="M870 90V280" stroke="#1aa6df" stroke-width="10" stroke-linecap="butt"/>
+<g transform="translate(1000 200) scale(1.4)"><path d="M-48 -7.0V7.0" stroke="#1aa6df" stroke-width="10"/><path d="M-28 -20.0V20.0" stroke="#13212b" stroke-width="10"/><path d="M-8 -32.0V32.0" stroke="#1aa6df" stroke-width="10"/><path d="M12 -17.0V17.0" stroke="#13212b" stroke-width="10"/><path d="M32 -26.0V26.0" stroke="#1aa6df" stroke-width="10"/><path d="M52 -10.0V10.0" stroke="#13212b" stroke-width="10"/></g>
+<path d="M938.0 388.0H1043.0L1062.0 407.0V512.0H957.0L938.0 493.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter"/>
+<path d="M975.2 450L993.8 469.8L1024.8 430.2" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M850 560H1150" stroke="#4a5c69" stroke-width="4" stroke-dasharray="14 12"/>
+<path d="M956.0 592.0H1031.0L1044.0 605.0V680.0H969.0L956.0 667.0Z" fill="#e4ebf0" stroke="#4a5c69" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M982.4 618.4L1017.6 653.6M1017.6 618.4L982.4 653.6" fill="none" stroke="#4a5c69" stroke-width="7"/>
+<path d="M1254 70H1480L1514 104V330H1288L1254 296Z" fill="#ffffff" stroke="#13212b" stroke-width="6" stroke-linejoin="miter"/>
+<path d="M1254 90V280" stroke="#1aa6df" stroke-width="10" stroke-linecap="butt"/>
+<g transform="translate(1384 200) scale(1.4)"><path d="M-24 -38L-58 0L-24 38M24 -38L58 0L24 38" fill="none" stroke="#13212b" stroke-width="10"/><path d="M10 -46L-10 46" fill="none" stroke="#1aa6df" stroke-width="9"/></g>
+<path d="M1322.0 388.0H1427.0L1446.0 407.0V512.0H1341.0L1322.0 493.0Z" fill="#ffffff" stroke="#13212b" stroke-width="5" stroke-linejoin="miter" stroke-dasharray="14 10"/>
+<path d="M1359.2 450L1377.8 469.8L1408.8 430.2" fill="none" stroke="#1aa6df" stroke-width="8"/>
+<path d="M1234 560H1534" stroke="#4a5c69" stroke-width="4" stroke-dasharray="14 12"/>
+<path d="M1340.0 592.0H1415.0L1428.0 605.0V680.0H1353.0L1340.0 667.0Z" fill="#e4ebf0" stroke="#4a5c69" stroke-width="4" stroke-linejoin="miter"/>
+<path d="M1366.4 618.4L1401.6 653.6M1401.6 618.4L1366.4 653.6" fill="none" stroke="#4a5c69" stroke-width="7"/>
+</g>
+</svg>

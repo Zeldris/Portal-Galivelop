@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="576" viewBox="0 0 1600 576" lang="es">
+<!-- Lo que tardan Llama 3.1 y Mistral Nemo por turno, y FLUX.2 y FLUX.3 por imagen. Idioma: es. Lo dibuja scripts/diagramas/diario-modelos.py: no se edita a mano. -->
+<defs><pattern id="rejilla" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#eef3f6" stroke-width="2"/></pattern></defs>
+<rect width="1600" height="576" fill="#fbfcfd"/>
+<rect width="1600" height="576" fill="url(#rejilla)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<text x="64" y="76" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="44" font-weight="800" fill="#13212b" stroke="none">Narrar · tiempo por turno</text>
+<text x="64" y="146" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">Llama 3.1 8B</text>
+<path d="M464 112h194v48h-194z" fill="#1aa6df" stroke="#13212b" stroke-width="4" stroke-linejoin="miter"/>
+<text x="682" y="146" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">~55 s</text>
+<text x="64" y="218" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">Mistral Nemo 12B</text>
+<path d="M464 184h640v48h-640z" fill="#4a5c69" stroke="#13212b" stroke-width="4" stroke-linejoin="miter"/>
+<text x="1128" y="218" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">181 s</text>
+<text x="64" y="340" font-family="'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif" font-size="44" font-weight="800" fill="#13212b" stroke="none">Imágenes · tiempo por imagen</text>
+<text x="64" y="410" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">FLUX.2 klein 4B</text>
+<path d="M464 376h43v48h-43z" fill="#1aa6df" stroke="#13212b" stroke-width="4" stroke-linejoin="miter"/>
+<text x="531" y="410" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">referencia</text>
+<text x="64" y="482" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">FLUX.3 klein</text>
+<path d="M464 448h640v48h-640z" fill="#4a5c69" stroke="#13212b" stroke-width="4" stroke-linejoin="miter"/>
+<text x="1128" y="482" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="30" font-weight="600" fill="#13212b" stroke="none">~15 veces · 59 min</text>
+</g>
+</svg>
