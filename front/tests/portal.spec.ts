@@ -68,6 +68,37 @@ for (const p of PAGINAS) {
 
 // Colores forzados (Windows Alto contraste): el foco de un campo era un `box-shadow` con `outline: none`, que el
 // navegador descarta; el contorno tiene que seguir ahí.
+// Ninguna página se sale de la pantalla en móvil (2026-12-17: los filtros de /diario medían 484 px a 390 y dejaban
+// ampliar). Antes solo se probaban tres páginas. Las rutas son las de `PAGINAS` de tools/qa/medir-paginas.cjs: una
+// ruta nueva se añade en las dos. A 320 px es el reflow de WCAG 1.4.10.
+const RUTAS_SIN_DESBORDE = [
+  '',
+  'proyectos',
+  'proyectos/tarkor',
+  'novedades',
+  'equipo',
+  'equipo/alvaro-garcia-grana',
+  'descargas',
+  'diario',
+  'diario/railes-no-solo-instrucciones',
+  'participa/proponer',
+  'participa/unirse',
+  'muro',
+  'aviso-legal',
+];
+for (const idioma of ['', 'gl/', 'en/']) {
+  for (const ruta of RUTAS_SIN_DESBORDE) {
+    test(`sin desborde en móvil: /${idioma}${ruta} a 390 y 320 px`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'chromium-movil', 'solo el proyecto móvil');
+      for (const ancho of [390, 320]) {
+        await page.setViewportSize({ width: ancho, height: 844 });
+        await gotoStable(page, idioma + ruta);
+        await expectNoOverflow(page);
+      }
+    });
+  }
+}
+
 test('proponer: el foco de un campo se ve con colores forzados', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
   await gotoStable(page, 'participa/proponer');

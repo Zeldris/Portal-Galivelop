@@ -234,6 +234,10 @@ Una ruta nueva toca siempre los mismos sitios; al hacer `/productos` se olvidaro
   solo lleva título y descripción (se olvidó con los textos legales, 2026-10-31).
 - `PAGINAS` de `tools/qa/medir-paginas.cjs`, para que `npm run medir` la mida; si trae una rejilla nueva, sus
   columnas en `COLUMNAS` del mismo archivo.
+- `RUTAS_SIN_DESBORDE` de `front/tests/portal.spec.ts`: la prueba que falla si la página se sale de la pantalla a 390 o
+  320 px en es, gl y en (el `pre-push` y el CI la corren). Se añadió el 2026-12-17: el desborde de los filtros de
+  `/diario` se coló porque esa prueba solo cubría tres páginas. **Una rejilla con `grid`/`flex` que contenga una fila
+  desplazable (`overflow-x: auto`) necesita `minmax(0, 1fr)` o `min-width: 0` en la columna.**
 - Claves en `src/i18n/textos.ts` en los tres idiomas; un componente que usan dos páginas, en `src/components/`.
 - Si cambia la portada, también las metas de `index.html` y el README.
 
