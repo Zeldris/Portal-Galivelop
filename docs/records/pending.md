@@ -4,6 +4,13 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **URLs traducidas (2026-12-17, la persona dijo «sí» y «aparte»):** hoy solo el prefijo cambia (`/gl/`, `/en/`); los
+  segmentos fijos van en castellano (`/en/proyectos/`, `/en/participa/proponer`, `/gl/aviso-legal`). Hacer en rama
+  propia: diseño corto de la tabla de segmentos por idioma (proyectos/proxectos/projects, equipo/equipo/team, diario,
+  descargas/descargas/downloads, participa/participa/participate, proponer/propor/propose, unirse/unirse/join,
+  aviso-legal/aviso-legal/legal-notice…), slugs de contenido sin tocar, redirección desde las URLs actuales (ya
+  indexadas), `hreflang`, sitemap, `src/rutas.ts`, `App.tsx`, `paginas-estaticas.mjs` y el cambio de idioma a la misma
+  página. Riesgo alto del proyecto: pasa por `gw-seo` y por la persona antes de `main`.
 - **Leves de la revisión de bloque** (origin/main..8f9c5a3, 2026-12-15; ninguno grave ni medio):
   (1) `scripts/paginas-estaticas.mjs` ~186: título y descripción estáticos de /descargas dicen «Pronto, Galivelop
   Marketplace…» y la página ya lo enlaza en beta (mismo hallazgo que (2) de /descargas).
