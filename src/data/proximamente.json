@@ -62,9 +62,9 @@
       "total": 6
     },
     "siguiente": {
-      "es": "la terminal dentro de la aplicación",
-      "gl": "a terminal dentro da aplicación",
-      "en": "the terminal inside the application"
+      "es": "abrir un repo y ver su carpeta de trabajo",
+      "gl": "abrir un repo e ver o seu cartafol de traballo",
+      "en": "opening a repo and browsing its files"
     },
     "codigo": "https://github.com/Zeldris/galivelop-ade",
     "imagen": "proyectos/galivelop-ade/proxima.webp"
@@ -106,13 +106,13 @@
       "en": "When one repo needs something from another, it asks here: the message is kept, reaches its destination and is tracked until it is closed."
     },
     "fases": {
-      "hechas": 4,
+      "hechas": 6,
       "total": 10
     },
     "siguiente": {
-      "es": "pedir activos con sus archivos",
-      "gl": "pedir activos cos seus ficheiros",
-      "en": "ordering assets with their files"
+      "es": "más canales: propuestas al flujo y consultas a otro repo",
+      "gl": "máis canles: propostas ao fluxo e consultas a outro repo",
+      "en": "more channels: proposals to the workflow and queries to another repo"
     },
     "codigo": "https://github.com/Zeldris/galivelop-shared-dealer",
     "imagen": "proyectos/galivelop-shared-dealer/proxima.webp"

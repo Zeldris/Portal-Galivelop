@@ -189,6 +189,10 @@
       "destino": "ignorar",
       "motivo": "es este portal"
     },
+    "Zeldris/freya": {
+      "destino": "ignorar",
+      "motivo": "colaboración en un repo de terceros (fork de la biblioteca Freya); no es un proyecto del taller (la persona, 2026-12-19)"
+    },
     "Zeldris/Zeldris": {
       "destino": "ignorar",
       "motivo": "README del perfil de GitHub"
