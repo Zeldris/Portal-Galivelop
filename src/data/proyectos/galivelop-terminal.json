@@ -7,7 +7,7 @@
   "tipo": "herramienta",
   "acento": "#6C5CE7",
   "icono": "proyectos/galivelop-terminal/icono.svg",
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-19",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -19,9 +19,9 @@
     "en": "Your terminal, at a glance."
   },
   "resumen": {
-    "es": "GVTerm (Galivelop Terminal) pone a la vista, dentro de Claude Code, lo que antes había que preguntar: en qué proyecto y rama estás, qué modelo trabaja, cuánto contexto queda, qué hacen los subagentes y cómo va el CI. Son un mod, un instalador de escritorio y unos temas de color para tu terminal.",
-    "gl": "GVTerm (Galivelop Terminal) pon á vista, dentro de Claude Code, o que antes había que preguntar: en que proxecto e rama estás, que modelo traballa, canto contexto queda, que fan os subagentes e como vai o CI. Son un mod, un instalador de escritorio e uns temas de cor para o teu terminal.",
-    "en": "GVTerm (Galivelop Terminal) puts in view, inside Claude Code, what you used to have to ask: which project and branch you are on, which model is working, how much context is left, what the subagents are doing and how the CI is going. It is a mod, a desktop installer and colour themes for your terminal."
+    "es": "GVTerm (Galivelop Terminal) pone a la vista, dentro de Claude Code, lo que antes había que preguntar: en qué proyecto y rama estás, qué modelo trabaja, cuánto contexto queda, qué hacen los subagentes, cómo va el CI y, en Linux, cómo va la máquina y qué procesos cuelgan de la sesión. Son un mod, un instalador de escritorio y unos temas de color para tu terminal.",
+    "gl": "GVTerm (Galivelop Terminal) pon á vista, dentro de Claude Code, o que antes había que preguntar: en que proxecto e rama estás, que modelo traballa, canto contexto queda, que fan os subaxentes, como vai o CI e, en Linux, como vai a máquina e que procesos colgan da sesión. Son un mod, un instalador de escritorio e uns temas de cor para o teu terminal.",
+    "en": "GVTerm (Galivelop Terminal) puts in view, inside Claude Code, what you used to have to ask: which project and branch you are on, which model is working, how much context is left, what the subagents are doing, how the CI is going and, on Linux, how the machine is doing and which processes hang from the session. It is a mod, a desktop installer and colour themes for your terminal."
   },
   "seo": {
     "descripcion": {
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v1.2.5 · próxima: los datos de la máquina",
-    "gl": "En desenvolvemento · v1.2.5 · próxima: os datos da máquina",
-    "en": "In development · v1.2.5 · next: machine data"
+    "es": "En desarrollo · v1.4.2 · próxima: el ecosistema Galivelop",
+    "gl": "En desenvolvemento · v1.4.2 · próxima: o ecosistema Galivelop",
+    "en": "In development · v1.4.2 · next: the Galivelop ecosystem"
   },
   "etiquetas": [
     "Claude Code",
@@ -67,32 +67,32 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.2.5",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.4.2",
       "etiqueta": {
-        "es": "Ver la versión 1.2.5",
-        "gl": "Ver a versión 1.2.5",
-        "en": "View version 1.2.5"
+        "es": "Ver la versión 1.4.2",
+        "gl": "Ver a versión 1.4.2",
+        "en": "View version 1.4.2"
       }
     }
   ],
   "descargas": {
-    "version": "1.2.5",
-    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/SHA256SUMS",
+    "version": "1.4.2",
+    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.4.2/SHA256SUMS",
     "archivos": [
       {
         "sistema": "linux",
         "formato": "appimage",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/galivelop-terminal-linux.AppImage"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.4.2/galivelop-terminal-linux.AppImage"
       },
       {
         "sistema": "linux",
         "formato": "deb",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/galivelop-terminal-linux.deb"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.4.2/galivelop-terminal-linux.deb"
       },
       {
         "sistema": "windows",
         "formato": "exe",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.2.5/galivelop-terminal-windows.exe",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.4.2/galivelop-terminal-windows.exe",
         "nota": {
           "es": "Windows puede avisar con SmartScreen porque el instalador aún no está firmado. Puedes comprobar su suma SHA256 antes de abrirlo.",
           "gl": "Windows pode avisar con SmartScreen porque o instalador aínda non está asinado. Podes comprobar a súa suma SHA256 antes de abrilo.",
@@ -110,9 +110,9 @@
       "en": "Working with Claude Code in the terminal leaves many things you cannot see at a glance: how much context is left, which model is answering, what the subagents are doing, how much they have spent, or whether the branch’s CI is green. To find out, you had to ask or go and look somewhere else."
     },
     {
-      "es": "GVTerm es un mod: código que corre dentro de tu sesión de Claude Code y dibuja una línea de estado bajo el prompt, un panel con /gvterm y una tabla del trabajo en segundo plano. El panel se abre a ventana entera o en un resumen de una fila, y en un repositorio con Galivelop-workflow enseña el flujo. Está en castellano o en inglés, según el idioma del sistema.",
-      "gl": "GVTerm é un mod: código que corre dentro da túa sesión de Claude Code e debuxa unha liña de estado baixo o prompt, un panel con /gvterm e unha táboa do traballo en segundo plano. O panel ábrese a ventá enteira ou nun resumo dunha fila, e nun repositorio con Galivelop-workflow ensina o fluxo. Está en castelán ou en inglés, segundo o idioma do sistema.",
-      "en": "GVTerm is a mod: code that runs inside your Claude Code session and draws a status line under the prompt, a panel with /gvterm and a background-work table. The panel opens full-window or as a one-row summary, and in a repository with Galivelop-workflow it shows the workflow. It speaks Spanish or English, depending on the system language."
+      "es": "GVTerm es un mod: código que corre dentro de tu sesión de Claude Code y dibuja una línea de estado bajo el prompt, un panel con /gvterm y una tabla del trabajo en segundo plano. El panel se abre a ventana entera o en un resumen de una fila, y en un repositorio con Galivelop-workflow enseña el flujo. En Linux también enseña la máquina y los procesos de la sesión. Está en castellano o en inglés, según el idioma del sistema.",
+      "gl": "GVTerm é un mod: código que corre dentro da túa sesión de Claude Code e debuxa unha liña de estado baixo o prompt, un panel con /gvterm e unha táboa do traballo en segundo plano. O panel ábrese a ventá enteira ou nun resumo dunha fila, e nun repositorio con Galivelop-workflow ensina o fluxo. En Linux tamén ensina a máquina e os procesos da sesión. Está en castelán ou en inglés, segundo o idioma do sistema.",
+      "en": "GVTerm is a mod: code that runs inside your Claude Code session and draws a status line under the prompt, a panel with /gvterm and a background-work table. The panel opens full-window or as a one-row summary, and in a repository with Galivelop-workflow it shows the workflow. On Linux it also shows the machine and the session's processes. It speaks Spanish or English, depending on the system language."
     },
     {
       "es": "El repositorio tiene tres piezas: el mod, un instalador de escritorio para Linux y Windows que lo instala y lo actualiza, y unos temas de color para seis emuladores de terminal. Como un mod no puede cambiar los colores del emulador, los temas van aparte y los aplica el instalador, o tú a mano.",
@@ -183,14 +183,14 @@
     {
       "icono": "chart",
       "titulo": {
-        "es": "Espera, flujo y modelos locales",
-        "gl": "Espera, fluxo e modelos locais",
-        "en": "Waiting, workflow and local models"
+        "es": "Espera, flujo, máquina y procesos",
+        "gl": "Espera, fluxo, máquina e procesos",
+        "en": "Waiting, workflow, machine and processes"
       },
       "texto": {
-        "es": "La línea de estado dice qué espera la sesión: un permiso, una pregunta o el límite de uso. El panel enseña el siguiente paso del flujo y los modelos de IA locales cargados.",
-        "gl": "A liña de estado di que espera a sesión: un permiso, unha pregunta ou o límite de uso. O panel ensina o seguinte paso do fluxo e os modelos de IA locais cargados.",
-        "en": "The status line says what the session is waiting for: a permission, a question or the usage limit. The panel shows the workflow’s next step and the loaded local AI models."
+        "es": "La línea de estado dice qué espera la sesión: un permiso, una pregunta o el límite de uso. El panel enseña el siguiente paso del flujo y los modelos de IA locales cargados; en Linux, también la máquina y los procesos.",
+        "gl": "A liña de estado di que espera a sesión: un permiso, unha pregunta ou o límite de uso. O panel ensina o seguinte paso do fluxo e os modelos de IA locais cargados; en Linux, tamén a máquina e os procesos.",
+        "en": "The status line says what the session is waiting for: a permission, a question or the usage limit. The panel shows the workflow’s next step and the loaded local AI models; on Linux, also the machine and the processes."
       }
     },
     {
@@ -292,9 +292,9 @@
         "en": "What the mod shows"
       },
       "intro": {
-        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.2.5.",
-        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.2.5.",
-        "en": "What shows in your Claude Code session today, as of version 1.2.5."
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.4.2.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.4.2.",
+        "en": "What shows in your Claude Code session today, as of version 1.4.2."
       },
       "items": [
         {
@@ -376,9 +376,33 @@
             "en": "Local AI models"
           },
           "texto": {
-            "es": "Los cargados en Ollama, llama.cpp o LM Studio, con su modelo y, si la sesión los usó desde un shell, lo que hacen. Aún por ver con un Ollama real.",
-            "gl": "Os cargados en Ollama, llama.cpp ou LM Studio, co seu modelo e, se a sesión os usou desde un shell, o que fan. Aínda por ver cun Ollama real.",
-            "en": "Those loaded in Ollama, llama.cpp or LM Studio, with their model and, if the session used them from a shell, what they do. Still to see with a real Ollama."
+            "es": "Los cargados en Ollama, llama.cpp o LM Studio, con su modelo, la memoria que usan (gráfica y RAM) y cuándo se descargan, y, si la sesión los usó desde un shell, lo que hacen. Aún por ver con un Ollama real.",
+            "gl": "Os cargados en Ollama, llama.cpp ou LM Studio, co seu modelo, a memoria que usan (gráfica e RAM) e cando se descargan, e, se a sesión os usou desde un shell, o que fan. Aínda por ver cun Ollama real.",
+            "en": "Those loaded in Ollama, llama.cpp or LM Studio, with their model, the memory they use (graphics and RAM) and when they unload and, if the session used them from a shell, what they do. Still to be seen with a real Ollama."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Máquina",
+            "gl": "Máquina",
+            "en": "Machine"
+          },
+          "texto": {
+            "es": "En Linux: memoria, disco, batería, red y gráfica, con aviso cuando algo va justo o falla. En Windows aún no.",
+            "gl": "En Linux: memoria, disco, batería, rede e gráfica, con aviso cando algo vai xusto ou falla. En Windows aínda non.",
+            "en": "On Linux: memory, disk, battery, network and graphics card, with a mark when something is running low or fails. Not on Windows yet."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Procesos",
+            "gl": "Procesos",
+            "en": "Processes"
+          },
+          "texto": {
+            "es": "En Linux: lo que cuelga de Claude Code y los servicios de IA conocidos, con memoria, procesador y tiempo; el pico de memoria de cada tarea al acabar; y el paso, el tiempo y el tamaño de la carpeta de la comprobación en curso. En Windows aún no.",
+            "gl": "En Linux: o que colga de Claude Code e os servizos de IA coñecidos, con memoria, procesador e tempo; o pico de memoria de cada tarefa ao rematar; e o paso, o tempo e o tamaño do cartafol da comprobación en curso. En Windows aínda non.",
+            "en": "On Linux: what hangs from Claude Code and the known AI services, with memory, processor and time; the memory peak of each task when it ends; and the step, time and folder size of the check in progress. Not on Windows yet."
           }
         }
       ]
@@ -682,15 +706,51 @@
         "gl": "A máquina",
         "en": "The machine"
       },
-      "estado": "curso",
+      "estado": "hecho",
       "detalle": {
-        "es": "Memoria, disco, batería, red y gráfica en el panel y en la línea de estado.",
-        "gl": "Memoria, disco, batería, rede e gráfica no panel e na liña de estado.",
-        "en": "Memory, disk, battery, network and graphics card in the panel and the status line."
+        "es": "En Linux, memoria, disco, batería, red y gráfica en el panel y en la línea de estado, y la memoria de cada modelo de IA local. Falta verlo en pantalla.",
+        "gl": "En Linux, memoria, disco, batería, rede e gráfica no panel e na liña de estado, e a memoria de cada modelo de IA local. Falta velo en pantalla.",
+        "en": "On Linux, memory, disk, battery, network and graphics card in the panel and the status line, and the memory of each local AI model. Still to be seen on screen."
+      }
+    },
+    {
+      "version": "1.4",
+      "nombre": {
+        "es": "Procesos en segundo plano",
+        "gl": "Procesos en segundo plano",
+        "en": "Background processes"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "En Linux, la vista de procesos enseña lo que cuelga de Claude Code (memoria, procesador y tiempo), el pico de memoria de cada tarea al acabar y el avance de la comprobación en curso. Windows, aún no. Falta verlo en pantalla.",
+        "gl": "En Linux, a vista de procesos ensina o que colga de Claude Code (memoria, procesador e tempo), o pico de memoria de cada tarefa ao rematar e o avance da comprobación en curso. Windows, aínda non. Falta velo en pantalla.",
+        "en": "On Linux, the processes view shows what hangs from Claude Code (memory, processor and time), the memory peak of each task when it ends and the progress of the check in progress. Windows, not yet. Still to be seen on screen."
+      }
+    },
+    {
+      "version": "1.5",
+      "nombre": {
+        "es": "Ecosistema Galivelop",
+        "gl": "Ecosistema Galivelop",
+        "en": "Galivelop ecosystem"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "El buzón de gvsd, la cola de grun y los servicios de imágenes y voz, a la vista en el panel.",
+        "gl": "O buzón de gvsd, a cola de grun e os servizos de imaxes e voz, á vista no panel.",
+        "en": "The gvsd inbox, the grun queue and the image and voice services, in view in the panel."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-17",
+      "texto": {
+        "es": "Versiones 1.3.0 a 1.4.2: en Linux, el panel enseña cómo va la máquina (memoria, disco, batería, red y gráfica) y la memoria que usa cada modelo de IA local; hay una vista de procesos con lo que cuelga de Claude Code; y mientras corre una comprobación se ve su avance. Falta verlo en pantalla y Windows aún no lo tiene.",
+        "gl": "Versións 1.3.0 a 1.4.2: en Linux, o panel ensina como vai a máquina (memoria, disco, batería, rede e gráfica) e a memoria que usa cada modelo de IA local; hai unha vista de procesos co que colga de Claude Code; e mentres corre unha comprobación vese o seu avance. Falta velo en pantalla e Windows aínda non o ten.",
+        "en": "Versions 1.3.0 to 1.4.2: on Linux, the panel shows how the machine is doing (memory, disk, battery, network and graphics card) and the memory each local AI model uses; there is a processes view with what hangs from Claude Code; and while a check runs you can see its progress. Still to be seen on screen, and Windows does not have it yet."
+      }
+    },
     {
       "fecha": "2026-12-14",
       "texto": {
@@ -794,14 +854,6 @@
         "gl": "Publicada a versión 0.2.0: o mod fala como o glosario e viste a paleta Galivelop, cunha icona en cada estado.",
         "en": "Version 0.2.0 published: the mod speaks like the glossary and wears the Galivelop palette, with an icon on every status."
       }
-    },
-    {
-      "fecha": "2026-12-04",
-      "texto": {
-        "es": "Publicada la versión 0.1.0: el repositorio se parte en mod, instalador y temas, y llega el instalador de escritorio para Linux y Windows.",
-        "gl": "Publicada a versión 0.1.0: o repositorio pártese en mod, instalador e temas, e chega o instalador de escritorio para Linux e Windows.",
-        "en": "Version 0.1.0 published: the repository splits into mod, installer and themes, and the desktop installer for Linux and Windows arrives."
-      }
     }
   ],
   "cifras": [
@@ -838,7 +890,7 @@
       }
     },
     {
-      "valor": "7 / 8",
+      "valor": "9 / 10",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",
