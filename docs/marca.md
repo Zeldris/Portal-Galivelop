@@ -561,6 +561,13 @@ puede servir de partida.
 | 74  | **OG de Tarkor en oro** (q1438 recoloreado, entregado)                     | 1200×630, tercio izquierdo de agua tranquila; los dos colmillos de marfil atados (q1438) con el acento `#b8862b` donde iba el naranja | `tools/og/fuentes/tarkor/og-base.png` (sustituye a la q1438) |
 | 75  | **Icono de Galivelop Marketplace** (por código, sin q, entregado)          | SVG 512, línea simple, `#1a85c8`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-marketplace/icono.svg` e `iconoPropio`                                   | Icono de lucide (`globe`)  | Monograma GVMK de su marca (trazo 12/128), en línea; `GV` arriba y `MK` debajo, más pequeño |
 | 76  | **Tarjeta de Galivelop Marketplace** (q2069, entregado)        | Igual que la 42; acento `#1a85c8` (celeste)                                     | `public/proyectos/galivelop-marketplace/proxima.webp` e `imagen` de su entrada                       | Celeste plano con isobatas | Un muelle con cajas selladas y una balanza, junto a una baliza con el banderín en el acento (grabado) |
+| 77  | **Portada de Galivelop Share Dealer**       | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#4391d7` | `public/proyectos/galivelop-shared-dealer/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | La tarjeta (q2024)         | El faro de práctico de su tarjeta, más grande, en un muelle a la derecha, con las dos boyas unidas por un cabo y la botella con mensaje pasando de una a otra; banderín en el acento (grabado sobre el mar q1670; sin texto) |
+| 78  | **OG de Galivelop Share Dealer**            | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-shared-dealer/og-base.png` y `node tools/og/traducir.mjs galivelop-shared-dealer --es` | La portada                 | El faro con su banderín, a la derecha, y la botella con el mensaje junto a una boya (grabado) |
+
+Filas 77-78 (2026-12-20): Galivelop Share Dealer pasa de próximamente a ficha (la persona, 2026-12-20). Ficha y guion
+preparados en `docs/records/pendiente-galivelop-shared-dealer/`; se publican cuando lleguen estas dos imágenes. Pedido:
+`docs/records/pedido-generador-2026-12-20.md`. El acento `#4391d7` da 3,26:1 sobre el papel claro: el portal deriva su
+tono «hondo» (`tonosAcento`); sobre el oscuro pasa (5,41:1).
 
 Filas 57-61 (2026-12-04): Galivelop Terminal y Galivelop Voice Generator pasan a ficha. Pedido:
 `docs/records/pedido-generador-2026-12-04.md`, que repite las filas 38-39 de Model Atlas con su acento actual

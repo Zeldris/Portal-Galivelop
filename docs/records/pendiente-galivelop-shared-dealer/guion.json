@@ -1,0 +1,224 @@
+{
+  "pagina": "/proyectos/galivelop-shared-dealer",
+  "audio": [],
+  "narra": "2026-12-20",
+  "notas": [
+    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «Share Dealer» a la inglesa (share díler); «GVSDealer» letra a letra y luego «dealer», «ge-uve-ese-díler»; «Python» a la inglesa (páizon); «Rust» a la inglesa (rast); «Freya» (fréi-a); «skills» a la inglesa (eskils); «Windows» a la inglesa (uíndous); «repo» (rrépo). «gvsd» no se lee en voz alta: el guion dice «la orden». «MIT» no se lee.",
+    "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran. Solo «vistazo» lleva número de versión; «avance» no lleva ninguno.",
+    "Envejece con cada versión (hoy la cero punto seis punto cero publicada; lo siguiente, más canales) y con las pruebas reales pendientes (cambio de contrato con dos personas, el vigía y los archivos en Windows). Sin número de tests ni de repos conectados."
+  ],
+  "trozos": [
+    {
+      "seccion": "cabecera",
+      "es": "¿Y si un repositorio pudiera pedirle algo a otro sin que tú hagas de mensajero? Eso es Galivelop Share Dealer, o GVSDealer: un buzón común donde el mensaje se guarda, llega a su destino y se sigue hasta cerrarlo. Es código abierto.",
+      "gl": "E se un repositorio puidese pedirlle algo a outro sen que ti fagas de mensaxeiro? Iso é Galivelop Share Dealer, ou GVSDealer: un buzón común onde a mensaxe se garda, chega ao seu destino e se segue ata pechala. É código aberto.",
+      "en": "What if one repository could ask another for something without you playing messenger? That is Galivelop Share Dealer, or GVSDealer: a shared mailbox where the message is kept, reaches its destination and is tracked until it is closed. It is open source."
+    },
+    {
+      "seccion": "vistazo",
+      "es": "¿En qué punto está? Está en desarrollo, en beta y con el código abierto. La última versión publicada es la cero punto seis punto cero, del diecinueve de diciembre: un repo puede avisar de un cambio de contrato a todos los que lo usan, y cada uno responde. Antes llegaron los equipos, las peticiones con archivos y la aplicación que trabaja sola. Lo siguiente son más canales: propuestas al flujo de trabajo y consultas a otro repo. Y faltan cosas importantes, y lo contamos igual: probar un cambio de contrato con dos personas de verdad, el vigía en una máquina real y los archivos en Windows. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, en beta e co código aberto. A última versión publicada é a cero punto seis punto cero, do dezanove de decembro: un repo pode avisar dun cambio de contrato a todos os que o usan, e cada un responde. Antes chegaron os equipos, as peticións con ficheiros e a aplicación que traballa soa. O seguinte son máis canles: propostas ao fluxo de traballo e consultas a outro repo. E faltan cousas importantes, e contámolo igual: probar un cambio de contrato con dúas persoas de verdade, a vixía nunha máquina real e os ficheiros en Windows. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, in beta and with open code. The latest published version is zero point six point zero, from the nineteenth of December: a repo can announce a contract change to everyone who uses it, and each one answers. Before that came teams, requests with files and the app that works on its own. Next come more channels: proposals to the workflow and queries to another repo. Important things are still missing, and we tell you anyway: trying a contract change with two real people, the watcher on a real machine and the files on Windows. What changed most recently is in the What's new section, further down."
+    },
+    {
+      "seccion": "resumen",
+      "es": "Cuando trabajas con varios repositorios, las peticiones viajan en archivos sueltos o en issues, y tú acabas copiando mensajes de una sesión a otra. Y se pierden, porque nadie da acuse. GVSDealer es el sitio común. Un repo deja un mensaje para otro, el destino lo encuentra al empezar su sesión, y el estado se sigue hasta cerrarlo. Hay peticiones con seguimiento, y cuatro canales: petición, aviso, anuncio y cambio de contrato. Las entregas pueden traer archivos, que se comprueban antes de guardarlos. Hay equipos, con permisos por correo. Hay skills para que los agentes lo usen solos. Y hay una aplicación de escritorio para ti. Se usa así. Instalas la aplicación. Preparas el repo de datos. Das de alta tus repos y envías la primera petición. Y recibes, aceptas y sigues.",
+      "gl": "Cando traballas con varios repositorios, as peticións viaxan en ficheiros soltos ou en issues, e ti acabas copiando mensaxes dunha sesión a outra. E pérdense, porque ninguén dá acuse. GVSDealer é o sitio común. Un repo deixa unha mensaxe para outro, o destino atópaa ao comezar a súa sesión, e o estado séguese ata pechala. Hai peticións con seguimento, e catro canles: petición, aviso, anuncio e cambio de contrato. As entregas poden traer ficheiros, que se comproban antes de gardalos. Hai equipos, con permisos por correo. Hai skills para que os axentes o usen sós. E hai unha aplicación de escritorio para ti. Úsase así. Instalas a aplicación. Preparas o repo de datos. Das de alta os teus repos e envías a primeira petición. E recibes, aceptas e segues.",
+      "en": "When you work with several repositories, requests travel in loose files or issues, and you end up copying messages from one session to another. And they get lost, because nobody acknowledges. GVSDealer is the shared place. One repo leaves a message for another, the target finds it when its session starts, and the state is tracked until it is closed. There are requests that are tracked, and four channels: request, notice, announcement and contract change. Deliveries can bring files, which are checked before being saved. There are teams, with e-mail permissions. There are skills so agents use it on their own. And there is a desktop app for you. You use it like this. You install the app. You prepare the data repo. You register your repos and send the first request. And you receive, accept and follow.",
+      "enfoques": [
+        {
+          "frase": "peticiones con seguimiento",
+          "gl": "peticións con seguimento",
+          "en": "requests that are tracked",
+          "ver": "caracteristica-peticiones-con-seguimiento"
+        },
+        {
+          "frase": "cuatro canales",
+          "gl": "catro canles",
+          "en": "four channels",
+          "ver": "caracteristica-cuatro-canales"
+        },
+        {
+          "frase": "Las entregas pueden traer archivos",
+          "gl": "As entregas poden traer ficheiros",
+          "en": "Deliveries can bring files",
+          "ver": "caracteristica-archivos-comprobados"
+        },
+        {
+          "frase": "Hay equipos",
+          "gl": "Hai equipos",
+          "en": "There are teams",
+          "ver": "caracteristica-equipos-y-permisos"
+        },
+        {
+          "frase": "Hay skills",
+          "gl": "Hai skills",
+          "en": "There are skills",
+          "ver": "caracteristica-skills-para-agentes"
+        },
+        {
+          "frase": "una aplicación de escritorio",
+          "gl": "unha aplicación de escritorio",
+          "en": "a desktop app",
+          "ver": "caracteristica-aplicacion-de-escritorio"
+        },
+        {
+          "frase": "Instalas la aplicación",
+          "gl": "Instalas a aplicación",
+          "en": "You install the app",
+          "ver": "paso-1"
+        },
+        {
+          "frase": "Preparas el repo de datos",
+          "gl": "Preparas o repo de datos",
+          "en": "You prepare the data repo",
+          "ver": "paso-2"
+        },
+        {
+          "frase": "Das de alta tus repos",
+          "gl": "Das de alta os teus repos",
+          "en": "You register your repos",
+          "ver": "paso-3"
+        },
+        {
+          "frase": "recibes, aceptas y sigues",
+          "gl": "recibes, aceptas e segues",
+          "en": "you receive, accept and follow",
+          "ver": "paso-4"
+        }
+      ]
+    },
+    {
+      "seccion": "afondo",
+      "es": "Si quieres ir a fondo, hay tres apartados. El primero explica los canales. El segundo cuenta cómo avanza una petición, de abierta a cerrada. Y el tercero dice lo que todavía no hemos probado.",
+      "gl": "Se queres ir ao fondo, hai tres apartados. O primeiro explica as canles. O segundo conta como avanza unha petición, de aberta a pechada. E o terceiro di o que aínda non probamos.",
+      "en": "If you want to go deeper, there are three sections. The first explains the channels. The second tells how a request moves along, from open to closed. And the third says what we have not tried yet.",
+      "enfoques": [
+        {
+          "frase": "El primero explica",
+          "gl": "O primeiro explica",
+          "en": "The first explains",
+          "ver": "ap-canales"
+        },
+        {
+          "frase": "El segundo cuenta",
+          "gl": "O segundo conta",
+          "en": "The second tells",
+          "ver": "ap-ciclo"
+        },
+        {
+          "frase": "el tercero dice",
+          "gl": "o terceiro di",
+          "en": "the third says",
+          "ver": "ap-limites"
+        }
+      ]
+    },
+    {
+      "seccion": "tecnica",
+      "es": "¿Y cómo está hecho? Los mensajes viven en un repositorio de datos aparte y privado, y GVSDealer nunca escribe en el repo de destino. Cada cambio es un evento que no se edita, y el estado se calcula leyéndolos en orden. Una escritura solo cuenta cuando está en el remoto: si el envío se rechaza, se rehace entera. Una sola orden, en Python y sin dependencias, es la única que lee y escribe los datos, y la aplicación, en Rust con Freya, solo pinta lo que ella devuelve. Y es la persona quien acepta o rechaza; el agente hace lo demás. Por el camino aprendimos que una petición sin acuse es una petición que nadie sabe si se leyó. Y que una versión vieja puede saltarse lo nuevo sin avisar.",
+      "gl": "E como está feito? As mensaxes viven nun repositorio de datos á parte e privado, e GVSDealer nunca escribe no repo de destino. Cada cambio é un evento que non se edita, e o estado calcúlase lendo os en orde. Unha escritura só conta cando está no remoto: se o envío se rexeita, refaise enteira. Unha soa orde, en Python e sen dependencias, é a única que le e escribe os datos, e a aplicación, en Rust con Freya, só pinta o que ela devolve. E é a persoa quen acepta ou rexeita; o axente fai o demais. Polo camiño aprendemos que unha petición sen acuse é unha petición que ninguén sabe se se leu. E que unha versión vella pode saltarse o novo sen avisar.",
+      "en": "And how is it built? Messages live in a separate, private data repository, and GVSDealer never writes to the target repo. Every change is an event that is never edited, and the state is computed by reading them in order. A write only counts once it is on the remote: if the push is rejected, it is redone whole. A single command, in Python and with no dependencies, is the only one that reads and writes the data, and the app, in Rust with Freya, only paints what it returns. And it is the person who accepts or rejects; the agent does the rest. Along the way we learned that a request with no acknowledgement is one nobody knows was read. And that an old version can skip the new without telling you.",
+      "enfoques": [
+        {
+          "frase": "viven en un repositorio de datos",
+          "gl": "viven nun repositorio de datos",
+          "en": "live in a separate, private data repository",
+          "ver": "decision-1"
+        },
+        {
+          "frase": "Cada cambio es un evento",
+          "gl": "Cada cambio é un evento",
+          "en": "Every change is an event",
+          "ver": "decision-2"
+        },
+        {
+          "frase": "Una escritura solo cuenta",
+          "gl": "Unha escritura só conta",
+          "en": "A write only counts",
+          "ver": "decision-3"
+        },
+        {
+          "frase": "en Python y sin dependencias",
+          "gl": "en Python e sen dependencias",
+          "en": "in Python and with no dependencies",
+          "ver": "decision-4"
+        },
+        {
+          "frase": "es la persona quien acepta",
+          "gl": "é a persoa quen acepta",
+          "en": "it is the person who accepts",
+          "ver": "decision-5"
+        }
+      ]
+    },
+    {
+      "seccion": "avance",
+      "es": "En el avance ves el camino. Está hecho lo básico: la primera beta, con sus peticiones, avisos y anuncios, y su aplicación. Después llegaron el pulido, la aplicación que trabaja sola y los equipos. Más tarde, las peticiones con archivos y los cambios de contrato. Lo que viene ahora son más canales: propuestas al flujo de trabajo y consultas a otro repo. Después, las integraciones con otras herramientas del taller. Y al final, el camino que cierra la beta. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Está feito o básico: a primeira beta, coas súas peticións, avisos e anuncios, e a súa aplicación. Despois chegaron o pulido, a aplicación que traballa soa e os equipos. Máis tarde, as peticións con ficheiros e os cambios de contrato. O que vén agora son máis canles: propostas ao fluxo de traballo e consultas a outro repo. Despois, as integracións con outras ferramentas do obradoiro. E ao final, o camiño que pecha a beta. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. The basics are done: the first beta, with its requests, notices and announcements, and its app. Then came the polish, the app that works on its own and teams. Later, requests with files and contract changes. What comes now are more channels: proposals to the workflow and queries to another repo. After that, the integrations with other workshop tools. And at the end, the road that closes the beta. Below is the news, week by week.",
+      "enfoques": [
+        {
+          "frase": "la primera beta",
+          "gl": "a primeira beta",
+          "en": "the first beta",
+          "ver": "hito-0-1-primera-beta"
+        },
+        {
+          "frase": "el pulido",
+          "gl": "o pulido",
+          "en": "the polish",
+          "ver": "hito-0-2-pulido"
+        },
+        {
+          "frase": "la aplicación que trabaja sola",
+          "gl": "a aplicación que traballa soa",
+          "en": "the app that works on its own",
+          "ver": "hito-0-3-la-app-trabaja-sola"
+        },
+        {
+          "frase": "los equipos",
+          "gl": "os equipos",
+          "en": "teams",
+          "ver": "hito-0-4-equipos"
+        },
+        {
+          "frase": "las peticiones con archivos",
+          "gl": "as peticións con ficheiros",
+          "en": "requests with files",
+          "ver": "hito-0-5-peticion-de-activos-con-archivos"
+        },
+        {
+          "frase": "los cambios de contrato",
+          "gl": "os cambios de contrato",
+          "en": "contract changes",
+          "ver": "hito-0-6-cambios-de-contrato"
+        },
+        {
+          "frase": "más canales",
+          "gl": "máis canles",
+          "en": "more channels",
+          "ver": "hito-0-7-mas-canales"
+        },
+        {
+          "frase": "las integraciones",
+          "gl": "as integracións",
+          "en": "the integrations",
+          "ver": "hito-0-8-integraciones"
+        },
+        {
+          "frase": "el camino que cierra la beta",
+          "gl": "o camiño que pecha a beta",
+          "en": "the road that closes the beta",
+          "ver": "hito-0-9-camino-a-la-1-0"
+        }
+      ]
+    },
+    {
+      "seccion": "participar",
+      "es": "Galivelop Share Dealer está abierto a colaboración, y el código es público. Si quieres aportar, aprender o simplemente saber más, escríbenos y te contamos cómo. Gracias por escuchar.",
+      "gl": "Galivelop Share Dealer está aberto a colaboración, e o código é público. Se queres achegar, aprender ou simplemente saber máis, escríbenos e contámosche como. Grazas por escoitar.",
+      "en": "Galivelop Share Dealer is open to collaboration, and the code is public. If you want to contribute, learn or simply find out more, write to us and we will tell you how. Thank you for listening."
+    }
+  ]
+}

@@ -1,0 +1,940 @@
+{
+  "slug": "galivelop-shared-dealer",
+  "nombre": "Galivelop Share Dealer",
+  "orden": 11,
+  "colaboracion": "abierta",
+  "estado": "desarrollo",
+  "tipo": "herramienta",
+  "acento": "#4391d7",
+  "icono": "proyectos/galivelop-shared-dealer/icono.svg",
+  "actualizado": "2026-12-20",
+  "categoria": {
+    "es": "Coordinación entre repositorios, con CLI y aplicación de escritorio",
+    "gl": "Coordinación entre repositorios, con CLI e aplicación de escritorio",
+    "en": "Coordination between repositories, with a CLI and a desktop app"
+  },
+  "lema": {
+    "es": "Un repo pide, otro responde, y nada se pierde.",
+    "gl": "Un repo pide, outro responde, e nada se perde.",
+    "en": "One repo asks, another answers, and nothing gets lost."
+  },
+  "resumen": {
+    "es": "GVSDealer (Galivelop Share Dealer) es el buzón común de tus repositorios: cuando uno necesita algo de otro, se lo pide aquí. El mensaje se guarda, llega al repo de destino cuando su agente empieza la sesión y se sigue hasta cerrarlo, con la persona decidiendo lo que importa. Son una orden, gvsd, unas skills para los agentes y una aplicación de escritorio.",
+    "gl": "GVSDealer (Galivelop Share Dealer) é o buzón común dos teus repositorios: cando un precisa algo doutro, pídello aquí. A mensaxe gárdase, chega ao repo de destino cando o seu axente comeza a sesión e séguese ata pechala, coa persoa decidindo o que importa. Son unha orde, gvsd, unhas skills para os axentes e unha aplicación de escritorio.",
+    "en": "GVSDealer (Galivelop Share Dealer) is the shared mailbox of your repositories: when one needs something from another, it asks here. The message is kept, reaches the target repo when its agent starts a session and is tracked until it is closed, with the person deciding what matters. It is a command, gvsd, some skills for the agents and a desktop app."
+  },
+  "seo": {
+    "descripcion": {
+      "es": "Coordina peticiones entre repositorios: guarda cada mensaje, lo entrega y sigue su estado. Orden gvsd y app de escritorio para Linux y Windows. Código abierto.",
+      "gl": "Coordina peticións entre repositorios: garda cada mensaxe, entrégaa e segue o seu estado. Orde gvsd e app de escritorio para Linux e Windows. Código aberto.",
+      "en": "Coordinates requests between repositories: stores each message, delivers it and tracks its state. gvsd command and desktop app for Linux, Windows. Open source."
+    }
+  },
+  "fase": {
+    "es": "En desarrollo · v0.6.0 · próxima: más canales",
+    "gl": "En desenvolvemento · v0.6.0 · próxima: máis canles",
+    "en": "In development · v0.6.0 · next: more channels"
+  },
+  "etiquetas": [
+    "CLI",
+    "Python",
+    "Rust",
+    "Freya",
+    "Git",
+    "Linux",
+    "Windows"
+  ],
+  "portada": {
+    "src": "proyectos/galivelop-shared-dealer/portada.webp",
+    "mini": "proyectos/galivelop-shared-dealer/portada-mini.webp",
+    "ancho": 1600,
+    "alto": 900,
+    "alt": {
+      "es": "Portada de Galivelop Share Dealer: un faro de práctico con banderín azul en un muelle sobre el mar grabado, y una botella con un mensaje que viaja entre boyas unidas por un cabo.",
+      "gl": "Portada de Galivelop Share Dealer: un faro de práctico con bandeirola azul nun peirao sobre o mar gravado, e unha botella cunha mensaxe que viaxa entre boias unidas por un cabo.",
+      "en": "Cover of Galivelop Share Dealer: a pilot lighthouse with a blue pennant on a pier over the engraved sea, and a bottle with a message travelling between buoys joined by a rope."
+    }
+  },
+  "enlaces": [
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-shared-dealer",
+      "etiqueta": {
+        "es": "Ver el código en GitHub",
+        "gl": "Ver o código en GitHub",
+        "en": "View the code on GitHub"
+      }
+    },
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-shared-dealer/releases/tag/v0.6.0",
+      "etiqueta": {
+        "es": "Ver la versión 0.6.0",
+        "gl": "Ver a versión 0.6.0",
+        "en": "View version 0.6.0"
+      }
+    }
+  ],
+  "descargas": {
+    "version": "0.6.0",
+    "sumas": "https://github.com/Zeldris/galivelop-shared-dealer/releases/download/v0.6.0/SHA256SUMS",
+    "archivos": [
+      {
+        "sistema": "linux",
+        "formato": "appimage",
+        "url": "https://github.com/Zeldris/galivelop-shared-dealer/releases/download/v0.6.0/gvsd-app_0.6.0_x86_64.AppImage"
+      },
+      {
+        "sistema": "linux",
+        "formato": "deb",
+        "url": "https://github.com/Zeldris/galivelop-shared-dealer/releases/download/v0.6.0/gvsd-app_0.6.0_amd64.deb"
+      },
+      {
+        "sistema": "windows",
+        "formato": "exe",
+        "url": "https://github.com/Zeldris/galivelop-shared-dealer/releases/download/v0.6.0/gvsd-app_0.6.0_x64-setup.exe",
+        "nota": {
+          "es": "Windows puede avisar con SmartScreen porque el instalador aún no está firmado. Puedes comprobar su suma SHA256 antes de abrirlo.",
+          "gl": "Windows pode avisar con SmartScreen porque o instalador aínda non está asinado. Podes comprobar a súa suma SHA256 antes de abrilo.",
+          "en": "Windows may warn you with SmartScreen because the installer is not signed yet. You can check its SHA256 sum before opening it."
+        }
+      }
+    ]
+  },
+  "galeria": [],
+  "capturas": [],
+  "descripcion": [
+    {
+      "es": "Cuando trabajas con varios repositorios, lo normal es que se pidan cosas con archivos sueltos, con filas de «por pedir» o con algún issue, y que tú acabes de mensajero, copiando el texto de una sesión a otra. Las peticiones se pierden porque el repo que debía atenderlas nunca da acuse, y nadie avisa cuando sale la versión que se esperaba.",
+      "gl": "Cando traballas con varios repositorios, o normal é que se pidan cousas con ficheiros soltos, con filas de «por pedir» ou con algún issue, e que ti acabes de mensaxeiro, copiando o texto dunha sesión a outra. As peticións piérdense porque o repo que debía atendelas nunca dá acuse, e ninguén avisa cando sae a versión que se esperaba.",
+      "en": "When you work with several repositories, requests usually travel as loose files, “to ask” rows or the odd issue, and you end up as the messenger, copying text from one session to another. Requests get lost because the repo that should handle them never acknowledges, and nobody says when the version you were waiting for comes out."
+    },
+    {
+      "es": "GVSDealer es el sitio común donde un repo deja un mensaje para otro. Se guarda en un repositorio git de datos, aparte y privado; el destino lo encuentra al empezar su sesión; y su estado se sigue hasta cerrarlo. Hay cuatro canales: la petición, que espera una entrega; el aviso, que espera un acuse; el anuncio de una versión; y el cambio de contrato. Aceptar o rechazar lo decide la persona, y GVSDealer nunca escribe en el repo de destino.",
+      "gl": "GVSDealer é o sitio común onde un repo deixa unha mensaxe para outro. Gárdase nun repositorio git de datos, á parte e privado; o destino atópao ao comezar a súa sesión; e o seu estado séguese ata pechalo. Hai catro canles: a petición, que espera unha entrega; o aviso, que espera un acuse; o anuncio dunha versión; e o cambio de contrato. Aceptar ou rexeitar decídeo a persoa, e GVSDealer nunca escribe no repo de destino.",
+      "en": "GVSDealer is the shared place where one repo leaves a message for another. It is kept in a separate, private git data repository; the target finds it when its session starts; and its state is tracked until it is closed. There are four channels: the request, which awaits a delivery; the notice, which awaits an acknowledgement; the announcement of a version; and the contract change. Accepting or rejecting is up to the person, and GVSDealer never writes to the target repo."
+    },
+    {
+      "es": "Son tres piezas. La orden gvsd, en Python y sin dependencias, que guarda y lee todo y habla en JSON cuando se le pide. Unas skills, para que los agentes envíen y reciban sin preguntarte cómo. Y una aplicación de escritorio, en Rust con Freya, para Linux y Windows: enseña tu buzón, deja aceptar o rechazar, vigila en segundo plano y avisa cuando llega algo. El código es abierto, con licencia MIT.",
+      "gl": "Son tres pezas. A orde gvsd, en Python e sen dependencias, que garda e le todo e fala en JSON cando llo pide. Unhas skills, para que os axentes envíen e reciban sen preguntarche como. E unha aplicación de escritorio, en Rust con Freya, para Linux e Windows: ensina o teu buzón, deixa aceptar ou rexeitar, vixía en segundo plano e avisa cando chega algo. O código é aberto, con licenza MIT.",
+      "en": "There are three pieces. The gvsd command, in Python and with no dependencies, which stores and reads everything and speaks JSON when asked. Some skills, so that agents send and receive without asking you how. And a desktop app, in Rust with Freya, for Linux and Windows: it shows your mailbox, lets you accept or reject, watches in the background and notifies you when something arrives. The code is open, under the MIT licence."
+    },
+    {
+      "es": "Con la versión 0.6.0, publicada el 19 de diciembre de 2026, sigue en beta: la 1.0.0 la cerrará, y desde ella ningún repo de datos se romperá al actualizar. Falta probar un cambio de contrato con dos personas de verdad, el vigía en una máquina real y los archivos en Windows, y crear, publicar o declarar sigue siendo cosa de la línea de órdenes, no de la aplicación. El instalador de Windows aún no está firmado.",
+      "gl": "Coa versión 0.6.0, publicada o 19 de decembro de 2026, segue en beta: a 1.0.0 pechará, e desde ela ningún repo de datos se romperá ao actualizar. Falta probar un cambio de contrato con dúas persoas de verdade, a vixía nunha máquina real e os ficheiros en Windows, e crear, publicar ou declarar segue sendo cousa da liña de ordes, non da aplicación. O instalador de Windows aínda non está asinado.",
+      "en": "With version 0.6.0, published on 19 December 2026, it is still in beta: 1.0.0 will close it, and from then on no data repo will break on update. Still to try are a contract change with two real people, the watcher on a real machine and the files on Windows, and creating, publishing or declaring is still a command-line matter, not the app’s. The Windows installer is not signed yet."
+    }
+  ],
+  "lineas": [
+    "metodo"
+  ],
+  "aprendizajes": [
+    {
+      "es": "Una petición sin acuse es una petición que nadie sabe si se leyó. Por eso cada mensaje lleva su estado, de abierta a cerrada, y el destino da acuse solo con empezar su sesión.",
+      "gl": "Unha petición sen acuse é unha petición que ninguén sabe se se leu. Por iso cada mensaxe leva o seu estado, de aberta a pechada, e o destino dá acuse só con comezar a súa sesión.",
+      "en": "A request with no acknowledgement is one nobody knows was read. That is why every message carries its state, from open to closed, and the target acknowledges just by starting its session."
+    },
+    {
+      "es": "Una entrega no vale hasta que está subida: si apunta a un commit, se comprueba contra el remoto, porque lo que no está subido no se entrega.",
+      "gl": "Unha entrega non vale ata que está subida: se apunta a un commit, compróbase contra o remoto, porque o que non está subido non se entrega.",
+      "en": "A delivery does not count until it is pushed: if it points to a commit, it is checked against the remote, because what is not pushed is not delivered."
+    },
+    {
+      "es": "Una versión vieja de gvsd salta los eventos que no entiende y puede mostrar como aceptada una petición ya entregada. Por eso, al sacar una versión con novedades de datos, se pide actualizar todas las máquinas antes de usarlas.",
+      "gl": "Unha versión vella de gvsd salta os eventos que non entende e pode amosar como aceptada unha petición xa entregada. Por iso, ao sacar unha versión con novidades de datos, pídese actualizar todas as máquinas antes de usalas.",
+      "en": "An old gvsd skips the events it does not understand and may show a request that was already delivered as accepted. That is why, when a version brings new kinds of data, every machine must be updated before using them."
+    }
+  ],
+  "caracteristicas": [
+    {
+      "icono": "chart",
+      "titulo": {
+        "es": "Peticiones con seguimiento",
+        "gl": "Peticións con seguimento",
+        "en": "Requests that are tracked"
+      },
+      "texto": {
+        "es": "Cada petición pasa por abierta, vista, aceptada, entregada y cerrada, con su historial. Si el repo que debe atenderla espera una versión, queda en espera y vuelve sola cuando esa versión se publica.",
+        "gl": "Cada petición pasa por aberta, vista, aceptada, entregada e pechada, co seu historial. Se o repo que debe atendela agarda unha versión, queda en espera e volve soa cando esa versión se publica.",
+        "en": "Each request goes through open, seen, accepted, delivered and closed, with its history. If the repo that must handle it is waiting for a version, it stays on hold and comes back by itself when that version is published."
+      }
+    },
+    {
+      "icono": "globe",
+      "titulo": {
+        "es": "Cuatro canales",
+        "gl": "Catro canles",
+        "en": "Four channels"
+      },
+      "texto": {
+        "es": "Petición, aviso, anuncio y cambio de contrato, sin mezclarse: cada uno espera algo distinto del que lo envía. Una petición puede ser de seis tipos: contrato, versión, integración, activo, alta u otro.",
+        "gl": "Petición, aviso, anuncio e cambio de contrato, sen mesturarse: cada un agarda algo distinto de quen o envía. Unha petición pode ser de seis tipos: contrato, versión, integración, activo, alta ou outro.",
+        "en": "Request, notice, announcement and contract change, never mixed: each one expects something different from its sender. A request can be one of six types: contract, version, integration, asset, sign-up or other."
+      }
+    },
+    {
+      "icono": "image",
+      "titulo": {
+        "es": "Archivos comprobados",
+        "gl": "Ficheiros comprobados",
+        "en": "Checked files"
+      },
+      "texto": {
+        "es": "Una petición de activos puede listar lo que pide, con formato y tamaño, y la entrega trae sus archivos. gvsd fetch los baja a tu copia tras comprobar el tamaño y la suma SHA-256 de cada uno: o se escriben todos o ninguno. Una entrega se puede devolver con un motivo.",
+        "gl": "Unha petición de activos pode listar o que pide, con formato e tamaño, e a entrega trae os seus ficheiros. gvsd fetch bótaos á túa copia tras comprobar o tamaño e a suma SHA-256 de cada un: ou se escriben todos ou ningún. Unha entrega pódese devolver cun motivo.",
+        "en": "An asset request can list what it asks for, with format and size, and the delivery brings its files. gvsd fetch brings them into your copy after checking each one’s size and SHA-256 sum: either all are written or none. A delivery can be returned with a reason."
+      }
+    },
+    {
+      "icono": "shield",
+      "titulo": {
+        "es": "Cambios de contrato",
+        "gl": "Cambios de contrato",
+        "en": "Contract changes"
+      },
+      "texto": {
+        "es": "El repo dueño de un contrato avisa a todos los que lo consumen, antes de publicar el cambio. Cada uno responde conforme u objeción, y después de publicarlo, adaptado. Una objeción no bloquea, pero el cambio no se publica sin haberla contestado.",
+        "gl": "O repo dono dun contrato avisa a todos os que o consomen, antes de publicar o cambio. Cada un responde conforme ou obxección, e despois de publicalo, adaptado. Unha obxección non bloquea, pero o cambio non se publica sen telo contestado.",
+        "en": "The repo that owns a contract tells everyone who consumes it before the change is published. Each one answers agree or object, and, after publication, adapted. An objection does not block, but the change is not published until it has been answered."
+      }
+    },
+    {
+      "icono": "users",
+      "titulo": {
+        "es": "Equipos y permisos",
+        "gl": "Equipos e permisos",
+        "en": "Teams and permissions"
+      },
+      "texto": {
+        "es": "Un repo de datos puede tener varios miembros, cada uno con permisos por correo: de qué repos recibe y desde cuáles envía. Son permisos de uso, no seguridad: quien tenga el repo de datos puede leerlo todo.",
+        "gl": "Un repo de datos pode ter varios membros, cada un con permisos por correo: de que repos recibe e desde cales envía. Son permisos de uso, non seguridade: quen teña o repo de datos pode lelo todo.",
+        "en": "A data repo can have several members, each with permissions by e-mail: which repos they receive from and which they send from. They are usage permissions, not security: anyone who has the data repo can read it all."
+      }
+    },
+    {
+      "icono": "code",
+      "titulo": {
+        "es": "Skills para agentes",
+        "gl": "Skills para axentes",
+        "en": "Skills for agents"
+      },
+      "texto": {
+        "es": "Dos skills enseñan al agente cuándo y cómo enviar una petición o un aviso, y qué hacer con el buzón al empezar: dar acuse, entregar y apuntarlo. Con el flujo Galivelop-workflow, el buzón del repo aparece al empezar la sesión.",
+        "gl": "Dúas skills ensinan ao axente cando e como enviar unha petición ou un aviso, e que facer co buzón ao comezar: dar acuse, entregar e apuntalo. Co fluxo Galivelop-workflow, o buzón do repo aparece ao comezar a sesión.",
+        "en": "Two skills teach the agent when and how to send a request or a notice, and what to do with the mailbox at the start: acknowledge, deliver and note it down. With the Galivelop-workflow flow, the repo’s mailbox shows up when the session starts."
+      }
+    },
+    {
+      "icono": "cpu",
+      "titulo": {
+        "es": "Aplicación de escritorio",
+        "gl": "Aplicación de escritorio",
+        "en": "Desktop app"
+      },
+      "texto": {
+        "es": "Buzón por repo, lista de mensajes con filtros, detalle con su hilo y las acciones de la persona. Un modo en segundo plano, el vigía, revisa tus buzones aunque la ventana esté cerrada y avisa de cada mensaje nuevo. Sigue el tema claro u oscuro del sistema y se descarga como AppImage, .deb o .exe.",
+        "gl": "Buzón por repo, lista de mensaxes con filtros, detalle co seu fío e as accións da persoa. Un modo en segundo plano, a vixía, revisa os teus buzóns aínda que a ventá estea pechada e avisa de cada mensaxe nova. Segue o tema claro ou escuro do sistema e descárgase como AppImage, .deb ou .exe.",
+        "en": "A mailbox per repo, a message list with filters, a detail with its thread and the person’s actions. A background mode, the watcher, checks your mailboxes even with the window closed and notifies you of each new message. It follows the system’s light or dark theme and is downloaded as an AppImage, .deb or .exe."
+      }
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": {
+        "es": "Instalar",
+        "gl": "Instalar",
+        "en": "Install"
+      },
+      "texto": {
+        "es": "Se descarga la aplicación (AppImage, .deb o instalador de Windows) o se instala la orden con pip desde la etiqueta de la versión. Hacen falta Python 3.10 o superior y git. Ya funciona.",
+        "gl": "Descárgase a aplicación (AppImage, .deb ou instalador de Windows) ou instálase a orde con pip desde a etiqueta da versión. Fan falta Python 3.10 ou superior e git. Xa funciona.",
+        "en": "You download the app (AppImage, .deb or Windows installer) or install the command with pip from the version’s tag. Python 3.10 or newer and git are needed. It already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Preparar el repo de datos",
+        "gl": "Preparar o repo de datos",
+        "en": "Prepare the data repo"
+      },
+      "texto": {
+        "es": "gvsd init clona tu repo de datos o lo crea, siempre privado, con gh. Ya funciona.",
+        "gl": "gvsd init clona o teu repo de datos ou crea un, sempre privado, con gh. Xa funciona.",
+        "en": "gvsd init clones your data repo or creates it, always private, with gh. It already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Dar de alta los repos y pedir",
+        "gl": "Dar de alta os repos e pedir",
+        "en": "Register the repos and ask"
+      },
+      "texto": {
+        "es": "Cada repo se da de alta con su nombre corto, y el agente del que necesita algo envía la petición con gvsd send, sin preguntarte. Ya funciona.",
+        "gl": "Cada repo dáse de alta co seu nome curto, e o axente do que precisa algo envía a petición con gvsd send, sen preguntarche. Xa funciona.",
+        "en": "Each repo is registered with its short name, and the agent of the one that needs something sends the request with gvsd send, without asking you. It already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Recibir, aceptar y seguir",
+        "gl": "Recibir, aceptar e seguir",
+        "en": "Receive, accept and follow"
+      },
+      "texto": {
+        "es": "El destino la encuentra al empezar su sesión y da acuse; tú aceptas o rechazas; el destino entrega y quien pidió la cierra tras comprobarla. Ya funciona.",
+        "gl": "O destino atópaa ao comezar a súa sesión e dá acuse; ti aceptas ou rexeitas; o destino entrega e quen pediu péchaa tras comprobala. Xa funciona.",
+        "en": "The target finds it when its session starts and acknowledges; you accept or reject; the target delivers and whoever asked closes it after checking. It already works."
+      }
+    }
+  ],
+  "apartados": [
+    {
+      "id": "canales",
+      "titulo": {
+        "es": "Los canales",
+        "gl": "As canles",
+        "en": "The channels"
+      },
+      "intro": {
+        "es": "Lo que puede enviar un repo a otro hoy, tal como queda en la versión 0.6.0. Cada canal tiene su propio ciclo.",
+        "gl": "O que pode enviar un repo a outro hoxe, tal como queda na versión 0.6.0. Cada canle ten o seu propio ciclo.",
+        "en": "What one repo can send to another today, as of version 0.6.0. Each channel has its own cycle."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "Petición",
+            "gl": "Petición",
+            "en": "Request"
+          },
+          "texto": {
+            "es": "De un repo a otro, para pedir algo. Espera una entrega y puede traer sus archivos.",
+            "gl": "De un repo a outro, para pedir algo. Agarda unha entrega e pode traer os seus ficheiros.",
+            "en": "From one repo to another, to ask for something. It awaits a delivery and can bring its files."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Aviso",
+            "gl": "Aviso",
+            "en": "Notice"
+          },
+          "texto": {
+            "es": "De un repo a otro, para informar. Solo espera un acuse.",
+            "gl": "De un repo a outro, para informar. Só agarda un acuse.",
+            "en": "From one repo to another, to inform. It only awaits an acknowledgement."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Anuncio",
+            "gl": "Anuncio",
+            "en": "Announcement"
+          },
+          "texto": {
+            "es": "De un repo a todos los suscritos a él, sin respuesta: una versión publicada. Una espera de versión se cumple sola con él.",
+            "gl": "De un repo a todos os subscritos a el, sen resposta: unha versión publicada. Unha espera de versión cúmprese soa con el.",
+            "en": "From one repo to everyone subscribed to it, with no reply: a published version. A version wait is met by itself with it."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Cambio de contrato",
+            "gl": "Cambio de contrato",
+            "en": "Contract change"
+          },
+          "texto": {
+            "es": "Del dueño de un contrato a todos sus consumidores, antes de publicarlo. Cada consumidor responde y, después, se adapta.",
+            "gl": "Do dono dun contrato a todos os seus consumidores, antes de publicalo. Cada consumidor responde e, despois, adáptase.",
+            "en": "From a contract’s owner to all its consumers, before publishing. Each consumer answers and, afterwards, adapts."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Propuesta al flujo",
+            "gl": "Proposta ao fluxo",
+            "en": "Proposal to the workflow"
+          },
+          "texto": {
+            "es": "Todavía no existe: llega con la versión 0.7, junto a las consultas a otro repo.",
+            "gl": "Aínda non existe: chega coa versión 0.7, xunto coas consultas a outro repo.",
+            "en": "It does not exist yet: it arrives with version 0.7, together with queries to another repo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ciclo",
+      "titulo": {
+        "es": "Cómo avanza una petición",
+        "gl": "Como avanza unha petición",
+        "en": "How a request moves along"
+      },
+      "intro": {
+        "es": "Los estados por los que pasa una petición. Cada paso lo da quien le toca: la persona, el agente que pidió o el que atiende.",
+        "gl": "Os estados polos que pasa unha petición. Cada paso dáo quen lle toca: a persoa, o axente que pediu ou o que atende.",
+        "en": "The states a request goes through. Each step is taken by whoever it falls to: the person, the agent that asked or the one that handles it."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "Abierta",
+            "gl": "Aberta",
+            "en": "Open"
+          },
+          "texto": {
+            "es": "El agente del repo que pide la crea, sin preguntarte.",
+            "gl": "O axente do repo que pide créaa, sen preguntarche.",
+            "en": "The agent of the asking repo creates it, without asking you."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Vista",
+            "gl": "Vista",
+            "en": "Seen"
+          },
+          "texto": {
+            "es": "El destino la ha leído al empezar su sesión y ha dado acuse.",
+            "gl": "O destino leuna ao comezar a súa sesión e deu acuse.",
+            "en": "The target read it when its session started and acknowledged it."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Aceptada o rechazada",
+            "gl": "Aceptada ou rexeitada",
+            "en": "Accepted or rejected"
+          },
+          "texto": {
+            "es": "Lo decide la persona, desde la aplicación o respondiendo a una pregunta del agente. Rechazarla es un final.",
+            "gl": "Decídeo a persoa, desde a aplicación ou respondendo a unha pregunta do axente. Rexeitala é un final.",
+            "en": "The person decides, from the app or by answering an agent’s question. Rejecting it is an ending."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Entregada",
+            "gl": "Entregada",
+            "en": "Delivered"
+          },
+          "texto": {
+            "es": "El destino entrega con un commit, una versión o archivos. Quien pidió puede devolverla con un motivo y vuelve a aceptada.",
+            "gl": "O destino entrega cun commit, unha versión ou ficheiros. Quen pediu pode devolvela cun motivo e volve a aceptada.",
+            "en": "The target delivers with a commit, a version or files. Whoever asked can send it back with a reason and it goes back to accepted."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Cerrada",
+            "gl": "Pechada",
+            "en": "Closed"
+          },
+          "texto": {
+            "es": "Quien pidió la cierra tras comprobar la entrega.",
+            "gl": "Quen pediu péchaa tras comprobar a entrega.",
+            "en": "Whoever asked closes it after checking the delivery."
+          }
+        },
+        {
+          "nombre": {
+            "es": "En espera o retirada",
+            "gl": "En espera ou retirada",
+            "en": "On hold or withdrawn"
+          },
+          "texto": {
+            "es": "Mientras espera una versión queda en espera. Quien la creó puede retirarla en cualquier momento: es otro final.",
+            "gl": "Mentres agarda unha versión queda en espera. Quen a creou pode retirala en calquera momento: é outro final.",
+            "en": "While it waits for a version it stays on hold. Whoever created it can withdraw it at any moment: that is another ending."
+          }
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "titulo": {
+        "es": "Lo que aún no hemos probado",
+        "gl": "O que aínda non probamos",
+        "en": "What we have not tried yet"
+      },
+      "intro": {
+        "es": "Lo que falta se cuenta igual que lo que funciona. Esto es lo que las notas de la versión 0.6.0 dicen que está sin ver.",
+        "gl": "O que falta cóntase igual que o que funciona. Isto é o que as notas da versión 0.6.0 din que está sen ver.",
+        "en": "What is missing is told like what works. This is what the notes of version 0.6.0 say has not been seen yet."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "Cambios de contrato con dos personas",
+            "gl": "Cambios de contrato con dúas persoas",
+            "en": "Contract changes with two people"
+          },
+          "texto": {
+            "es": "Funcionan en las pruebas automáticas, pero falta uno real, con dos personas respondiendo.",
+            "gl": "Funcionan en probas, pero falta un real, con dúas persoas respondendo.",
+            "en": "They work in the automated tests, but a real one is missing, with two people answering."
+          }
+        },
+        {
+          "nombre": {
+            "es": "El vigía en una máquina real",
+            "gl": "A vixía nunha máquina real",
+            "en": "The watcher on a real machine"
+          },
+          "texto": {
+            "es": "Revisar los buzones en segundo plano aún no se ha visto en un equipo de verdad.",
+            "gl": "Revisar os buzóns en segundo plano aínda non se viu nun equipo de verdade.",
+            "en": "Checking mailboxes in the background has not been seen on a real computer yet."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Archivos en Windows y macOS",
+            "gl": "Ficheiros en Windows e macOS",
+            "en": "Files on Windows and macOS"
+          },
+          "texto": {
+            "es": "Entregar con archivos y traerlos con fetch no se han probado en Windows ni en macOS.",
+            "gl": "Entregar con ficheiros e traelos con fetch non se probaron en Windows nin en macOS.",
+            "en": "Delivering with files and bringing them in with fetch have not been tried on Windows or macOS."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Crear y declarar, solo en la CLI",
+            "gl": "Crear e declarar, só na CLI",
+            "en": "Creating and declaring, CLI only"
+          },
+          "texto": {
+            "es": "Crear, publicar y declarar consumos se hace con la línea de órdenes; la aplicación aún no lo hace.",
+            "gl": "Crear, publicar e declarar consumos faise coa liña de ordes; a aplicación aínda non o fai.",
+            "en": "Creating, publishing and declaring consumption is done with the command line; the app does not do it yet."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Instalador de Windows sin firmar",
+            "gl": "Instalador de Windows sen asinar",
+            "en": "Unsigned Windows installer"
+          },
+          "texto": {
+            "es": "Windows puede avisar con SmartScreen. Se publican las sumas SHA-256 para comprobar la descarga.",
+            "gl": "Windows pode avisar con SmartScreen. Publícanse as sumas SHA-256 para comprobar a descarga.",
+            "en": "Windows may warn you with SmartScreen. The SHA-256 sums are published so you can check the download."
+          }
+        }
+      ]
+    }
+  ],
+  "ficha": [
+    {
+      "capa": {
+        "es": "Orden gvsd",
+        "gl": "Orde gvsd",
+        "en": "gvsd command"
+      },
+      "tecnologias": [
+        "Python",
+        {
+          "es": "Python 3.10 o superior, sin dependencias",
+          "gl": "Python 3.10 ou superior, sen dependencias",
+          "en": "Python 3.10 or newer, no dependencies"
+        },
+        {
+          "es": "Salida en JSON en cada orden",
+          "gl": "Saída en JSON en cada orde",
+          "en": "JSON output on every command"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Almacén",
+        "gl": "Almacén",
+        "en": "Storage"
+      },
+      "tecnologias": [
+        {
+          "es": "Repo git de datos, privado y aparte",
+          "gl": "Repo git de datos, privado e á parte",
+          "en": "Separate private git data repo"
+        },
+        {
+          "es": "Un archivo JSON por evento, sin editarse",
+          "gl": "Un ficheiro JSON por evento, sen editarse",
+          "en": "One JSON file per event, never edited"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Aplicación",
+        "gl": "Aplicación",
+        "en": "App"
+      },
+      "tecnologias": [
+        "Rust",
+        "Freya",
+        {
+          "es": "Linux y Windows",
+          "gl": "Linux e Windows",
+          "en": "Linux and Windows"
+        },
+        {
+          "es": "AppImage, .deb e instalador .exe",
+          "gl": "AppImage, .deb e instalador .exe",
+          "en": "AppImage, .deb and .exe installer"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Agentes",
+        "gl": "Axentes",
+        "en": "Agents"
+      },
+      "tecnologias": [
+        {
+          "es": "Skills gvsd-send y gvsd-inbox",
+          "gl": "Skills gvsd-send e gvsd-inbox",
+          "en": "gvsd-send and gvsd-inbox skills"
+        },
+        {
+          "es": "Gancho de inicio de Galivelop-workflow",
+          "gl": "Gancho de inicio de Galivelop-workflow",
+          "en": "Galivelop-workflow session-start hook"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Licencia",
+        "gl": "Licenza",
+        "en": "Licence"
+      },
+      "tecnologias": [
+        "MIT",
+        {
+          "es": "CC BY-NC-SA 4.0 para los textos y datos",
+          "gl": "CC BY-NC-SA 4.0 para os textos e datos",
+          "en": "CC BY-NC-SA 4.0 for texts and data"
+        }
+      ]
+    }
+  ],
+  "hitos": [
+    {
+      "version": "0.1",
+      "nombre": {
+        "es": "Primera beta",
+        "gl": "Primeira beta",
+        "en": "First beta"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Petición, aviso y anuncio de versión con espera de versión; la orden gvsd con salida JSON; las skills para agentes y la aplicación de escritorio con su primer arranque; instaladores para Linux, probado en una Steam Deck, y para Windows. Publicada el 10 de diciembre de 2026.",
+        "gl": "Petición, aviso e anuncio de versión con espera de versión; a orde gvsd con saída JSON; as skills para axentes e a aplicación de escritorio co seu primeiro arranque; instaladores para Linux, probado nunha Steam Deck, e para Windows. Publicada o 10 de decembro de 2026.",
+        "en": "Request, notice and version announcement with version wait; the gvsd command with JSON output; the agent skills and the desktop app with its first start; installers for Linux, tested on a Steam Deck, and for Windows. Published on 10 December 2026."
+      }
+    },
+    {
+      "version": "0.2",
+      "nombre": {
+        "es": "Pulido",
+        "gl": "Pulido",
+        "en": "Polish"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Tema claro que sigue al del sistema, tipografías dentro del programa, skills que ya no pierden tus cambios, arreglos de la orden y de la aplicación y un archivo de sumas SHA-256 en cada versión. Publicada el 11 de diciembre de 2026.",
+        "gl": "Tema claro que segue ao do sistema, tipografías dentro do programa, skills que xa non perden os teus cambios, arranxos da orde e da aplicación e un ficheiro de sumas SHA-256 en cada versión. Publicada o 11 de decembro de 2026.",
+        "en": "A light theme that follows the system’s, typefaces inside the program, skills that no longer lose your edits, fixes to the command and the app and a SHA-256 sums file on every version. Published on 11 December 2026."
+      }
+    },
+    {
+      "version": "0.3",
+      "nombre": {
+        "es": "La app trabaja sola",
+        "gl": "A app traballa soa",
+        "en": "The app works on its own"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "El vigía, un modo en segundo plano que revisa tus buzones aunque la ventana esté cerrada, las notificaciones de cada mensaje nuevo y el aviso de versión nueva con botón de actualizar. Publicada el 13 de diciembre de 2026.",
+        "gl": "A vixía, un modo en segundo plano que revisa os teus buzóns aínda que a ventá estea pechada, as notificacións de cada mensaxe nova e o aviso de versión nova con botón de actualizar. Publicada o 13 de decembro de 2026.",
+        "en": "The watcher, a background mode that checks your mailboxes even with the window closed, a notification for each new message and the new-version notice with an update button. Published on 13 December 2026."
+      }
+    },
+    {
+      "version": "0.4",
+      "nombre": {
+        "es": "Equipos",
+        "gl": "Equipos",
+        "en": "Teams"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Varios miembros sobre un mismo repo de datos privado, con permisos por correo que aplican la orden y la aplicación, y quién hizo cada cosa en cada evento. Publicada el 13 de diciembre de 2026.",
+        "gl": "Varios membros sobre un mesmo repo de datos privado, con permisos por correo que aplican a orde e a aplicación, e quen fixo cada cousa en cada evento. Publicada o 13 de decembro de 2026.",
+        "en": "Several members on the same private data repo, with e-mail permissions applied by the command and the app, and who did what on every event. Published on 13 December 2026."
+      }
+    },
+    {
+      "version": "0.5",
+      "nombre": {
+        "es": "Petición de activos con archivos",
+        "gl": "Petición de activos con ficheiros",
+        "en": "Asset requests with files"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Piezas que lista la petición, entregas con sus archivos, gvsd fetch con comprobación de tamaño y suma, y devolución de una entrega con motivo. Publicada el 16 de diciembre de 2026.",
+        "gl": "Pezas que lista a petición, entregas cos seus ficheiros, gvsd fetch con comprobación de tamaño e suma, e devolución dunha entrega con motivo. Publicada o 16 de decembro de 2026.",
+        "en": "Pieces a request lists, deliveries with their files, gvsd fetch with size and sum checks, and returning a delivery with a reason. Published on 16 December 2026."
+      }
+    },
+    {
+      "version": "0.6",
+      "nombre": {
+        "es": "Cambios de contrato",
+        "gl": "Cambios de contrato",
+        "en": "Contract changes"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Consumos declarados por cada repo y el canal de cambio de contrato, del dueño a todos sus consumidores, con la respuesta de cada uno en la aplicación. Publicada el 19 de diciembre de 2026.",
+        "gl": "Consumos declarados por cada repo e a canle de cambio de contrato, do dono a todos os seus consumidores, coa resposta de cada un na aplicación. Publicada o 19 de decembro de 2026.",
+        "en": "Consumption declared by each repo and the contract-change channel, from the owner to all its consumers, with each one’s answer in the app. Published on 19 December 2026."
+      }
+    },
+    {
+      "version": "0.7",
+      "nombre": {
+        "es": "Más canales",
+        "gl": "Máis canles",
+        "en": "More channels"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "El canal de propuesta al flujo de trabajo, que sustituirá al script con que hoy se recogen mejoras, y las consultas a otro repo.",
+        "gl": "A canle de proposta ao fluxo de traballo, que substituirá o script co que hoxe se recollen melloras, e as consultas a outro repo.",
+        "en": "The workflow-proposal channel, which will replace the script used today to gather improvements, and queries to another repo."
+      }
+    },
+    {
+      "version": "0.8",
+      "nombre": {
+        "es": "Integraciones",
+        "gl": "Integracións",
+        "en": "Integrations"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Paneles en otras herramientas del taller, como el entorno de trabajo ADE y Galivelop Terminal, que lean el buzón de gvsd.",
+        "gl": "Paneis noutras ferramentas do obradoiro, como o contorno de traballo ADE e Galivelop Terminal, que lean o buzón de gvsd.",
+        "en": "Panels in other workshop tools, such as the ADE work environment and Galivelop Terminal, that read the gvsd mailbox."
+      }
+    },
+    {
+      "version": "0.9",
+      "nombre": {
+        "es": "Camino a la 1.0",
+        "gl": "Camiño á 1.0",
+        "en": "Road to 1.0"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Política de compatibilidad entre versiones de los datos, copia y recuperación del repo de datos, rendimiento con miles de eventos, guía de usuario en inglés y uso completo con teclado.",
+        "gl": "Política de compatibilidade entre versións dos datos, copia e recuperación do repo de datos, rendemento con miles de eventos, guía de usuario en inglés e uso completo con teclado.",
+        "en": "A compatibility policy between data versions, backup and recovery of the data repo, performance with thousands of events, a user guide in English and full keyboard use."
+      }
+    },
+    {
+      "version": "1.0",
+      "nombre": {
+        "es": "Fin de la beta",
+        "gl": "Fin da beta",
+        "en": "End of the beta"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Desde ella, ningún repo de datos se rompe al actualizar. Pide un mes de uso real sin incidencias en Linux y en Windows y la guía de usuario en inglés publicada.",
+        "gl": "Desde ela, ningún repo de datos se rompe ao actualizar. Pide un mes de uso real sen incidencias en Linux e en Windows e a guía de usuario en inglés publicada.",
+        "en": "From it on, no data repo breaks on update. It asks for a month of real use with no incidents on Linux and Windows and the user guide in English published."
+      }
+    }
+  ],
+  "novedades": [
+    {
+      "fecha": "2026-12-19",
+      "texto": {
+        "es": "Versión 0.6.0: los repos declaran qué contratos consumen y quien es dueño de uno puede avisar de un cambio a todos sus consumidores. Cada uno responde conforme u objeción antes de publicarlo, y adaptado después; la aplicación lo enseña por consumidor. Falta probarlo con dos personas de verdad.",
+        "gl": "Versión 0.6.0: os repos declaran que contratos consomen e quen é dono dun pode avisar dun cambio a todos os seus consumidores. Cada un responde conforme ou obxección antes de publicalo, e adaptado despois; a aplicación ensínao por consumidor. Falta probalo con dúas persoas de verdade.",
+        "en": "Version 0.6.0: repos declare which contracts they consume and the owner of one can announce a change to all its consumers. Each one answers agree or object before it is published, and adapted afterwards; the app shows it per consumer. Still to try with two real people."
+      }
+    },
+    {
+      "fecha": "2026-12-16",
+      "texto": {
+        "es": "Versión 0.5.0: una petición de activos puede listar lo que pide, la entrega trae sus archivos y gvsd fetch los baja a tu copia tras comprobar el tamaño y la suma de cada uno. Una entrega se puede devolver con un motivo. Hay que actualizar todas las máquinas antes de usarlo.",
+        "gl": "Versión 0.5.0: unha petición de activos pode listar o que pide, a entrega trae os seus ficheiros e gvsd fetch bótaos á túa copia tras comprobar o tamaño e a suma de cada un. Unha entrega pódese devolver cun motivo. Hai que actualizar todas as máquinas antes de usalo.",
+        "en": "Version 0.5.0: an asset request can list what it asks for, the delivery brings its files and gvsd fetch brings them into your copy after checking each one’s size and sum. A delivery can be returned with a reason. Every machine must be updated before using it."
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "texto": {
+        "es": "Versión 0.4.0: equipos. Un repo de datos puede tener varios miembros con permisos por correo, y cada evento dice quién lo hizo. Son permisos de uso, no seguridad. La aplicación añade un selector de tema.",
+        "gl": "Versión 0.4.0: equipos. Un repo de datos pode ter varios membros con permisos por correo, e cada evento di quen o fixo. Son permisos de uso, non seguridade. A aplicación engade un selector de tema.",
+        "en": "Version 0.4.0: teams. A data repo can have several members with e-mail permissions, and each event says who did it. They are usage permissions, not security. The app adds a theme switch."
+      }
+    },
+    {
+      "fecha": "2026-12-13",
+      "texto": {
+        "es": "Versión 0.3.0: la aplicación trabaja sola. El vigía revisa tus buzones aunque la ventana esté cerrada, cada mensaje nuevo da una notificación y la aplicación avisa una vez por versión nueva, con un botón para actualizar. Ese botón aún no se ha probado de verdad: necesita una versión más nueva que la instalada.",
+        "gl": "Versión 0.3.0: a aplicación traballa soa. A vixía revisa os teus buzóns aínda que a ventá estea pechada, cada mensaxe nova dá unha notificación e a aplicación avisa unha vez por versión nova, cun botón para actualizar. Ese botón aínda non se probou de verdade: precisa unha versión máis nova ca a instalada.",
+        "en": "Version 0.3.0: the app works on its own. The watcher checks your mailboxes even with the window closed, each new message gives a notification and the app tells you once per new version, with an update button. That button has not been tried for real yet: it needs a version newer than the installed one."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "texto": {
+        "es": "Versión 0.2.0: pulido. La aplicación sigue el tema claro u oscuro del sistema, las tipografías van dentro del programa, las skills ya no pierden tus cambios al reinstalarlas y cada versión trae su archivo de sumas SHA-256 para comprobar la descarga.",
+        "gl": "Versión 0.2.0: pulido. A aplicación segue o tema claro ou escuro do sistema, as tipografías van dentro do programa, as skills xa non perden os teus cambios ao reinstalalas e cada versión trae o seu ficheiro de sumas SHA-256 para comprobar a descarga.",
+        "en": "Version 0.2.0: polish. The app follows the system’s light or dark theme, the typefaces ship inside the program, the skills no longer lose your edits when reinstalled and each version brings its SHA-256 sums file to check the download."
+      }
+    },
+    {
+      "fecha": "2026-12-10",
+      "texto": {
+        "es": "Versión 0.1.0: la primera beta. Peticiones, avisos y anuncios de versión entre repos, la orden gvsd, las skills para agentes y la aplicación de escritorio, con instaladores para Linux, probado en una Steam Deck, y para Windows.",
+        "gl": "Versión 0.1.0: a primeira beta. Peticións, avisos e anuncios de versión entre repos, a orde gvsd, as skills para axentes e a aplicación de escritorio, con instaladores para Linux, probado nunha Steam Deck, e para Windows.",
+        "en": "Version 0.1.0: the first beta. Requests, notices and version announcements between repos, the gvsd command, the agent skills and the desktop app, with installers for Linux, tested on a Steam Deck, and for Windows."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "Primera versión de prueba pública (0.1.0-a1): el núcleo y la orden gvsd, para probar el ciclo de una petición antes de la beta.",
+        "gl": "Primeira versión de proba pública (0.1.0-a1): o núcleo e a orde gvsd, para probar o ciclo dunha petición antes da beta.",
+        "en": "First public test version (0.1.0-a1): the core and the gvsd command, to try the cycle of a request before the beta."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "Empieza el proyecto: un diseño que parte de cómo se piden hoy los repos las cosas entre sí, con archivos sueltos y filas de «por pedir», y de por qué se pierden las peticiones.",
+        "gl": "Comeza o proxecto: un deseño que parte de como se piden hoxe os repos as cousas entre si, con ficheiros soltos e filas de «por pedir», e de por que se perden as peticións.",
+        "en": "The project begins: a design that starts from how repos ask each other for things today, with loose files and “to ask” rows, and from why requests get lost."
+      }
+    }
+  ],
+  "cifras": [
+    {
+      "valor": "4",
+      "etiqueta": {
+        "es": "canales: petición, aviso, anuncio y cambio de contrato",
+        "gl": "canles: petición, aviso, anuncio e cambio de contrato",
+        "en": "channels: request, notice, announcement and contract change"
+      }
+    },
+    {
+      "valor": "6",
+      "etiqueta": {
+        "es": "tipos de petición",
+        "gl": "tipos de petición",
+        "en": "request types"
+      }
+    },
+    {
+      "valor": "3",
+      "etiqueta": {
+        "es": "paquetes de descarga: AppImage, .deb y .exe",
+        "gl": "paquetes de descarga: AppImage, .deb e .exe",
+        "en": "download packages: AppImage, .deb and .exe"
+      }
+    },
+    {
+      "valor": "6 / 10",
+      "etiqueta": {
+        "es": "fases hechas",
+        "gl": "fases feitas",
+        "en": "phases done"
+      }
+    }
+  ],
+  "decisiones": [
+    {
+      "titulo": {
+        "es": "Los mensajes viven en un repo de datos aparte",
+        "gl": "As mensaxes viven nun repo de datos á parte",
+        "en": "Messages live in a separate data repo"
+      },
+      "texto": {
+        "es": "Un repositorio git de datos, privado, uno por persona u organización. Los mensajes pueden citar repos privados, así que el repo de datos lo es siempre y gvsd init lo comprueba. GVSDealer nunca escribe en el repo de destino.",
+        "gl": "Un repositorio git de datos, privado, un por persoa ou organización. As mensaxes poden citar repos privados, así que o repo de datos sérao sempre e gvsd init compróbao. GVSDealer nunca escribe no repo de destino.",
+        "en": "A private git data repository, one per person or organisation. Messages may cite private repos, so the data repo is always private and gvsd init checks it. GVSDealer never writes to the target repo."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Cada cambio es un evento que no se edita",
+        "gl": "Cada cambio é un evento que non se edita",
+        "en": "Every change is an event that is never edited"
+      },
+      "texto": {
+        "es": "Cada cambio es un archivo JSON nuevo y el estado se calcula leyéndolos en orden. Dos sesiones a la vez no se pisan, y un evento que no encaja se ignora y gvsd check lo cuenta.",
+        "gl": "Cada cambio é un ficheiro JSON novo e o estado calcúlase lendo os en orde. Dúas sesións á vez non se pisan, e un evento que non encaixa ignórase e gvsd check cóntao.",
+        "en": "Every change is a new JSON file and the state is computed by reading them in order. Two sessions at once do not step on each other, and an event that does not fit is ignored and gvsd check reports it."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Una escritura solo cuenta cuando está en el remoto",
+        "gl": "Unha escritura só conta cando está no remoto",
+        "en": "A write only counts once it is on the remote"
+      },
+      "texto": {
+        "es": "Si el envío se rechaza porque el remoto avanzó, la escritura se rehace entera sobre el estado nuevo. Sin red, se lee lo último que hay, marcado como no actualizado.",
+        "gl": "Se o envío se rexeita porque o remoto avanzou, a escritura refaise enteira sobre o estado novo. Sen rede, lese o último que hai, marcado como non actualizado.",
+        "en": "If the push is rejected because the remote moved on, the write is redone whole over the new state. Without a network, the latest copy is read, marked as not up to date."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Una orden en Python y una aplicación delgada",
+        "gl": "Unha orde en Python e unha aplicación delgada",
+        "en": "One Python command and a thin app"
+      },
+      "texto": {
+        "es": "La orden gvsd es la única que lee y escribe los datos, y todo lo demás la llama con JSON. La aplicación, en Rust con Freya y sin Tauri, no tiene lógica propia: pinta lo que devuelve la orden y lanza sus subórdenes.",
+        "gl": "A orde gvsd é a única que le e escribe os datos, e todo o demais chámaa con JSON. A aplicación, en Rust con Freya e sen Tauri, non ten lóxica propia: pinta o que devolve a orde e lanza as súas subórdenes.",
+        "en": "The gvsd command is the only one that reads and writes the data, and everything else calls it with JSON. The app, in Rust with Freya and without Tauri, has no logic of its own: it paints what the command returns and launches its subcommands."
+      }
+    },
+    {
+      "titulo": {
+        "es": "La persona decide, el agente hace",
+        "gl": "A persoa decide, o axente fai",
+        "en": "The person decides, the agent does"
+      },
+      "texto": {
+        "es": "Aceptar o rechazar una petición lo decide la persona. El agente crea, da acuse, entrega y cierra. Y los permisos por correo ayudan a ordenar quién ve qué, pero no son seguridad.",
+        "gl": "Aceptar ou rexeitar unha petición decídeo a persoa. O axente crea, dá acuse, entrega e pecha. E os permisos por correo axudan a ordenar quen ve que, pero non son seguridade.",
+        "en": "Accepting or rejecting a request is up to the person. The agent creates, acknowledges, delivers and closes. And e-mail permissions help sort out who sees what, but they are not security."
+      }
+    }
+  ],
+  "equipo": [
+    {
+      "nombre": "Álvaro García Graña",
+      "rol": {
+        "es": "Creador",
+        "gl": "Creador",
+        "en": "Creator"
+      }
+    }
+  ]
+}

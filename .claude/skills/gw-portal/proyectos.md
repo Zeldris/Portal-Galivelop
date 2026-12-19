@@ -99,7 +99,7 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
   · galivelop-watch: la tabla de hitos (§7) de docs/ddd.md, gvwatch-H1 a H7 (7); hechas = hitos fusionados en main (hoy H1).
   · galivelop-ade: las versiones de docs/roadmap.md, 0.0 a 0.5 (6); hecha = fusionada en main (la 0.0, diseño y spike, está hecha). Repo público.
   · galivelop-marketplace: las versiones de su roadmap, 0.1, 0.2, 0.3, 0.4, 0.5, 0.9 y 1.0 (7); hecha = fusionada en main. Repo público.
-  · galivelop-shared-dealer: las versiones de docs/design/roadmap-1.0.md, 0.1 a 0.9 y 1.0 (10); hecha = publicada. Se queda en próximamente aunque tenga beta pública (la persona, 2026-12-14). Repo público.
+  · galivelop-shared-dealer: las versiones de docs/design/roadmap-1.0.md, 0.1 a 0.9 y 1.0 (10); hecha = publicada. Pasa a ficha (la persona, 2026-12-20): preparada en `docs/records/pendiente-galivelop-shared-dealer/` (`ficha.json`, `guion.json`), se publica cuando lleguen portada, `-mini` y OG (filas 77-78 de `docs/marca.md`) y la persona lo confirme. Hasta entonces sigue en próximamente y `destino` en `fuentes.json` queda como `proximamente`. Al publicar: copiar la ficha a `src/data/proyectos/`, quitar su entrada de `proximamente.json`, poner `destino: ficha` y añadir aquí su sección `## GALIVELOP-SHARED-DEALER (galivelop-shared-dealer.json; …)` (la exige `src/data/tarea-semanal.test.ts`), y reescribir el trozo `proyectos` de `inicio` (hoy cuenta «cinco proyectos» y un «recadero»). Repo público.
 - Si un repo tiene ya ficha en src/data/proyectos/, quita su entrada de proximamente.json. Un proyecto nuevo no se añade aquí: lo añade a mano una sesión de trabajo.
 
 ## Proyecto nuevo: lo que necesita
