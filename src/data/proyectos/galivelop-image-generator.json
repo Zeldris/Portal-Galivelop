@@ -7,7 +7,7 @@
   "tipo": "servicio",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-19",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.11.1 · próxima: instalador",
-    "gl": "En desenvolvemento · v0.11.1 · próxima: instalador",
-    "en": "In development · v0.11.1 · next: installer"
+    "es": "En desarrollo · v0.13.1 · próxima: piloto con el juego",
+    "gl": "En desenvolvemento · v0.13.1 · próxima: piloto co xogo",
+    "en": "In development · v0.13.1 · next: pilot with the game"
   },
   "etiquetas": [
     {
@@ -77,11 +77,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.11.1",
+      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.13.1",
       "etiqueta": {
-        "es": "Ver la versión 0.11.1",
-        "gl": "Ver a versión 0.11.1",
-        "en": "View version 0.11.1"
+        "es": "Ver la versión 0.13.1",
+        "gl": "Ver a versión 0.13.1",
+        "en": "View version 0.13.1"
       }
     }
   ],
@@ -331,9 +331,9 @@
       "en": "The answer is a per-machine service that knows nothing about any project’s domain: it takes requests (a key and an image profile), generates several attempts, lets you mark a chosen one and delivers it as a PNG with a manifest saying which model, which parameters and which seed produced it, so it can be reproduced. It speaks through a local HTTP API, the gimg command and a three-screen web interface. Its repository and command keep the working name: galivelop-image-generator and gimg."
     },
     {
-      "es": "Hoy el servicio está publicado en su versión 0.11.1, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega por carpetas, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la hoja de marca como datos y editable, el taller, los recursos del proyecto como referencia, la nota y el descarte de intentos, una bandeja para los juicios, una API local y una interfaz en el navegador. Lo que está en marcha es un instalador de la aplicación. Falta probar a mano el recorrido completo de la interfaz y la bandeja, y el piloto con World-Maker-Fantasy.",
-      "gl": "Hoxe o servizo está publicado na súa versión 0.11.1, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega por cartafoles, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a folla de marca como datos e editable, o obradoiro, os recursos do proxecto como referencia, a nota e o descarte de intentos, unha bandexa para os xuízos, unha API local e unha interface no navegador. O que está en marcha é un instalador da aplicación. Falta probar á man o percorrido completo da interface e a bandexa, e o piloto con World-Maker-Fantasy.",
-      "en": "Today the service is published as version 0.11.1, with open source code under the MIT license: orders, attempts, the chosen one, delivery to folders, queue and log, the real engine with its installer, text and logo composed over the image, the brand sheet as editable data, the workshop, project resources as references, grading and discarding of attempts, a tray for the judgements, a local API and a browser interface. An installer for the application is in progress. Still to be tried by hand: the whole interface flow and the tray, and the pilot with World-Maker-Fantasy."
+      "es": "Hoy el servicio está publicado en su versión 0.13.1, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega por carpetas, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la hoja de marca como datos y editable, el taller, los recursos del proyecto como referencia, la nota y el descarte de intentos, una bandeja para los juicios, la aplicación instalable sin clonar el repositorio, la tarjeta gráfica compartida con las demás aplicaciones del taller, una API local y una interfaz en el navegador. Falta probar a mano el recorrido completo de la interfaz y la bandeja, y el piloto con World-Maker-Fantasy.",
+      "gl": "Hoxe o servizo está publicado na súa versión 0.13.1, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega por cartafoles, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a folla de marca como datos e editable, o obradoiro, os recursos do proxecto como referencia, a nota e o descarte de intentos, unha bandexa para os xuízos, a aplicación instalable sen clonar o repositorio, a tarxeta gráfica compartida coas demais aplicacións do obradoiro, unha API local e unha interface no navegador. Falta probar á man o percorrido completo da interface e a bandexa, e o piloto con World-Maker-Fantasy.",
+      "en": "Today the service is published as version 0.13.1, with open source code under the MIT license: orders, attempts, the chosen one, delivery to folders, queue and log, the real engine with its installer, text and logo composed over the image, the brand sheet as editable data, the workshop, project resources as references, grading and discarding of attempts, a tray for the judgements, an application that installs without cloning the repository, the graphics card shared with the workshop’s other applications, a local API and a browser interface. Still to be tried by hand: the whole interface flow and the tray, and the pilot with World-Maker-Fantasy."
     },
     {
       "es": "Las imágenes e iconos de esta web salen del generador: las portadas por estado de las fichas, los iconos y separadores del inicio, el marco de los retratos, las ilustraciones de la página 404, de los formularios y de «Cómo funciona», las cabeceras del equipo y de novedades, los iconos de los grupos y los marcadores del avance de las fichas, la banda de «¿Quieres participar?», los avisos de lista vacía y de error, las tarjetas de «próximamente» y el icono de Galivelop-workflow. Se pidieron con la hoja de marca del portal, se eligió un intento de cada pedido y los iconos se pasaron a vector con la propia orden gimg.",
@@ -1145,11 +1145,25 @@
         "gl": "Instalador",
         "en": "Installer"
       },
-      "estado": "curso",
+      "estado": "hecho",
       "detalle": {
-        "es": "Instalar, actualizar y desinstalar la aplicación sin clonar el repositorio. En marcha.",
-        "gl": "Instalar, actualizar e desinstalar a aplicación sen clonar o repositorio. En marcha.",
-        "en": "Installing, updating and uninstalling the application without cloning the repository. In progress."
+        "es": "Instalar, actualizar y desinstalar la aplicación sin clonar el repositorio, con su acceso directo en el menú. Un instalador gráfico queda para más adelante.",
+        "gl": "Instalar, actualizar e desinstalar a aplicación sen clonar o repositorio, co seu acceso directo no menú. Un instalador gráfico queda para máis adiante.",
+        "en": "Installing, updating and uninstalling the application without cloning the repository, with its shortcut in the menu. A graphical installer is left for later."
+      }
+    },
+    {
+      "version": "0.13",
+      "nombre": {
+        "es": "GPU compartida",
+        "gl": "GPU compartida",
+        "en": "Shared GPU"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "La tarjeta gráfica se comparte por turnos con las demás aplicaciones del taller. Si falta memoria, el pedido espera y avisa de quién la tiene, en lugar de fallar.",
+        "gl": "A tarxeta gráfica compártese por quendas coas demais aplicacións do obradoiro. Se falta memoria, o pedido agarda e avisa de quen a ten, en vez de fallar.",
+        "en": "The graphics card is shared in turns with the workshop’s other applications. If memory is short, the request waits and says who holds it, instead of failing."
       }
     },
     {
@@ -1193,6 +1207,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-19",
+      "texto": {
+        "es": "Publicadas las versiones 0.12 y 0.13, hasta la 0.13.1: la aplicación se instala, se actualiza y se desinstala sin clonar el repositorio, con su acceso directo en el menú. Y la tarjeta gráfica se comparte por turnos con las demás aplicaciones del taller: si falta memoria, el pedido espera y avisa de quién la tiene. Falta probarlo a mano en la Deck.",
+        "gl": "Publicadas as versións 0.12 e 0.13, ata a 0.13.1: a aplicación instálase, actualízase e desinstálase sen clonar o repositorio, co seu acceso directo no menú. E a tarxeta gráfica compártese por quendas coas demais aplicacións do obradoiro: se falta memoria, o pedido agarda e avisa de quen a ten. Falta probalo á man na Deck.",
+        "en": "Versions 0.12 and 0.13 are out, up to 0.13.1: the application installs, updates and uninstalls without cloning the repository, with its shortcut in the menu. And the graphics card is shared in turns with the workshop’s other applications: if memory is short, the request waits and says who holds it. It still has to be tried by hand on the Deck."
+      }
+    },
     {
       "fecha": "2026-12-14",
       "texto": {
@@ -1296,14 +1318,6 @@
         "gl": "As ferramentas de marca son máis fiables: quitar o fondo, pasar un debuxo a SVG e crear texturas que se repiten fallan menos e explican mellor que saíu mal. Ademais, o obradoiro de logos escolle ben o grosor das tipografías instaladas e acepta fontes .ttc.",
         "en": "The brand tools are more reliable: removing the background, turning a drawing into SVG and making repeating textures fail less often and explain better what went wrong. The logo workshop also picks the right weight of installed typefaces and accepts .ttc fonts."
       }
-    },
-    {
-      "fecha": "2026-11-14",
-      "texto": {
-        "es": "Ya se puede añadir un prompt negativo al pedido, en la línea de órdenes, la API y la interfaz, y queda guardado en el intento y en el manifiesto de entrega. Además, el taller de marca elige solo el espaciado del nombre según la tipografía y no pisa archivos ya hechos sin confirmación.",
-        "gl": "Xa se pode engadir un prompt negativo ao pedido, na liña de ordes, na API e na interface, e queda gardado no intento e no manifesto de entrega. Ademais, o obradoiro de marca escolle só o espazado do nome segundo a tipografía e non pisa arquivos xa feitos sen confirmación.",
-        "en": "A negative prompt can now be added to a request, from the command line, the API and the interface, and it is kept in the attempt and in the delivery manifest. The brand workshop also picks the name spacing from the typeface and no longer overwrites existing files without confirmation."
-      }
     }
   ],
   "cifras": [
@@ -1332,7 +1346,7 @@
       }
     },
     {
-      "valor": "9 / 13",
+      "valor": "11 / 14",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",
