@@ -201,3 +201,4 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   (1) `src/estilos/inicio.css` (~485): el comentario de `.tarjeta-proxima` dice «sin hover: no se puede abrir», y ahora lleva un enlace.
   (2) `.proxima-codigo` (~565) sin `padding-block`: objetivo táctil por debajo de 24 px en móvil (WCAG 2.5.8).
   (3) `scripts/paginas-estaticas.mjs` (~506): la lista estática de próximamente no pinta el enlace `codigo` (sin JS no se ve el repo de ADE).
+- Prueba intermitente (2026-12-19): «cabecera: a ancho de escritorio, el menú abierto no oculta el lector» (front/tests/portal.spec.ts:188, chromium-escritorio) falló una vez en el pre-push de 1938d95 y pasó al repetir, sin cambios de código; mirar si depende de un tiempo de espera.
