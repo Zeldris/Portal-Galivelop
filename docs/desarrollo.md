@@ -5,7 +5,7 @@ La presentación pública está en el [README](../README.md).
 
 ## Qué hay
 
-- **Portada:** presentación del taller, proyectos con filtro por estado (publicado, en desarrollo,
+- **Portada:** presentación del taller, proyectos con filtro por estado (estable, en desarrollo,
   en diseño), «El taller» y «Participa» (cómo colaborar, proponer o aprender).
 - **Página de cada proyecto** (`/proyectos/<slug>`, también desde el submenú «Proyectos» de la
   cabecera): cabecera con estado y enlace público; «De un vistazo» (fase, avance, siguiente hito,
@@ -93,7 +93,10 @@ página de ese miembro (`colabora`), en una banda discreta de Participa, en «C�
 4. Detalles útiles:
    - `orden`: el siguiente número libre (el mayor de los existentes más uno). El portal muestra
      primero el último añadido, el de mayor `orden`.
-   - `estado`: `publicado`, `desarrollo` o `diseno`.
+   - `estado`: lo decide la versión (la persona, 2026-12-22): `publicado` («Estable», punto verde) desde que hay un hito
+     `hecho` de la 1.0 en adelante; antes (0.0 a 0.x), `desarrollo` («En desarrollo», punto celeste), o `diseno` si no hay
+     ninguna versión hecha. La `fase` empieza igual («Estable · v1.4.2 · …»). Lo exige `src/data/estado.test.ts`, también
+     en las fichas preparadas de `docs/records/pendiente-*`.
    - `tipo`: **obligatorio**, uno de `juego`, `aplicacion`, `servicio`, `herramienta` o `componente`
      (`TIPOS` de [`src/data/tipos.ts`](../src/data/tipos.ts); su nombre en los tres idiomas está en `tipo.*` de
      `src/i18n/textos.ts`). Agrupa el proyecto en la portada, en el menú y en `/proyectos`. Lo mismo vale para cada

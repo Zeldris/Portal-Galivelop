@@ -126,4 +126,6 @@ Cada página con guion (inicio.json para /, <slug>.json para cada ficha) tiene u
 
 ## Reglas para todas las fichas
 
+ESTADO (la persona, 2026-12-22): lo decide la versión. Al cerrar un hito 1.0 o posterior, `estado` pasa a `publicado` («Estable», verde) y la `fase` empieza por «Estable · vX.Y.Z · …» (gl «Estable», en «Stable»); de la 0.0 a la 0.x, `desarrollo`. El guion (`vistazo`) tampoco dice «en desarrollo» de una versión estable. Lo exige `src/data/estado.test.ts`.
+
 SOLO cambias los .json de src/data/, public/ (solo imágenes webp, png, jpg, svg o ico; los .mp3 de public/audio/, nunca) y docs/; si hiciera falta tocar cualquier otra ruta (los .ts de src/data/ o cualquier otro de src/, .claude/, .githooks/, scripts, package.json…), no la toques ni publiques ese cambio: apúntalo en «Para la próxima publicación» de docs/handoff.md y dilo en la respuesta (el pre-push rechaza en main el código sin revisar). "valor" siempre es texto igual en los 3 idiomas (nunca un objeto); todo texto visible, pies de foto incluidos, en castellano, gallego e inglés; nunca enlaces a código ni identificadores internos (QA-27, P164, CR-69, F24…); no cambies "orden" (el último añadido sale primero).

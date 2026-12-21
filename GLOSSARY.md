@@ -29,6 +29,8 @@ Vocabulario del portal Galivelop. Los términos de cada proyecto (Tarkor, toVeri
 - **Página de miembro**: `/equipo/<id>`, el perfil completo de una persona del equipo; sale de
   `src/data/equipo.json` y, si lo quiere, termina con cómo proponerle un proyecto (`colabora`).
 - **Proyecto**: un desarrollo del taller con su ficha. Datos en `src/data/proyectos/<slug>.json`.
+- **Estable / En desarrollo**: estado de un proyecto según su versión: estable desde la 1.0 hecha (punto verde); en
+  desarrollo, de la 0.0 a la 0.x (punto celeste). En los datos, `publicado` y `desarrollo`.
 - **Ficha**: la página de un proyecto (`/proyectos/<slug>/`).
 - **Apartado**: sección propia de una ficha (mundo, bestiario…), con elementos (`items`) y, opcionalmente, una
   galería por pestañas (`grupos`).

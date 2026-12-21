@@ -3,7 +3,7 @@
   "nombre": "Galivelop Terminal",
   "orden": 7,
   "colaboracion": "abierta",
-  "estado": "desarrollo",
+  "estado": "publicado",
   "tipo": "herramienta",
   "acento": "#6C5CE7",
   "icono": "proyectos/galivelop-terminal/icono.svg",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v1.4.2 · próxima: el ecosistema Galivelop",
-    "gl": "En desenvolvemento · v1.4.2 · próxima: o ecosistema Galivelop",
-    "en": "In development · v1.4.2 · next: the Galivelop ecosystem"
+    "es": "Estable · v1.4.2 · próxima: el ecosistema Galivelop",
+    "gl": "Estable · v1.4.2 · próxima: o ecosistema Galivelop",
+    "en": "Stable · v1.4.2 · next: the Galivelop ecosystem"
   },
   "etiquetas": [
     "Claude Code",

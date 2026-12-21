@@ -143,8 +143,9 @@
   /* Tinte plano del celeste para píldoras y marcas de posición. */
   --tinte: rgb(26 166 223 / 0.12);
   /* Puntos de estado: van sobre la píldora de tinta (oscura en claro, clara en oscuro), por eso cambian con el tema. */
-  --estado-publicado: var(--celeste);
-  --estado-desarrollo: color-mix(in srgb, var(--alga) 55%, var(--blanco));
+  /* Verde: versión estable (1.0 o posterior). Celeste: en desarrollo. */
+  --estado-publicado: #3ecf7a;
+  --estado-desarrollo: var(--celeste);
   /* Fallo, rechazo o bloqueo (animaciones del flujo): siempre con ✗ y texto, nunca solo color. */
   --peligro: #a3135f;
   --sobre-peligro: #ffffff;
@@ -180,8 +181,8 @@
   /* marca: permitido, única sombra de la marca: la del panel desplegado o flotante sobre el contenido. */
   --sombra: 0 12px 32px -18px rgb(0 0 0 / 0.7);
   --tinte: rgb(26 166 223 / 0.18);
-  --estado-publicado: var(--celeste-hondo);
-  --estado-desarrollo: color-mix(in srgb, var(--alga) 60%, var(--noche));
+  --estado-publicado: #1d7f45;
+  --estado-desarrollo: var(--celeste-hondo);
   --peligro: #f27ab0;
   --sobre-peligro: #0d171e;
   --peligro-tinte: rgb(242 122 176 / 0.16);
