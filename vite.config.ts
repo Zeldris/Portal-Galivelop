@@ -25,5 +25,7 @@ export default defineConfig({
     },
   },
   // Los worktrees de subagentes (.claude/worktrees/) traen su propia copia de los tests: no se corren desde aquí.
-  test: { exclude: [...configDefaults.exclude, '.claude/**', 'front/**'] },
+  // Hay pruebas que lanzan procesos, cargan páginas enteras o leen todos los audios: solas tardan 1 s, pero con la suite
+  // entera y la Deck cargada pasan de los 5 s por defecto (y alguna, de 20 s).
+  test: { exclude: [...configDefaults.exclude, '.claude/**', 'front/**'], testTimeout: 60_000 },
 });
