@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#e3a008",
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-22",
   "categoria": {
     "es": "Núcleo de ejecución local",
     "gl": "Núcleo de execución local",
@@ -317,11 +317,11 @@
             "gl": "Protocolos",
             "en": "Protocols"
           },
-          "valor": "3",
+          "valor": "4",
           "texto": {
-            "es": "El del candado, para clientes que no son de Python; el del resumen de cada ejecución, para quien lee las medidas; y el de las plazas de cada recurso, este último en el código principal y aún sin versión etiquetada.",
-            "gl": "O do cadeado, para clientes que non son de Python; o do resumo de cada execución, para quen le as medidas; e o das prazas de cada recurso, este último no código principal e aínda sen versión etiquetada.",
-            "en": "The lock one, for clients that are not Python; the one for each run's summary, for whoever reads the measurements; and the one for each resource's slots, the last in the main code and not yet in a tagged version."
+            "es": "El del candado, para clientes que no son de Python; el del resumen de cada ejecución; el de las plazas de cada recurso y el de las cuotas, estos dos en el código principal y aún sin versión etiquetada.",
+            "gl": "O do cadeado, para clientes que non son de Python; o do resumo de cada execución; o das prazas de cada recurso e o das cuotas, estes dous no código principal e aínda sen versión etiquetada.",
+            "en": "The lock protocol, for non-Python clients; the run summary one; and the resource slots and quota ones, both in the main code and not tagged yet."
           }
         },
         {
@@ -658,11 +658,11 @@
         "gl": "Cuotas",
         "en": "Quotas"
       },
-      "estado": "pendiente",
+      "estado": "curso",
       "detalle": {
-        "es": "Un contador de cuotas de las APIs externas, para que las herramientas no se pasen del límite de cada proveedor.",
-        "gl": "Un contador de cuotas das APIs externas, para que as ferramentas non pasen do límite de cada provedor.",
-        "en": "A counter for external API quotas, so tools do not exceed each provider’s limit."
+        "es": "Ya en el código principal: el contador de cuotas de las APIs externas, para no pasarse del límite de cada proveedor. Falta que lo use una herramienta; sin versión etiquetada todavía.",
+        "gl": "Xa no código principal: o contador de cuotas das APIs externas, para non pasarse do límite de cada provedor. Falta que o use unha ferramenta; aínda sen versión etiquetada.",
+        "en": "Already in the main code: the quota counter for external APIs, to stay within each provider's limit. No tool uses it yet; no tagged version so far."
       }
     },
     {
@@ -681,6 +681,22 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-21",
+      "texto": {
+        "es": "Nuevo contador de cuotas: los programas de una misma máquina comparten la cuenta de lo que han gastado en cada servicio de IA externo y no se pasan del límite. En el código principal, sin versión etiquetada.",
+        "gl": "Novo contador de cuotas: os programas dunha mesma máquina comparten a conta do gastado en cada servizo de IA externo e non pasan do límite. No código principal, sen versión etiquetada.",
+        "en": "New quota counter: programs on one machine share a tally of what they have used on each external AI service and stay within its limit. In the main code, not tagged yet."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "texto": {
+        "es": "La orden «grun» ya se puede instalar para usarla desde cualquier carpeta, y su diagnóstico enseña además el hardware del equipo si Model Atlas está instalado.",
+        "gl": "A orde «grun» xa se pode instalar para usala desde calquera cartafol, e o seu diagnóstico amosa ademais o hardware do equipo se Model Atlas está instalado.",
+        "en": "The “grun” command can now be installed and run from any folder, and its diagnostics also show the computer's hardware if Model Atlas is installed."
+      }
+    },
     {
       "fecha": "2026-12-06",
       "texto": {
@@ -772,7 +788,7 @@
       }
     },
     {
-      "valor": "3",
+      "valor": "4",
       "etiqueta": {
         "es": "protocolos publicados",
         "gl": "protocolos publicados",
@@ -788,7 +804,7 @@
       }
     },
     {
-      "valor": "730",
+      "valor": "927",
       "etiqueta": {
         "es": "pruebas automáticas",
         "gl": "probas automáticas",

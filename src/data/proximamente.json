@@ -58,13 +58,13 @@
       "en": "A local development environment for working with agents on your repos: the workflow status, the changes and the approvals, in a single window."
     },
     "fases": {
-      "hechas": 1,
+      "hechas": 2,
       "total": 6
     },
     "siguiente": {
-      "es": "abrir un repo y ver su carpeta de trabajo",
-      "gl": "abrir un repo e ver o seu cartafol de traballo",
-      "en": "opening a repo and browsing its files"
+      "es": "los modelos locales, con la tarjeta gráfica compartida",
+      "gl": "os modelos locais, coa tarxeta gráfica compartida",
+      "en": "local models, with a shared graphics card"
     },
     "codigo": "https://github.com/Zeldris/galivelop-ade",
     "imagen": "proyectos/galivelop-ade/proxima.webp"
@@ -82,13 +82,13 @@
       "en": "A single place to download the Galivelop products: each project's installer, with its checksum."
     },
     "fases": {
-      "hechas": 3,
+      "hechas": 4,
       "total": 7
     },
     "siguiente": {
-      "es": "el cliente para Windows",
-      "gl": "o cliente para Windows",
-      "en": "the Windows client"
+      "es": "la aplicación de escritorio",
+      "gl": "a aplicación de escritorio",
+      "en": "the desktop app"
     },
     "codigo": "https://github.com/Zeldris/galivelop-marketplace",
     "imagen": "proyectos/galivelop-marketplace/proxima.webp"

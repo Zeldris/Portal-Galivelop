@@ -1,0 +1,757 @@
+{
+  "slug": "galivelop-marketplace",
+  "nombre": "Galivelop Marketplace",
+  "orden": 12,
+  "colaboracion": "abierta",
+  "estado": "desarrollo",
+  "tipo": "herramienta",
+  "acento": "#1a85c8",
+  "icono": "proyectos/galivelop-marketplace/icono.svg",
+  "actualizado": "2026-12-22",
+  "categoria": {
+    "es": "Catálogo de descargas, con web y cliente de línea de órdenes",
+    "gl": "Catálogo de descargas, con web e cliente de liña de ordes",
+    "en": "Download catalogue, with a website and a command-line client"
+  },
+  "lema": {
+    "es": "Los productos Galivelop, para descargar desde un solo sitio.",
+    "gl": "Os produtos Galivelop, para descargar desde un só sitio.",
+    "en": "The Galivelop products, to download from a single place."
+  },
+  "resumen": {
+    "es": "Galivelop Marketplace es el muelle común de los productos del taller: una web que reúne los instaladores de cada proyecto que los publica, con su versión, su tamaño y su suma de comprobación cuando la hay. Cada descarga sale de las releases del propio producto. Para la terminal hay además un cliente, gvmarket, que instala, actualiza y quita, y que hoy hay que construir desde el código.",
+    "gl": "Galivelop Marketplace é o peirao común dos produtos do obradoiro: unha web que xunta os instaladores de cada proxecto que os publica, coa súa versión, o seu tamaño e a súa suma de comprobación cando a hai. Cada descarga sae das releases do propio produto. Para o terminal hai ademais un cliente, gvmarket, que instala, actualiza e quita, e que hoxe hai que construír desde o código.",
+    "en": "Galivelop Marketplace is the common quay for the workshop’s products: a website that gathers the installers of every project that publishes them, with their version, size and checksum when there is one. Each download comes from the product’s own releases. For the terminal there is also a client, gvmarket, which installs, updates and removes, and which for now has to be built from the code."
+  },
+  "seo": {
+    "descripcion": {
+      "es": "Los productos Galivelop para Linux y Windows en un solo sitio, con su suma de comprobación cuando la hay, y el cliente gvmarket. Código abierto, en beta.",
+      "gl": "Os produtos Galivelop para Linux e Windows nun só sitio, coa súa suma de comprobación cando a hai, e o cliente gvmarket. Código aberto, en beta.",
+      "en": "Galivelop products for Linux and Windows in one place, with their checksum when there is one, plus the gvmarket client. Open source, in beta."
+    }
+  },
+  "fase": {
+    "es": "En desarrollo · v0.2.0 · próxima: la aplicación de escritorio",
+    "gl": "En desenvolvemento · v0.2.0 · próxima: a aplicación de escritorio",
+    "en": "In development · v0.2.0 · next: the desktop app"
+  },
+  "etiquetas": [
+    "TypeScript",
+    "React",
+    "Vite",
+    "Node.js",
+    "CLI",
+    "GitHub Pages",
+    "Linux",
+    "Windows"
+  ],
+  "portada": {
+    "src": "proyectos/galivelop-marketplace/portada.webp",
+    "mini": "proyectos/galivelop-marketplace/portada-mini.webp",
+    "ancho": 1600,
+    "alto": 900,
+    "alt": {
+      "es": "Portada de Galivelop Marketplace: un muelle con cajas selladas y una balanza, junto a una baliza con el banderín azul celeste, sobre el mar grabado.",
+      "gl": "Portada de Galivelop Marketplace: un peirao con caixas seladas e unha balanza, a carón dunha baliza coa bandeirola azul celeste, sobre o mar gravado.",
+      "en": "Cover of Galivelop Marketplace: a quay with sealed crates and a pair of scales, next to a beacon with a sky-blue pennant, over the engraved sea."
+    }
+  },
+  "enlaces": [
+    {
+      "tipo": "web",
+      "url": "https://zeldris.github.io/galivelop-marketplace/",
+      "etiqueta": {
+        "es": "Abrir el catálogo",
+        "gl": "Abrir o catálogo",
+        "en": "Open the catalogue"
+      }
+    },
+    {
+      "tipo": "otro",
+      "url": "https://github.com/Zeldris/galivelop-marketplace",
+      "etiqueta": {
+        "es": "Ver el código en GitHub",
+        "gl": "Ver o código en GitHub",
+        "en": "View the code on GitHub"
+      }
+    }
+  ],
+  "galeria": [],
+  "capturas": [],
+  "descripcion": [
+    {
+      "es": "Cuando un taller publica varios programas, cada uno acaba en su propio repositorio, con su página de releases y sus nombres de archivo. Quien quiere probar uno tiene que saber dónde está, elegir entre instaladores para sistemas distintos y confiar en que ha bajado lo que creía.",
+      "gl": "Cando un obradoiro publica varios programas, cada un acaba no seu propio repositorio, coa súa páxina de releases e os seus nomes de ficheiro. Quen quere probar un ten que saber onde está, escoller entre instaladores para sistemas distintos e confiar en que baixou o que cría.",
+      "en": "When a workshop publishes several programs, each one ends up in its own repository, with its own releases page and file names. Anyone who wants to try one has to know where it is, choose between installers for different systems and trust they downloaded what they meant to."
+    },
+    {
+      "es": "El Marketplace reúne eso en un catálogo. Cada producto se describe a sí mismo en un archivo de su repositorio; el generador lee su última versión estable y sus descargas, y una web en castellano, gallego e inglés enseña una tarjeta por producto, detecta tu sistema y te ofrece su archivo. Los binarios no se copian: se bajan de donde los publica cada proyecto. El catálogo se regenera cada día.",
+      "gl": "O Marketplace xunta iso nun catálogo. Cada produto descríbese a si mesmo nun ficheiro do seu repositorio; o xerador le a súa última versión estable e as súas descargas, e unha web en castelán, galego e inglés ensina unha tarxeta por produto, detecta o teu sistema e ofréceche o seu ficheiro. Os binarios non se copian: báixanse de onde os publica cada proxecto. O catálogo rexenérase cada día.",
+      "en": "The Marketplace gathers that into a catalogue. Each product describes itself in a file in its repository; the generator reads its latest stable version and downloads, and a website in Spanish, Galician and English shows a card per product, detects your system and offers you its file. Binaries are not copied: you download them from where each project publishes them. The catalogue is rebuilt every day."
+    },
+    {
+      "es": "Para quien vive en la terminal está gvmarket, que lee el mismo catálogo: lista, instala, actualiza y quita. Comprueba la suma de la descarga cuando la hay y pregunta antes de ejecutar un instalador o un script. En Linux ya está escrito para AppImage, .deb y scripts; la parte de Windows existe, pero no se ha probado en una máquina real. El código es abierto, con licencia MIT.",
+      "gl": "Para quen vive no terminal está gvmarket, que le o mesmo catálogo: lista, instala, actualiza e quita. Comproba a suma da descarga cando a hai e pregunta antes de executar un instalador ou un script. En Linux xa está escrito para AppImage, .deb e scripts; a parte de Windows existe, pero non se probou nunha máquina real. O código é aberto, con licenza MIT.",
+      "en": "For those who live in the terminal there is gvmarket, which reads the same catalogue: it lists, installs, updates and removes. It checks the sum of the download when there is one and asks before running an installer or a script. On Linux it is written for AppImage, .deb and scripts; the Windows part exists but has not been tried on a real machine. The code is open, under the MIT licence."
+    },
+    {
+      "es": "Sigue en beta, y la 1.0.0 la cerrará: hasta entonces el formato de la descripción de cada producto puede cambiar. La última versión etiquetada es la 0.2.0, del 11 de diciembre de 2026; el cliente de línea de órdenes, que corresponde a las fases 0.3 y 0.4, está en el código principal sin etiquetar. No tiene instalador propio publicado, y lo siguiente es la aplicación de escritorio.",
+      "gl": "Segue en beta, e a 1.0.0 pechará: ata entón o formato da descrición de cada produto pode cambiar. A última versión etiquetada é a 0.2.0, do 11 de decembro de 2026; o cliente de liña de ordes, que corresponde ás fases 0.3 e 0.4, está no código principal sen etiquetar. Non ten instalador propio publicado, e o seguinte é a aplicación de escritorio.",
+      "en": "It is still in beta, and 1.0.0 will close it: until then the format each product uses to describe itself may change. The latest tagged version is 0.2.0, from 11 December 2026; the command-line client, which belongs to phases 0.3 and 0.4, is in the main code without a tag. It has no installer of its own published, and next comes the desktop app."
+    }
+  ],
+  "lineas": [
+    "producto"
+  ],
+  "aprendizajes": [
+    {
+      "es": "Un catálogo que depende de otros repositorios no puede caerse porque uno falle. Por eso, si la descripción de un producto está mal o su descarga no aparece, se conserva la última entrada buena y queda un aviso.",
+      "gl": "Un catálogo que depende doutros repositorios non pode caer porque un falle. Por iso, se a descrición dun produto está mal ou a súa descarga non aparece, consérvase a última entrada boa e queda un aviso.",
+      "en": "A catalogue that depends on other repositories cannot go down because one of them fails. So if a product’s description is wrong or its download is missing, the last good entry is kept and a warning is left."
+    },
+    {
+      "es": "Quien genera el catálogo y quien lo lee tienen que exigir lo mismo. El generador pasa cada entrada por la misma comprobación que el cliente, para no publicar algo que luego se rechazaría.",
+      "gl": "Quen xera o catálogo e quen o le teñen que esixir o mesmo. O xerador pasa cada entrada pola mesma comprobación que o cliente, para non publicar algo que logo se rexeitaría.",
+      "en": "Whoever builds the catalogue and whoever reads it have to demand the same. The generator puts every entry through the same check as the client, so nothing is published that would later be rejected."
+    },
+    {
+      "es": "Aunque el catálogo sea de casa, el cliente lo trata como dato ajeno: comprueba direcciones, nombres de archivo y sumas antes de tocar tu máquina.",
+      "gl": "Aínda que o catálogo sexa da casa, o cliente trátao como dato alleo: comproba enderezos, nomes de ficheiro e sumas antes de tocar a túa máquina.",
+      "en": "Even though the catalogue is home-made, the client treats it as outside data: it checks addresses, file names and sums before touching your machine."
+    }
+  ],
+  "caracteristicas": [
+    {
+      "icono": "globe",
+      "titulo": {
+        "es": "Un catálogo para todos",
+        "gl": "Un catálogo para todos",
+        "en": "One catalogue for everything"
+      },
+      "texto": {
+        "es": "La web enseña una tarjeta por producto, con su versión, su licencia y sus descargas. Detecta si vienes de Linux o de Windows y pone delante el archivo que te sirve, con los demás debajo.",
+        "gl": "A web ensina unha tarxeta por produto, coa súa versión, a súa licenza e as súas descargas. Detecta se vés de Linux ou de Windows e pon diante o ficheiro que che serve, cos demais debaixo.",
+        "en": "The website shows a card per product, with its version, licence and downloads. It detects whether you come from Linux or Windows and puts the file that suits you first, with the others below."
+      }
+    },
+    {
+      "icono": "code",
+      "titulo": {
+        "es": "Cada producto se describe",
+        "gl": "Cada produto descríbese",
+        "en": "Each product describes itself"
+      },
+      "texto": {
+        "es": "Un pequeño archivo en el repositorio de cada producto dice su nombre, su descripción en tres idiomas, su licencia y sus instaladores. Hay una guía para escribirlo y un esquema que lo comprueba.",
+        "gl": "Un pequeno ficheiro no repositorio de cada produto di o seu nome, a súa descrición en tres idiomas, a súa licenza e os seus instaladores. Hai unha guía para escribilo e un esquema que o comproba.",
+        "en": "A small file in each product’s repository gives its name, its description in three languages, its licence and its installers. There is a guide for writing it and a schema that checks it."
+      }
+    },
+    {
+      "icono": "gauge",
+      "titulo": {
+        "es": "Puesta al día diaria",
+        "gl": "Posta ao día diaria",
+        "en": "Refreshed every day"
+      },
+      "texto": {
+        "es": "Una tarea automática vuelve a leer las versiones cada día y publica la web. Solo cuentan las versiones estables: las de prueba no se muestran.",
+        "gl": "Unha tarefa automática volve ler as versións cada día e publica a web. Só contan as versións estables: as de proba non se amosan.",
+        "en": "An automatic job reads the versions again every day and publishes the site. Only stable versions count: pre-releases are not shown."
+      }
+    },
+    {
+      "icono": "shield",
+      "titulo": {
+        "es": "Descargas que se comprueban",
+        "gl": "Descargas que se comproban",
+        "en": "Downloads that are checked"
+      },
+      "texto": {
+        "es": "Cuando un producto publica sus sumas SHA-256, la web las enseña y gvmarket las compara antes de instalar. Si no coinciden, el archivo se borra; si no hay suma, avisa y pregunta.",
+        "gl": "Cando un produto publica as súas sumas SHA-256, a web ensínaas e gvmarket compáraas antes de instalar. Se non coinciden, o ficheiro bórrase; se non hai suma, avisa e pregunta.",
+        "en": "When a product publishes its SHA-256 sums, the website shows them and gvmarket compares them before installing. If they do not match, the file is deleted; if there is no sum, it warns you and asks."
+      }
+    },
+    {
+      "icono": "cpu",
+      "titulo": {
+        "es": "Cliente de línea de órdenes",
+        "gl": "Cliente de liña de ordes",
+        "en": "Command-line client"
+      },
+      "texto": {
+        "es": "gvmarket lista, instala, actualiza y quita los productos del catálogo desde la terminal. Los AppImage van a una carpeta del escritorio, con su entrada en el menú. Pregunta antes de ejecutar un instalador o un script. Aún no se publica hecho: se construye desde el código.",
+        "gl": "gvmarket lista, instala, actualiza e quita os produtos do catálogo desde o terminal. Os AppImage van a un cartafol do escritorio, coa súa entrada no menú. Pregunta antes de executar un instalador ou un script. Aínda non se publica feito: constrúese desde o código.",
+        "en": "gvmarket lists, installs, updates and removes the catalogue’s products from the terminal. AppImages go to a folder on your desktop, with a menu entry. It asks before running an installer or a script. It is not published ready-made yet: you build it from the code."
+      }
+    },
+    {
+      "icono": "languages",
+      "titulo": {
+        "es": "En tres idiomas",
+        "gl": "En tres idiomas",
+        "en": "In three languages"
+      },
+      "texto": {
+        "es": "La web está en castellano, gallego e inglés, y gvmarket elige el idioma según tu sistema, aunque los motivos de algunos errores aún salen en inglés.",
+        "gl": "A web está en castelán, galego e inglés, e gvmarket escolle o idioma segundo o teu sistema, aínda que os motivos dalgúns erros aínda saen en inglés.",
+        "en": "The website is in Spanish, Galician and English, and gvmarket picks the language from your system, although the reasons for some errors still come out in English."
+      }
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": {
+        "es": "Mirar el catálogo",
+        "gl": "Mirar o catálogo",
+        "en": "Browse the catalogue"
+      },
+      "texto": {
+        "es": "Abres la web y ves los productos que ya publican instalador, cada uno con su versión y su página de detalle. Ya funciona.",
+        "gl": "Abres a web e ves os produtos que xa publican instalador, cada un coa súa versión e a súa páxina de detalle. Xa funciona.",
+        "en": "You open the website and see the products that already publish an installer, each with its version and detail page. It already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Descargar",
+        "gl": "Descargar",
+        "en": "Download"
+      },
+      "texto": {
+        "es": "El botón principal baja el archivo para tu sistema desde las releases del producto. Algunos, de momento, solo dan instrucciones de instalación en vez de un archivo. Ya funciona.",
+        "gl": "O botón principal baixa o ficheiro para o teu sistema desde as releases do produto. Algúns, de momento, só dan instrucións de instalación en vez dun ficheiro. Xa funciona.",
+        "en": "The main button downloads the file for your system from the product’s releases. Some, for now, only give installation instructions instead of a file. It already works."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Construir gvmarket",
+        "gl": "Construír gvmarket",
+        "en": "Build gvmarket"
+      },
+      "texto": {
+        "es": "Para usar la terminal, clonas el repositorio y lo construyes con Node 22.18 o superior; sale un ejecutable que ya no necesita Node.",
+        "gl": "Para usar o terminal, clonas o repositorio e constrúelo con Node 22.18 ou superior; sae un executable que xa non precisa Node.",
+        "en": "To use the terminal, you clone the repository and build it with Node 22.18 or newer; you get an executable that no longer needs Node."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Instalar y mantener",
+        "gl": "Instalar e manter",
+        "en": "Install and keep up"
+      },
+      "texto": {
+        "es": "gvmarket list, install, update y remove. Funciona en Linux; en Windows está escrito, pero sin probar en una máquina real.",
+        "gl": "gvmarket list, install, update e remove. Funciona en Linux; en Windows está escrito, pero sen probar nunha máquina real.",
+        "en": "gvmarket list, install, update and remove. It works on Linux; on Windows it is written but not tried on a real machine."
+      }
+    }
+  ],
+  "apartados": [
+    {
+      "id": "catalogo",
+      "titulo": {
+        "es": "Cómo se arma el catálogo",
+        "gl": "Como se arma o catálogo",
+        "en": "How the catalogue is built"
+      },
+      "intro": {
+        "es": "El camino de un producto desde su repositorio hasta la web.",
+        "gl": "O camiño dun produto desde o seu repositorio ata a web.",
+        "en": "A product’s way from its repository to the website."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "La lista",
+            "gl": "A lista",
+            "en": "The list"
+          },
+          "texto": {
+            "es": "El Marketplace guarda solo la lista de repositorios. Entran los públicos con algo instalable publicado.",
+            "gl": "O Marketplace garda só a lista de repositorios. Entran os públicos con algo instalable publicado.",
+            "en": "The Marketplace only keeps the list of repositories. Public ones with something installable published get in."
+          }
+        },
+        {
+          "nombre": {
+            "es": "La descripción",
+            "gl": "A descrición",
+            "en": "The description"
+          },
+          "texto": {
+            "es": "Se lee en la etiqueta de la última versión estable, así que lo que ves corresponde a lo que descargas.",
+            "gl": "Lese na etiqueta da última versión estable, así que o que ves corresponde ao que descargas.",
+            "en": "It is read at the tag of the latest stable version, so what you see matches what you download."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Las descargas",
+            "gl": "As descargas",
+            "en": "The downloads"
+          },
+          "texto": {
+            "es": "Se quedan en las releases de cada proyecto. El Marketplace solo las enlaza.",
+            "gl": "Quedan nas releases de cada proxecto. O Marketplace só as enlaza.",
+            "en": "They stay in each project’s releases. The Marketplace only links to them."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Si algo falla",
+            "gl": "Se algo falla",
+            "en": "If something fails"
+          },
+          "texto": {
+            "es": "Se conserva la última entrada buena y queda un aviso. Un producto que nunca se listó, se queda fuera hasta arreglarlo.",
+            "gl": "Consérvase a última entrada boa e queda un aviso. Un produto que nunca se listou queda fóra ata arranxalo.",
+            "en": "The last good entry is kept and a warning is left. A product that was never listed stays out until it is fixed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "instalar",
+      "titulo": {
+        "es": "Qué hace gvmarket con cada archivo",
+        "gl": "Que fai gvmarket con cada ficheiro",
+        "en": "What gvmarket does with each file"
+      },
+      "intro": {
+        "es": "Cada tipo de descarga se trata de una manera. Antes de ejecutar un instalador o un script, pregunta.",
+        "gl": "Cada tipo de descarga trátase dun xeito. Antes de executar un instalador ou un script, pregunta.",
+        "en": "Each type of download is handled in its own way. Before running an installer or a script, it asks."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "AppImage",
+            "gl": "AppImage",
+            "en": "AppImage"
+          },
+          "texto": {
+            "es": "Se guarda en una carpeta del escritorio, con entrada de menú e icono. Actualizar y quitar, también.",
+            "gl": "Gárdase nun cartafol do escritorio, con entrada de menú e icona. Actualizar e quitar, tamén.",
+            "en": "It is saved in a folder on the desktop, with a menu entry and icon. Updating and removing work too."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Paquete .deb",
+            "gl": "Paquete .deb",
+            "en": ".deb package"
+          },
+          "texto": {
+            "es": "Se instala con apt, pidiendo permiso. Donde no hay apt, como en la Steam Deck, se enseñan las instrucciones.",
+            "gl": "Instálase con apt, pedindo permiso. Onde non hai apt, como na Steam Deck, ensínanse as instrucións.",
+            "en": "It is installed with apt, asking for permission. Where there is no apt, as on the Steam Deck, the instructions are shown."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Instalador de Windows",
+            "gl": "Instalador de Windows",
+            "en": "Windows installer"
+          },
+          "texto": {
+            "es": "Se ejecuta en silencio tras tu confirmación y Windows pregunta si hacen falta permisos de administrador. Sin probar en una máquina real.",
+            "gl": "Execútase en silencio tras a túa confirmación e Windows pregunta se fan falta permisos de administrador. Sen probar nunha máquina real.",
+            "en": "It runs silently after you confirm, and Windows asks if administrator rights are needed. Not tried on a real machine."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Script y complemento",
+            "gl": "Script e complemento",
+            "en": "Script and plugin"
+          },
+          "texto": {
+            "es": "Un script con archivo se comprueba y solo se ejecuta si lo confirmas. Sin archivo, igual que un complemento, se enseñan las instrucciones.",
+            "gl": "Un script con ficheiro compróbase e só se executa se o confirmas. Sen ficheiro, igual que un complemento, ensínanse as instrucións.",
+            "en": "A script with a file is checked and only runs if you confirm. Without a file, like a plugin, the instructions are shown."
+          }
+        }
+      ]
+    },
+    {
+      "id": "limites",
+      "titulo": {
+        "es": "Lo que aún no está",
+        "gl": "O que aínda non está",
+        "en": "What is not there yet"
+      },
+      "intro": {
+        "es": "Lo que falta se cuenta igual que lo que funciona.",
+        "gl": "O que falta cóntase igual que o que funciona.",
+        "en": "What is missing is told like what works."
+      },
+      "items": [
+        {
+          "nombre": {
+            "es": "Windows",
+            "gl": "Windows",
+            "en": "Windows"
+          },
+          "texto": {
+            "es": "El cliente para Windows está escrito, pero nadie lo ha construido ni probado en un equipo real.",
+            "gl": "O cliente para Windows está escrito, pero ninguén o construíu nin probou nun equipo real.",
+            "en": "The Windows client is written, but nobody has built or tried it on a real computer."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Un .deb de verdad",
+            "gl": "Un .deb de verdade",
+            "en": "A real .deb"
+          },
+          "texto": {
+            "es": "Instalar y quitar un paquete con apt aún no se ha probado en un Debian o un Ubuntu.",
+            "gl": "Instalar e quitar un paquete con apt aínda non se probou nun Debian ou un Ubuntu.",
+            "en": "Installing and removing a package with apt has not been tried on Debian or Ubuntu yet."
+          }
+        },
+        {
+          "nombre": {
+            "es": "gvmarket sin publicar",
+            "gl": "gvmarket sen publicar",
+            "en": "gvmarket not published"
+          },
+          "texto": {
+            "es": "No hay ejecutable para descargar: hay que construirlo desde el código.",
+            "gl": "Non hai executable para descargar: hai que construílo desde o código.",
+            "en": "There is no executable to download: it has to be built from the code."
+          }
+        },
+        {
+          "nombre": {
+            "es": "No todos los productos",
+            "gl": "Non todos os produtos",
+            "en": "Not every product"
+          },
+          "texto": {
+            "es": "Solo aparece quien ya publica su descripción y una versión estable; los demás entrarán cuando lo hagan.",
+            "gl": "Só aparece quen xa publica a súa descrición e unha versión estable; os demais entrarán cando o fagan.",
+            "en": "Only those that already publish their description and a stable version appear; the rest will join when they do."
+          }
+        }
+      ]
+    }
+  ],
+  "ficha": [
+    {
+      "capa": {
+        "es": "Web",
+        "gl": "Web",
+        "en": "Website"
+      },
+      "tecnologias": [
+        "Vite",
+        "React",
+        "TypeScript",
+        "GitHub Pages"
+      ]
+    },
+    {
+      "capa": {
+        "es": "Catálogo",
+        "gl": "Catálogo",
+        "en": "Catalogue"
+      },
+      "tecnologias": [
+        {
+          "es": "Generador en TypeScript con Node",
+          "gl": "Xerador en TypeScript con Node",
+          "en": "Generator in TypeScript with Node"
+        },
+        {
+          "es": "Esquema JSON para cada producto",
+          "gl": "Esquema JSON para cada produto",
+          "en": "JSON schema for each product"
+        },
+        "GitHub Actions"
+      ]
+    },
+    {
+      "capa": {
+        "es": "Cliente",
+        "gl": "Cliente",
+        "en": "Client"
+      },
+      "tecnologias": [
+        "TypeScript",
+        {
+          "es": "Un solo ejecutable, sin necesitar Node",
+          "gl": "Un só executable, sen precisar Node",
+          "en": "A single executable, no Node needed"
+        },
+        {
+          "es": "Linux x86_64; Windows x64 sin probar",
+          "gl": "Linux x86_64; Windows x64 sen probar",
+          "en": "Linux x86_64; Windows x64 untried"
+        }
+      ]
+    },
+    {
+      "capa": {
+        "es": "Licencia",
+        "gl": "Licenza",
+        "en": "Licence"
+      },
+      "tecnologias": [
+        "MIT"
+      ]
+    }
+  ],
+  "hitos": [
+    {
+      "version": "0.1",
+      "nombre": {
+        "es": "Catálogo y página",
+        "gl": "Catálogo e páxina",
+        "en": "Catalogue and website"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "El diseño, la descripción de cada producto y su esquema, el generador del catálogo, la web en tres idiomas con la marca de Galivelop y su publicación diaria. Etiquetada el 11 de diciembre de 2026.",
+        "gl": "O deseño, a descrición de cada produto e o seu esquema, o xerador do catálogo, a web en tres idiomas coa marca de Galivelop e a súa publicación diaria. Etiquetada o 11 de decembro de 2026.",
+        "en": "The design, each product’s description and its schema, the catalogue generator, the website in three languages with the Galivelop brand and its daily publication. Tagged on 11 December 2026."
+      }
+    },
+    {
+      "version": "0.2",
+      "nombre": {
+        "es": "Todos los productos",
+        "gl": "Todos os produtos",
+        "en": "All the products"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Vistas previas de los enlaces y buscadores, guía para autores, un esquema más estricto y los primeros productos en el catálogo. Aún quedan proyectos por publicar su descripción. Etiquetada el 11 de diciembre de 2026.",
+        "gl": "Vistas previas das ligazóns e buscadores, guía para autores, un esquema máis estrito e os primeiros produtos no catálogo. Aínda quedan proxectos por publicar a súa descrición. Etiquetada o 11 de decembro de 2026.",
+        "en": "Link previews and search engines, a guide for authors, a stricter schema and the first products in the catalogue. Some projects still have to publish their description. Tagged on 11 December 2026."
+      }
+    },
+    {
+      "version": "0.3",
+      "nombre": {
+        "es": "Cliente en Linux",
+        "gl": "Cliente en Linux",
+        "en": "Client on Linux"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "gvmarket en la terminal: listar, instalar, actualizar y quitar, comprobando la suma de las descargas que la publican. En el código principal desde el 11 de diciembre de 2026, sin etiquetar.",
+        "gl": "gvmarket no terminal: listar, instalar, actualizar e quitar, comprobando a suma das descargas que a publican. No código principal desde o 11 de decembro de 2026, sen etiquetar.",
+        "en": "gvmarket in the terminal: list, install, update and remove, checking the sum of the downloads that publish one. In the main code since 11 December 2026, not tagged."
+      }
+    },
+    {
+      "version": "0.4",
+      "nombre": {
+        "es": "Cliente en Windows",
+        "gl": "Cliente en Windows",
+        "en": "Client on Windows"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Paquetes .deb, complementos e instaladores de Windows en gvmarket, y los AppImage en una carpeta del escritorio. En el código principal desde el 21 de diciembre de 2026, sin etiquetar y con Windows sin probar en una máquina real.",
+        "gl": "Paquetes .deb, complementos e instaladores de Windows en gvmarket, e os AppImage nun cartafol do escritorio. No código principal desde o 21 de decembro de 2026, sen etiquetar e con Windows sen probar nunha máquina real.",
+        "en": ".deb packages, plugins and Windows installers in gvmarket, and AppImages in a folder on the desktop. In the main code since 21 December 2026, not tagged and with Windows not tried on a real machine."
+      }
+    },
+    {
+      "version": "0.5",
+      "nombre": {
+        "es": "Aplicación de escritorio",
+        "gl": "Aplicación de escritorio",
+        "en": "Desktop app"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "El cliente con ventana, empaquetado como los demás productos, con la marca de Galivelop, y el ejecutable de Windows publicado.",
+        "gl": "O cliente con ventá, empaquetado como os demais produtos, coa marca de Galivelop, e o executable de Windows publicado.",
+        "en": "The client with a window, packaged like the other products, with the Galivelop brand, and the Windows executable published."
+      }
+    },
+    {
+      "version": "0.9",
+      "nombre": {
+        "es": "Estabilización",
+        "gl": "Estabilización",
+        "en": "Stabilisation"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "El formato de la descripción queda fijado, la suma de comprobación pasa a ser obligatoria y se repasan los errores y la documentación.",
+        "gl": "O formato da descrición queda fixado, a suma de comprobación pasa a ser obrigatoria e repásanse os erros e a documentación.",
+        "en": "The description format is frozen, the checksum becomes mandatory and errors and documentation are reviewed."
+      }
+    },
+    {
+      "version": "1.0",
+      "nombre": {
+        "es": "Fin de la beta",
+        "gl": "Fin da beta",
+        "en": "End of the beta"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Se quita el distintivo de beta, se publica la versión estable y se anuncia.",
+        "gl": "Quítase o distintivo de beta, publícase a versión estable e anúnciase.",
+        "en": "The beta badge is removed, the stable version is published and announced."
+      }
+    }
+  ],
+  "novedades": [
+    {
+      "fecha": "2026-12-21",
+      "texto": {
+        "es": "Se suma al código principal la parte de Windows. gvmarket guarda ahora los AppImage en una carpeta del escritorio, mueve allí los que ya tenías al actualizar y el Marketplace estrena monograma.",
+        "gl": "Súmase ao código principal a parte de Windows. gvmarket garda agora os AppImage nun cartafol do escritorio, move alí os que xa tiñas ao actualizar e o Marketplace estrea monograma.",
+        "en": "The Windows part joins the main code. gvmarket now keeps AppImages in a folder on the desktop, moves the ones you already had there when updating, and the Marketplace gets a new monogram."
+      }
+    },
+    {
+      "fecha": "2026-12-12",
+      "texto": {
+        "es": "gvmarket aprende a instalar y quitar paquetes .deb e instaladores de Windows, y a enseñar los complementos. Lo de Windows y el .deb faltan por probar en máquinas reales.",
+        "gl": "gvmarket aprende a instalar e quitar paquetes .deb e instaladores de Windows, e a ensinar os complementos. O de Windows e o .deb faltan por probar en máquinas reais.",
+        "en": "gvmarket learns to install and remove .deb packages and Windows installers, and to show plugins. Windows and .deb still have to be tried on real machines."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "texto": {
+        "es": "Primer cliente de línea de órdenes para Linux: lista, instala, actualiza y quita, comprobando las descargas y preguntando antes de ejecutar un script.",
+        "gl": "Primeiro cliente de liña de ordes para Linux: lista, instala, actualiza e quita, comprobando as descargas e preguntando antes de executar un script.",
+        "en": "First command-line client for Linux: it lists, installs, updates and removes, checking downloads and asking before running a script."
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "texto": {
+        "es": "Versiones 0.1.0 y 0.2.0, en beta: el catálogo y la web en tres idiomas, la guía para autores de productos, vistas previas al compartir y el primer producto listado.",
+        "gl": "Versións 0.1.0 e 0.2.0, en beta: o catálogo e a web en tres idiomas, a guía para autores de produtos, vistas previas ao compartir e o primeiro produto listado.",
+        "en": "Versions 0.1.0 and 0.2.0, in beta: the catalogue and the website in three languages, the guide for product authors, previews when sharing and the first product listed."
+      }
+    },
+    {
+      "fecha": "2026-12-10",
+      "texto": {
+        "es": "Empieza el proyecto, con un repaso de qué instaladores publica cada proyecto del taller.",
+        "gl": "Comeza o proxecto, cun repaso de que instaladores publica cada proxecto do obradoiro.",
+        "en": "The project begins, with a review of which installers each workshop project publishes."
+      }
+    }
+  ],
+  "cifras": [
+    {
+      "valor": "4",
+      "etiqueta": {
+        "es": "productos en el catálogo",
+        "gl": "produtos no catálogo",
+        "en": "products in the catalogue"
+      }
+    },
+    {
+      "valor": "4",
+      "etiqueta": {
+        "es": "órdenes de gvmarket: listar, instalar, actualizar y quitar",
+        "gl": "ordes de gvmarket: listar, instalar, actualizar e quitar",
+        "en": "gvmarket commands: list, install, update and remove"
+      }
+    },
+    {
+      "valor": "3",
+      "etiqueta": {
+        "es": "idiomas en la web: castellano, gallego e inglés",
+        "gl": "idiomas na web: castelán, galego e inglés",
+        "en": "languages on the website: Spanish, Galician and English"
+      }
+    },
+    {
+      "valor": "4 / 7",
+      "etiqueta": {
+        "es": "fases hechas",
+        "gl": "fases feitas",
+        "en": "phases done"
+      }
+    }
+  ],
+  "decisiones": [
+    {
+      "titulo": {
+        "es": "Un solo catálogo para la web y el cliente",
+        "gl": "Un só catálogo para a web e o cliente",
+        "en": "One catalogue for the website and the client"
+      },
+      "texto": {
+        "es": "La web y gvmarket leen el mismo archivo de datos. Así no hay dos listas que se contradigan.",
+        "gl": "A web e gvmarket len o mesmo ficheiro de datos. Así non hai dúas listas que se contradigan.",
+        "en": "The website and gvmarket read the same data file. That way there are no two lists contradicting each other."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Cada producto manda sobre su ficha",
+        "gl": "Cada produto manda sobre a súa ficha",
+        "en": "Each product owns its entry"
+      },
+      "texto": {
+        "es": "No hay entradas escritas a mano: cada repositorio publica su descripción y, sin ella, no aparece.",
+        "gl": "Non hai entradas escritas a man: cada repositorio publica a súa descrición e, sen ela, non aparece.",
+        "en": "There are no hand-written entries: each repository publishes its description and, without it, does not appear."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Los binarios no se mueven de su casa",
+        "gl": "Os binarios non se moven da súa casa",
+        "en": "Binaries stay where they are"
+      },
+      "texto": {
+        "es": "Los archivos viven en las releases de cada proyecto y el Marketplace solo enlaza a ellos, sin copias.",
+        "gl": "Os ficheiros viven nas releases de cada proxecto e o Marketplace só enlaza con eles, sen copias.",
+        "en": "The files live in each project’s releases and the Marketplace only links to them, with no copies."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Un fallo no vacía el escaparate",
+        "gl": "Un fallo non baleira o escaparate",
+        "en": "A failure does not empty the shelf"
+      },
+      "texto": {
+        "es": "Ante una descripción mal escrita o una caída de GitHub se conserva lo último bueno, y un cambio así queda avisado.",
+        "gl": "Ante unha descrición mal escrita ou unha caída de GitHub consérvase o último bo, e un cambio así queda avisado.",
+        "en": "Faced with a badly written description or a GitHub outage, the last good copy is kept, and the problem is flagged."
+      }
+    },
+    {
+      "titulo": {
+        "es": "Nada ajeno se ejecuta sin permiso",
+        "gl": "Nada alleo se executa sen permiso",
+        "en": "Nothing else runs without your say"
+      },
+      "texto": {
+        "es": "Un AppImage comprobado se instala con la propia orden. Para un paquete, un instalador, un script o una descarga sin suma, gvmarket pregunta en la terminal y, sin terminal, la respuesta es no. No se eleva a administrador por su cuenta.",
+        "gl": "Un AppImage comprobado instálase coa propia orde. Para un paquete, un instalador, un script ou unha descarga sen suma, gvmarket pregunta no terminal e, sen terminal, a resposta é non. Non se eleva a administrador pola súa conta.",
+        "en": "A checked AppImage is installed by the command itself. For a package, an installer, a script or a download without a sum, gvmarket asks in the terminal and, without one, the answer is no. It never raises itself to administrator."
+      }
+    }
+  ],
+  "equipo": [
+    {
+      "nombre": "Álvaro García Graña",
+      "rol": {
+        "es": "Creador",
+        "gl": "Creador",
+        "en": "Creator"
+      }
+    }
+  ]
+}

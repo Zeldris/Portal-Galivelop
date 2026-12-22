@@ -7,7 +7,7 @@
   "tipo": "servicio",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-12-19",
+  "actualizado": "2026-12-22",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.13.1 · próxima: piloto con el juego",
-    "gl": "En desenvolvemento · v0.13.1 · próxima: piloto co xogo",
-    "en": "In development · v0.13.1 · next: pilot with the game"
+    "es": "En desarrollo · v0.14.0 · próxima: instalador gráfico",
+    "gl": "En desenvolvemento · v0.14.0 · próxima: instalador gráfico",
+    "en": "In development · v0.14.0 · next: graphical installer"
   },
   "etiquetas": [
     {
@@ -77,11 +77,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.13.1",
+      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.14.0",
       "etiqueta": {
-        "es": "Ver la versión 0.13.1",
-        "gl": "Ver a versión 0.13.1",
-        "en": "View version 0.13.1"
+        "es": "Ver la versión 0.14.0",
+        "gl": "Ver a versión 0.14.0",
+        "en": "View version 0.14.0"
       }
     }
   ],
@@ -331,9 +331,9 @@
       "en": "The answer is a per-machine service that knows nothing about any project’s domain: it takes requests (a key and an image profile), generates several attempts, lets you mark a chosen one and delivers it as a PNG with a manifest saying which model, which parameters and which seed produced it, so it can be reproduced. It speaks through a local HTTP API, the gimg command and a three-screen web interface. Its repository and command keep the working name: galivelop-image-generator and gimg."
     },
     {
-      "es": "Hoy el servicio está publicado en su versión 0.13.1, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega por carpetas, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la hoja de marca como datos y editable, el taller, los recursos del proyecto como referencia, la nota y el descarte de intentos, una bandeja para los juicios, la aplicación instalable sin clonar el repositorio, la tarjeta gráfica compartida con las demás aplicaciones del taller, una API local y una interfaz en el navegador. Falta probar a mano el recorrido completo de la interfaz y la bandeja, y el piloto con World-Maker-Fantasy.",
-      "gl": "Hoxe o servizo está publicado na súa versión 0.13.1, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega por cartafoles, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a folla de marca como datos e editable, o obradoiro, os recursos do proxecto como referencia, a nota e o descarte de intentos, unha bandexa para os xuízos, a aplicación instalable sen clonar o repositorio, a tarxeta gráfica compartida coas demais aplicacións do obradoiro, unha API local e unha interface no navegador. Falta probar á man o percorrido completo da interface e a bandexa, e o piloto con World-Maker-Fantasy.",
-      "en": "Today the service is published as version 0.13.1, with open source code under the MIT license: orders, attempts, the chosen one, delivery to folders, queue and log, the real engine with its installer, text and logo composed over the image, the brand sheet as editable data, the workshop, project resources as references, grading and discarding of attempts, a tray for the judgements, an application that installs without cloning the repository, the graphics card shared with the workshop’s other applications, a local API and a browser interface. Still to be tried by hand: the whole interface flow and the tray, and the pilot with World-Maker-Fantasy."
+      "es": "Hoy el servicio está publicado en su versión 0.14.0, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega por carpetas, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la hoja de marca como datos y editable, el taller, los recursos del proyecto como referencia, la nota y el descarte de intentos, una bandeja para los juicios, la aplicación instalable sin clonar el repositorio, la tarjeta gráfica compartida con las demás aplicaciones del taller, una API local y una interfaz en el navegador. Falta probar a mano el recorrido completo de la interfaz y la bandeja, y el piloto con World-Maker-Fantasy.",
+      "gl": "Hoxe o servizo está publicado na súa versión 0.14.0, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega por cartafoles, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a folla de marca como datos e editable, o obradoiro, os recursos do proxecto como referencia, a nota e o descarte de intentos, unha bandexa para os xuízos, a aplicación instalable sen clonar o repositorio, a tarxeta gráfica compartida coas demais aplicacións do obradoiro, unha API local e unha interface no navegador. Falta probar á man o percorrido completo da interface e a bandexa, e o piloto con World-Maker-Fantasy.",
+      "en": "Today the service is published as version 0.14.0, with open source code under the MIT license: orders, attempts, the chosen one, delivery to folders, queue and log, the real engine with its installer, text and logo composed over the image, the brand sheet as editable data, the workshop, project resources as references, grading and discarding of attempts, a tray for the judgements, an application that installs without cloning the repository, the graphics card shared with the workshop’s other applications, a local API and a browser interface. Still to be tried by hand: the whole interface flow and the tray, and the pilot with World-Maker-Fantasy."
     },
     {
       "es": "Las imágenes e iconos de esta web salen del generador: las portadas por estado de las fichas, los iconos y separadores del inicio, el marco de los retratos, las ilustraciones de la página 404, de los formularios y de «Cómo funciona», las cabeceras del equipo y de novedades, los iconos de los grupos y los marcadores del avance de las fichas, la banda de «¿Quieres participar?», los avisos de lista vacía y de error, las tarjetas de «próximamente» y el icono de Galivelop-workflow. Se pidieron con la hoja de marca del portal, se eligió un intento de cada pedido y los iconos se pasaron a vector con la propia orden gimg.",
@@ -1167,6 +1167,20 @@
       }
     },
     {
+      "version": "0.14",
+      "nombre": {
+        "es": "Estado del servicio",
+        "gl": "Estado do servizo",
+        "en": "Service status"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "Otras aplicaciones pueden saber si el servicio está en marcha, qué modelo tiene cargado y en qué trabaja o a qué espera.",
+        "gl": "Outras aplicacións poden saber se o servizo está en marcha, que modelo ten cargado e en que traballa ou a que agarda.",
+        "en": "Other applications can tell whether the service is running, which model it has loaded and what it is working on or waiting for."
+      }
+    },
+    {
       "nombre": {
         "es": "Piloto con World-Maker-Fantasy",
         "gl": "Piloto con World-Maker-Fantasy",
@@ -1207,6 +1221,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-21",
+      "texto": {
+        "es": "Publicada la versión 0.14.0: otras aplicaciones del taller ya pueden preguntar al servicio si está en marcha, qué modelo tiene en memoria y en qué está trabajando o a qué espera.",
+        "gl": "Publicada a versión 0.14.0: outras aplicacións do obradoiro xa poden preguntarlle ao servizo se está en marcha, que modelo ten en memoria e en que está traballando ou a que agarda.",
+        "en": "Version 0.14.0 is out: other workshop applications can now ask the service whether it is running, which model it has in memory and what it is working on or waiting for."
+      }
+    },
     {
       "fecha": "2026-12-19",
       "texto": {
@@ -1310,14 +1332,6 @@
         "gl": "Versión 0.6.0: xa se pode recortar un intento dende a interface ou coa orde gimg crop. O recorte queda como un intento novo, coa proporción do perfil ou libre, e pódese repetir a mesma caixa noutro intento ou levalo a outro pedido. O orixinal non se toca.",
         "en": "Version 0.6.0: an attempt can now be cropped from the interface or with the gimg crop command. The crop is kept as a new attempt, with the profile’s ratio or free, and the same box can be repeated on another attempt or taken to another request. The original is never touched."
       }
-    },
-    {
-      "fecha": "2026-11-15",
-      "texto": {
-        "es": "Las herramientas de marca son más fiables: quitar el fondo, pasar un dibujo a SVG y crear texturas que se repiten fallan menos y explican mejor qué ha salido mal. Además, el taller de logos elige bien el grosor de las tipografías instaladas y acepta fuentes .ttc.",
-        "gl": "As ferramentas de marca son máis fiables: quitar o fondo, pasar un debuxo a SVG e crear texturas que se repiten fallan menos e explican mellor que saíu mal. Ademais, o obradoiro de logos escolle ben o grosor das tipografías instaladas e acepta fontes .ttc.",
-        "en": "The brand tools are more reliable: removing the background, turning a drawing into SVG and making repeating textures fail less often and explain better what went wrong. The logo workshop also picks the right weight of installed typefaces and accepts .ttc fonts."
-      }
     }
   ],
   "cifras": [
@@ -1346,7 +1360,7 @@
       }
     },
     {
-      "valor": "11 / 14",
+      "valor": "12 / 15",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

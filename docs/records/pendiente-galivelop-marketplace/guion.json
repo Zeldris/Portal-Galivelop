@@ -1,0 +1,212 @@
+{
+  "pagina": "/proyectos/galivelop-marketplace",
+  "audio": [],
+  "narra": "2026-12-22",
+  "notas": [
+    "Pronunciación: «Galivelop» como ga-li-ve-LOP; «Marketplace» a la inglesa (márket-pleis); «AppImage» a la inglesa (ap-ímich); «Linux» (línux); «Windows» a la inglesa (uíndous); «scripts» (escrips); «release» no se usa. «gvmarket», «MIT» y «.deb» no se leen en voz alta: el guion dice «la orden», «paquetes».",
+    "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran. Solo «vistazo» lleva número de versión; «avance» no lleva ninguno.",
+    "Envejece con cada versión (hoy la última etiquetada es la cero punto dos punto cero; el cliente, sin etiquetar) y con las pruebas pendientes (Windows y paquetes en una máquina real; la orden sin ejecutable publicado). Sin número de productos del catálogo."
+  ],
+  "trozos": [
+    {
+      "seccion": "cabecera",
+      "es": "¿Y si todos los programas de un taller se pudieran descargar desde un mismo muelle? Eso es Galivelop Marketplace: un catálogo que reúne los instaladores de cada proyecto, con una web y una orden para la terminal. Es código abierto.",
+      "gl": "E se todos os programas dun obradoiro se puidesen descargar desde un mesmo peirao? Iso é Galivelop Marketplace: un catálogo que xunta os instaladores de cada proxecto, cunha web e unha orde para o terminal. É código aberto.",
+      "en": "What if every program from a workshop could be downloaded from the same quay? That is Galivelop Marketplace: a catalogue that gathers the installers of each project, with a website and a command for the terminal. It is open source."
+    },
+    {
+      "seccion": "vistazo",
+      "es": "¿En qué punto está? Está en desarrollo, en beta y con el código abierto. La última versión etiquetada es la cero punto dos punto cero, del once de diciembre: el catálogo y la web en tres idiomas, que se ponen al día cada día. La orden para la terminal ya está en el código principal, pero sin etiquetar, y hay que construirla. Lo siguiente es la aplicación de escritorio. Y faltan cosas importantes, y lo contamos igual: probar la parte de Windows y los paquetes en máquinas reales. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, en beta e co código aberto. A última versión etiquetada é a cero punto dous punto cero, do once de decembro: o catálogo e a web en tres idiomas, que se poñen ao día cada día. A orde para o terminal xa está no código principal, pero sen etiquetar, e hai que construíla. O seguinte é a aplicación de escritorio. E faltan cousas importantes, e contámolo igual: probar a parte de Windows e os paquetes en máquinas reais. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, in beta and with open code. The latest tagged version is zero point two point zero, from the eleventh of December: the catalogue and the website in three languages, refreshed every day. The terminal command is already in the main code, but not tagged, and you have to build it. Next comes the desktop app. Important things are still missing, and we tell you anyway: trying the Windows part and the packages on real machines. What changed most recently is in the What's new section, further down."
+    },
+    {
+      "seccion": "resumen",
+      "es": "Cuando hay varios programas, cada uno vive en su repositorio, con sus archivos y sus nombres. El Marketplace los junta. Hay un catálogo para todos, con una tarjeta por producto. Cada producto se describe en un archivo propio. Hay una puesta al día diaria, y descargas que se comprueban antes de instalar. Hay una orden para la terminal. Y todo está en tres idiomas. Se usa así. Abres la web y miras el catálogo. Descargas el archivo de tu sistema. Si prefieres la terminal, construyes la orden. Y con ella instalas, actualizas y quitas.",
+      "gl": "Cando hai varios programas, cada un vive no seu repositorio, cos seus ficheiros e os seus nomes. O Marketplace xúntaos. Hai un catálogo para todos, cunha tarxeta por produto. Cada produto descríbese nun ficheiro propio. Hai unha posta ao día diaria, e descargas que se comproban antes de instalar. Hai unha orde para o terminal. E todo está en tres idiomas. Úsase así. Abres a web e miras o catálogo. Descargas o ficheiro do teu sistema. Se prefires o terminal, constrúes a orde. E con ela instalas, actualizas e quitas.",
+      "en": "When there are several programs, each one lives in its own repository, with its own files and names. The Marketplace brings them together. There is a catalogue for everything, with a card per product. Each product describes itself in its own file. There is a daily refresh, and downloads that are checked before installing. There is a command for the terminal. And it is all in three languages. You use it like this. You open the website and browse the catalogue. You download the file for your system. If you prefer the terminal, you build the command. And with it you install, update and remove.",
+      "enfoques": [
+        {
+          "frase": "un catálogo para todos",
+          "gl": "un catálogo para todos",
+          "en": "a catalogue for everything",
+          "ver": "caracteristica-un-catalogo-para-todos"
+        },
+        {
+          "frase": "Cada producto se describe",
+          "gl": "Cada produto descríbese",
+          "en": "Each product describes itself",
+          "ver": "caracteristica-cada-producto-se-describe"
+        },
+        {
+          "frase": "una puesta al día diaria",
+          "gl": "unha posta ao día diaria",
+          "en": "a daily refresh",
+          "ver": "caracteristica-puesta-al-dia-diaria"
+        },
+        {
+          "frase": "descargas que se comprueban",
+          "gl": "descargas que se comproban",
+          "en": "downloads that are checked",
+          "ver": "caracteristica-descargas-que-se-comprueban"
+        },
+        {
+          "frase": "una orden para la terminal",
+          "gl": "unha orde para o terminal",
+          "en": "a command for the terminal",
+          "ver": "caracteristica-cliente-de-linea-de-ordenes"
+        },
+        {
+          "frase": "en tres idiomas",
+          "gl": "en tres idiomas",
+          "en": "in three languages",
+          "ver": "caracteristica-en-tres-idiomas"
+        },
+        {
+          "frase": "miras el catálogo",
+          "gl": "miras o catálogo",
+          "en": "browse the catalogue",
+          "ver": "paso-1"
+        },
+        {
+          "frase": "Descargas el archivo",
+          "gl": "Descargas o ficheiro",
+          "en": "You download the file",
+          "ver": "paso-2"
+        },
+        {
+          "frase": "construyes la orden",
+          "gl": "constrúes a orde",
+          "en": "you build the command",
+          "ver": "paso-3"
+        },
+        {
+          "frase": "instalas, actualizas y quitas",
+          "gl": "instalas, actualizas e quitas",
+          "en": "you install, update and remove",
+          "ver": "paso-4"
+        }
+      ]
+    },
+    {
+      "seccion": "afondo",
+      "es": "Si quieres ir a fondo, hay tres apartados. El primero explica cómo se arma el catálogo. El segundo cuenta qué hace la orden con cada archivo. Y el tercero dice lo que todavía no está.",
+      "gl": "Se queres ir ao fondo, hai tres apartados. O primeiro explica como se arma o catálogo. O segundo conta que fai a orde con cada ficheiro. E o terceiro di o que aínda non está.",
+      "en": "If you want to go deeper, there are three sections. The first explains how the catalogue is built. The second tells what the command does with each file. And the third says what is not there yet.",
+      "enfoques": [
+        {
+          "frase": "El primero explica",
+          "gl": "O primeiro explica",
+          "en": "The first explains",
+          "ver": "ap-catalogo"
+        },
+        {
+          "frase": "El segundo cuenta",
+          "gl": "O segundo conta",
+          "en": "The second tells",
+          "ver": "ap-instalar"
+        },
+        {
+          "frase": "el tercero dice",
+          "gl": "o terceiro di",
+          "en": "the third says",
+          "ver": "ap-limites"
+        }
+      ]
+    },
+    {
+      "seccion": "tecnica",
+      "es": "¿Y cómo está hecho? La web y la orden leen un solo catálogo, que se genera a partir de los repositorios. Cada producto publica su propia descripción, y sin ella no aparece. Los archivos se quedan en las publicaciones de cada proyecto, y aquí solo se enlazan. Si algo falla, se conserva la última entrada buena. Y en la terminal, ningún instalador se ejecuta sin tu permiso. Por el camino aprendimos que un catálogo hecho de otros repositorios no puede caerse porque uno falle. Y que quien lo genera y quien lo lee tienen que exigir lo mismo.",
+      "gl": "E como está feito? A web e a orde len un só catálogo, que se xera a partir dos repositorios. Cada produto publica a súa propia descrición, e sen ela non aparece. Os ficheiros quedan nas publicacións de cada proxecto, e aquí só se enlazan. Se algo falla, consérvase a última entrada boa. E no terminal, ningún instalador se executa sen o teu permiso. Polo camiño aprendemos que un catálogo feito doutros repositorios non pode caer porque un falle. E que quen o xera e quen o le teñen que esixir o mesmo.",
+      "en": "And how is it built? The website and the command read a single catalogue, generated from the repositories. Each product publishes its own description, and without it, it does not appear. The files stay in each project's releases, and here they are only linked. If something fails, the last good entry is kept. And in the terminal, no installer runs without your permission. Along the way we learned that a catalogue made from other repositories cannot go down because one of them fails. And that whoever builds it and whoever reads it have to demand the same.",
+      "enfoques": [
+        {
+          "frase": "leen un solo catálogo",
+          "gl": "len un só catálogo",
+          "en": "read a single catalogue",
+          "ver": "decision-1"
+        },
+        {
+          "frase": "publica su propia descripción",
+          "gl": "publica a súa propia descrición",
+          "en": "publishes its own description",
+          "ver": "decision-2"
+        },
+        {
+          "frase": "Los archivos se quedan",
+          "gl": "Os ficheiros quedan",
+          "en": "The files stay",
+          "ver": "decision-3"
+        },
+        {
+          "frase": "Si algo falla",
+          "gl": "Se algo falla",
+          "en": "If something fails",
+          "ver": "decision-4"
+        },
+        {
+          "frase": "ningún instalador se ejecuta",
+          "gl": "ningún instalador se executa",
+          "en": "no installer runs",
+          "ver": "decision-5"
+        }
+      ]
+    },
+    {
+      "seccion": "avance",
+      "es": "En el avance ves el camino. Están hechos el catálogo y la página, y después vino lo necesario para que entraran los productos. Luego llegó la orden para Linux, y más tarde la parte de Windows, todavía sin probar en un equipo real. Lo que viene ahora es la aplicación de escritorio. Después, la estabilización, para que el formato deje de cambiar. Y al final, el fin de la beta. Debajo están las novedades, día a día.",
+      "gl": "No avance ves o camiño. Están feitos o catálogo e a páxina, e despois veu o necesario para que entrasen os produtos. Logo chegou a orde para Linux, e máis tarde a parte de Windows, aínda sen probar nun equipo real. O que vén agora é a aplicación de escritorio. Despois, a estabilización, para que o formato deixe de cambiar. E ao final, o fin da beta. Debaixo están as novidades, día a día.",
+      "en": "In the progress section you see the road. The catalogue and the website are done, and then came what was needed for the products to get in. Next arrived the command for Linux, and later the Windows part, still untried on a real computer. What comes now is the desktop app. After that, stabilisation, so the format stops changing. And at the end, the end of the beta. Below is the news, day by day.",
+      "enfoques": [
+        {
+          "frase": "el catálogo y la página",
+          "gl": "o catálogo e a páxina",
+          "en": "The catalogue and the website",
+          "ver": "hito-0-1-catalogo-y-pagina"
+        },
+        {
+          "frase": "para que entraran los productos",
+          "gl": "para que entrasen os produtos",
+          "en": "for the products to get in",
+          "ver": "hito-0-2-todos-los-productos"
+        },
+        {
+          "frase": "la orden para Linux",
+          "gl": "a orde para Linux",
+          "en": "the command for Linux",
+          "ver": "hito-0-3-cliente-en-linux"
+        },
+        {
+          "frase": "la parte de Windows",
+          "gl": "a parte de Windows",
+          "en": "the Windows part",
+          "ver": "hito-0-4-cliente-en-windows"
+        },
+        {
+          "frase": "la aplicación de escritorio",
+          "gl": "a aplicación de escritorio",
+          "en": "the desktop app",
+          "ver": "hito-0-5-aplicacion-de-escritorio"
+        },
+        {
+          "frase": "la estabilización",
+          "gl": "a estabilización",
+          "en": "stabilisation",
+          "ver": "hito-0-9-estabilizacion"
+        },
+        {
+          "frase": "el fin de la beta",
+          "gl": "o fin da beta",
+          "en": "the end of the beta",
+          "ver": "hito-1-0-fin-de-la-beta"
+        }
+      ]
+    },
+    {
+      "seccion": "participar",
+      "es": "Galivelop Marketplace está abierto a colaboración, y el código es público. Si quieres aportar, aprender o simplemente saber más, escríbenos y te contamos cómo. Gracias por escuchar.",
+      "gl": "Galivelop Marketplace está aberto a colaboración, e o código é público. Se queres achegar, aprender ou simplemente saber máis, escríbenos e contámosche como. Grazas por escoitar.",
+      "en": "Galivelop Marketplace is open to collaboration, and the code is public. If you want to contribute, learn or simply find out more, write to us and we will tell you how. Thank you for listening."
+    }
+  ]
+}

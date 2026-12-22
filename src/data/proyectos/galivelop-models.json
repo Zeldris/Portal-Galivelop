@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#b455c8",
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-22",
   "categoria": {
     "es": "Catálogo de modelos de IA local",
     "gl": "Catálogo de modelos de IA local",
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.3.2 · próxima: las medidas",
-    "gl": "En desenvolvemento · v0.3.2 · próxima: as medidas",
-    "en": "In development · v0.3.2 · next: measurements"
+    "es": "En desarrollo · v0.7.2 · próxima: las medidas",
+    "gl": "En desenvolvemento · v0.7.2 · próxima: as medidas",
+    "en": "In development · v0.7.2 · next: measurements"
   },
   "etiquetas": [
     {
@@ -91,9 +91,9 @@
       "en": "The atlas does not download, run or measure models. It says where each one comes from and with which fingerprint; speed and quality measurements will be collected from whoever measures, and each tool’s settings stay in that tool."
     },
     {
-      "es": "Hoy está publicada la versión 0.3.2. El atlas ya lee el hardware del equipo, valida el catálogo, dice si una variante cabe en una máquina, recomienda por tarea y licencia, se maneja desde una línea de órdenes y exporta una copia del catálogo con su huella. Lo que falta son las medidas reales, que esperan a Galivelop Evaluator.",
-      "gl": "Hoxe está publicada a versión 0.3.2. O atlas xa le o hardware do equipo, valida o catálogo, di se unha variante cabe nunha máquina, recomenda por tarefa e licenza, manexase desde unha liña de ordes e exporta unha copia do catálogo coa súa pegada. O que falta son as medidas reais, que agardan por Galivelop Evaluator.",
-      "en": "Version 0.3.2 is published today. The atlas already reads the computer’s hardware, validates the catalogue, says whether a variant fits on a machine, recommends by task and licence, is driven from a command line and exports a copy of the catalogue with its fingerprint. What is missing are the real measurements, which wait for Galivelop Evaluator."
+      "es": "Hoy está publicada la versión 0.7.2. El atlas ya lee el hardware del equipo, valida el catálogo, dice si una variante cabe en una máquina, recomienda por tarea y licencia, se maneja desde una línea de órdenes y exporta una copia del catálogo con su huella. Lo que falta son las medidas reales, que esperan a Galivelop Evaluator.",
+      "gl": "Hoxe está publicada a versión 0.7.2. O atlas xa le o hardware do equipo, valida o catálogo, di se unha variante cabe nunha máquina, recomenda por tarefa e licenza, manexase desde unha liña de ordes e exporta unha copia do catálogo coa súa pegada. O que falta son as medidas reais, que agardan por Galivelop Evaluator.",
+      "en": "Version 0.7.2 is published today. The atlas already reads the computer’s hardware, validates the catalogue, says whether a variant fits on a machine, recommends by task and licence, is driven from a command line and exports a copy of the catalogue with its fingerprint. What is missing are the real measurements, which wait for Galivelop Evaluator."
     }
   ],
   "lineas": [
@@ -293,9 +293,9 @@
         "en": "What is in the catalogue"
       },
       "intro": {
-        "es": "El catálogo tal como se publicó en la versión 0.3.2. Ya lo validan unos esquemas, y cada modelo y cada máquina tiene su archivo de datos.",
-        "gl": "O catálogo tal como se publicou na versión 0.3.2. Xa o validan uns esquemas, e cada modelo e cada máquina ten o seu ficheiro de datos.",
-        "en": "The catalogue as published in version 0.3.2. Schemas now validate it, and each model and each machine has its own data file."
+        "es": "El catálogo tal como se publicó en la versión 0.7.2. Ya lo validan unos esquemas, y cada modelo y cada máquina tiene su archivo de datos.",
+        "gl": "O catálogo tal como se publicou na versión 0.7.2. Xa o validan uns esquemas, e cada modelo e cada máquina ten o seu ficheiro de datos.",
+        "en": "The catalogue as published in version 0.7.2. Schemas now validate it, and each model and each machine has its own data file."
       },
       "items": [
         {
@@ -638,13 +638,21 @@
       },
       "estado": "curso",
       "detalle": {
-        "es": "La exportación y la validación del catálogo ya son más estrictas (versiones 0.3.1 y 0.3.2). Falta recoger medidas reales de cada variante en cada máquina y compararlas con lo estimado, que espera una versión de Galivelop Evaluator.",
-        "gl": "A exportación e a validación do catálogo xa son máis estritas (versións 0.3.1 e 0.3.2). Falta recoller medidas reais de cada variante en cada máquina e comparalas co estimado, que agarda por unha versión de Galivelop Evaluator.",
-        "en": "Export and catalogue validation are already stricter (versions 0.3.1 and 0.3.2). Still to do: collecting real measurements of each variant on each machine and comparing them with the estimate, which waits for a version of Galivelop Evaluator."
+        "es": "La exportación y la validación del catálogo ya son más estrictas (versiones 0.3.1 a 0.7.2). Falta recoger medidas reales de cada variante en cada máquina y compararlas con lo estimado, que espera una versión de Galivelop Evaluator.",
+        "gl": "A exportación e a validación do catálogo xa son máis estritas (versións 0.3.1 a 0.7.2). Falta recoller medidas reais de cada variante en cada máquina e comparalas co estimado, que agarda por unha versión de Galivelop Evaluator.",
+        "en": "Export and catalogue validation are already stricter (versions 0.3.1 to 0.7.2). Still to do: collecting real measurements of each variant on each machine and comparing them with the estimate, which waits for a version of Galivelop Evaluator."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-21",
+      "texto": {
+        "es": "Publicada la versión 0.7.2: la detección del equipo tiene un formato fijo que otros programas pueden leer, y los errores del catálogo y de su exportación se explican mejor.",
+        "gl": "Publicada a versión 0.7.2: a detección do equipo ten un formato fixo que outros programas poden ler, e os erros do catálogo e da súa exportación explícanse mellor.",
+        "en": "Version 0.7.2 is out: hardware detection has a fixed format other programs can read, and catalog and export errors are explained better."
+      }
+    },
     {
       "fecha": "2026-12-10",
       "texto": {
@@ -720,7 +728,7 @@
       }
     },
     {
-      "valor": "241",
+      "valor": "350",
       "etiqueta": {
         "es": "tests automáticos",
         "gl": "tests automáticos",

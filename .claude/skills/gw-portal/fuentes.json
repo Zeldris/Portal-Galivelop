@@ -124,6 +124,10 @@
       },
       "motivo": "la persona decide que entra en próximamente (Q-63, 2026-12-04); repo público, enlazado en su entrada de proximamente.json"
     },
+    "Zeldris/galivelop-model-creator": {
+      "destino": "ignorar",
+      "motivo": "la persona (2026-12-22): de momento no sale en el portal, ni en próximamente, hasta que diga lo contrario; no volver a proponerlo"
+    },
     "Zeldris/galivelop-marketplace": {
       "destino": "proximamente",
       "slug": "galivelop-marketplace",

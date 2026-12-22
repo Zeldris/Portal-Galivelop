@@ -1,5 +1,7 @@
 # Pedido de voces del 2026-12-19: Image Generator, Terminal y equipo (15 audios, **P-zkpsff**)
 
+**Retirado el 2026-12-22**: lo sustituye P-qt0yf6 (`pedido-voces-2026-12-22.md`).
+
 Pasada de `/gw-portal` del 2026-12-19. Image Generator publicó la v0.13.1 y Terminal la v1.4.2: en sus guiones dejan de
 ser verdad `vistazo` (la versión y lo siguiente) y `avance` (lo que estaba en marcha ya está hecho). En `equipo`, el
 trozo de Álvaro aún nombra Galivelop Developer y Galivelop Evaluator, que salieron del portal el 2026-12-15 (P-9h2jzm).

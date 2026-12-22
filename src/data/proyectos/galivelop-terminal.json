@@ -7,7 +7,7 @@
   "tipo": "herramienta",
   "acento": "#6C5CE7",
   "icono": "proyectos/galivelop-terminal/icono.svg",
-  "actualizado": "2026-12-19",
+  "actualizado": "2026-12-22",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "Estable · v1.4.2 · próxima: el ecosistema Galivelop",
-    "gl": "Estable · v1.4.2 · próxima: o ecosistema Galivelop",
-    "en": "Stable · v1.4.2 · next: the Galivelop ecosystem"
+    "es": "Estable · v1.5.1 · próxima: historial y avisos",
+    "gl": "Estable · v1.5.1 · próxima: historial e avisos",
+    "en": "Stable · v1.5.1 · next: history and alerts"
   },
   "etiquetas": [
     "Claude Code",
@@ -67,11 +67,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.4.2",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.5.1",
       "etiqueta": {
-        "es": "Ver la versión 1.4.2",
-        "gl": "Ver a versión 1.4.2",
-        "en": "View version 1.4.2"
+        "es": "Ver la versión 1.5.1",
+        "gl": "Ver a versión 1.5.1",
+        "en": "View version 1.5.1"
       }
     }
   ],
@@ -292,9 +292,9 @@
         "en": "What the mod shows"
       },
       "intro": {
-        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.4.2.",
-        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.4.2.",
-        "en": "What shows in your Claude Code session today, as of version 1.4.2."
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.5.1.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.5.1.",
+        "en": "What shows in your Claude Code session today, as of version 1.5.1."
       },
       "items": [
         {
@@ -403,6 +403,18 @@
             "es": "En Linux: lo que cuelga de Claude Code y los servicios de IA conocidos, con memoria, procesador y tiempo; el pico de memoria de cada tarea al acabar; y el paso, el tiempo y el tamaño de la carpeta de la comprobación en curso. En Windows aún no.",
             "gl": "En Linux: o que colga de Claude Code e os servizos de IA coñecidos, con memoria, procesador e tempo; o pico de memoria de cada tarefa ao rematar; e o paso, o tempo e o tamaño do cartafol da comprobación en curso. En Windows aínda non.",
             "en": "On Linux: what hangs from Claude Code and the known AI services, with memory, processor and time; the memory peak of each task when it ends; and the step, time and folder size of the check in progress. Not on Windows yet."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Ecosistema",
+            "gl": "Ecosistema",
+            "en": "Ecosystem"
+          },
+          "texto": {
+            "es": "Con las herramientas del taller instaladas: avisos pendientes, cola de la gráfica, servicio de imágenes y vigilancia de gvc.",
+            "gl": "Coas ferramentas do obradoiro instaladas: avisos pendentes, cola da gráfica, servizo de imaxes e vixilancia de gvc.",
+            "en": "With the workshop tools installed: pending notices, graphics card queue, image service and gvc watch."
           }
         }
       ]
@@ -734,15 +746,51 @@
         "gl": "Ecosistema Galivelop",
         "en": "Galivelop ecosystem"
       },
+      "estado": "curso",
+      "detalle": {
+        "es": "Publicadas la 1.5.0 y la 1.5.1: el panel enseña el buzón de gvsd, la cola de grun, el servicio de imágenes y la vigilancia de gvc. Falta ver qué tienen cargado los servicios de imágenes y voz.",
+        "gl": "Publicadas a 1.5.0 e a 1.5.1: o panel amosa a caixa de correo de gvsd, a cola de grun, o servizo de imaxes e a vixilancia de gvc. Falta ver que teñen cargado os servizos de imaxes e voz.",
+        "en": "1.5.0 and 1.5.1 are out: the panel shows the gvsd inbox, the grun queue, the image service and the gvc watch. Still to come: what the image and voice services have loaded."
+      }
+    },
+    {
+      "version": "1.6",
+      "nombre": {
+        "es": "Historial y avisos",
+        "gl": "Historial e avisos",
+        "en": "History and alerts"
+      },
       "estado": "pendiente",
       "detalle": {
-        "es": "El buzón de gvsd, la cola de grun y los servicios de imágenes y voz, a la vista en el panel.",
-        "gl": "O buzón de gvsd, a cola de grun e os servizos de imaxes e voz, á vista no panel.",
-        "en": "The gvsd inbox, the grun queue and the image and voice services, in view in the panel."
+        "es": "Gráficas pequeñas de la máquina, avisos cuando algo va justo y un resumen por sesión.",
+        "gl": "Gráficas pequenas da máquina, avisos cando algo vai xusto e un resumo por sesión.",
+        "en": "Small machine charts, alerts when something runs short and a summary per session."
+      }
+    },
+    {
+      "version": "1.7",
+      "nombre": {
+        "es": "Instalador",
+        "gl": "Instalador",
+        "en": "Installer"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Más datos del mod y de los temas instalados, y que el instalador se actualice solo.",
+        "gl": "Máis datos do mod e dos temas instalados, e que o instalador se actualice só.",
+        "en": "More detail on the installed mod and themes, and an installer that updates itself."
       }
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-20",
+      "texto": {
+        "es": "Versiones 1.5.0 y 1.5.1: el panel se une al resto del taller y enseña los avisos pendientes del proyecto, quién usa la gráfica y quién espera, y si el servicio de imágenes está en marcha, cuando esas herramientas están instaladas. También dice cuándo saltará cada tarea programada y se puede pedir a la derecha o abajo. Falta verlo en pantalla.",
+        "gl": "Versións 1.5.0 e 1.5.1: o panel únese ao resto do obradoiro e amosa os avisos pendentes do proxecto, quen usa a gráfica e quen agarda, e se o servizo de imaxes está en marcha, cando esas ferramentas están instaladas. Tamén di cando saltará cada tarefa programada e pódese pedir á dereita ou abaixo. Falta velo en pantalla.",
+        "en": "Versions 1.5.0 and 1.5.1: the panel connects with the rest of the workshop and shows the project's pending notices, who is using the graphics card and who is waiting, and whether the image service is running, when those tools are installed. It also says when each scheduled task will fire and can be asked to open on the right or at the bottom. Still to be seen on screen."
+      }
+    },
     {
       "fecha": "2026-12-17",
       "texto": {
@@ -846,14 +894,6 @@
         "gl": "O panel mostra os modelos de IA locais cargados en Ollama, llama.cpp ou LM Studio, e o que fan cando os lanzou a sesión. Aínda por ver cun Ollama real.",
         "en": "The panel shows the local AI models loaded in Ollama, llama.cpp or LM Studio, and what they do when the session launched them. Still to see with a real Ollama."
       }
-    },
-    {
-      "fecha": "2026-12-04",
-      "texto": {
-        "es": "Publicada la versión 0.2.0: el mod habla como el glosario y viste la paleta Galivelop, con un icono en cada estado.",
-        "gl": "Publicada a versión 0.2.0: o mod fala como o glosario e viste a paleta Galivelop, cunha icona en cada estado.",
-        "en": "Version 0.2.0 published: the mod speaks like the glossary and wears the Galivelop palette, with an icon on every status."
-      }
     }
   ],
   "cifras": [
@@ -890,7 +930,7 @@
       }
     },
     {
-      "valor": "9 / 10",
+      "valor": "9 / 12",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",
