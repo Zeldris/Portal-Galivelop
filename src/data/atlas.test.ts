@@ -68,20 +68,72 @@ describe('tablasDelAtlas', () => {
     }
   });
 
-  it('una fila por variante, y lo que falta se dice', () => {
-    const [modelos, maquinas, licencias] = tablasDelAtlas(atlas, 'es');
+  it('una fila por variante del catálogo publicado', () => {
+    const [modelos] = tablasDelAtlas(atlas, 'es');
     expect(modelos.filas).toHaveLength(atlas.models.flatMap((m) => m.variants).length);
-    expect(modelos.filas).toContainEqual([
-      'flux3-image-klein',
-      'Imagen',
-      'gguf q8_0',
-      '8,4 GiB',
-      'Sin confirmar',
+  });
+
+  // Las filas se prueban con un catálogo de mentira: el publicado cambia con cada versión.
+  const variante = (quantization: string, bytes: number, license: string) => ({
+    id: quantization,
+    bytes,
+    format: 'gguf',
+    quantization,
+    license,
+  });
+  const sintetico: Atlas = {
+    kind: 'gmod.page/0',
+    catalogVersion: '0.0.0',
+    digest: `sha256:${'0'.repeat(64)}`,
+    models: [
+      {
+        id: 'modelo-a',
+        tasks: ['text', 'vision'],
+        variants: [
+          variante('q4_0', 512 * 1024 ** 2, 'mit'),
+          variante('q8_0', 2 * 1024 ** 3, 'unconfirmed'),
+        ],
+      },
+    ],
+    machines: [
+      {
+        id: 'steam-deck',
+        ramMiB: 16 * 1024,
+        computeApis: ['vulkan', 'cpu'],
+        gpus: [{ integrated: true, sharedMemory: true, vramMiB: null }],
+      },
+      {
+        id: 'gpu-12gb',
+        ramMiB: 32 * 1024,
+        computeApis: [],
+        gpus: [{ integrated: false, sharedMemory: false, vramMiB: 12 * 1024 }],
+      },
+    ],
+    licenses: [
+      { id: 'mit', uses: ['commercial', 'redistribute'] },
+      { id: 'unconfirmed', uses: [] },
+    ],
+  };
+
+  it('cada variante es una fila, con su tamaño y su licencia', () => {
+    expect(tablasDelAtlas(sintetico, 'es')[0].filas).toEqual([
+      ['modelo-a', 'Texto, Visión', 'gguf q4_0', '512 MiB', 'MIT'],
+      ['modelo-a', 'Texto, Visión', 'gguf q8_0', '2 GiB', 'Sin confirmar'],
     ]);
-    expect(maquinas.filas).toEqual([
-      ['Equipo con gráfica de 12 GB', '16 GiB', 'Dedicada, 12 GiB', 'Sin indicar'],
+  });
+
+  it('cada máquina dice su gráfica, integrada o dedicada, y que no indica API de cómputo', () => {
+    expect(tablasDelAtlas(sintetico, 'es')[1].filas).toEqual([
       ['Steam Deck', '16 GiB', 'Integrada, comparte la RAM', 'Vulkan, CPU'],
+      ['Equipo con gráfica de 12 GB', '32 GiB', 'Dedicada, 12 GiB', 'Sin indicar'],
     ]);
-    expect(licencias.filas).toContainEqual(['Sin confirmar', 'Sin indicar']);
+  });
+
+  it.each([
+    ['es', 'uso comercial, redistribuir', 'Ninguno'],
+    ['gl', 'uso comercial, redistribuír', 'Ningún'],
+    ['en', 'commercial use, redistribution', 'None'],
+  ] as const)('en %s, una licencia sin usos no permite ninguno', (i, usos, ninguno) => {
+    expect(tablasDelAtlas(sintetico, i)[2].filas.map((f) => f[1])).toEqual([usos, ninguno]);
   });
 });

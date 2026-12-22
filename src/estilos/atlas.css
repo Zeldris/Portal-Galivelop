@@ -84,5 +84,20 @@
 }
 
 .atlas-pagina .productos-nota {
-  margin-block: var(--espacio-32) var(--espacio-20);
+  margin-block: var(--espacio-32) var(--espacio-10);
+}
+
+.atlas-pagina .atlas-licencia {
+  margin-block: 0 var(--espacio-20);
+}
+
+/* En papel no hay desplazamiento: la tabla se ajusta al ancho de la hoja y parte las celdas. */
+@media print {
+  .atlas-tabla {
+    overflow: visible;
+  }
+
+  .atlas-tabla table :is(th, td) {
+    white-space: normal;
+  }
 }

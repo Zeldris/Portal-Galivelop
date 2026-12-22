@@ -12,7 +12,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { tablasDelAtlas, type Atlas } from './data/atlas';
+import { TEXTO_ATLAS, tablasDelAtlas, type Atlas } from './data/atlas';
 import { entradas, minutosLectura } from './data/diario';
 import { ANCHO_ESTADO, PORTADA_ESTADO, cuadradaDe } from './data/marca';
 import datosAtlas from './data/model-atlas.json';
@@ -149,9 +149,28 @@ describe('páginas estáticas', () => {
       ['en', 'en/'],
     ] as const) {
       const html = leer(`${pre}proyectos/galivelop-models/atlas`);
-      for (const t of tablasDelAtlas(atlas, i))
+      for (const t of tablasDelAtlas(atlas, i)) {
+        expect(html).toContain(
+          `<div class="atlas-tabla" role="region" aria-labelledby="${t.id}" tabindex="0"><table class="atlas-tabla-${t.id}">`,
+        );
+        expect(html).toContain(t.columnas.map((c) => `<th scope="col">${c}</th>`).join(''));
         for (const [cabeza] of t.filas) expect(html).toContain(`<th scope="row">${cabeza}</th>`);
+        const [cabeza, ...celdas] = t.filas[0];
+        const tds = celdas.map((c) => `<td>${c}</td>`).join('');
+        expect(html).toContain(`<tr><th scope="row">${cabeza}</th>${tds}</tr>`);
+      }
+      expect(html).toContain(`<dd>${atlas.catalogVersion}</dd>`);
+      expect(html).toContain(`<dd>${atlas.digest.replace('sha256:', '')}</dd>`);
+      expect(html).toContain(`<p class="productos-nota">${TEXTO_ATLAS.nota[i]}</p>`);
+      expect(html).toContain(
+        `<a class="boton boton-secundario" href="https://zeldris.github.io/Portal-Galivelop/${pre}proyectos/galivelop-models/">${TEXTO_ATLAS.volver[i]}</a>`,
+      );
       expect(html).toContain('"@type":"Dataset"');
+      const licencia = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
+      expect(html).toContain(`"license":"${licencia}"`);
+      expect(html).toContain(
+        `${TEXTO_ATLAS.licenciaDatos[i]} <a href="${licencia}" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>.`,
+      );
       expect(html).toContain(`"identifier":"${atlas.digest}"`);
       expect(html).toMatch(/property="og:image" content="[^"]*proyectos\/galivelop-models\/og/);
       expect(leer(`${pre}proyectos/galivelop-models`)).toContain(

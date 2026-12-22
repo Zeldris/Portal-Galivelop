@@ -253,6 +253,8 @@ Una ruta nueva toca siempre los mismos sitios; al hacer `/productos` se olvidaro
 (P-xkyb5b; Q-98 y Q-99). Los datos son `src/data/model-atlas.json`, la salida de `gmod page` **copiada tal cual**: no se
 edita a mano. Los textos, los nombres de cada identificador y las tablas salen de `src/data/atlas.ts`, que usan la
 página (`src/pages/Atlas.tsx`) y `scripts/paginas-estaticas.mjs`. La ficha la enlaza con su campo `pagina`.
+Los datos tienen licencia CC BY-NC-SA 4.0 (`LICENSE-content.md` de su repo), distinta de la CC BY 4.0 del portal, y la
+página lo dice.
 
 Con cada versión nueva del atlas (sin tocar su repo; `<tmp>`, una carpeta temporal vacía):
 

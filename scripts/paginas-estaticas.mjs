@@ -9,7 +9,7 @@ import { ANCHO_ESTADO, MARCA, MEDIA_CUADRADA, PORTADA_ESTADO, SIZES_CABECERA, SI
 import { muroVisible } from '../src/data/muro-umbral.ts';
 import { etiquetaDescarga } from '../src/data/descargas.ts';
 import { TIPOS } from '../src/data/tipos.ts';
-import { RUTA_ATLAS, TEXTO_ATLAS, tablasDelAtlas } from '../src/data/atlas.ts';
+import { LICENCIA_DATOS, RUTA_ATLAS, TEXTO_ATLAS, tablasDelAtlas } from '../src/data/atlas.ts';
 import { textos } from '../src/i18n/textos.ts';
 import { agruparPorMes, delDiario } from '../src/data/diario-indice.ts';
 import { mesCompleto } from '../src/i18n/meses.ts';
@@ -253,7 +253,7 @@ const FECHA_FIJA = {
   proyectos: masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`), ...proyectos.map((p) => p.actualizado)),
   equipo: fechaGit(`${D}equipo.json`, `${D}proyectos`),
   descargas: masReciente(...proyectos.filter((p) => p.descargas).map((p) => p.actualizado)),
-  [RUTA_ATLAS]: fechaGit(`${D}model-atlas.json`),
+  [RUTA_ATLAS]: fechaGit(`${D}model-atlas.json`, `${D}atlas.ts`),
   diario: masReciente(...entradas.map((e) => e.fecha)),
   'participa/proponer': fechaGit(`${D}marca.ts`),
   'participa/unirse': fechaGit(`${D}marca.ts`, `${D}proyectos`),
@@ -539,12 +539,16 @@ function cuerpo(pg) {
     return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'descargas.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'descargas.intro'))}</p><section><p>${esc(T(i, 'descargas.market.beta'))}</p><h2>${esc(T(i, 'descargas.market.titulo'))}</h2><p>${esc(T(i, 'descargas.market.texto'))}</p><p><a href="${esc(T(i, 'descargas.market.url'))}">${esc(T(i, 'descargas.market.boton'))}</a></p></section>${bloques}<p>${esc(T(i, 'descargas.mas'))}</p></main>`;
   }
   if (pg.ruta === RUTA_ATLAS) {
-    // Lo mismo que src/pages/Atlas.tsx: las tablas salen de la misma función.
+    // Lo mismo que src/pages/Atlas.tsx: las tablas salen de la misma función, y la estructura y las clases son las
+    // suyas para que src/estilos/atlas.css valga también sin JavaScript (la tabla se desplaza en su caja).
     const i = pg.idioma;
     const x = (clave) => esc(TEXTO_ATLAS[clave][i]);
     const ficha = urlDe(i, 'proyectos/galivelop-models');
-    const tablas = tablasDelAtlas(atlas, i).map((t) => `<section><h2>${esc(t.titulo)}</h2><table><thead><tr>${t.columnas.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.filas.map(([cabeza, ...celdas]) => `<tr><th scope="row">${esc(cabeza)}</th>${celdas.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`).join('');
-    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / <a href="${ficha}">${esc(fichaAtlas.nombre)}</a> / ${x('migas')}</nav><h1>${h1De(pg)}</h1><p>${x('intro')}</p><p>${x('version')}: ${esc(atlas.catalogVersion)}</p><p>${x('huella')}: ${esc(atlas.digest.replace('sha256:', ''))}</p>${tablas}<p>${x('nota')}</p><p><a href="${ficha}">${x('volver')}</a></p></main>`;
+    const acento = Object.entries(estiloAcento(fichaAtlas.acento)).map(([k, v]) => `${k}:${v}`).join(';');
+    const tablas = tablasDelAtlas(atlas, i).map((t) => `<section class="atlas-bloque"><h2 id="${t.id}">${esc(t.titulo)}</h2><div class="atlas-tabla" role="region" aria-labelledby="${t.id}" tabindex="0"><table class="atlas-tabla-${t.id}"><thead><tr>${t.columnas.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.filas.map(([cabeza, ...celdas]) => `<tr><th scope="row">${esc(cabeza)}</th>${celdas.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`).join('');
+    const migas = `<nav class="migas" aria-label="${esc(T(i, 'productos.migas'))}"><ol><li><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a></li><li><a href="${ficha}">${esc(fichaAtlas.nombre)}</a></li><li aria-current="page">${x('migas')}</li></ol></nav>`;
+    const datos = `<dl class="atlas-datos"><div><dt>${x('version')}</dt><dd>${esc(atlas.catalogVersion)}</dd></div><div><dt>${x('huella')}</dt><dd>${esc(atlas.digest.replace('sha256:', ''))}</dd></div></dl>`;
+    return `<main id="contenido"><section class="seccion atlas-pagina" style="${acento}" data-estatico><div class="contenedor">${migas}<header class="seccion-cabecera"><div><h1>${h1De(pg)}</h1><p>${x('intro')}</p></div></header>${datos}${tablas}<p class="productos-nota">${x('nota')}</p><p class="productos-nota atlas-licencia">${x('licenciaDatos')} <a href="${LICENCIA_DATOS.url}" target="_blank" rel="noreferrer">${LICENCIA_DATOS.nombre}</a>.</p><a class="boton boton-secundario" href="${ficha}">${x('volver')}</a></div></section></main>`;
   }
   if (pg.ruta === 'diario') {
     const i = pg.idioma;
@@ -720,6 +724,7 @@ function datos(pg, url) {
       inLanguage: pg.idioma,
       version: atlas.catalogVersion,
       identifier: atlas.digest,
+      license: LICENCIA_DATOS.url,
       isAccessibleForFree: true,
       ...(pg.fecha ? { dateModified: pg.fecha } : {}),
       isPartOf: { '@type': 'CreativeWork', name: fichaAtlas.nombre, url: urlDe(pg.idioma, 'proyectos/galivelop-models') },

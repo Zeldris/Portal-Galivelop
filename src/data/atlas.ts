@@ -49,12 +49,24 @@ export const TEXTO_ATLAS = {
     gl: 'O atlas non descarga, non executa e non mide modelos. Os usos de cada licenza son un resumo: o que vale é o texto da licenza.',
     en: 'The atlas does not download, run or measure models. The uses listed for each licence are a summary: the licence text is what counts.',
   },
+  // Va seguida del nombre de la licencia, enlazado, y un punto. Es la de los datos, no la de los modelos.
+  licenciaDatos: {
+    es: 'Los datos del catálogo tienen licencia',
+    gl: 'Os datos do catálogo teñen licenza',
+    en: 'The catalogue data is licensed under',
+  },
   volver: {
     es: 'Ver la ficha de Model Atlas',
     gl: 'Ver a ficha de Model Atlas',
     en: 'See the Model Atlas page',
   },
 } satisfies Record<string, Texto>;
+
+/** Licencia de los datos del catálogo (LICENSE-content.md de su repo); no es la CC BY 4.0 del portal. */
+export const LICENCIA_DATOS = {
+  nombre: 'CC BY-NC-SA 4.0',
+  url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+};
 
 // Nombres de los identificadores del catálogo. Uno nuevo sin nombre aquí rompe src/data/atlas.test.ts.
 export const NOMBRES_ATLAS: Record<
@@ -99,6 +111,8 @@ export const NOMBRES_ATLAS: Record<
 };
 
 const SIN_DATO: Texto = { es: 'Sin indicar', gl: 'Sen indicar', en: 'Not stated' };
+// Una licencia sin usos no permite ninguno: no es un dato que falte.
+const NINGUNO: Texto = { es: 'Ninguno', gl: 'Ningún', en: 'None' };
 const MIB = 1024 ** 2;
 
 /** Tamaño en GiB con un decimal o, por debajo de 1 GiB, en MiB enteros; coma decimal en castellano y gallego. */
@@ -141,7 +155,7 @@ export function tablasDelAtlas(atlas: Atlas, i: Idioma): TablaAtlas[] {
       columnas: {
         es: ['Modelo', 'Para qué', 'Variante', 'Tamaño', 'Licencia'],
         gl: ['Modelo', 'Para que', 'Variante', 'Tamaño', 'Licenza'],
-        en: ['Model', 'What for', 'Variant', 'Size', 'Licence'],
+        en: ['Model', 'Purpose', 'Variant', 'Size', 'Licence'],
       }[i],
       filas: atlas.models.flatMap((m) =>
         m.variants.map((v) => [
@@ -180,7 +194,10 @@ export function tablasDelAtlas(atlas: Atlas, i: Idioma): TablaAtlas[] {
         gl: ['Licenza', 'Usos permitidos'],
         en: ['Licence', 'Permitted uses'],
       }[i],
-      filas: atlas.licenses.map((l) => [nombre('licencias', l.id), lista('usos', l.uses)]),
+      filas: atlas.licenses.map((l) => [
+        nombre('licencias', l.id),
+        l.uses.length ? lista('usos', l.uses) : NINGUNO[i],
+      ]),
     },
   ];
 }

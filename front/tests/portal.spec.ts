@@ -1,5 +1,7 @@
 // Pruebas del portal sobre la web construida: cada página carga sin errores de consola, sin scroll horizontal y sin
 // fallos graves de accesibilidad; las capturas (@visual) solo corren en `front.py run full` (Linux o Docker).
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test, expect } from '../fixtures/stable';
 import { expectNoOverflow } from '../helpers/layout';
 import { expectNoSeriousA11y } from '../helpers/a11y';
@@ -16,6 +18,11 @@ const PAGINAS = [
   { nombre: 'ficha', ruta: 'proyectos/tarkor', titulo: /Tarkor/, h1: /Tarkor/ },
   { nombre: 'equipo', ruta: 'equipo', titulo: /^Equipo · Galivelop/, h1: /^Equipo$/ },
 ];
+
+// El nombre de un modelo sale del catálogo: así la prueba sobrevive a una versión nueva.
+const MODELO: string = JSON.parse(
+  readFileSync(join(__dirname, '../../src/data/model-atlas.json'), 'utf8'),
+).models[0].id;
 
 for (const p of PAGINAS) {
   test(`${p.nombre}: carga sin errores de consola ni de página`, async ({ page }) => {
@@ -77,7 +84,7 @@ test('catálogo de Model Atlas: se llega desde la ficha y no tiene fallos graves
   await page.getByRole('link', { name: 'Ver el catálogo' }).click();
   await expect(page).toHaveURL(/proyectos\/galivelop-models\/atlas\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Catálogo de Model Atlas');
-  await expect(page.getByRole('rowheader', { name: 'whisper-small' })).toBeVisible();
+  await expect(page.getByRole('rowheader', { name: MODELO, exact: true }).first()).toBeVisible();
   await expectNoSeriousA11y(page, { exclude: ['.logo'] });
 });
 

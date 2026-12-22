@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
 import { Link } from '../components/Enlace';
-import { TEXTO_ATLAS, tablasDelAtlas, type Atlas as DatosAtlas } from '../data/atlas';
+import {
+  LICENCIA_DATOS,
+  TEXTO_ATLAS,
+  tablasDelAtlas,
+  type Atlas as DatosAtlas,
+} from '../data/atlas';
 import datos from '../data/model-atlas.json';
 import { proyectos } from '../data/proyectos';
 import { estiloAcento } from '../data/tonos';
@@ -82,6 +87,13 @@ export function Atlas() {
           </section>
         ))}
         <p className="productos-nota">{tx(TEXTO_ATLAS.nota)}</p>
+        <p className="productos-nota atlas-licencia">
+          {tx(TEXTO_ATLAS.licenciaDatos)}{' '}
+          <a href={LICENCIA_DATOS.url} target="_blank" rel="noreferrer">
+            {LICENCIA_DATOS.nombre}
+          </a>
+          .
+        </p>
         <Link className="boton boton-secundario" to={FICHA}>
           {tx(TEXTO_ATLAS.volver)}
         </Link>

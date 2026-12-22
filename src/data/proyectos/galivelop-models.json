@@ -632,9 +632,9 @@
       },
       "estado": "hecho",
       "detalle": {
-        "es": "La copia con huella para cada herramienta, la línea de órdenes y el generador de la página del atlas para este portal. Publicado en la versión 0.3.0; la página aún no está aquí.",
-        "gl": "A copia con pegada para cada ferramenta, a liña de ordes e o xerador da páxina do atlas para este portal. Publicado na versión 0.3.0; a páxina aínda non está aquí.",
-        "en": "The fingerprinted copy for each tool, the command line and the generator of the atlas page for this portal. Published in version 0.3.0; the page is not here yet."
+        "es": "La copia con huella para cada herramienta, la línea de órdenes y el generador de la página del atlas para este portal. Publicado en la versión 0.3.0; la página ya está en este portal.",
+        "gl": "A copia con pegada para cada ferramenta, a liña de ordes e o xerador da páxina do atlas para este portal. Publicado na versión 0.3.0; a páxina xa está neste portal.",
+        "en": "The fingerprinted copy for each tool, the command line and the generator of the atlas page for this portal. Published in version 0.3.0; the page is now on this portal."
       }
     },
     {
