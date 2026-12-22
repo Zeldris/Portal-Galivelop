@@ -1,7 +1,7 @@
 {
   "slug": "terminos",
   "orden": 3,
-  "actualizado": "2026-10-31",
+  "actualizado": "2026-12-22",
   "titulo": {
     "es": "Términos de uso",
     "gl": "Termos de uso",
@@ -44,9 +44,9 @@
       },
       "parrafos": [
         {
-          "es": "El código del portal tiene licencia MIT, y sus textos y las imágenes creadas por Galivelop, licencia CC BY 4.0, con las excepciones del aviso legal: la marca, los logotipos, las imágenes de cada proyecto y las fotos del equipo. Para reutilizar un texto o una imagen basta con citar a «Galivelop», enlazar al portal e indicar si lo cambiaste.",
-          "gl": "O código do portal ten licenza MIT, e os seus textos e as imaxes creadas por Galivelop, licenza CC BY 4.0, coas excepcións do aviso legal: a marca, os logotipos, as imaxes de cada proxecto e as fotos do equipo. Para reutilizar un texto ou unha imaxe abonda con citar a «Galivelop», ligar ao portal e indicar se o cambiaches.",
-          "en": "The portal’s code is under the MIT licence, and its texts and the images created by Galivelop under CC BY 4.0, with the exceptions listed in the legal notice: the brand, the logos, each project’s images and the team photos. To reuse a text or an image, just credit “Galivelop”, link to the portal and say whether you changed it."
+          "es": "El código del portal tiene licencia MIT, y sus textos y las imágenes creadas por Galivelop, licencia CC BY 4.0, con las excepciones del aviso legal: la marca, los logotipos, las imágenes de cada proyecto, las fotos del equipo y los datos del catálogo de Model Atlas, que son CC BY-NC-SA 4.0. Para reutilizar un texto o una imagen basta con citar a «Galivelop», enlazar al portal e indicar si lo cambiaste.",
+          "gl": "O código do portal ten licenza MIT, e os seus textos e as imaxes creadas por Galivelop, licenza CC BY 4.0, coas excepcións do aviso legal: a marca, os logotipos, as imaxes de cada proxecto, as fotos do equipo e os datos do catálogo de Model Atlas, que son CC BY-NC-SA 4.0. Para reutilizar un texto ou unha imaxe abonda con citar a «Galivelop», ligar ao portal e indicar se o cambiaches.",
+          "en": "The portal’s code is under the MIT licence, and its texts and the images created by Galivelop under CC BY 4.0, with the exceptions listed in the legal notice: the brand, the logos, each project’s images, the team photos and the Model Atlas catalogue data, which is CC BY-NC-SA 4.0. To reuse a text or an image, just credit “Galivelop”, link to the portal and say whether you changed it."
         }
       ]
     },

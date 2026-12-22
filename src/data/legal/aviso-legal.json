@@ -1,7 +1,7 @@
 {
   "slug": "aviso-legal",
   "orden": 1,
-  "actualizado": "2026-11-11",
+  "actualizado": "2026-12-22",
   "titulo": {
     "es": "Aviso legal",
     "gl": "Aviso legal",
@@ -116,6 +116,11 @@
           "en": "The portal’s texts and the images created by Galivelop are published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): you may share and adapt them, including for commercial purposes, by crediting “Galivelop” with a link to the portal and stating whether you made changes."
         },
         {
+          "es": "Los datos del catálogo de Model Atlas que enseña el portal son una excepción: tienen licencia Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0), que no permite usarlos con fines comerciales y pide compartir las versiones adaptadas con la misma licencia.",
+          "gl": "Os datos do catálogo de Model Atlas que amosa o portal son unha excepción: teñen licenza Creative Commons Recoñecemento-NonComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0), que non permite usalos con fins comerciais e pide compartir as versións adaptadas coa mesma licenza.",
+          "en": "The Model Atlas catalogue data shown on the portal is an exception: it is under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0), which does not allow commercial use and requires adapted versions to be shared under the same licence."
+        },
+        {
           "es": "Quedan fuera de esas licencias, y conservan todos sus derechos:",
           "gl": "Quedan fóra desas licenzas, e conservan todos os seus dereitos:",
           "en": "The following are not covered by those licences and keep all their rights:"
@@ -159,6 +164,14 @@
             "en": "CC BY 4.0 licence"
           },
           "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "etiqueta": {
+            "es": "Licencia CC BY-NC-SA 4.0",
+            "gl": "Licenza CC BY-NC-SA 4.0",
+            "en": "CC BY-NC-SA 4.0 licence"
+          },
+          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
         }
       ]
     },

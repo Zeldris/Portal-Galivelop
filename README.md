@@ -120,6 +120,8 @@ open to anyone who wants to take part. Some members of the workshop take on comm
   [`CREDITS.md`](CREDITS.md).
 - **Textos e imágenes creadas por Galivelop:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), citando a
   «Galivelop» con un enlace al portal.
+- **Datos del catálogo de Model Atlas** (`src/data/model-atlas.json`):
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), la licencia de su repositorio.
 - **Fuera de esas licencias**, con todos sus derechos: el nombre, el logotipo y el monograma GV de Galivelop; los
   nombres, logotipos e imágenes de cada proyecto (de sus titulares); las fotos del equipo y los logotipos de
   terceros. El código de cada proyecto, con la licencia de su repositorio.

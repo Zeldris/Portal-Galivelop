@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { LICENCIA_DATOS } from './atlas';
 import { documentosLegales } from './legal';
 import { MARCA } from './marca';
 import { textosIncompletos } from './textosIncompletos';
@@ -48,6 +49,7 @@ describe('textos legales', () => {
         }
       });
 
+      // La otra licencia admitida es la de los datos del catálogo de Model Atlas (atlas.ts).
       it('titular, correo y licencia del contenido son los de marca.ts', () => {
         const datos = d.secciones.flatMap((s) => s.datos ?? []);
         const valores = (es: string[]) =>
@@ -57,7 +59,7 @@ describe('textos legales', () => {
         const json = JSON.stringify(d);
         for (const c of json.match(/mailto:[^"]+/g) ?? []) expect(c).toBe(`mailto:${MARCA.correo}`);
         for (const u of json.match(/https:\/\/creativecommons\.org[^"]*/g) ?? [])
-          expect(u).toBe(MARCA.licenciaContenido);
+          expect([MARCA.licenciaContenido, LICENCIA_DATOS.url]).toContain(u);
       });
     });
   }
