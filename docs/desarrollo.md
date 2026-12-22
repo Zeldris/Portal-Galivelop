@@ -95,7 +95,8 @@ página de ese miembro (`colabora`), en una banda discreta de Participa, en «C�
      primero el último añadido, el de mayor `orden`.
    - `estado`: lo decide la versión (la persona, 2026-12-22): `publicado` («Estable», punto verde) desde que hay un hito
      `hecho` de la 1.0 en adelante; antes (0.0 a 0.x), `desarrollo` («En desarrollo», punto celeste), o `diseno` si no hay
-     ninguna versión hecha. La `fase` empieza igual («Estable · v1.4.2 · …»). Lo exige `src/data/estado.test.ts`, también
+     ninguna versión hecha. La `fase` de un proyecto estable empieza por «Estable · » (en inglés, «Stable · ») y la de los
+     demás, nunca; si dice una versión, cuadra con el estado. Lo exige `src/data/estado.test.ts`, también
      en las fichas preparadas de `docs/records/pendiente-*`.
    - `tipo`: **obligatorio**, uno de `juego`, `aplicacion`, `servicio`, `herramienta` o `componente`
      (`TIPOS` de [`src/data/tipos.ts`](../src/data/tipos.ts); su nombre en los tres idiomas está en `tipo.*` de

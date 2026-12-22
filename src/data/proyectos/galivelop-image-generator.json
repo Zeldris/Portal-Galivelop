@@ -1181,6 +1181,20 @@
       }
     },
     {
+      "version": "0.16",
+      "nombre": {
+        "es": "Instalador gráfico",
+        "gl": "Instalador gráfico",
+        "en": "Graphical installer"
+      },
+      "estado": "pendiente",
+      "detalle": {
+        "es": "Instalar la aplicación desde una ventana, sin pasar por la terminal.",
+        "gl": "Instalar a aplicación desde unha ventá, sen pasar polo terminal.",
+        "en": "Installing the application from a window, without going through the terminal."
+      }
+    },
+    {
       "nombre": {
         "es": "Piloto con World-Maker-Fantasy",
         "gl": "Piloto con World-Maker-Fantasy",
@@ -1360,7 +1374,7 @@
       }
     },
     {
-      "valor": "12 / 15",
+      "valor": "12 / 16",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

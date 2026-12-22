@@ -790,9 +790,9 @@
     {
       "valor": "4",
       "etiqueta": {
-        "es": "protocolos publicados",
-        "gl": "protocolos publicados",
-        "en": "published protocols"
+        "es": "protocolos escritos",
+        "gl": "protocolos escritos",
+        "en": "written protocols"
       }
     },
     {

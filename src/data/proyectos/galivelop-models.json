@@ -92,7 +92,7 @@
     },
     {
       "es": "Hoy está publicada la versión 0.7.2. El atlas ya lee el hardware del equipo, valida el catálogo, dice si una variante cabe en una máquina, recomienda por tarea y licencia, se maneja desde una línea de órdenes y exporta una copia del catálogo con su huella. Lo que falta son las medidas reales, que esperan a Galivelop Evaluator.",
-      "gl": "Hoxe está publicada a versión 0.7.2. O atlas xa le o hardware do equipo, valida o catálogo, di se unha variante cabe nunha máquina, recomenda por tarefa e licenza, manexase desde unha liña de ordes e exporta unha copia do catálogo coa súa pegada. O que falta son as medidas reais, que agardan por Galivelop Evaluator.",
+      "gl": "Hoxe está publicada a versión 0.7.2. O atlas xa le o hardware do equipo, valida o catálogo, di se unha variante cabe nunha máquina, recomenda por tarefa e licenza, manéxase desde unha liña de ordes e exporta unha copia do catálogo coa súa pegada. O que falta son as medidas reais, que agardan por Galivelop Evaluator.",
       "en": "Version 0.7.2 is published today. The atlas already reads the computer’s hardware, validates the catalogue, says whether a variant fits on a machine, recommends by task and licence, is driven from a command line and exports a copy of the catalogue with its fingerprint. What is missing are the real measurements, which wait for Galivelop Evaluator."
     }
   ],

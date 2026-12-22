@@ -33,9 +33,9 @@
     }
   },
   "fase": {
-    "es": "En producción · Análisis de capturas en pausa",
-    "gl": "En produción · Análise de capturas en pausa",
-    "en": "Live · Screenshot analysis paused"
+    "es": "Estable · en producción · análisis de capturas en pausa",
+    "gl": "Estable · en produción · análise de capturas en pausa",
+    "en": "Stable · live · screenshot analysis paused"
   },
   "etiquetas": ["IA", "React", "Spring Boot", "Java", "MySQL", "Ollama"],
   "portada": {
