@@ -44,6 +44,8 @@ for (const p of PAGINAS) {
   });
 
   test(`${p.nombre}: sin fallos graves de accesibilidad`, async ({ page }) => {
+    // axe recorre toda la página: con la máquina cargada pasa de los 30 s (2026-12-22). Triplica el límite, no lo que exige.
+    test.slow();
     await abrir(page, p.ruta);
     // El logotipo (celeste de la marca sobre papel, 2,8:1) es un logotipo: WCAG 1.4.3 lo exime de contraste.
     await expectNoSeriousA11y(page, { exclude: ['.logo'] });
