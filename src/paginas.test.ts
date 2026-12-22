@@ -65,6 +65,10 @@ describe('paginaDeRuta (qué chunk se espera antes del primer render)', () => {
     ['proyectos', 'Proyectos'],
     ['gl/proyectos/', 'Proyectos'],
     ['proyectos/tarkor/otra/', 'NoEncontrado'],
+    ['proyectos/galivelop-models/atlas/', 'Atlas'],
+    ['en/proyectos/galivelop-models/atlas', 'Atlas'],
+    ['proyectos/tarkor/atlas/', 'NoEncontrado'],
+    ['proyectos/galivelop-models/atlas/otra/', 'NoEncontrado'],
     ['muro/otra/', 'NoEncontrado'],
     ['no-existe/', 'NoEncontrado'],
   ])('%s -> %s', (ruta, pagina) => {

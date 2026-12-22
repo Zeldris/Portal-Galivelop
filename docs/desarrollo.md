@@ -247,6 +247,25 @@ Una ruta nueva toca siempre los mismos sitios; al hacer `/productos` se olvidaro
 
 `src/rutas.test.ts` comprueba que cada ruta fija de `App.tsx` está en `FIJAS` y en `PAGINAS`.
 
+## Catálogo de Model Atlas
+
+`/proyectos/galivelop-models/atlas` enseña el catálogo publicado de Model Atlas: modelos, máquinas y licencias
+(P-xkyb5b; Q-98 y Q-99). Los datos son `src/data/model-atlas.json`, la salida de `gmod page` **copiada tal cual**: no se
+edita a mano. Los textos, los nombres de cada identificador y las tablas salen de `src/data/atlas.ts`, que usan la
+página (`src/pages/Atlas.tsx`) y `scripts/paginas-estaticas.mjs`. La ficha la enlaza con su campo `pagina`.
+
+Con cada versión nueva del atlas (sin tocar su repo; `<tmp>`, una carpeta temporal vacía):
+
+```bash
+mkdir <tmp>/repo && git -C <repo galivelop-models> archive vX.Y.Z | tar -x -C <tmp>/repo
+(cd <tmp>/repo && python3 -m gmod page <tmp>/pagina)
+cp <tmp>/pagina/atlas.json src/data/model-atlas.json
+```
+
+`src/data/atlas.test.ts` falla si la ficha y el JSON no dicen la misma versión o los mismos recuentos, y si llega un
+identificador sin nombre en `NOMBRES_ATLAS` (es/gl/en). La huella es un SHA-256 del catálogo, no una firma: la página
+nunca dice «firmado».
+
 ## Guiones de lectura
 
 Un guion por página de contenido, escrito para el oído, en `src/data/guiones/<página>.json` (`inicio`, el slug de

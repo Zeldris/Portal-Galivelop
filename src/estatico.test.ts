@@ -12,8 +12,10 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { tablasDelAtlas, type Atlas } from './data/atlas';
 import { entradas, minutosLectura } from './data/diario';
 import { ANCHO_ESTADO, PORTADA_ESTADO, cuadradaDe } from './data/marca';
+import datosAtlas from './data/model-atlas.json';
 import type { EstadoProyecto } from './data/tipos';
 import { textos } from './i18n/textos';
 
@@ -136,6 +138,25 @@ describe('páginas estáticas', () => {
       expect(h1('equipo')).toBe(textos[i]['equipo.titulo']);
       expect(h1('participa/proponer')).toBe(textos[i]['prop.titulo']);
       expect(h1('participa/unirse')).toBe(textos[i]['unir.titulo']);
+    }
+  });
+
+  it('el catálogo de Model Atlas lleva sus tablas, los datos de Dataset y la vista previa de su ficha', () => {
+    const atlas: Atlas = datosAtlas;
+    for (const [i, pre] of [
+      ['es', ''],
+      ['gl', 'gl/'],
+      ['en', 'en/'],
+    ] as const) {
+      const html = leer(`${pre}proyectos/galivelop-models/atlas`);
+      for (const t of tablasDelAtlas(atlas, i))
+        for (const [cabeza] of t.filas) expect(html).toContain(`<th scope="row">${cabeza}</th>`);
+      expect(html).toContain('"@type":"Dataset"');
+      expect(html).toContain(`"identifier":"${atlas.digest}"`);
+      expect(html).toMatch(/property="og:image" content="[^"]*proyectos\/galivelop-models\/og/);
+      expect(leer(`${pre}proyectos/galivelop-models`)).toContain(
+        `/${pre}proyectos/galivelop-models/atlas/">`,
+      );
     }
   });
 

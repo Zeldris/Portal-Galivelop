@@ -111,6 +111,8 @@ export interface Proyecto {
    */
   ogAlt?: Texto;
   enlaces: Enlace[];
+  /** Página propia del proyecto dentro del portal, opcional (hoy, el catálogo de Model Atlas): `ruta` empieza por `/`. */
+  pagina?: { ruta: string; etiqueta: Texto };
   /** Instaladores descargables, opcional: con ellos el proyecto sale en `/descargas` y su ficha lleva «Descargar». */
   descargas?: Descargas;
   galeria: Imagen[];

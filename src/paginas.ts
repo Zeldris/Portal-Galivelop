@@ -6,6 +6,7 @@ import { leerAncla } from './utils/ancla';
 // Todas las páginas (la portada incluida) van en su propio chunk. Los import() viven aquí, en un mapa compartido, para que
 // el punto de entrada pueda esperarlos antes del primer render (src/main.tsx) y la página reutilice la misma carga.
 const CARGADORES = {
+  Atlas: () => import('./pages/Atlas').then((m) => m.Atlas),
   Inicio: () => import('./pages/Inicio').then((m) => m.Inicio),
   Descargas: () => import('./pages/Descargas').then((m) => m.Descargas),
   Diario: () => import('./pages/Diario').then((m) => m.Diario),
@@ -78,6 +79,7 @@ function perezosa<N extends NombrePagina>(nombre: N) {
 }
 
 export const Inicio = perezosa('Inicio');
+export const Atlas = perezosa('Atlas');
 export const Descargas = perezosa('Descargas');
 export const Diario = perezosa('Diario');
 export const EntradaDiario = perezosa('EntradaDiario');

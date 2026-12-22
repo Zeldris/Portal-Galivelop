@@ -875,14 +875,18 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-98
 - Refs: P-xkyb5b
-- Status: open
+- Status: answered
 - Asked: 2026-12-22
 - Question: ¿Cómo se publica la página del Model Atlas: (a) página del portal a partir de atlas.json o (b) el index.html de gmod tal cual?
 - Recommendation: a: página propia del portal hecha con atlas.json (diseño del portal, es/gl/en, buscadores); b: copiar el index.html de gmod tal cual (solo es/en, sin estilo del portal)
+- Answer: a
+- Answered: 2026-12-22
 
 ## Q-99
 - Refs: P-xkyb5b
-- Status: open
+- Status: answered
 - Asked: 2026-12-22
 - Question: ¿Qué dirección lleva? Queda fija en cuanto se indexe.
 - Recommendation: /proyectos/galivelop-models/atlas (y /gl, /en), enlazada desde la ficha
+- Answer: ok
+- Answered: 2026-12-22

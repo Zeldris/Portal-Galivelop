@@ -9,6 +9,7 @@ import { ANCHO_ESTADO, MARCA, MEDIA_CUADRADA, PORTADA_ESTADO, SIZES_CABECERA, SI
 import { muroVisible } from '../src/data/muro-umbral.ts';
 import { etiquetaDescarga } from '../src/data/descargas.ts';
 import { TIPOS } from '../src/data/tipos.ts';
+import { RUTA_ATLAS, TEXTO_ATLAS, tablasDelAtlas } from '../src/data/atlas.ts';
 import { textos } from '../src/i18n/textos.ts';
 import { agruparPorMes, delDiario } from '../src/data/diario-indice.ts';
 import { mesCompleto } from '../src/i18n/meses.ts';
@@ -161,6 +162,9 @@ const prefijo = (i) => (i === 'es' ? '' : `${i}/`);
 const urlDe = (i, ruta) => `${SITIO}/${prefijo(i)}${ruta ? ruta + '/' : ''}`;
 // Feed Atom de /novedades, uno por idioma (lo escribe el final de este script).
 const feedDe = (i) => `${urlDe(i, 'novedades')}feed.xml`;
+// El catálogo publicado de Model Atlas (src/data/atlas.ts).
+const atlas = JSON.parse(readFileSync('src/data/model-atlas.json', 'utf8'));
+const fichaAtlas = proyectos.find((p) => p.slug === 'galivelop-models');
 const FIJAS = {
   '': {
     es: ['Galivelop · Marca de software, un taller abierto', 'Galivelop es un taller abierto de software que crea, investiga y aprende a la vista. Lo maduro tiene el código abierto y se puede montar en tu proyecto.'],
@@ -181,6 +185,11 @@ const FIJAS = {
     es: ['Descargas · Galivelop', 'Instaladores de los proyectos de Galivelop para Linux y Windows, con su versión y sus sumas SHA256. Pronto, Galivelop Marketplace reunirá todos los instaladores.'],
     gl: ['Descargas · Galivelop', 'Instaladores dos proxectos de Galivelop para Linux e Windows, coa súa versión e as súas sumas SHA256. Pronto, Galivelop Marketplace reunirá todos os instaladores.'],
     en: ['Downloads · Galivelop', 'Installers for the Galivelop projects on Linux and Windows, with their version and SHA256 sums. Soon, Galivelop Marketplace will bring all the installers together.'],
+  },
+  'proyectos/galivelop-models/atlas': {
+    es: ['Catálogo de modelos de IA local · Model Atlas · Galivelop', 'Modelos de IA local de texto, imagen, voz y transcripción, con su variante, su tamaño y su licencia, y las máquinas de referencia. El catálogo de Model Atlas.'],
+    gl: ['Catálogo de modelos de IA local · Model Atlas · Galivelop', 'Modelos de IA local de texto, imaxe, voz e transcrición, coa súa variante, o seu tamaño e a súa licenza, e as máquinas de referencia. O catálogo de Model Atlas.'],
+    en: ['Local AI model catalogue · Model Atlas · Galivelop', 'Local AI models for text, image, voice and transcription, with their variant, size and licence, plus the reference machines. The Model Atlas catalogue.'],
   },
   diario: {
     es: ['Diario del taller · Galivelop', 'El diario de Galivelop: cómo trabajamos, qué probamos en cada proyecto y alguna curiosidad, de un consejo de voz a un relato de Tarkor.'],
@@ -244,6 +253,7 @@ const FECHA_FIJA = {
   proyectos: masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`), ...proyectos.map((p) => p.actualizado)),
   equipo: fechaGit(`${D}equipo.json`, `${D}proyectos`),
   descargas: masReciente(...proyectos.filter((p) => p.descargas).map((p) => p.actualizado)),
+  [RUTA_ATLAS]: fechaGit(`${D}model-atlas.json`),
   diario: masReciente(...entradas.map((e) => e.fecha)),
   'participa/proponer': fechaGit(`${D}marca.ts`),
   'participa/unirse': fechaGit(`${D}marca.ts`, `${D}proyectos`),
@@ -276,7 +286,9 @@ const vistaDe = (p, idioma) => {
 const paginas = [];
 for (const idioma of IDIOMAS) {
   for (const [ruta, t] of Object.entries(FIJAS)) {
-    paginas.push({ idioma, ruta, titulo: t[idioma][0], descripcion: t[idioma][1] ?? FIJAS[''][idioma][1], imagen: IMAGEN[idioma], fecha: FECHA_FIJA[ruta] });
+    // La del catálogo de Model Atlas usa la vista previa de su ficha; las demás, la del portal.
+    const vista = ruta === RUTA_ATLAS ? vistaDe(fichaAtlas, idioma) : undefined;
+    paginas.push({ idioma, ruta, titulo: t[idioma][0], descripcion: t[idioma][1] ?? FIJAS[''][idioma][1], imagen: vista?.imagen ?? IMAGEN[idioma], vista, fecha: FECHA_FIJA[ruta] });
   }
   for (const p of proyectos) {
     const vista = vistaDe(p, idioma);
@@ -448,6 +460,7 @@ const H1 = {
   proyectos: (i) => T(i, 'proyectos.titulo'),
   equipo: (i) => T(i, 'equipo.titulo'),
   descargas: (i) => T(i, 'descargas.titulo'),
+  [RUTA_ATLAS]: (i) => TEXTO_ATLAS.titulo[i],
   muro: (i) => T(i, 'muro.titulo'),
   'participa/proponer': (i) => T(i, 'prop.titulo'),
   'participa/unirse': (i) => T(i, 'unir.titulo'),
@@ -525,6 +538,14 @@ function cuerpo(pg) {
     }).join('');
     return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'descargas.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'descargas.intro'))}</p><section><p>${esc(T(i, 'descargas.market.beta'))}</p><h2>${esc(T(i, 'descargas.market.titulo'))}</h2><p>${esc(T(i, 'descargas.market.texto'))}</p><p><a href="${esc(T(i, 'descargas.market.url'))}">${esc(T(i, 'descargas.market.boton'))}</a></p></section>${bloques}<p>${esc(T(i, 'descargas.mas'))}</p></main>`;
   }
+  if (pg.ruta === RUTA_ATLAS) {
+    // Lo mismo que src/pages/Atlas.tsx: las tablas salen de la misma función.
+    const i = pg.idioma;
+    const x = (clave) => esc(TEXTO_ATLAS[clave][i]);
+    const ficha = urlDe(i, 'proyectos/galivelop-models');
+    const tablas = tablasDelAtlas(atlas, i).map((t) => `<section><h2>${esc(t.titulo)}</h2><table><thead><tr>${t.columnas.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.filas.map(([cabeza, ...celdas]) => `<tr><th scope="row">${esc(cabeza)}</th>${celdas.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`).join('');
+    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / <a href="${ficha}">${esc(fichaAtlas.nombre)}</a> / ${x('migas')}</nav><h1>${h1De(pg)}</h1><p>${x('intro')}</p><p>${x('version')}: ${esc(atlas.catalogVersion)}</p><p>${x('huella')}: ${esc(atlas.digest.replace('sha256:', ''))}</p>${tablas}<p>${x('nota')}</p><p><a href="${ficha}">${x('volver')}</a></p></main>`;
+  }
   if (pg.ruta === 'diario') {
     const i = pg.idioma;
     // Lista completa y sin filtrar, con un encabezado por mes: los filtros y «Ver más» son solo de React.
@@ -594,7 +615,8 @@ function cuerpo(pg) {
   }
   if (!p) return `<main id="contenido" class="contenedor" data-estatico><h1>${h1De(pg)}</h1><p>${esc(pg.descripcion)}</p><ul>${enlaces}</ul></main>`;
   const descargar = p.descargas ? `<li><a href="${urlDe(pg.idioma, 'descargas')}#${p.slug}">${esc(T(pg.idioma, 'descargas.boton'))}</a></li>` : '';
-  const ext = descargar + p.enlaces.map((e) => `<li><a href="${e.url}">${esc(e.etiqueta[pg.idioma])}</a></li>`).join('');
+  const propia = p.pagina ? `<li><a href="${urlDe(pg.idioma, p.pagina.ruta.slice(1))}">${esc(p.pagina.etiqueta[pg.idioma])}</a></li>` : '';
+  const ext = descargar + propia + p.enlaces.map((e) => `<li><a href="${e.url}">${esc(e.etiqueta[pg.idioma])}</a></li>`).join('');
   // Animaciones paso a paso: sin JS no hay dibujo, pero cada paso queda leído (título y narración) en una lista.
   const anim = (p.animaciones ?? []).map((a) => `<section><h2>${esc(a.titulo[pg.idioma])}</h2><ol>${a.pasos.map((x) => `<li><strong>${esc(x.titulo[pg.idioma])}</strong>: ${esc(x.narracion[pg.idioma])}</li>`).join('')}</ol></section>`).join('');
   // La imagen de la cabecera va FUERA de lo oculto (`data-estatico`) y con la misma estructura y clases que la de
@@ -685,6 +707,23 @@ function datos(pg, url) {
           },
         })),
       },
+    };
+  }
+  if (pg.ruta === RUTA_ATLAS) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: TEXTO_ATLAS.titulo[pg.idioma],
+      description: pg.descripcion,
+      url,
+      image: pg.imagen,
+      inLanguage: pg.idioma,
+      version: atlas.catalogVersion,
+      identifier: atlas.digest,
+      isAccessibleForFree: true,
+      ...(pg.fecha ? { dateModified: pg.fecha } : {}),
+      isPartOf: { '@type': 'CreativeWork', name: fichaAtlas.nombre, url: urlDe(pg.idioma, 'proyectos/galivelop-models') },
+      creator: ORG,
     };
   }
   if (pg.ruta === 'diario') {
@@ -915,7 +954,7 @@ writeFileSync(
     .map((p) => `- [${p.nombre}](${urlDe('es', `proyectos/${p.slug}`)}): ${p.resumen.es}`)
     .join('\n')}\n\n## Productos\n\n- [Productos](${PRODUCTOS_WEB.es}): los productos de Galivelop, en la web de empresa\n\n## Diario\n\n${entradas
     .map((e) => `- [${e.titulo.es}](${urlDe('es', `diario/${e.slug}`)}): ${e.descripcion.es}`)
-    .join('\n')}\n\n## Más\n\n- [Proyectos](${urlDe('es', 'proyectos')}): todos los proyectos agrupados por tipo, con filtros por tipo y por estado\n${hayMuro ? `- [Muro](${urlDe('es', 'muro')}): publicaciones de los proyectos\n` : ''}- [Novedades](${urlDe('es', 'novedades')}): lo último de cada proyecto\n- [Descargas](${urlDe('es', 'descargas')}): los instaladores de los proyectos, con su versión y sus sumas SHA256\n- [Productos](${urlDe('es', 'productos')}): lo que hacen por su cuenta quienes forman el taller, sin precios\n- [Equipo](${urlDe('es', 'equipo')}): las personas y, en su perfil, los productos que lleva cada una (Galivelop Developer y Galivelop Evaluator, privados, sin precios)\n- [Únete al taller](${urlDe('es', 'participa/unirse')})\n- [Propón un proyecto](${urlDe('es', 'participa/proponer')})\n- Versiones: [galego](${urlDe('gl', '')}), [English](${urlDe('en', '')})\n`,
+    .join('\n')}\n\n## Más\n\n- [Proyectos](${urlDe('es', 'proyectos')}): todos los proyectos agrupados por tipo, con filtros por tipo y por estado\n${hayMuro ? `- [Muro](${urlDe('es', 'muro')}): publicaciones de los proyectos\n` : ''}- [Novedades](${urlDe('es', 'novedades')}): lo último de cada proyecto\n- [${TEXTO_ATLAS.titulo.es}](${urlDe('es', RUTA_ATLAS)}): modelos de IA local con su variante, tamaño y licencia\n- [Descargas](${urlDe('es', 'descargas')}): los instaladores de los proyectos, con su versión y sus sumas SHA256\n- [Productos](${urlDe('es', 'productos')}): lo que hacen por su cuenta quienes forman el taller, sin precios\n- [Equipo](${urlDe('es', 'equipo')}): las personas y, en su perfil, los productos que lleva cada una (Galivelop Developer y Galivelop Evaluator, privados, sin precios)\n- [Únete al taller](${urlDe('es', 'participa/unirse')})\n- [Propón un proyecto](${urlDe('es', 'participa/proponer')})\n- Versiones: [galego](${urlDe('gl', '')}), [English](${urlDe('en', '')})\n`,
 );
 // Feed Atom de /novedades por idioma, con lo mismo que la página y en su orden. Los `id` son URI `tag:` que no
 // dependen de la dirección del sitio (no cambian con un dominio propio) ni del orden: salen del contenido de cada

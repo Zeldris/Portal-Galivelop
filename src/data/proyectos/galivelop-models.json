@@ -61,6 +61,14 @@
       "en": "Model Atlas cover: a bound atlas of charts, open and floating on an engraved sea, with two small buoys marking pages."
     }
   },
+  "pagina": {
+    "ruta": "/proyectos/galivelop-models/atlas",
+    "etiqueta": {
+      "es": "Ver el catálogo",
+      "gl": "Ver o catálogo",
+      "en": "See the catalogue"
+    }
+  },
   "enlaces": [
     {
       "tipo": "otro",

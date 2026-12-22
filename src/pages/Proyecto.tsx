@@ -271,6 +271,11 @@ export function FichaProyecto({ p }: { p: TipoProyecto }) {
                     <Download size={16} /> {t('descargas.boton')}
                   </Link>
                 )}
+                {p.pagina && (
+                  <Link className="boton boton-primario" to={p.pagina.ruta}>
+                    {tx(p.pagina.etiqueta)}
+                  </Link>
+                )}
                 {p.enlaces.length > 0 ? (
                   p.enlaces.map((e) => (
                     <a

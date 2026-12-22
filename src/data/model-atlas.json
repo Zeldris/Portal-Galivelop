@@ -1,0 +1,295 @@
+{
+  "catalogVersion": "0.7.2",
+  "digest": "sha256:d2dd5bb6925dd13e32d962c4ff3a5402298d3311064148ea29b1103e2cf7f435",
+  "kind": "gmod.page/0",
+  "licenses": [
+    {
+      "id": "apache-2.0",
+      "uses": [
+        "commercial",
+        "redistribute",
+        "derivatives"
+      ]
+    },
+    {
+      "id": "llama-3.1-community",
+      "uses": [
+        "commercial",
+        "redistribute",
+        "derivatives"
+      ]
+    },
+    {
+      "id": "mit",
+      "uses": [
+        "commercial",
+        "redistribute",
+        "derivatives"
+      ]
+    },
+    {
+      "id": "unconfirmed",
+      "uses": []
+    }
+  ],
+  "machines": [
+    {
+      "computeApis": [],
+      "gpus": [
+        {
+          "integrated": false,
+          "sharedMemory": false,
+          "vramMiB": 12288
+        }
+      ],
+      "id": "gpu-12gb",
+      "ramMiB": 16384
+    },
+    {
+      "computeApis": [
+        "vulkan",
+        "cpu"
+      ],
+      "gpus": [
+        {
+          "integrated": true,
+          "sharedMemory": true,
+          "vramMiB": null
+        }
+      ],
+      "id": "steam-deck",
+      "ramMiB": 16384
+    }
+  ],
+  "models": [
+    {
+      "id": "flux2-klein-4b",
+      "tasks": [
+        "image"
+      ],
+      "variants": [
+        {
+          "bytes": 7047429844,
+          "format": "gguf",
+          "id": "flux2-klein-4b:gguf-q8_0",
+          "license": "apache-2.0",
+          "quantization": "q8_0"
+        }
+      ]
+    },
+    {
+      "id": "flux3-image-klein",
+      "tasks": [
+        "image"
+      ],
+      "variants": [
+        {
+          "bytes": 8985211252,
+          "format": "gguf",
+          "id": "flux3-image-klein:gguf-q8_0",
+          "license": "unconfirmed",
+          "quantization": "q8_0"
+        }
+      ]
+    },
+    {
+      "id": "llama3.1-8b-instruct",
+      "tasks": [
+        "text"
+      ],
+      "variants": [
+        {
+          "bytes": 4920752841,
+          "format": "gguf",
+          "id": "llama3.1-8b-instruct:gguf-q4_k_m",
+          "license": "llama-3.1-community",
+          "quantization": "q4_k_m"
+        }
+      ]
+    },
+    {
+      "id": "nomic-embed-text-v1.5",
+      "tasks": [
+        "embed"
+      ],
+      "variants": [
+        {
+          "bytes": 274302030,
+          "format": "gguf",
+          "id": "nomic-embed-text-v1.5:gguf-f16",
+          "license": "apache-2.0",
+          "quantization": "f16"
+        }
+      ]
+    },
+    {
+      "id": "qwen2.5-1.5b-instruct",
+      "tasks": [
+        "text"
+      ],
+      "variants": [
+        {
+          "bytes": 986061405,
+          "format": "gguf",
+          "id": "qwen2.5-1.5b-instruct:gguf-q4_k_m",
+          "license": "apache-2.0",
+          "quantization": "q4_k_m"
+        }
+      ]
+    },
+    {
+      "id": "qwen3-tts-0.6b-base",
+      "tasks": [
+        "tts"
+      ],
+      "variants": [
+        {
+          "bytes": 1283766112,
+          "format": "gguf",
+          "id": "qwen3-tts-0.6b-base:gguf-q8_0",
+          "license": "apache-2.0",
+          "quantization": "q8_0"
+        }
+      ]
+    },
+    {
+      "id": "qwen3-tts-1.7b-base",
+      "tasks": [
+        "tts"
+      ],
+      "variants": [
+        {
+          "bytes": 2370598880,
+          "format": "gguf",
+          "id": "qwen3-tts-1.7b-base:gguf-q8_0",
+          "license": "apache-2.0",
+          "quantization": "q8_0"
+        }
+      ]
+    },
+    {
+      "id": "qwen3-tts-1.7b-voicedesign",
+      "tasks": [
+        "tts"
+      ],
+      "variants": [
+        {
+          "bytes": 2333984448,
+          "format": "gguf",
+          "id": "qwen3-tts-1.7b-voicedesign:gguf-q8_0",
+          "license": "apache-2.0",
+          "quantization": "q8_0"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-0.8b",
+      "tasks": [
+        "text",
+        "vision"
+      ],
+      "variants": [
+        {
+          "bytes": 1322069043,
+          "format": "gguf",
+          "id": "qwen3.5-0.8b:gguf-q8_0",
+          "license": "apache-2.0",
+          "quantization": "q8_0"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-2b",
+      "tasks": [
+        "text",
+        "vision"
+      ],
+      "variants": [
+        {
+          "bytes": 2683396637,
+          "format": "gguf",
+          "id": "qwen3.5-2b:gguf-q8_0",
+          "license": "apache-2.0",
+          "quantization": "q8_0"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-4b",
+      "tasks": [
+        "text",
+        "vision"
+      ],
+      "variants": [
+        {
+          "bytes": 3324173757,
+          "format": "gguf",
+          "id": "qwen3.5-4b:gguf-q4_k_m",
+          "license": "apache-2.0",
+          "quantization": "q4_k_m"
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-9b",
+      "tasks": [
+        "text",
+        "vision"
+      ],
+      "variants": [
+        {
+          "bytes": 6550825373,
+          "format": "gguf",
+          "id": "qwen3.5-9b:gguf-q4_k_m",
+          "license": "apache-2.0",
+          "quantization": "q4_k_m"
+        }
+      ]
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "tasks": [
+        "stt"
+      ],
+      "variants": [
+        {
+          "bytes": 574041195,
+          "format": "ggml",
+          "id": "whisper-large-v3-turbo:ggml-q5_0",
+          "license": "mit",
+          "quantization": "q5_0"
+        }
+      ]
+    },
+    {
+      "id": "whisper-small",
+      "tasks": [
+        "stt"
+      ],
+      "variants": [
+        {
+          "bytes": 264464607,
+          "format": "ggml",
+          "id": "whisper-small:ggml-q8_0",
+          "license": "mit",
+          "quantization": "q8_0"
+        }
+      ]
+    },
+    {
+      "id": "z-image-turbo",
+      "tasks": [
+        "image"
+      ],
+      "variants": [
+        {
+          "bytes": 8095824804,
+          "format": "gguf",
+          "id": "z-image-turbo:gguf-q6_k",
+          "license": "apache-2.0",
+          "quantization": "q6_k"
+        }
+      ]
+    }
+  ]
+}

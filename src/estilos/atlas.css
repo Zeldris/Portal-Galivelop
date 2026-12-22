@@ -1,0 +1,88 @@
+/* ---------- /proyectos/galivelop-models/atlas: el catálogo de Model Atlas en tablas ---------- */
+.atlas-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-12) var(--espacio-40);
+  margin: 0;
+}
+
+.atlas-datos > div {
+  min-width: 0;
+}
+
+.atlas-datos dt {
+  font: var(--datos);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+
+.atlas-datos dd {
+  margin: 0;
+  font-family: var(--fuente-datos);
+  font-size: var(--letra-85);
+  overflow-wrap: anywhere;
+}
+
+.atlas-bloque {
+  margin-top: var(--espacio-48);
+}
+
+.atlas-bloque h2 {
+  margin-bottom: var(--espacio-14);
+  font-size: var(--letra-titulo-4);
+}
+
+.atlas-tabla {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--acento-proyecto);
+  background: var(--superficie);
+}
+
+.atlas-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--letra-95);
+}
+
+.atlas-tabla :is(th, td) {
+  padding: var(--espacio-10) var(--espacio-16);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.atlas-tabla thead th {
+  font: var(--datos);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--texto-3);
+}
+
+.atlas-tabla tbody tr {
+  border-top: 1px solid var(--borde);
+}
+
+.atlas-tabla tbody th {
+  font-weight: 600;
+}
+
+/* Identificadores y tamaños, en monoespaciada. */
+.atlas-tabla-modelos :is(tbody th, td:nth-child(3), td:nth-child(4)) {
+  font-family: var(--fuente-datos);
+  font-size: var(--letra-85);
+}
+
+/* En móvil la tabla se desplaza: partir las celdas solo hace filas desiguales. */
+:is(.atlas-tabla-modelos, .atlas-tabla-maquinas) :is(th, td) {
+  white-space: nowrap;
+}
+
+.atlas-tabla-modelos :is(th, td):nth-child(4) {
+  text-align: right;
+}
+
+.atlas-pagina .productos-nota {
+  margin-block: var(--espacio-32) var(--espacio-20);
+}

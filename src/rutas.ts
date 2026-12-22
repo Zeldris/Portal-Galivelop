@@ -13,6 +13,7 @@ export type PaginaDeRuta =
   | 'Novedades'
   | 'Equipo'
   | 'Descargas'
+  | 'Atlas'
   | 'Diario'
   | 'EntradaDiario'
   | 'Legal'
@@ -36,6 +37,7 @@ export function paginaDeSegmentos(partes: readonly string[]): PaginaDeRuta {
   const [primera, segunda, ...mas] = partes;
   if (partes.length === 0) return 'Inicio';
   if (primera === 'proyectos' && segunda && mas.length === 0) return 'Proyecto';
+  if (partes.join('/') === 'proyectos/galivelop-models/atlas') return 'Atlas';
   if (primera === 'equipo' && segunda && mas.length === 0) return 'Miembro';
   // `/productos` y `/productos/<slug>` ya no existen en el Portal: son un paso estático a galivelop.com (P-9h2jzm).
   if (primera === 'diario' && segunda && mas.length === 0) return 'EntradaDiario';

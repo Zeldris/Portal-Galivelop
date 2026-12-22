@@ -69,6 +69,18 @@ for (const p of PAGINAS) {
   });
 }
 
+test('catálogo de Model Atlas: se llega desde la ficha y no tiene fallos graves de accesibilidad', async ({
+  page,
+}) => {
+  test.slow();
+  await abrir(page, 'proyectos/galivelop-models');
+  await page.getByRole('link', { name: 'Ver el catálogo' }).click();
+  await expect(page).toHaveURL(/proyectos\/galivelop-models\/atlas\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Catálogo de Model Atlas');
+  await expect(page.getByRole('rowheader', { name: 'whisper-small' })).toBeVisible();
+  await expectNoSeriousA11y(page, { exclude: ['.logo'] });
+});
+
 // Ninguna página se sale de la pantalla en móvil (2026-12-17: los filtros de /diario medían 484 px a 390 y dejaban
 // ampliar). Antes solo se probaban tres páginas. Es una lista aparte de `PAGINAS` de tools/qa/medir-paginas.cjs (que
 // es CJS y no se importa): `src/rutas.test.ts` comprueba que cada ruta fija está en las dos. A 320 px es el reflow
@@ -86,6 +98,7 @@ const RUTAS_SIN_DESBORDE = [
   'diario/que-modelos-aguanta-una-steam-deck',
   'proyectos/toveriai',
   'proyectos/galivelop-workflow',
+  'proyectos/galivelop-models/atlas',
   'privacidad',
   'terminos',
   'participa/proponer',
