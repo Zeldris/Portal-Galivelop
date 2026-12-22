@@ -96,7 +96,7 @@
     },
     {
       "es": "Sigue en beta, y la 1.0.0 la cerrará: hasta entonces el formato de la descripción de cada producto puede cambiar. La última versión etiquetada es la 0.2.0, del 11 de diciembre de 2026; el cliente de línea de órdenes, que corresponde a las fases 0.3 y 0.4, está en el código principal sin etiquetar. No tiene instalador propio publicado, y lo siguiente es la aplicación de escritorio.",
-      "gl": "Segue en beta, e a 1.0.0 pechará: ata entón o formato da descrición de cada produto pode cambiar. A última versión etiquetada é a 0.2.0, do 11 de decembro de 2026; o cliente de liña de ordes, que corresponde ás fases 0.3 e 0.4, está no código principal sen etiquetar. Non ten instalador propio publicado, e o seguinte é a aplicación de escritorio.",
+      "gl": "Segue en beta, e a 1.0.0 pecharaa: ata entón o formato da descrición de cada produto pode cambiar. A última versión etiquetada é a 0.2.0, do 11 de decembro de 2026; o cliente de liña de ordes, que corresponde ás fases 0.3 e 0.4, está no código principal sen etiquetar. Non ten instalador propio publicado, e o seguinte é a aplicación de escritorio.",
       "en": "It is still in beta, and 1.0.0 will close it: until then the format each product uses to describe itself may change. The latest tagged version is 0.2.0, from 11 December 2026; the command-line client, which belongs to phases 0.3 and 0.4, is in the main code without a tag. It has no installer of its own published, and next comes the desktop app."
     }
   ],

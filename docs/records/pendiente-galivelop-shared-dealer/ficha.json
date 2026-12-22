@@ -116,12 +116,12 @@
     },
     {
       "es": "Son tres piezas. La orden gvsd, en Python y sin dependencias, que guarda y lee todo y habla en JSON cuando se le pide. Unas skills, para que los agentes envíen y reciban sin preguntarte cómo. Y una aplicación de escritorio, en Rust con Freya, para Linux y Windows: enseña tu buzón, deja aceptar o rechazar, vigila en segundo plano y avisa cuando llega algo. El código es abierto, con licencia MIT.",
-      "gl": "Son tres pezas. A orde gvsd, en Python e sen dependencias, que garda e le todo e fala en JSON cando llo pide. Unhas skills, para que os axentes envíen e reciban sen preguntarche como. E unha aplicación de escritorio, en Rust con Freya, para Linux e Windows: ensina o teu buzón, deixa aceptar ou rexeitar, vixía en segundo plano e avisa cando chega algo. O código é aberto, con licenza MIT.",
+      "gl": "Son tres pezas. A orde gvsd, en Python e sen dependencias, que garda e le todo e fala en JSON cando llo piden. Unhas skills, para que os axentes envíen e reciban sen preguntarche como. E unha aplicación de escritorio, en Rust con Freya, para Linux e Windows: ensina o teu buzón, deixa aceptar ou rexeitar, vixía en segundo plano e avisa cando chega algo. O código é aberto, con licenza MIT.",
       "en": "There are three pieces. The gvsd command, in Python and with no dependencies, which stores and reads everything and speaks JSON when asked. Some skills, so that agents send and receive without asking you how. And a desktop app, in Rust with Freya, for Linux and Windows: it shows your mailbox, lets you accept or reject, watches in the background and notifies you when something arrives. The code is open, under the MIT licence."
     },
     {
       "es": "Con la versión 0.6.0, publicada el 19 de diciembre de 2026, sigue en beta: la 1.0.0 la cerrará, y desde ella ningún repo de datos se romperá al actualizar. Falta probar un cambio de contrato con dos personas de verdad, el vigía en una máquina real y los archivos en Windows, y crear, publicar o declarar sigue siendo cosa de la línea de órdenes, no de la aplicación. El instalador de Windows aún no está firmado.",
-      "gl": "Coa versión 0.6.0, publicada o 19 de decembro de 2026, segue en beta: a 1.0.0 pechará, e desde ela ningún repo de datos se romperá ao actualizar. Falta probar un cambio de contrato con dúas persoas de verdade, a vixía nunha máquina real e os ficheiros en Windows, e crear, publicar ou declarar segue sendo cousa da liña de ordes, non da aplicación. O instalador de Windows aínda non está asinado.",
+      "gl": "Coa versión 0.6.0, publicada o 19 de decembro de 2026, segue en beta: a 1.0.0 pecharaa, e desde ela ningún repo de datos se romperá ao actualizar. Falta probar un cambio de contrato con dúas persoas de verdade, a vixía nunha máquina real e os ficheiros en Windows, e crear, publicar ou declarar segue sendo cousa da liña de ordes, non da aplicación. O instalador de Windows aínda non está asinado.",
       "en": "With version 0.6.0, published on 19 December 2026, it is still in beta: 1.0.0 will close it, and from then on no data repo will break on update. Still to try are a contract change with two real people, the watcher on a real machine and the files on Windows, and creating, publishing or declaring is still a command-line matter, not the app’s. The Windows installer is not signed yet."
     }
   ],
@@ -168,7 +168,7 @@
       },
       "texto": {
         "es": "Petición, aviso, anuncio y cambio de contrato, sin mezclarse: cada uno espera algo distinto del que lo envía. Una petición puede ser de seis tipos: contrato, versión, integración, activo, alta u otro.",
-        "gl": "Petición, aviso, anuncio e cambio de contrato, sen mesturarse: cada un agarda algo distinto de quen o envía. Unha petición pode ser de seis tipos: contrato, versión, integración, activo, alta ou outro.",
+        "gl": "Petición, aviso, anuncio e cambio de contrato, sen mesturarse: cada unha agarda algo distinto de quen a envía. Unha petición pode ser de seis tipos: contrato, versión, integración, activo, alta ou outro.",
         "en": "Request, notice, announcement and contract change, never mixed: each one expects something different from its sender. A request can be one of six types: contract, version, integration, asset, sign-up or other."
       }
     },
@@ -181,7 +181,7 @@
       },
       "texto": {
         "es": "Una petición de activos puede listar lo que pide, con formato y tamaño, y la entrega trae sus archivos. gvsd fetch los baja a tu copia tras comprobar el tamaño y la suma SHA-256 de cada uno: o se escriben todos o ninguno. Una entrega se puede devolver con un motivo.",
-        "gl": "Unha petición de activos pode listar o que pide, con formato e tamaño, e a entrega trae os seus ficheiros. gvsd fetch bótaos á túa copia tras comprobar o tamaño e a suma SHA-256 de cada un: ou se escriben todos ou ningún. Unha entrega pódese devolver cun motivo.",
+        "gl": "Unha petición de activos pode listar o que pide, con formato e tamaño, e a entrega trae os seus ficheiros. gvsd fetch báixaos á túa copia tras comprobar o tamaño e a suma SHA-256 de cada un: ou se escriben todos ou ningún. Unha entrega pódese devolver cun motivo.",
         "en": "An asset request can list what it asks for, with format and size, and the delivery brings its files. gvsd fetch brings them into your copy after checking each one’s size and SHA-256 sum: either all are written or none. A delivery can be returned with a reason."
       }
     },
@@ -472,7 +472,7 @@
           },
           "texto": {
             "es": "Funcionan en las pruebas automáticas, pero falta uno real, con dos personas respondiendo.",
-            "gl": "Funcionan en probas, pero falta un real, con dúas persoas respondendo.",
+            "gl": "Funcionan nas probas automáticas, pero falta un real, con dúas persoas respondendo.",
             "en": "They work in the automated tests, but a real one is missing, with two people answering."
           }
         },
@@ -731,9 +731,9 @@
       },
       "estado": "pendiente",
       "detalle": {
-        "es": "Paneles en otras herramientas del taller, como el entorno de trabajo ADE y Galivelop Terminal, que lean el buzón de gvsd.",
-        "gl": "Paneis noutras ferramentas do obradoiro, como o contorno de traballo ADE e Galivelop Terminal, que lean o buzón de gvsd.",
-        "en": "Panels in other workshop tools, such as the ADE work environment and Galivelop Terminal, that read the gvsd mailbox."
+        "es": "Paneles en otras herramientas del taller, como el entorno de trabajo ADE, que lean el buzón de gvsd. Galivelop Terminal ya lo enseña.",
+        "gl": "Paneis noutras ferramentas do obradoiro, como o contorno de traballo ADE, que lean o buzón de gvsd. Galivelop Terminal xa o amosa.",
+        "en": "Panels in other workshop tools, such as the ADE work environment, that read the gvsd mailbox. Galivelop Terminal already shows it."
       }
     },
     {
@@ -778,7 +778,7 @@
       "fecha": "2026-12-16",
       "texto": {
         "es": "Versión 0.5.0: una petición de activos puede listar lo que pide, la entrega trae sus archivos y gvsd fetch los baja a tu copia tras comprobar el tamaño y la suma de cada uno. Una entrega se puede devolver con un motivo. Hay que actualizar todas las máquinas antes de usarlo.",
-        "gl": "Versión 0.5.0: unha petición de activos pode listar o que pide, a entrega trae os seus ficheiros e gvsd fetch bótaos á túa copia tras comprobar o tamaño e a suma de cada un. Unha entrega pódese devolver cun motivo. Hai que actualizar todas as máquinas antes de usalo.",
+        "gl": "Versión 0.5.0: unha petición de activos pode listar o que pide, a entrega trae os seus ficheiros e gvsd fetch báixaos á túa copia tras comprobar o tamaño e a suma de cada un. Unha entrega pódese devolver cun motivo. Hai que actualizar todas as máquinas antes de usalo.",
         "en": "Version 0.5.0: an asset request can list what it asks for, the delivery brings its files and gvsd fetch brings them into your copy after checking each one’s size and sum. A delivery can be returned with a reason. Every machine must be updated before using it."
       }
     },
@@ -874,7 +874,7 @@
       },
       "texto": {
         "es": "Un repositorio git de datos, privado, uno por persona u organización. Los mensajes pueden citar repos privados, así que el repo de datos lo es siempre y gvsd init lo comprueba. GVSDealer nunca escribe en el repo de destino.",
-        "gl": "Un repositorio git de datos, privado, un por persoa ou organización. As mensaxes poden citar repos privados, así que o repo de datos sérao sempre e gvsd init compróbao. GVSDealer nunca escribe no repo de destino.",
+        "gl": "Un repositorio git de datos, privado, un por persoa ou organización. As mensaxes poden citar repos privados, así que o repo de datos éo sempre e gvsd init compróbao. GVSDealer nunca escribe no repo de destino.",
         "en": "A private git data repository, one per person or organisation. Messages may cite private repos, so the data repo is always private and gvsd init checks it. GVSDealer never writes to the target repo."
       }
     },
@@ -886,7 +886,7 @@
       },
       "texto": {
         "es": "Cada cambio es un archivo JSON nuevo y el estado se calcula leyéndolos en orden. Dos sesiones a la vez no se pisan, y un evento que no encaja se ignora y gvsd check lo cuenta.",
-        "gl": "Cada cambio é un ficheiro JSON novo e o estado calcúlase lendo os en orde. Dúas sesións á vez non se pisan, e un evento que non encaixa ignórase e gvsd check cóntao.",
+        "gl": "Cada cambio é un ficheiro JSON novo e o estado calcúlase léndoos en orde. Dúas sesións á vez non se pisan, e un evento que non encaixa ignórase e gvsd check cóntao.",
         "en": "Every change is a new JSON file and the state is computed by reading them in order. Two sessions at once do not step on each other, and an event that does not fit is ignored and gvsd check reports it."
       }
     },
@@ -910,7 +910,7 @@
       },
       "texto": {
         "es": "La orden gvsd es la única que lee y escribe los datos, y todo lo demás la llama con JSON. La aplicación, en Rust con Freya y sin Tauri, no tiene lógica propia: pinta lo que devuelve la orden y lanza sus subórdenes.",
-        "gl": "A orde gvsd é a única que le e escribe os datos, e todo o demais chámaa con JSON. A aplicación, en Rust con Freya e sen Tauri, non ten lóxica propia: pinta o que devolve a orde e lanza as súas subórdenes.",
+        "gl": "A orde gvsd é a única que le e escribe os datos, e todo o demais chámaa con JSON. A aplicación, en Rust con Freya e sen Tauri, non ten lóxica propia: pinta o que devolve a orde e lanza as súas subordes.",
         "en": "The gvsd command is the only one that reads and writes the data, and everything else calls it with JSON. The app, in Rust with Freya and without Tauri, has no logic of its own: it paints what the command returns and launches its subcommands."
       }
     },
