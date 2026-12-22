@@ -620,7 +620,8 @@ Con más de dos letras, `GV` arriba y el resto debajo, más pequeño. Los dibuja
 (letras trazadas en el script, sin fuentes) en `public/marca/monogramas/<slug>.svg`, con la hoja `hoja.svg`.
 Códigos: GVIG Image Generator, GVVG Voice Generator, GVMA Model Atlas, GVF Forge, GVR Runtime, GVWD Worlds, GVWH Watch,
 GVT Terminal, GVA Artifacts, GVADE ADE, GVTK Tarkor, GVAI toVeriAI, y los privados GVD Developer, GVE Evaluator,
-GVCC Client Catcher, GVCE Client Center y GVSD Share Dealer. El acento
+GVCC Client Catcher, GVCE Client Center, GVSD Share Dealer y GVSM GVSocial (`galivelop-social-manage`). El acento
+de GVSocial es `#0ca387` (turquesa, OKLCH 174), de la marca de su repo (petición P-82warv, 2026-12-22). El acento
 de Share Dealer es `#4391d7`, de su repo; queda por confirmar el de Client Center y el blanco sobre el lima de Evaluator (contraste bajo). No sustituyen
 a los iconos de línea de las tarjetas: son la marca de cada repo.
 
