@@ -872,3 +872,17 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a: lo eligió el portal porque el marketplace no declara acento; no se repite y pasa el contraste, pero es vecino del azul de Share Dealer (#4391d7)
 - Answer: a
 - Answered: 2026-12-11
+
+## Q-98
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-22
+- Question: ¿Cómo se publica la página del Model Atlas: (a) página del portal a partir de atlas.json o (b) el index.html de gmod tal cual?
+- Recommendation: a: página propia del portal hecha con atlas.json (diseño del portal, es/gl/en, buscadores); b: copiar el index.html de gmod tal cual (solo es/en, sin estilo del portal)
+
+## Q-99
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-22
+- Question: ¿Qué dirección lleva? Queda fija en cuanto se indexe.
+- Recommendation: /proyectos/galivelop-models/atlas (y /gl, /en), enlazada desde la ficha
