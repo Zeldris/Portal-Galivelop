@@ -7,7 +7,7 @@
   "tipo": "herramienta",
   "acento": "#6C5CE7",
   "icono": "proyectos/galivelop-terminal/icono.svg",
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-24",
   "categoria": {
     "es": "Mod, instalador y temas para Claude Code en la terminal",
     "gl": "Mod, instalador e temas para Claude Code no terminal",
@@ -31,19 +31,11 @@
     }
   },
   "fase": {
-    "es": "Estable · v1.5.1 · próxima: ecosistema Galivelop",
-    "gl": "Estable · v1.5.1 · próxima: ecosistema Galivelop",
-    "en": "Stable · v1.5.1 · next: Galivelop ecosystem"
+    "es": "Estable · v1.6.0 · próxima: más datos en el instalador",
+    "gl": "Estable · v1.6.0 · próxima: máis datos no instalador",
+    "en": "Stable · v1.6.0 · next: more details in the installer"
   },
-  "etiquetas": [
-    "Claude Code",
-    "Rust",
-    "Freya",
-    "TypeScript",
-    "Linux",
-    "Windows",
-    "CLI"
-  ],
+  "etiquetas": ["Claude Code", "Rust", "Freya", "TypeScript", "Linux", "Windows", "CLI"],
   "portada": {
     "src": "proyectos/galivelop-terminal/portada.webp",
     "mini": "proyectos/galivelop-terminal/portada-mini.webp",
@@ -67,32 +59,32 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.5.1",
+      "url": "https://github.com/Zeldris/galivelop-terminal/releases/tag/v1.6.0",
       "etiqueta": {
-        "es": "Ver la versión 1.5.1",
-        "gl": "Ver a versión 1.5.1",
-        "en": "View version 1.5.1"
+        "es": "Ver la versión 1.6.0",
+        "gl": "Ver a versión 1.6.0",
+        "en": "View version 1.6.0"
       }
     }
   ],
   "descargas": {
-    "version": "1.4.2",
-    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.4.2/SHA256SUMS",
+    "version": "1.6.0",
+    "sumas": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.6.0/SHA256SUMS",
     "archivos": [
       {
         "sistema": "linux",
         "formato": "appimage",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.4.2/galivelop-terminal-linux.AppImage"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.6.0/galivelop-terminal-linux.AppImage"
       },
       {
         "sistema": "linux",
         "formato": "deb",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.4.2/galivelop-terminal-linux.deb"
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.6.0/galivelop-terminal-linux.deb"
       },
       {
         "sistema": "windows",
         "formato": "exe",
-        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.4.2/galivelop-terminal-windows.exe",
+        "url": "https://github.com/Zeldris/galivelop-terminal/releases/download/v1.6.0/galivelop-terminal-windows.exe",
         "nota": {
           "es": "Windows puede avisar con SmartScreen porque el instalador aún no está firmado. Puedes comprobar su suma SHA256 antes de abrirlo.",
           "gl": "Windows pode avisar con SmartScreen porque o instalador aínda non está asinado. Podes comprobar a súa suma SHA256 antes de abrilo.",
@@ -125,9 +117,7 @@
       "en": "With version 1.0.0, published on 6 December 2026, the MVP is closed: the installer, the themes and the mod have been tested by hand on real Linux and Windows machines, and there are downloads for both. It is a third-party mod: it runs code inside your session, so its README asks you to read what it records first. What we have not yet seen on screen, such as local AI models with a real Ollama, is told as on its way."
     }
   ],
-  "lineas": [
-    "producto"
-  ],
+  "lineas": ["producto"],
   "aprendizajes": [
     {
       "es": "Un mod no sabe en qué emulador corre ni puede cambiar sus colores: solo pinta lo que dibuja. Por eso los temas son una pieza aparte y el instalador elige emuladores, no versiones de Claude Code.",
@@ -292,9 +282,9 @@
         "en": "What the mod shows"
       },
       "intro": {
-        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.5.1.",
-        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.5.1.",
-        "en": "What shows in your Claude Code session today, as of version 1.5.1."
+        "es": "Lo que sale hoy en tu sesión de Claude Code, tal como queda en la versión 1.6.0.",
+        "gl": "O que sae hoxe na túa sesión de Claude Code, tal como queda na versión 1.6.0.",
+        "en": "What shows in your Claude Code session today, as of version 1.6.0."
       },
       "items": [
         {
@@ -391,6 +381,18 @@
             "es": "En Linux: memoria, disco, batería, red y gráfica, con aviso cuando algo va justo o falla. En Windows aún no.",
             "gl": "En Linux: memoria, disco, batería, rede e gráfica, con aviso cando algo vai xusto ou falla. En Windows aínda non.",
             "en": "On Linux: memory, disk, battery, network and graphics card, with a mark when something is running low or fails. Not on Windows yet."
+          }
+        },
+        {
+          "nombre": {
+            "es": "Historial, avisos y gasto del día",
+            "gl": "Historial, avisos e gasto do día",
+            "en": "History, alerts and today's spend"
+          },
+          "texto": {
+            "es": "En Linux, la vista Máquina dibuja gráficas pequeñas con lo último medido y salta un aviso cuando la memoria, el disco, la batería o la temperatura llegan a nivel de peligro. La vista Sesión compara el gasto de hoy con la media de los últimos 7 días con gasto. Lo medido se guarda en tu equipo, fuera del repositorio.",
+            "gl": "En Linux, a vista Máquina debuxa gráficas pequenas co último medido e salta un aviso cando a memoria, o disco, a batería ou a temperatura chegan a nivel de perigo. A vista Sesión compara o gasto de hoxe coa media dos últimos 7 días con gasto. O medido gárdase no teu equipo, fóra do repositorio.",
+            "en": "On Linux, the Machine view draws small graphs of the latest readings and an alert pops up when memory, disk, battery or temperature reach the danger level. The Session view compares today's spend with the average of the last 7 days with spend. What is measured is saved on your machine, outside the repository."
           }
         },
         {
@@ -607,9 +609,7 @@
         "gl": "Licenza",
         "en": "Licence"
       },
-      "tecnologias": [
-        "MIT"
-      ]
+      "tecnologias": ["MIT"]
     }
   ],
   "hitos": [
@@ -760,11 +760,11 @@
         "gl": "Historial e avisos",
         "en": "History and alerts"
       },
-      "estado": "pendiente",
+      "estado": "hecho",
       "detalle": {
-        "es": "Gráficas pequeñas de la máquina, avisos cuando algo va justo y un resumen por sesión.",
-        "gl": "Gráficas pequenas da máquina, avisos cando algo vai xusto e un resumo por sesión.",
-        "en": "Small machine charts, alerts when something runs short and a summary per session."
+        "es": "Publicada el 22 de diciembre de 2026: en Linux, gráficas pequeñas de la máquina y avisos cuando algo va justo, el gasto de hoy frente a la media de los últimos días y un resumen por sesión.",
+        "gl": "Publicada o 22 de decembro de 2026: en Linux, gráficas pequenas da máquina e avisos cando algo vai xusto, o gasto de hoxe fronte á media dos últimos días e un resumo por sesión.",
+        "en": "Published on 22 December 2026: on Linux, small machine graphs and alerts when something runs short, today's spend against the average of recent days and a summary per session."
       }
     },
     {
@@ -783,6 +783,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-22",
+      "texto": {
+        "es": "Versión 1.6.0: en Linux, el panel dibuja pequeñas gráficas de memoria, temperatura y red y avisa cuando la memoria, el disco, la batería o la temperatura llegan a nivel de peligro. Además compara el gasto de hoy con la media de los últimos días y guarda un resumen de cada sesión en tu equipo.",
+        "gl": "Versión 1.6.0: en Linux, o panel debuxa pequenas gráficas de memoria, temperatura e rede e avisa cando a memoria, o disco, a batería ou a temperatura chegan a nivel de perigo. Ademais compara o gasto de hoxe coa media dos últimos días e garda un resumo de cada sesión no teu equipo.",
+        "en": "Version 1.6.0: on Linux, the panel draws small graphs of memory, temperature and network and warns you when memory, disk, battery or temperature reach the danger level. It also compares today's spend with the average of recent days and saves a summary of each session on your machine."
+      }
+    },
     {
       "fecha": "2026-12-20",
       "texto": {
@@ -886,14 +894,6 @@
         "gl": "O panel ábrese a ventá enteira con /gvterm full, ou nun resumo dunha fila sobre o prompt con /gvterm mini.",
         "en": "The panel opens full-window with /gvterm full, or as a one-row summary above the prompt with /gvterm mini."
       }
-    },
-    {
-      "fecha": "2026-12-05",
-      "texto": {
-        "es": "El panel muestra los modelos de IA locales cargados en Ollama, llama.cpp o LM Studio, y lo que hacen cuando los lanzó la sesión. Aún por ver con un Ollama real.",
-        "gl": "O panel mostra os modelos de IA locais cargados en Ollama, llama.cpp ou LM Studio, e o que fan cando os lanzou a sesión. Aínda por ver cun Ollama real.",
-        "en": "The panel shows the local AI models loaded in Ollama, llama.cpp or LM Studio, and what they do when the session launched them. Still to see with a real Ollama."
-      }
     }
   ],
   "cifras": [
@@ -930,7 +930,7 @@
       }
     },
     {
-      "valor": "9 / 12",
+      "valor": "10 / 12",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",
