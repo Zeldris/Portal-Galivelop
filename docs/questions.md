@@ -890,3 +890,24 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: /proyectos/galivelop-models/atlas (y /gl, /en), enlazada desde la ficha
 - Answer: ok
 - Answered: 2026-12-22
+
+## Q-100
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-24
+- Question: ¿Subo claude/model-atlas-pagina a main tras la retro? a) Sin esperar a P-shas8r: la voz de Image Generator dirá 0.14 y su ficha 0.15 hasta que llegue. b) Esperar a que llegue el audio.
+- Recommendation: a
+
+## Q-101
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-24
+- Question: La ficha de Terminal anuncia dos «siguientes»: la fase dice «más datos en el instalador» (1.7) y los hitos, la 1.5 «Ecosistema Galivelop», en curso. a) Que la fase nombre el ecosistema. b) Dar la 1.5 por hecha, si ya lo está.
+- Recommendation: a
+
+## Q-102
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-24
+- Question: ¿Borro el worktree agent-a3f5fd7b24fd825d0 y su rama agent/P-qt0yf6-fichas-1.6-0.15? Sus fichas ya están integradas; solo difiere en las descargas de Terminal, que siguen en la 1.4.2. a) Sí. b) No.
+- Recommendation: a
