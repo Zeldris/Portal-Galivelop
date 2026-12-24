@@ -61,10 +61,13 @@ GitHub Pages no permite redirecciones de servidor. Fuentes de Google (consultada
 ## Pasos
 
 1. Tabla, funciones y sus pruebas. **Hecho** (`src/rutas.ts`, `src/rutas.test.ts`).
-2. Router y precarga.
-3. Generador, páginas de paso y feeds.
+2. Router y precarga. **Hecho** (`src/i18n/Enrutador.tsx`; revisado). El único oyente de la dirección cambia ruta e
+   idioma a la vez: arregla de paso lo escrito que se perdía con atrás entre idiomas y una página en blanco, que ya
+   estaban en la web.
+3. Generador, páginas de paso y feeds. **Hecho** (revisado; las 54 antiguas, fijas en `src/direcciones-antiguas.json`).
 4. Barrido de `scripts/paginas-estaticas.mjs` (Q-107; lista en `docs/records/retro-2026-12-24-model-atlas-y-fichas.md`,
    P5) y código muerto de productos, en commits aparte.
 5. `gw-seo`, revisión con lectura completa del diff y confirmación de la persona antes de `main`.
-6. Tras publicar: aviso por gvsd a los repos que enlacen a `/gl/` o `/en/`; la persona reenvía el sitemap en Search
-   Console.
+6. Tras publicar: mirar el paso `avisar` de IndexNow en ese despliegue (las antiguas se avisan una sola vez y un fallo
+   no se reintenta); añadir las 54 direcciones nuevas a la lista fija (hasta entonces no están publicadas); aviso por
+   gvsd a los repos que enlacen a `/gl/` o `/en/`; la persona reenvía el sitemap en Search Console.

@@ -6,6 +6,9 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 - **Hito 1.12 de toVeriAI, por decidir por la persona (visto el 2026-12-10):** su repo lo marca pendiente con dos tareas hechas; la ficha dice
   `pendiente`. Decidir si pasa a en curso.
+- **`npm run seo` sale con 18 errores (2026-12-24, ya estaban antes de las URLs traducidas):** `canonical-other-site` y
+  `description-missing` en las páginas que redirigen a galivelop.com. Decidir: darles descripción o aceptarlos en la
+  configuración del script. Safari/WebKit, sin probar con las páginas de paso.
 - **Leves de la revisión de la retro (1b34b0e, 2026-12-24):** (1) `checkWrapper` espera la plaza de CPU sin tope, con el candado del
   check cogido, y el aviso de espera solo sale en el registro: es lo buscado (hacer cola), como en los otros repos; quién la tiene, `gvrun status`.
   (2) `src/pruebas-contenido.test.ts` no detecta una prueba que llegue al contenido por una página (`../paginas`) o con `readFile` de
