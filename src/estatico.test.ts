@@ -16,8 +16,10 @@ import { TEXTO_ATLAS, tablasDelAtlas, type Atlas } from './data/atlas';
 import { entradas, minutosLectura } from './data/diario';
 import { ANCHO_ESTADO, PORTADA_ESTADO, cuadradaDe } from './data/marca';
 import datosAtlas from './data/model-atlas.json';
-import type { EstadoProyecto } from './data/tipos';
+import type { EstadoProyecto, Idioma } from './data/tipos';
+import direccionesAntiguas from './direcciones-antiguas.json';
 import { textos } from './i18n/textos';
+import { rutaInterna, rutaPublica } from './rutas';
 
 // Corre scripts/paginas-estaticas.mjs sobre un dist/ mínimo (el index.html del repo y unos «chunks» de mentira) y mira el
 // HTML que genera: cabecera y pie sin JavaScript, h1 igual que el de la app, publisher con url y precargas.
@@ -32,7 +34,16 @@ const anchoWebp = (ruta: string) => {
   return b.readUInt16LE(26) & 0x3fff; // VP8
 };
 let tmp = '';
-const leer = (ruta: string) => readFileSync(join(tmp, 'dist', ruta, 'index.html'), 'utf8');
+const idiomaDe = (ruta: string): Idioma => (/^(gl|en)(?=\/|$)/.exec(ruta)?.[1] as Idioma) ?? 'es';
+/** `gl/proyectos/x` (prefijo y ruta interna) como se publica: `gl/proxectos/x`. */
+const publica = (ruta: string) => {
+  const i = idiomaDe(ruta);
+  return i === 'es' ? ruta : `${i}/${rutaPublica(i, ruta.slice(3))}`;
+};
+/** El HTML que hay en esa carpeta de dist/, tal cual. */
+const leerDir = (dir: string) => readFileSync(join(tmp, 'dist', dir, 'index.html'), 'utf8');
+/** La página de una ruta interna con su prefijo, leída en su dirección publicada. */
+const leer = (ruta: string) => leerDir(publica(ruta));
 
 beforeAll(() => {
   tmp = mkdtempSync(join(tmpdir(), 'estatico-'));
@@ -69,12 +80,12 @@ describe('páginas estáticas', () => {
     const html = leer('gl/equipo');
     expect(html).toContain('<header class="cabecera">');
     expect(html).toContain(`>${textos.gl['nav.saltar']}</a>`);
-    expect(html).toContain('<a href="/Portal-Galivelop/gl/novedades/">');
+    expect(html).toContain('<a href="/Portal-Galivelop/gl/novidades/">');
     expect(html).toContain('<a lang="es" href="/Portal-Galivelop/equipo/">ES</a>');
     expect(html).toContain(
       '<a lang="gl" aria-current="page" href="/Portal-Galivelop/gl/equipo/">GL</a>',
     );
-    expect(html).toContain('<a lang="en" href="/Portal-Galivelop/en/equipo/">EN</a>');
+    expect(html).toContain('<a lang="en" href="/Portal-Galivelop/en/team/">EN</a>');
   });
 
   it('los productos viven en galivelop.com: /productos y las rutas de Developer y Evaluator son un paso con canónica y refresh', () => {
@@ -124,7 +135,7 @@ describe('páginas estáticas', () => {
   it('llevan el pie con los enlaces legales y de participa en su idioma', () => {
     const html = leer('en/participa/unirse');
     expect(html).toContain('<footer class="pie" data-estatico>');
-    expect(html).toContain('href="/Portal-Galivelop/en/privacidad/">Privacy policy</a>');
+    expect(html).toContain('href="/Portal-Galivelop/en/privacy/">Privacy policy</a>');
     expect(html).toContain(`>${textos.en['prop.titulo']}</a>`);
     expect(html).toContain('href="https://creativecommons.org/licenses/by/4.0/"');
   });
@@ -163,7 +174,7 @@ describe('páginas estáticas', () => {
       expect(html).toContain(`<dd>${atlas.digest.replace('sha256:', '')}</dd>`);
       expect(html).toContain(`<p class="productos-nota">${TEXTO_ATLAS.nota[i]}</p>`);
       expect(html).toContain(
-        `<a class="boton boton-secundario" href="https://zeldris.github.io/Portal-Galivelop/${pre}proyectos/galivelop-models/">${TEXTO_ATLAS.volver[i]}</a>`,
+        `<a class="boton boton-secundario" href="https://zeldris.github.io/Portal-Galivelop/${publica(`${pre}proyectos/galivelop-models`)}/">${TEXTO_ATLAS.volver[i]}</a>`,
       );
       expect(html).toContain('"@type":"Dataset"');
       const licencia = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
@@ -174,7 +185,7 @@ describe('páginas estáticas', () => {
       expect(html).toContain(`"identifier":"${atlas.digest}"`);
       expect(html).toMatch(/property="og:image" content="[^"]*proyectos\/galivelop-models\/og/);
       expect(leer(`${pre}proyectos/galivelop-models`)).toContain(
-        `/${pre}proyectos/galivelop-models/atlas/">`,
+        `/${publica(`${pre}proyectos/galivelop-models/atlas`)}/">`,
       );
     }
   });
@@ -324,7 +335,7 @@ describe('páginas estáticas', () => {
 
 describe('feed Atom de novedades', () => {
   const feed = (prefijo: string) =>
-    readFileSync(join(tmp, 'dist', prefijo, 'novedades/feed.xml'), 'utf8');
+    readFileSync(join(tmp, 'dist', publica(`${prefijo}novedades`), 'feed.xml'), 'utf8');
   const proyectos = readdirSync(join(RAIZ, 'src/data/proyectos'))
     .filter((f) => f.endsWith('.json'))
     .map((f) => JSON.parse(readFileSync(join(RAIZ, 'src/data/proyectos', f), 'utf8')));
@@ -342,10 +353,10 @@ describe('feed Atom de novedades', () => {
       );
       expect(xml).toContain(`xml:lang="${idioma}"`);
       expect(xml).toContain(
-        `<link rel="self" type="application/atom+xml" href="https://zeldris.github.io/Portal-Galivelop/${prefijo}novedades/feed.xml" />`,
+        `<link rel="self" type="application/atom+xml" href="https://zeldris.github.io/Portal-Galivelop/${publica(`${prefijo}novedades`)}/feed.xml" />`,
       );
       expect(xml).toContain(
-        `href="https://zeldris.github.io/Portal-Galivelop/${prefijo}novedades/" />`,
+        `href="https://zeldris.github.io/Portal-Galivelop/${publica(`${prefijo}novedades`)}/" />`,
       );
       // Al menos las novedades de las fichas (el muro suma las suyas).
       expect((xml.match(/<entry>/g) ?? []).length).toBeGreaterThanOrEqual(totalNovedades);
@@ -393,7 +404,7 @@ describe('feed Atom de novedades', () => {
 
   it('cada página lo anuncia en su idioma y /novedades lo enlaza sin JavaScript', () => {
     expect(leer('gl/equipo')).toContain(
-      '<link rel="alternate" type="application/atom+xml" title="Novidades · Galivelop" href="https://zeldris.github.io/Portal-Galivelop/gl/novedades/feed.xml" />',
+      '<link rel="alternate" type="application/atom+xml" title="Novidades · Galivelop" href="https://zeldris.github.io/Portal-Galivelop/gl/novidades/feed.xml" />',
     );
     expect(leer('novedades')).toContain(
       `<a href="https://zeldris.github.io/Portal-Galivelop/novedades/feed.xml" type="application/atom+xml">${textos.es['novedades.feed']}</a>`,
@@ -424,10 +435,10 @@ describe('diario del taller', () => {
         const html = leer(`${prefijo}diario/${x.slug}`);
         expect(html).toContain(`<h1>${x.titulo[i]}</h1>`);
         expect(html).toContain(
-          `<link rel="canonical" href="${SITIO}${prefijo}diario/${x.slug}/" />`,
+          `<link rel="canonical" href="${SITIO}${publica(`${prefijo}diario/${x.slug}`)}/" />`,
         );
         expect(html).toContain(`<time datetime="${x.fecha}">`);
-        expect(html).toContain(`href="${SITIO}${prefijo}equipo/${x.autor}/"`);
+        expect(html).toContain(`href="${SITIO}${publica(`${prefijo}equipo/${x.autor}`)}/"`);
         expect(html).toContain(
           textos[i]['diario.lecturaMin'].replace('{min}', String(minutosLectura(x, i))),
         );
@@ -494,10 +505,10 @@ describe('diario del taller', () => {
       expect(d.datePublished).toBe(e.fecha);
       expect(d.author['@type']).toBe('Person');
       expect(d.author.name).toBeTruthy();
-      expect(d.author.url).toBe(`${SITIO}${prefijo}equipo/${e.autor}/`);
+      expect(d.author.url).toBe(`${SITIO}${publica(`${prefijo}equipo/${e.autor}`)}/`);
       expect(d.inLanguage).toBe(i);
       expect(d.publisher['@type']).toBe('Organization');
-      expect(d.url).toBe(`${SITIO}${prefijo}diario/${e.slug}/`);
+      expect(d.url).toBe(`${SITIO}${publica(`${prefijo}diario/${e.slug}`)}/`);
       expect(d.mainEntityOfPage['@id']).toBe(d.url);
     }
   });
@@ -508,11 +519,11 @@ describe('diario del taller', () => {
       expect(d['@type']).toBe('Blog');
       expect(d.blogPost).toHaveLength(entradas.length);
       const nueva = entradas[0];
-      expect(d.blogPost[0].url).toBe(`${SITIO}${prefijo}diario/${nueva.slug}/`);
+      expect(d.blogPost[0].url).toBe(`${SITIO}${publica(`${prefijo}diario/${nueva.slug}`)}/`);
       expect(d.blogPost[0].datePublished).toBe(nueva.fecha);
       for (const x of entradas)
         expect(leer(`${prefijo}diario`)).toContain(
-          `<a href="${SITIO}${prefijo}diario/${x.slug}/">${x.titulo[i]}</a>`,
+          `<a href="${SITIO}${publica(`${prefijo}diario/${x.slug}`)}/">${x.titulo[i]}</a>`,
         );
     }
   });
@@ -521,11 +532,136 @@ describe('diario del taller', () => {
     const sitemap = readFileSync(join(tmp, 'dist/sitemap.xml'), 'utf8');
     for (const [prefijo] of idiomas)
       expect(sitemap).toContain(
-        `<loc>${SITIO}${prefijo}diario/${e.slug}/</loc><lastmod>${e.fecha}</lastmod>`,
+        `<loc>${SITIO}${publica(`${prefijo}diario/${e.slug}`)}/</loc><lastmod>${e.fecha}</lastmod>`,
       );
     expect(sitemap).toContain(`<loc>${SITIO}diario/</loc><lastmod>${entradas[0].fecha}</lastmod>`);
     const llms = readFileSync(join(tmp, 'dist/llms.txt'), 'utf8');
     expect(llms).toContain('## Diario');
     expect(llms).toContain(`- [${e.titulo.es}](${SITIO}diario/${e.slug}/): ${e.descripcion.es}`);
+  });
+});
+
+describe('direcciones en el idioma de cada página', () => {
+  const SITIO = 'https://zeldris.github.io/Portal-Galivelop/';
+  const BASE = '/Portal-Galivelop/';
+  /** Carpeta de dist/ (con barra final, o `''`) de cada dirección del sitemap. */
+  const enSitemap = () =>
+    [...readFileSync(join(tmp, 'dist/sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      (m) => m[1].slice(SITIO.length),
+    );
+  /** Las de antes de traducir: prefijo y ruta interna, sacadas de las de ahora. */
+  const antiguas = () =>
+    enSitemap().map((d) => {
+      const i = idiomaDe(d);
+      return i === 'es' ? d : `${i}/${rutaInterna(i, d.slice(3))}`;
+    });
+  const nuevaDe = (antigua: string) => publica(antigua);
+  /** Las antiguas que ya no son la dirección de su página: les toca una página de paso. */
+  const movidas = () => antiguas().filter((a) => nuevaDe(a) !== a);
+  const esPaso = (html: string) => html.includes('location.replace(');
+
+  it('el sitemap lleva cada dirección en su idioma y el castellano sigue igual', () => {
+    const direcciones = enSitemap();
+    expect(direcciones).toEqual(antiguas().map(nuevaDe));
+    expect(new Set(direcciones).size).toBe(direcciones.length);
+    expect(direcciones).toContain('en/projects/');
+    expect(direcciones).toContain('gl/proxectos/');
+    expect(direcciones).toContain('proyectos/');
+  });
+
+  it('cada dirección de antes existe, como página o como paso, y ningún paso sale en el sitemap', () => {
+    expect(movidas().length).toBeGreaterThan(0);
+    const sitemap = new Set(enSitemap());
+    for (const a of antiguas()) {
+      expect(existsSync(join(tmp, 'dist', a, 'index.html')), a).toBe(true);
+      expect(esPaso(leerDir(a)), a).toBe(nuevaDe(a) !== a);
+      if (nuevaDe(a) !== a) expect(sitemap.has(a), a).toBe(false);
+    }
+  });
+
+  it('las direcciones publicadas antes de traducir siguen teniendo su página', () => {
+    // Lista escrita a mano: si cambia una palabra ya publicada, aquí se ve el 404 que dejaría.
+    expect(direccionesAntiguas).toHaveLength(54);
+    const faltan = direccionesAntiguas.filter(
+      (d) => !existsSync(join(tmp, 'dist', d, 'index.html')),
+    );
+    expect(faltan, 'direcciones publicadas sin página').toEqual([]);
+  });
+
+  it('no hay más pasos que esos, y ninguno lleva a otro paso ni a un archivo que falta', () => {
+    const todas = readdirSync(join(tmp, 'dist'), { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('index.html'))
+      .map((f) => f.slice(0, -'index.html'.length));
+    const pasos = todas.filter((d) => esPaso(leerDir(d)));
+    expect(pasos.sort()).toEqual(movidas().sort());
+    for (const d of pasos) {
+      expect(existsSync(join(tmp, 'dist', nuevaDe(d), 'index.html')), d).toBe(true);
+      expect(esPaso(leerDir(nuevaDe(d))), d).toBe(false);
+    }
+  });
+
+  it('cada paso tiene canónica, tarjeta y enlace del destino, refresh sin JS y sin noindex', () => {
+    const tarjeta = (html: string) => [
+      html.match(/<title>[^<]*<\/title>/)![0],
+      ...(html.match(
+        /<meta\s+(?:name|property)="(?:description|og:|twitter:)[^"]*"\s+content="[^"]*"/g,
+      ) ?? []),
+    ];
+    for (const a of movidas()) {
+      const html = leerDir(a);
+      const url = SITIO + nuevaDe(a);
+      expect(html).toContain(`<html lang="${idiomaDe(a)}">`);
+      expect(html).toContain(`<link rel="canonical" href="${url}" />`);
+      // El meta, suelto para quien lee el HTML; el <noscript> solo lo abre el guion al ejecutarse.
+      expect(html).toContain(
+        `+location.search+location.hash);document.write('<noscript>')</script>\n    <meta http-equiv="refresh" content="0; url=${url}" /></noscript>`,
+      );
+      expect(html).not.toContain('<noscript><meta');
+      expect(html.match(/http-equiv="refresh"/g)).toHaveLength(1);
+      expect(html).toContain(`<a href="${BASE}${nuevaDe(a)}">`);
+      expect(html).not.toContain('noindex');
+      const destino = tarjeta(leerDir(nuevaDe(a)));
+      expect(destino.length).toBeGreaterThan(8);
+      expect(tarjeta(html).sort(), a).toEqual(destino.sort());
+    }
+  });
+
+  it('el guion del paso conserva los parámetros y el ancla', () => {
+    const guion = leerDir('en/descargas').match(/<script>([\s\S]*?)<\/script>/)![1];
+    const visitadas: string[] = [];
+    const escrito: string[] = [];
+    new Function('location', 'document', guion)(
+      { search: '?proyecto=a%20b', hash: '#c', replace: (u: string) => visitadas.push(u) },
+      { write: (t: string) => escrito.push(t) },
+    );
+    expect(visitadas).toEqual([`${BASE}en/downloads/?proyecto=a%20b#c`]);
+    expect(escrito).toEqual(['<noscript>']);
+  });
+
+  it('los hreflang son recíprocos y apuntan a direcciones del sitemap', () => {
+    const sitemap = new Set(enSitemap());
+    const alternas = (d: string) =>
+      [...leerDir(d).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(
+        (m) => `${m[1]} ${m[2].slice(SITIO.length)}`,
+      );
+    for (const d of sitemap) {
+      const suyas = alternas(d);
+      expect(suyas, d).toContain(`${idiomaDe(d)} ${d}`);
+      for (const a of suyas) {
+        const otra = a.slice(a.indexOf(' ') + 1);
+        expect(sitemap.has(otra), `${d} → ${otra}`).toBe(true);
+        expect(alternas(otra), `${d} → ${otra}`).toEqual(suyas);
+      }
+    }
+  });
+
+  it('el feed sale en la dirección nueva y, igual, en la antigua', () => {
+    for (const i of ['gl', 'en'] as const) {
+      const xml = (ruta: string) => readFileSync(join(tmp, 'dist', i, ruta, 'feed.xml'), 'utf8');
+      const nueva = rutaPublica(i, 'novedades');
+      expect(xml('novedades')).toBe(xml(nueva));
+      expect(xml(nueva)).toContain(`href="${SITIO}${i}/${nueva}/feed.xml"`);
+      expect(xml(nueva)).toContain(`<id>tag:zeldris.github.io,2026:novedades/${i}/`);
+    }
   });
 });

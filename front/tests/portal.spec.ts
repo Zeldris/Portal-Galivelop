@@ -6,6 +6,7 @@ import { test, expect } from '../fixtures/stable';
 import { expectNoOverflow } from '../helpers/layout';
 import { expectNoSeriousA11y } from '../helpers/a11y';
 import { abrir, esperarMontada } from '../helpers/montada';
+import { rutaPublica } from '../../src/rutas';
 
 // Rutas relativas al baseURL (que acaba en /Portal-Galivelop/).
 const PAGINAS = [
@@ -119,7 +120,10 @@ for (const idioma of ['', 'gl/', 'en/']) {
       test.skip(info.project.name !== 'chromium-movil', 'solo el proyecto móvil');
       for (const ancho of [390, 320]) {
         await page.setViewportSize({ width: ancho, height: 844 });
-        await abrir(page, idioma + ruta);
+        await abrir(
+          page,
+          idioma + rutaPublica(idioma ? (idioma.slice(0, 2) as 'gl' | 'en') : 'es', ruta),
+        );
         // Los filtros de /diario solo salen con 10 entradas o más: si faltan, la prueba no protegería nada.
         if (ruta === 'diario') await expect(page.locator('.diario-filtros')).toBeVisible();
         await expectNoOverflow(page);

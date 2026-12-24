@@ -35,6 +35,7 @@ try {
 }
 
 const { normalizarRuta, normalizarBase } = require('./pagina-estatica.cjs');
+const { rutaPublica } = require('../../src/rutas.ts');
 
 const BASE = normalizarBase(process.env.BASE || 'http://localhost:4173/Portal-Galivelop/');
 const RAIZ = join(__dirname, '..', '..');
@@ -42,7 +43,7 @@ const PAGINAS = ['', 'proyectos', 'proyectos/tarkor', 'proyectos/toveriai', 'pro
 const RUTAS = (
   process.argv.slice(2).length
     ? process.argv.slice(2)
-    : [...PAGINAS, ...['gl/', 'en/'].flatMap((idioma) => PAGINAS.map((r) => idioma + r)), 'no-existe']
+    : [...PAGINAS, ...['gl', 'en'].flatMap((idioma) => PAGINAS.map((r) => `${idioma}/${rutaPublica(idioma, r)}`)), 'no-existe']
 ).map(normalizarRuta);
 const VENTANAS = [
   ['escritorio', 1280, 800],
