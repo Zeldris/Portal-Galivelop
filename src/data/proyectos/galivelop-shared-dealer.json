@@ -194,7 +194,7 @@
       },
       "texto": {
         "es": "El repo dueño de un contrato avisa a todos los que lo consumen, antes de publicar el cambio. Cada uno responde conforme u objeción, y después de publicarlo, adaptado. Una objeción no bloquea, pero el cambio no se publica sin haberla contestado.",
-        "gl": "O repo dono dun contrato avisa a todos os que o consomen, antes de publicar o cambio. Cada un responde conforme ou obxección, e despois de publicalo, adaptado. Unha obxección non bloquea, pero o cambio non se publica sen telo contestado.",
+        "gl": "O repo dono dun contrato avisa a todos os que o consomen, antes de publicar o cambio. Cada un responde conforme ou obxección, e despois de publicalo, adaptado. Unha obxección non bloquea, pero o cambio non se publica sen tela contestado.",
         "en": "The repo that owns a contract tells everyone who consumes it before the change is published. Each one answers agree or object, and, after publication, adapted. An objection does not block, but the change is not published until it has been answered."
       }
     },

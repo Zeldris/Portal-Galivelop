@@ -735,7 +735,7 @@
       "titulo": {
         "es": "Nada ajeno se ejecuta sin permiso",
         "gl": "Nada alleo se executa sen permiso",
-        "en": "Nothing else runs without your say"
+        "en": "Nothing third-party runs without your say"
       },
       "texto": {
         "es": "Un AppImage comprobado se instala con la propia orden. Para un paquete, un instalador, un script o una descarga sin suma, gvmarket pregunta en la terminal y, sin terminal, la respuesta es no. No se eleva a administrador por su cuenta.",
