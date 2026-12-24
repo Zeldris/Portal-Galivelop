@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "Estable · v1.6.0 · próxima: más datos en el instalador",
-    "gl": "Estable · v1.6.0 · próxima: máis datos no instalador",
-    "en": "Stable · v1.6.0 · next: more details in the installer"
+    "es": "Estable · v1.6.0 · en curso: el ecosistema Galivelop",
+    "gl": "Estable · v1.6.0 · en curso: o ecosistema Galivelop",
+    "en": "Stable · v1.6.0 · in progress: the Galivelop ecosystem"
   },
   "etiquetas": ["Claude Code", "Rust", "Freya", "TypeScript", "Linux", "Windows", "CLI"],
   "portada": {

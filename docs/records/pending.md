@@ -6,8 +6,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 - **Leves de la revisión de bloque** (da70b7e..71be0bc, 2026-12-24; sin graves; el medio y dos textos, arreglados):
   (1) `src/data/legal.test.ts:62` admite la licencia de los datos del Model Atlas en cualquier enlace legal: limitarla al
-  suyo y exigir `MARCA.licenciaContenido` en el resto. (2) Ficha de Terminal: `fase` anuncia lo de la 1.7 y la página
-  elige como próximo el hito 1.5, aún en curso: decidir uno. (3) `actualizado` de Share Dealer (2026-12-20) es anterior a
+  suyo y exigir `MARCA.licenciaContenido` en el resto. (2) Hecho (Q-101). (3) `actualizado` de Share Dealer (2026-12-20) es anterior a
   su última corrección. (4) `narra` no casa con `actualizado` en los guiones de Terminal, Image Generator, inicio, Share
   Dealer y Marketplace: igualarlas al confirmar cada texto. (5) Ficha de Marketplace, paso 4: «Funciona en Linux» sin
   la salvedad del .deb, que la propia ficha da más abajo. (6) `proyectos.md:111` de `gw-portal`: «los tres nuevos» ya no
