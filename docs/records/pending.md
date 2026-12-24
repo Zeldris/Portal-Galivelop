@@ -4,6 +4,10 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Leves de la revisión de la retro (1b34b0e, 2026-12-24):** (1) `checkWrapper` espera la plaza de CPU sin tope, con el candado del
+  check cogido, y el aviso de espera solo sale en el registro: es lo buscado (hacer cola), como en los otros repos; quién la tiene, `gvrun status`.
+  (2) `src/pruebas-contenido.test.ts` no detecta una prueba que llegue al contenido por una página (`../paginas`) o con `readFile` de
+  `node:fs/promises`: ampliar `SENALES` si aparece una.
 - **Leves de la revisión de bloque** (da70b7e..71be0bc, 2026-12-24; sin graves; el medio y dos textos, arreglados):
   (1) `src/data/legal.test.ts:62` admite la licencia de los datos del Model Atlas en cualquier enlace legal: limitarla al
   suyo y exigir `MARCA.licenciaContenido` en el resto. (2) Hecho (Q-101). (3) `actualizado` de Share Dealer (2026-12-20) es anterior a
@@ -20,7 +24,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   página. Riesgo alto del proyecto: pasa por `gw-seo` y por la persona antes de `main`.
 - **Leves de la revisión de bloque** (origin/main..8f9c5a3, 2026-12-15; ninguno grave ni medio):
   (1) `scripts/paginas-estaticas.mjs` ~186: título y descripción estáticos de /descargas dicen «Pronto, Galivelop
-  Marketplace…» y la página ya lo enlaza en beta (mismo hallazgo que (2) de /descargas).
+  Marketplace…» y la página ya lo enlaza en beta (mismo hallazgo que (2) de /descargas). Hecho (2026-12-24, retro P1).
   (2) Comentarios obsoletos: `DE_PASO` (~222), `Cabecera.tsx:46`, `productos-taller.css:25`.
   (3) Código muerto tras P-9h2jzm: `src/data/productos.ts`, `TarjetaProducto`, banda de Inicio:447, sección de
   Miembro:192, `productos*.css`, claves `productos.banda.*` y las ramas `productos` del generador (295-318,
@@ -170,7 +174,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 - **Leves del `/code-review` de la página de GalivelopCode** (2026-11-22, no se vuelven a revisar en este cambio): el JSON-LD `SoftwareApplication` lleva fijos `DeveloperApplication` y `Linux` en `scripts/paginas-estaticas.mjs` (no salen de los datos); `llms.txt` repite el producto en la línea de Equipo y en «Productos»; `public/img/productos/galivelop-developer/icono.svg` no lo usa nada.
 
 - **Barrido de `scripts/paginas-estaticas.mjs`** (retro 2026-11-22, P4, para la próxima versión): `llms.txt` repite el producto en la línea de Equipo y en «Productos». El JSON-LD fijo se queda (la persona, 2026-11-22).
-  - Retro 2026-12-08 (P5, aplazada por la persona): junta aquí los leves de `/descargas` en ese script (su JSON-LD y la descripción con «Linux y Windows» a mano); la persona elige cuáles entran.
+  - Retro 2026-12-08 (P5, aplazada por la persona): junta aquí los leves de `/descargas` en ese script (su JSON-LD y la descripción con «Linux y Windows» a mano); la persona elige cuáles entran. Aprobado el 2026-12-24 (Q-107): se hace con las URLs traducidas; la lista, en la P5 de `retro-2026-12-24-model-atlas-y-fichas.md`.
 - **Herramientas de front del flujo 0.9.0** (2026-11-24, retro P6): activadas en la rama (`front/`, ver la bitácora). Queda: capturas de webkit y firefox (sin red aquí; `browsers.main` está vacío), (la escala de tokens de espaciado y letra ya está, 2026-11-24) y las transparencias `rgb(…)`/`color-mix()` sueltas como tokens. Decidido (2026-11-24): las tres, más adelante y como tareas aparte;
   las 11 reglas de estilo de Stylelint siguen desactivadas y el logotipo fuera de axe.
 - **Leves del /code-review de front (2026-11-24)**: (a) `front/helpers/a11y.ts` + `front/tests/portal.spec.ts`: `exclude: ['.logo']` quita todas las reglas de axe del logo; mejor descartar solo `color-contrast` dentro de `.logo`.

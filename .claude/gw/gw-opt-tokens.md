@@ -198,3 +198,9 @@ carpeta del portal. `measure.py` y `recover.py` lo buscan también en las carpet
 - **Línea base 2026-11-22** (sesión de `gw-portal`, flujo 0.8.2 y ADR 0005, sin `/clear`): 215 llamadas, contexto medio 125k, techo 165k, 4 compactaciones; bitácora leída 24 veces (1,34M arrastrados).
 - **Línea base 2026-11-25** (auditoría de marca, D1-D13, guiones y camino a `main`, desde e2c9b9b): 254 llamadas, contexto medio 119k (suelo 95k, techo 165k), 2 compactaciones con presupuesto 1; 7 subagentes, 5,7M de entrada; `pending.md` 22 lecturas (1,1M), bitácora 36 (787k).
 - **Línea base 2026-11-26** (bloque «Ahora», R-1 a R-6 y R-3b, desde d80f965): 119 llamadas, contexto medio 131k (suelo 104k, techo 165k), 2 compactaciones con presupuesto 1; 10 subagentes `sonnet`, 197 llamadas, 8,6M de entrada; arranque fijo 69 %.
+- **Una lectura del diff por revisión** (2026-12-24, retro P2): nota en `.claude/gw/gw-orchestrate-dealer.md`. Antes, cada
+  revisión pagaba 2,2M (el `gw-reviewer` y el agente de `/code-review`); comparar hallazgos y gasto en las próximas.
+- **Turno de CPU con `gvrun`** (2026-12-24, retro P3): `checkWrapper` lo pide solo; no se envuelve `push.sh` en otro
+  `gvrun hold cpu` (se bloquea). Quién tiene las plazas: `gvrun status`. La subida, con `TMPDIR=$HOME/.cache/portal-push-tmp`.
+- **Línea base 2026-12-24** (Model Atlas y fichas, 5 sesiones desde el 2026-12-22): 239 llamadas, 28,2M de entrada, contexto
+  medio 118k, 7 compactaciones; subagentes 13,5M, de ellos 8,7M en 4 revisiones.

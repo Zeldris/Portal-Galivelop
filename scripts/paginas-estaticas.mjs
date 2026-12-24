@@ -182,9 +182,9 @@ const FIJAS = {
     en: ['Projects · Galivelop', 'Every project in the Galivelop workshop, grouped by type: games, apps, services, tools and components, with their status.'],
   },
   descargas: {
-    es: ['Descargas · Galivelop', 'Instaladores de los proyectos de Galivelop para Linux y Windows, con su versión y sus sumas SHA256. Pronto, Galivelop Marketplace reunirá todos los instaladores.'],
-    gl: ['Descargas · Galivelop', 'Instaladores dos proxectos de Galivelop para Linux e Windows, coa súa versión e as súas sumas SHA256. Pronto, Galivelop Marketplace reunirá todos os instaladores.'],
-    en: ['Downloads · Galivelop', 'Installers for the Galivelop projects on Linux and Windows, with their version and SHA256 sums. Soon, Galivelop Marketplace will bring all the installers together.'],
+    es: ['Descargas · Galivelop', 'Instaladores de los proyectos de Galivelop para Linux y Windows, con su versión y sus sumas SHA256. Y Galivelop Marketplace, en beta, para instalarlos desde un solo lugar.'],
+    gl: ['Descargas · Galivelop', 'Instaladores dos proxectos de Galivelop para Linux e Windows, coa súa versión e as súas sumas SHA256. E Galivelop Marketplace, en beta, para instalalos desde un só lugar.'],
+    en: ['Downloads · Galivelop', 'Installers for the Galivelop projects on Linux and Windows, with their version and SHA256 sums. And Galivelop Marketplace, in beta, to install them from one place.'],
   },
   'proyectos/galivelop-models/atlas': {
     es: ['Catálogo de modelos de IA local · Model Atlas · Galivelop', 'Modelos de IA local de texto, imagen, voz y transcripción, con su variante, su tamaño y su licencia, y las máquinas de referencia. El catálogo de Model Atlas.'],

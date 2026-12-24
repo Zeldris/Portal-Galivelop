@@ -30,6 +30,7 @@
     "python3 .claude/gw/scripts/generated-check.py",
     "python3 .claude/gw/scripts/ci-local.py --validate"
   ],
+  "checkWrapper": "sh -c 'if command -v gvrun >/dev/null; then gvrun hold cpu --timeout 0 --app portal -- true >/dev/null 2>&1; case $? in 0|75) exec gvrun hold cpu --app portal -- \"$@\";; esac; echo \"checkWrapper: gvrun falla (mira: gvrun status); se corre sin turno de CPU\" >&2; fi; exec \"$@\"' sh",
   "requireRetro": false,
   "pendingFile": "docs/records/pending.md",
   "content": [
