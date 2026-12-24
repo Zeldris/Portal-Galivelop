@@ -917,3 +917,38 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a
 - Answer: a
 - Answered: 2026-12-24
+
+## Q-103
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-24
+- Question: Retro P1: la descripción de /descargas (buscadores y vistas previas) dice «Pronto, Galivelop Marketplace…» en es/gl/en, y esta subida lo publica en beta. a) Corregirla antes de main. b) Dejarla.
+- Recommendation: a
+
+## Q-104
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-24
+- Question: Retro P2: cada revisión lee el diff dos veces (gw-reviewer y el agente de /code-review). a) Que el gw-reviewer solo compruebe los hallazgos, salvo riesgo alto. b) Seguir igual.
+- Recommendation: a
+
+## Q-105
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-24
+- Question: Retro P3: fijar TMPDIR en el disco (~/.cache/portal-push-tmp) en .claude/settings.local.json, porque /tmp llegó a su cuota y paró una subida. a) Sí. b) No.
+- Recommendation: a
+
+## Q-106
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-24
+- Question: Retro P4: prueba que avisa cuando un test nuevo depende del contenido publicado. a) Sí. b) No, basta con la revisión.
+- Recommendation: a
+
+## Q-107
+- Refs: P-xkyb5b
+- Status: open
+- Asked: 2026-12-24
+- Question: Retro P5: barrido de los leves de scripts/paginas-estaticas.mjs. a) Junto a las URLs traducidas, después de main. b) Aplazarlo.
+- Recommendation: a
