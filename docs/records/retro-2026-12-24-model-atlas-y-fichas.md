@@ -77,6 +77,7 @@ código muerto de productos, lo tocan igualmente. Entrarían (la P1 va aparte):
 11. La lista estática de próximamente no pinta el enlace al código.
 12. Comentario obsoleto en `DE_PASO`.
 13. La página estática de producto solo pinta la figura clara: se va con el código muerto.
+14. La descripción de `/descargas` pasa de los 160 caracteres recomendados (163 a 171, según el idioma).
 
 El proyecto no tiene `plan`: el id se pone a mano al abrir la tarea.
 
