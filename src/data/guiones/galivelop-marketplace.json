@@ -1,7 +1,9 @@
 {
   "pagina": "/proyectos/galivelop-marketplace",
-  "audio": [],
-  "narra": "2026-12-22",
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 168, "gl": 170, "en": 173 },
+  "secciones": 7,
+  "narra": "2026-12-23",
   "notas": [
     "Pronunciación: «Galivelop» como ga-li-ve-LOP; «Marketplace» a la inglesa (márket-pleis); «AppImage» a la inglesa (ap-ímich); «Linux» (línux); «Windows» a la inglesa (uíndous); «scripts» (escrips); «release» no se usa. «gvmarket», «MIT» y «.deb» no se leen en voz alta: el guion dice «la orden», «paquetes».",
     "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad; las novedades se invitan a leer, no se narran. Solo «vistazo» lleva número de versión; «avance» no lleva ninguno.",

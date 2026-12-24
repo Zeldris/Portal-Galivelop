@@ -21,9 +21,9 @@
       "en"
     ],
     "duracion": {
-      "es": 75,
-      "gl": 74,
-      "en": 77
+      "es": 68,
+      "gl": 69,
+      "en": 69
     },
     "secciones": 4
   },
@@ -49,11 +49,25 @@
       "en"
     ],
     "duracion": {
-      "es": 233,
-      "gl": 250,
-      "en": 238
+      "es": 246,
+      "gl": 261,
+      "en": 253
     },
     "secciones": 8
+  },
+  "galivelop-marketplace": {
+    "pagina": "/proyectos/galivelop-marketplace",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 168,
+      "gl": 170,
+      "en": 173
+    },
+    "secciones": 7
   },
   "galivelop-models": {
     "pagina": "/proyectos/galivelop-models",
@@ -63,9 +77,9 @@
       "en"
     ],
     "duracion": {
-      "es": 200,
-      "gl": 197,
-      "en": 210
+      "es": 202,
+      "gl": 202,
+      "en": 213
     },
     "secciones": 7
   },
@@ -83,6 +97,20 @@
     },
     "secciones": 7
   },
+  "galivelop-shared-dealer": {
+    "pagina": "/proyectos/galivelop-shared-dealer",
+    "audio": [
+      "es",
+      "gl",
+      "en"
+    ],
+    "duracion": {
+      "es": 201,
+      "gl": 213,
+      "en": 205
+    },
+    "secciones": 7
+  },
   "galivelop-terminal": {
     "pagina": "/proyectos/galivelop-terminal",
     "audio": [
@@ -91,9 +119,9 @@
       "en"
     ],
     "duracion": {
-      "es": 195,
-      "gl": 199,
-      "en": 200
+      "es": 232,
+      "gl": 243,
+      "en": 240
     },
     "secciones": 7
   },
@@ -147,9 +175,9 @@
       "en"
     ],
     "duracion": {
-      "es": 243,
-      "gl": 253,
-      "en": 252
+      "es": 251,
+      "gl": 255,
+      "en": 255
     },
     "secciones": 5
   },

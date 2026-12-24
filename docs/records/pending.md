@@ -4,6 +4,9 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **`scripts/duracion-audios.mjs` rompe un guion con `audio` o `duracion` en varias líneas (2026-12-24):** sustituye solo la
+  primera línea y deja un JSON inválido (pasó con `inicio` y `alvaro-garcia-grana`, ya en una línea). Arreglo: leer y
+  escribir esas claves como JSON, con su prueba. Es código: lleva revisión.
 - **URLs traducidas (2026-12-17, la persona dijo «sí» y «aparte»):** hoy solo el prefijo cambia (`/gl/`, `/en/`); los
   segmentos fijos van en castellano (`/en/proyectos/`, `/en/participa/proponer`, `/gl/aviso-legal`). Hacer en rama
   propia: diseño corto de la tabla de segmentos por idioma (proyectos/proxectos/projects, equipo/equipo/team, diario,

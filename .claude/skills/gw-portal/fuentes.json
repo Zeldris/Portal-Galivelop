@@ -129,13 +129,13 @@
       "motivo": "la persona (2026-12-22): de momento no sale en el portal, ni en próximamente, hasta que diga lo contrario; no volver a proponerlo"
     },
     "Zeldris/galivelop-marketplace": {
-      "destino": "proximamente",
+      "destino": "ficha",
       "slug": "galivelop-marketplace",
       "roadmap": {
         "ruta": "docs/roadmap.md",
         "seccion": "# Roadmap"
       },
-      "motivo": "la persona decide que entra en próximamente (Q-95, 2026-12-11); repo público, enlazado en su entrada de proximamente.json"
+      "motivo": "Ficha desde 2026-12-24 (la persona); repo público, enlazado en la ficha."
     },
     "Zeldris/galivelop-watch": {
       "destino": "proximamente",
@@ -181,13 +181,13 @@
       "motivo": "repo de datos de GVSDealer; solo lo escribe su CLI, no es un proyecto"
     },
     "Zeldris/galivelop-shared-dealer": {
-      "destino": "proximamente",
+      "destino": "ficha",
       "slug": "galivelop-shared-dealer",
       "roadmap": {
         "ruta": "docs/design/roadmap-1.0.md",
         "seccion": "## Versiones"
       },
-      "motivo": "La persona decide que entra en próximamente (Q-91) y sigue ahí aunque tenga beta pública (2026-12-14)."
+      "motivo": "Ficha desde 2026-12-24 (la persona, 2026-12-20); repo público, enlazado en la ficha."
     },
     "Zeldris/Portal-Galivelop": {
       "destino": "ignorar",

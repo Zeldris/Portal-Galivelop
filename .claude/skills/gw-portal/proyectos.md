@@ -91,15 +91,27 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 - Actualiza "fase", hitos y «fases hechas» en el mismo cambio, y una novedad si ninguna cuenta ya lo nuevo.
 - Sin imágenes nuevas salvo que el usuario las pida.
 
-## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-forge, Zeldris/galivelop-watch, Zeldris/galivelop-ade, Zeldris/galivelop-marketplace y Zeldris/galivelop-shared-dealer; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
+## GALIVELOP-SHARED-DEALER (galivelop-shared-dealer.json; repo Zeldris/galivelop-shared-dealer)
+
+- git fetch origin --tags. Versión publicada = la etiqueta vX.Y.Z más alta. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md (git show vX.Y.Z:CHANGELOG.md) y actualiza la versión donde la ficha la nombre (fase, enlaces, "descargas" con su SHA256SUMS) y añade una novedad si ninguna la cuenta ya.
+- HITOS: uno por versión de docs/design/roadmap-1.0.md, 0.1 a 0.9 y 1.0 (10); hecho = publicada. «fases hechas» es «<hitos en hecho> / <hitos>», en el mismo cambio que "fase" y los hitos.
+- El nombre visible es «Galivelop Share Dealer» (el repo es shared-dealer); la orden es `gvsd`. Lo que falta por probar de verdad se dice.
+- Sin imágenes nuevas salvo que el usuario las pida.
+
+## GALIVELOP-MARKETPLACE (galivelop-marketplace.json; repo Zeldris/galivelop-marketplace)
+
+- git fetch origin --tags. Versión publicada = la etiqueta vX.Y.Z más alta. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md y actualiza la versión donde la ficha la nombre; añade una novedad si ninguna la cuenta ya.
+- HITOS: las versiones de docs/roadmap.md, 0.1, 0.2, 0.3, 0.4, 0.5, 0.9 y 1.0 (7); hecho = fusionada en main. «fases hechas», en el mismo cambio que "fase" y los hitos.
+- El número de productos de "cifras" es el de su catálogo publicado. El cliente (`gvmarket`) no tiene descarga hasta que publique ejecutable: entonces, "descargas".
+- Sin imágenes nuevas salvo que el usuario las pida.
+
+## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-forge, Zeldris/galivelop-watch y Zeldris/galivelop-ade; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
 
 - Son los proyectos sin ficha que salen atenuados al final del inicio. De cada uno lee SOLO, en su rama por defecto (origin/HEAD), la tabla de fases de docs/plan.md y las filas «Fase / tarea» y «Siguiente paso» de su bitácora, docs/handoff.md o docs/traspaso.md (git show origin/HEAD:<ruta>). Actualiza "fases" (hechas = fases cerradas en main; total = fases del plan) y "siguiente" (el paso que viene, en pocas palabras, sin identificadores internos, en es/gl/en). No toques nombre, lema, icono ni acento, y no escribas novedades: no tienen ficha.
 - Dónde está la tabla de cada uno (el informe la trae en «roadmap» si `fuentes.json` la declara) y cómo se cuentan sus fases; la bitácora de los tres nuevos es docs/handoff.md:
   · galivelop-forge: la tabla «Versión | Hito | … | Estado» de docs/roadmap.md, de 0.0.1 a 1.0.0 (8); hechas = filas con «hecho». Sus etiquetas pueden ser de prelanzamiento (v0.1.0-pre.1): no cierran una fase.
   · galivelop-watch: la tabla de hitos (§7) de docs/ddd.md, gvwatch-H1 a H7 (7); hechas = hitos fusionados en main (hoy H1).
   · galivelop-ade: las versiones de docs/roadmap.md, 0.0 a 0.5 (6); hecha = fusionada en main (la 0.0, diseño y spike, está hecha). Repo público.
-  · galivelop-marketplace: las versiones de su roadmap, 0.1, 0.2, 0.3, 0.4, 0.5, 0.9 y 1.0 (7); hecha = fusionada en main. Repo público. Pasa a ficha (pasada del 2026-12-22): preparada en `docs/records/pendiente-galivelop-marketplace/`; se publica después de Share Dealer, cuando lleguen sus imágenes (filas 79-80) y voces y la persona lo confirme, con los mismos pasos que Share Dealer. Hasta entonces sigue en próximamente. Si etiqueta versión nueva, actualizar `fase`, `descripcion` y `vistazo`.
-  · galivelop-shared-dealer: las versiones de docs/design/roadmap-1.0.md, 0.1 a 0.9 y 1.0 (10); hecha = publicada. Pasa a ficha (la persona, 2026-12-20): preparada en `docs/records/pendiente-galivelop-shared-dealer/` (`ficha.json`, `guion.json`), se publica cuando lleguen portada, `-mini` y OG (filas 77-78 de `docs/marca.md`) y la persona lo confirme. Hasta entonces sigue en próximamente y `destino` en `fuentes.json` queda como `proximamente`. Al publicar: copiar la ficha a `src/data/proyectos/`, quitar su entrada de `proximamente.json`, poner `destino: ficha` y añadir aquí su sección `## GALIVELOP-SHARED-DEALER (galivelop-shared-dealer.json; …)` (la exige `src/data/tarea-semanal.test.ts`), y reescribir el trozo `proyectos` de `inicio` (hoy cuenta «cinco proyectos» y un «recadero»). Repo público.
 - Si un repo tiene ya ficha en src/data/proyectos/, quita su entrada de proximamente.json. Un proyecto nuevo no se añade aquí: lo añade a mano una sesión de trabajo.
 
 ## Proyecto nuevo: lo que necesita

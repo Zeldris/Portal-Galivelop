@@ -221,8 +221,9 @@ proyecto sale en `/descargas` solo si lo tiene, y su ficha lleva entonces el bot
 - `src/data/descargas.test.ts` comprueba: `https` y repo de `github.com/Zeldris/`, la misma versión en todas las URLs,
   que casa (mayor.menor) con el último hito `hecho`, sistema y formato válidos y sin repetir, y las notas en es/gl/en.
 - En la página, el botón del sistema del visitante (`navigator.userAgentData` o `userAgent`) va primero y destacado;
-  la página estática sin JS los pone todos iguales. Arriba lleva el bloque «Próximamente: Galivelop Marketplace»
-  (texto propio de la página, no está en `proximamente.json`); cuando tenga release, será una ficha más con `descargas`.
+  la página estática sin JS los pone todos iguales. Arriba lleva el bloque de Galivelop Marketplace
+  (texto propio de la página, con su etiqueta «Beta»), que lleva a su web; tiene ficha desde el 2026-12-24, sin `descargas`
+  mientras su cliente no publique un ejecutable.
 - `gw-portal` pone `descargas` al día cada domingo con la última release de cada repo (`gh release view`).
 
 ## Añadir una página

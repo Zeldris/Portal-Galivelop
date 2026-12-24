@@ -7,7 +7,7 @@
   "tipo": "servicio",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-24",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -31,9 +31,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.14.0 · próxima: instalador gráfico",
-    "gl": "En desenvolvemento · v0.14.0 · próxima: instalador gráfico",
-    "en": "In development · v0.14.0 · next: graphical installer"
+    "es": "En desarrollo · v0.15.0 · próxima: instalador gráfico",
+    "gl": "En desenvolvemento · v0.15.0 · próxima: instalador gráfico",
+    "en": "In development · v0.15.0 · next: graphical installer"
   },
   "etiquetas": [
     {
@@ -77,11 +77,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.14.0",
+      "url": "https://github.com/Zeldris/galivelop-image-generator/releases/tag/v0.15.0",
       "etiqueta": {
-        "es": "Ver la versión 0.14.0",
-        "gl": "Ver a versión 0.14.0",
-        "en": "View version 0.14.0"
+        "es": "Ver la versión 0.15.0",
+        "gl": "Ver a versión 0.15.0",
+        "en": "View version 0.15.0"
       }
     }
   ],
@@ -326,19 +326,19 @@
       "en": "Every workshop project needs brand images: backgrounds for social media, pieces in several formats, avatars. We don’t want those images or their requests to leave the machine, and we don’t want to repeat the same setup of models, queues and folders in every repository."
     },
     {
-      "es": "La respuesta es un servicio por máquina que no conoce el dominio de ningún proyecto: recibe pedidos (una clave y un perfil de imagen), genera varios intentos, deja marcar una elegida y la entrega como PNG con un manifiesto que dice qué modelo, qué parámetros y qué semilla la produjeron, para poder reproducirla. Habla por una API HTTP local, por la orden gimg y por una interfaz web de tres pantallas. Su repositorio y su orden conservan el nombre de trabajo: galivelop-image-generator y gimg.",
-      "gl": "A resposta é un servizo por máquina que non coñece o dominio de ningún proxecto: recibe pedidos (unha clave e un perfil de imaxe), xera varios intentos, deixa marcar unha elixida e entrégaa como PNG cun manifesto que di que modelo, que parámetros e que semente a produciron, para poder reproducila. Fala por unha API HTTP local, pola orde gimg e por unha interface web de tres pantallas. O seu repositorio e a súa orde conservan o nome de traballo: galivelop-image-generator e gimg.",
-      "en": "The answer is a per-machine service that knows nothing about any project’s domain: it takes requests (a key and an image profile), generates several attempts, lets you mark a chosen one and delivers it as a PNG with a manifest saying which model, which parameters and which seed produced it, so it can be reproduced. It speaks through a local HTTP API, the gimg command and a three-screen web interface. Its repository and command keep the working name: galivelop-image-generator and gimg."
+      "es": "La respuesta es un servicio por máquina que no conoce el dominio de ningún proyecto: recibe pedidos (una clave y un perfil de imagen), genera varios intentos, deja marcar una elegida y la entrega como PNG con un manifiesto que dice qué modelo, qué parámetros y qué semilla la produjeron, para poder reproducirla. Habla por una API HTTP local, por la orden gvig y por una interfaz web de tres pantallas. Su repositorio conserva el nombre de trabajo, galivelop-image-generator. La orden se llamaba gimg hasta la 0.14; el nombre viejo sigue funcionando hasta la 1.0.0.",
+      "gl": "A resposta é un servizo por máquina que non coñece o dominio de ningún proxecto: recibe pedidos (unha clave e un perfil de imaxe), xera varios intentos, deixa marcar unha elixida e entrégaa como PNG cun manifesto que di que modelo, que parámetros e que semente a produciron, para poder reproducila. Fala por unha API HTTP local, pola orde gvig e por unha interface web de tres pantallas. O seu repositorio conserva o nome de traballo, galivelop-image-generator. A orde chamábase gimg ata a 0.14; o nome vello segue funcionando ata a 1.0.0.",
+      "en": "The answer is a per-machine service that knows nothing about any project’s domain: it takes requests (a key and an image profile), generates several attempts, lets you mark a chosen one and delivers it as a PNG with a manifest saying which model, which parameters and which seed produced it, so it can be reproduced. It speaks through a local HTTP API, the gvig command and a three-screen web interface. Its repository keeps the working name, galivelop-image-generator. The command was called gimg up to 0.14; the old name keeps working until 1.0.0."
     },
     {
-      "es": "Hoy el servicio está publicado en su versión 0.14.0, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega por carpetas, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la hoja de marca como datos y editable, el taller, los recursos del proyecto como referencia, la nota y el descarte de intentos, una bandeja para los juicios, la aplicación instalable sin clonar el repositorio, la tarjeta gráfica compartida con las demás aplicaciones del taller, una API local y una interfaz en el navegador. Falta probar a mano el recorrido completo de la interfaz y la bandeja, y el piloto con World-Maker-Fantasy.",
-      "gl": "Hoxe o servizo está publicado na súa versión 0.14.0, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega por cartafoles, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a folla de marca como datos e editable, o obradoiro, os recursos do proxecto como referencia, a nota e o descarte de intentos, unha bandexa para os xuízos, a aplicación instalable sen clonar o repositorio, a tarxeta gráfica compartida coas demais aplicacións do obradoiro, unha API local e unha interface no navegador. Falta probar á man o percorrido completo da interface e a bandexa, e o piloto con World-Maker-Fantasy.",
-      "en": "Today the service is published as version 0.14.0, with open source code under the MIT license: orders, attempts, the chosen one, delivery to folders, queue and log, the real engine with its installer, text and logo composed over the image, the brand sheet as editable data, the workshop, project resources as references, grading and discarding of attempts, a tray for the judgements, an application that installs without cloning the repository, the graphics card shared with the workshop’s other applications, a local API and a browser interface. Still to be tried by hand: the whole interface flow and the tray, and the pilot with World-Maker-Fantasy."
+      "es": "Hoy el servicio está publicado en su versión 0.15.0, con el código abierto bajo licencia MIT: pedidos, intentos, elegida, entrega por carpetas, cola y registro, el motor real con instalador, la composición de texto y logo sobre la imagen, la hoja de marca como datos y editable, el taller, los recursos del proyecto como referencia, la nota y el descarte de intentos, una bandeja para los juicios, la aplicación instalable sin clonar el repositorio, la tarjeta gráfica compartida con las demás aplicaciones del taller, una API local y una interfaz en el navegador. Falta probar a mano el recorrido completo de la interfaz y la bandeja, y el piloto con World-Maker-Fantasy. Hay además un fallo conocido: si en el equipo está el archivo de recursos en el formato nuevo de otra herramienta del taller, no genera; hasta la 0.15.1 se soluciona apartando ese archivo.",
+      "gl": "Hoxe o servizo está publicado na súa versión 0.15.0, co código aberto baixo licenza MIT: pedidos, intentos, elixida, entrega por cartafoles, cola e rexistro, o motor real con instalador, a composición de texto e logo sobre a imaxe, a folla de marca como datos e editable, o obradoiro, os recursos do proxecto como referencia, a nota e o descarte de intentos, unha bandexa para os xuízos, a aplicación instalable sen clonar o repositorio, a tarxeta gráfica compartida coas demais aplicacións do obradoiro, unha API local e unha interface no navegador. Falta probar á man o percorrido completo da interface e a bandexa, e o piloto con World-Maker-Fantasy. Hai ademais un fallo coñecido: se no equipo está o ficheiro de recursos no formato novo doutra ferramenta do obradoiro, non xera; ata a 0.15.1 soluciónase apartando ese ficheiro.",
+      "en": "Today the service is published as version 0.15.0, with open source code under the MIT license: orders, attempts, the chosen one, delivery to folders, queue and log, the real engine with its installer, text and logo composed over the image, the brand sheet as editable data, the workshop, project resources as references, grading and discarding of attempts, a tray for the judgements, an application that installs without cloning the repository, the graphics card shared with the workshop’s other applications, a local API and a browser interface. Still to be tried by hand: the whole interface flow and the tray, and the pilot with World-Maker-Fantasy. There is also a known issue: if the machine has the resources file in the new format of another workshop tool, it does not generate; until 0.15.1 the fix is to set that file aside."
     },
     {
-      "es": "Las imágenes e iconos de esta web salen del generador: las portadas por estado de las fichas, los iconos y separadores del inicio, el marco de los retratos, las ilustraciones de la página 404, de los formularios y de «Cómo funciona», las cabeceras del equipo y de novedades, los iconos de los grupos y los marcadores del avance de las fichas, la banda de «¿Quieres participar?», los avisos de lista vacía y de error, las tarjetas de «próximamente» y el icono de Galivelop-workflow. Se pidieron con la hoja de marca del portal, se eligió un intento de cada pedido y los iconos se pasaron a vector con la propia orden gimg.",
-      "gl": "As imaxes e iconas desta web saen do xerador: as portadas por estado das fichas, as iconas e separadores do inicio, o marco dos retratos, as ilustracións da páxina 404, dos formularios e de «Como funciona», as cabeceiras do equipo e das novidades, as iconas dos grupos e os marcadores do avance das fichas, a banda de «Queres participar?», os avisos de lista baleira e de erro, as tarxetas de «proximamente» e a icona de Galivelop-workflow. Pedíronse coa folla de marca do portal, elixiuse un intento de cada pedido e as iconas pasáronse a vector coa propia orde gimg.",
-      "en": "The images and icons on this website come from the generator: the status covers on project pages, the home-page icons and dividers, the portrait frame, the illustrations on the 404 page, the forms and “How it works”, the team and news headers, the section icons and progress markers on project pages, the “Want to get involved?” band, the empty-list and error notices, the “coming soon” cards and the Galivelop-workflow icon. They were requested with the portal’s brand sheet, one attempt was chosen from each request, and the icons were turned into vectors with gimg itself."
+      "es": "Las imágenes e iconos de esta web salen del generador: las portadas por estado de las fichas, los iconos y separadores del inicio, el marco de los retratos, las ilustraciones de la página 404, de los formularios y de «Cómo funciona», las cabeceras del equipo y de novedades, los iconos de los grupos y los marcadores del avance de las fichas, la banda de «¿Quieres participar?», los avisos de lista vacía y de error, las tarjetas de «próximamente» y el icono de Galivelop-workflow. Se pidieron con la hoja de marca del portal, se eligió un intento de cada pedido y los iconos se pasaron a vector con la propia orden gvig.",
+      "gl": "As imaxes e iconas desta web saen do xerador: as portadas por estado das fichas, as iconas e separadores do inicio, o marco dos retratos, as ilustracións da páxina 404, dos formularios e de «Como funciona», as cabeceiras do equipo e das novidades, as iconas dos grupos e os marcadores do avance das fichas, a banda de «Queres participar?», os avisos de lista baleira e de erro, as tarxetas de «proximamente» e a icona de Galivelop-workflow. Pedíronse coa folla de marca do portal, elixiuse un intento de cada pedido e as iconas pasáronse a vector coa propia orde gvig.",
+      "en": "The images and icons on this website come from the generator: the status covers on project pages, the home-page icons and dividers, the portrait frame, the illustrations on the 404 page, the forms and “How it works”, the team and news headers, the section icons and progress markers on project pages, the “Want to get involved?” band, the empty-list and error notices, the “coming soon” cards and the Galivelop-workflow icon. They were requested with the portal’s brand sheet, one attempt was chosen from each request, and the icons were turned into vectors with gvig itself."
     },
     {
       "es": "También lo implantamos en tu proyecto: escríbenos.",
@@ -346,10 +346,7 @@
       "en": "We can also set it up in your project: write to us."
     }
   ],
-  "lineas": [
-    "ia-local",
-    "producto"
-  ],
+  "lineas": ["ia-local", "producto"],
   "aprendizajes": [
     {
       "es": "Nombrar en vez de comparar: el modelo pinta lo que se nombra, así que las comparaciones «como…» sobran en el pedido.",
@@ -950,7 +947,7 @@
           "gl": "Python 3 (biblioteca estándar)",
           "en": "Python 3 (standard library)"
         },
-        "CLI gimg",
+        "CLI gvig",
         {
           "es": "API HTTP local",
           "gl": "API HTTP local",
@@ -969,11 +966,7 @@
         "gl": "Motor",
         "en": "Engine"
       },
-      "tecnologias": [
-        "stable-diffusion.cpp",
-        "Vulkan",
-        "FLUX.2 klein 4B"
-      ]
+      "tecnologias": ["stable-diffusion.cpp", "Vulkan", "FLUX.2 klein 4B"]
     },
     {
       "capa": {
@@ -1005,10 +998,7 @@
         "gl": "Plataforma",
         "en": "Platform"
       },
-      "tecnologias": [
-        "Linux",
-        "Steam Deck"
-      ]
+      "tecnologias": ["Linux", "Steam Deck"]
     }
   ],
   "hitos": [
@@ -1181,6 +1171,20 @@
       }
     },
     {
+      "version": "0.15",
+      "nombre": {
+        "es": "Nombre nuevo: gvig",
+        "gl": "Nome novo: gvig",
+        "en": "New name: gvig"
+      },
+      "estado": "hecho",
+      "detalle": {
+        "es": "La orden y el paquete pasan de gimg a gvig. El nombre viejo sigue funcionando, con un aviso, hasta la 1.0.0.",
+        "gl": "A orde e o paquete pasan de gimg a gvig. O nome vello segue funcionando, cun aviso, ata a 1.0.0.",
+        "en": "The command and the package go from gimg to gvig. The old name keeps working, with a warning, until 1.0.0."
+      }
+    },
+    {
       "version": "0.16",
       "nombre": {
         "es": "Instalador gráfico",
@@ -1235,6 +1239,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-23",
+      "texto": {
+        "es": "Publicada la versión 0.15.0: la orden pasa de llamarse gimg a gvig. El nombre viejo sigue funcionando hasta la 1.0.0 y las carpetas se trasladan solas cuando no hay nada en marcha. Tiene un fallo conocido, también presente en la 0.14.0: con el archivo de recursos en el formato nuevo de otra herramienta del taller no genera hasta que se aparta.",
+        "gl": "Publicada a versión 0.15.0: a orde pasa de chamarse gimg a gvig. O nome vello segue funcionando ata a 1.0.0 e os cartafoles trasládanse sós cando non hai nada en marcha. Ten un fallo coñecido, tamén presente na 0.14.0: co ficheiro de recursos no formato novo doutra ferramenta do obradoiro non xera ata que se aparta.",
+        "en": "Version 0.15.0 is out: the command changes its name from gimg to gvig. The old name keeps working until 1.0.0 and the folders move on their own when nothing is running. It has a known issue, also present in 0.14.0: with the resources file in the new format of another workshop tool it does not generate until the file is set aside."
+      }
+    },
     {
       "fecha": "2026-12-21",
       "texto": {
@@ -1338,14 +1350,6 @@
         "gl": "As marcas saen cos colores ben: o obradoiro de logos e o cadrado de marca axustáronse para que ningunha cor se perda nin se duplique ao pasar a imaxe, e o obradoiro avisa se a tolerancia non é menor que o suavizado.",
         "en": "Brands come out with the right colours: the logo workshop and the brand square were adjusted so no colour is lost or duplicated when turning into an image, and the workshop warns if the tolerance is not smaller than the smoothing."
       }
-    },
-    {
-      "fecha": "2026-11-16",
-      "texto": {
-        "es": "Versión 0.6.0: ya se puede recortar un intento desde la interfaz o con la orden gimg crop. El recorte queda como un intento nuevo, con la proporción del perfil o libre, y se puede repetir la misma caja en otro intento o llevarlo a otro pedido. El original no se toca.",
-        "gl": "Versión 0.6.0: xa se pode recortar un intento dende a interface ou coa orde gimg crop. O recorte queda como un intento novo, coa proporción do perfil ou libre, e pódese repetir a mesma caixa noutro intento ou levalo a outro pedido. O orixinal non se toca.",
-        "en": "Version 0.6.0: an attempt can now be cropped from the interface or with the gimg crop command. The crop is kept as a new attempt, with the profile’s ratio or free, and the same box can be repeated on another attempt or taken to another request. The original is never touched."
-      }
     }
   ],
   "cifras": [
@@ -1374,7 +1378,7 @@
       }
     },
     {
-      "valor": "12 / 16",
+      "valor": "13 / 17",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

@@ -1,15 +1,7 @@
 {
   "pagina": "/equipo/alvaro-garcia-grana",
-  "audio": [
-    "es",
-    "gl",
-    "en"
-  ],
-  "duracion": {
-    "es": 112,
-    "gl": 111,
-    "en": 109
-  },
+  "audio": ["es", "gl", "en"],
+  "duracion": { "es": 112, "gl": 111, "en": 109 },
   "secciones": 6,
   "narra": "2026-11-24",
   "notas": [

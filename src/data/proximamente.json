@@ -68,53 +68,5 @@
     },
     "codigo": "https://github.com/Zeldris/galivelop-ade",
     "imagen": "proyectos/galivelop-ade/proxima.webp"
-  },
-  {
-    "slug": "galivelop-marketplace",
-    "tipo": "herramienta",
-    "nombre": "Galivelop Marketplace",
-    "acento": "#1a85c8",
-    "iconoPropio": "proyectos/galivelop-marketplace/icono.svg",
-    "icono": "globe",
-    "lema": {
-      "es": "Un solo sitio para descargar los productos Galivelop: el instalador de cada proyecto, con su suma de comprobación.",
-      "gl": "Un só sitio para descargar os produtos Galivelop: o instalador de cada proxecto, coa súa suma de comprobación.",
-      "en": "A single place to download the Galivelop products: each project's installer, with its checksum."
-    },
-    "fases": {
-      "hechas": 4,
-      "total": 7
-    },
-    "siguiente": {
-      "es": "la aplicación de escritorio",
-      "gl": "a aplicación de escritorio",
-      "en": "the desktop app"
-    },
-    "codigo": "https://github.com/Zeldris/galivelop-marketplace",
-    "imagen": "proyectos/galivelop-marketplace/proxima.webp"
-  },
-  {
-    "slug": "galivelop-shared-dealer",
-    "tipo": "herramienta",
-    "nombre": "Galivelop Share Dealer",
-    "acento": "#4391d7",
-    "iconoPropio": "proyectos/galivelop-shared-dealer/icono.svg",
-    "icono": "users",
-    "lema": {
-      "es": "Cuando un repo necesita algo de otro, se lo pide aquí: el mensaje se guarda, llega a su destino y se sigue hasta cerrarlo.",
-      "gl": "Cando un repo precisa algo doutro, pídello aquí: a mensaxe gárdase, chega ao seu destino e séguese ata pechala.",
-      "en": "When one repo needs something from another, it asks here: the message is kept, reaches its destination and is tracked until it is closed."
-    },
-    "fases": {
-      "hechas": 6,
-      "total": 10
-    },
-    "siguiente": {
-      "es": "más canales: propuestas al flujo y consultas a otro repo",
-      "gl": "máis canles: propostas ao fluxo e consultas a outro repo",
-      "en": "more channels: proposals to the workflow and queries to another repo"
-    },
-    "codigo": "https://github.com/Zeldris/galivelop-shared-dealer",
-    "imagen": "proyectos/galivelop-shared-dealer/proxima.webp"
   }
 ]
