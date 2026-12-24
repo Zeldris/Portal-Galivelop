@@ -25,7 +25,11 @@ export function direccionEnIdioma(pathname: string, nuevo: Idioma): string {
   return baseDeIdioma(nuevo) + rutaPublica(nuevo, resto);
 }
 
-/** El historial de `BrowserRouter` (mismo `history.state`), que lee rutas internas y escribe direcciones públicas. */
+/**
+ * El historial de `BrowserRouter` (mismo `history.state`), que lee rutas internas y escribe direcciones públicas.
+ * `UNSAFE_createBrowserHistory` no es API estable: por eso `react-router-dom` va fijado a una versión exacta en
+ * package.json; al subirla, se pasan estas pruebas y las de front/tests/rutas-traducidas.spec.ts.
+ */
 export function crearHistorial(ventana?: Window) {
   const historial = UNSAFE_createBrowserHistory({ window: ventana, v5Compat: true });
   const leer = Object.getOwnPropertyDescriptor(historial, 'location')!.get!;
@@ -45,12 +49,33 @@ export function crearHistorial(ventana?: Window) {
   return historial;
 }
 
+/**
+ * El único oyente de la dirección (`push`, `replace`, atrás y adelante). La ruta y el idioma de la dirección nueva
+ * cambian en la misma transición: con dos oyentes, React pintaba entre uno y otro con la base de un idioma y la ruta
+ * de otro.
+ */
+export function seguirDireccion(
+  historial: ReturnType<typeof crearHistorial>,
+  alCambiar: (ubicacion: Parameters<Parameters<typeof historial.listen>[0]>[0]) => void,
+  alNavegar: (idioma: Idioma) => void,
+) {
+  return historial.listen((nuevo) =>
+    startTransition(() => {
+      alCambiar(nuevo);
+      alNavegar(idiomaDeRuta(nuevo.location.pathname) ?? 'es');
+    }),
+  );
+}
+
 export function Enrutador({
   idioma,
+  alNavegar,
   children,
   ventana,
 }: {
   idioma: Idioma;
+  /** Recibe el idioma de cada dirección a la que se llega; con él se actualiza `idioma`. */
+  alNavegar: (idioma: Idioma) => void;
   children: ReactNode;
   /** Solo para las pruebas; en la web, la del navegador. */
   ventana?: Window;
@@ -62,11 +87,7 @@ export function Enrutador({
     action: historial.action,
     location: historial.location,
   }));
-  // En una transición, como `BrowserRouter`: base (el idioma) y ruta cambian a la vez.
-  useLayoutEffect(
-    () => historial.listen((nuevo) => startTransition(() => setEstado(nuevo))),
-    [historial],
-  );
+  useLayoutEffect(() => seguirDireccion(historial, setEstado, alNavegar), [historial, alNavegar]);
   return (
     <Router
       basename={baseDeIdioma(idioma)}

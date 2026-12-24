@@ -1,14 +1,14 @@
 import '@fontsource-variable/big-shoulders-display';
 import '@fontsource-variable/literata';
 import '@fontsource-variable/jetbrains-mono';
-import { StrictMode, startTransition, useCallback, useState } from 'react';
+import { StrictMode, useCallback, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import type { Idioma } from './data/tipos';
 import './estilos/global.css';
 import { direccionEnIdioma, Enrutador } from './i18n/Enrutador';
 import { precargarRuta } from './paginas';
-import { guardarIdioma, idiomaDeRuta, idiomaInicial, ProveedorIdioma } from './i18n/Idioma';
+import { guardarIdioma, idiomaInicial, ProveedorIdioma } from './i18n/Idioma';
 
 /**
  * Cada idioma tiene su dirección (castellano sin prefijo, /gl/… y /en/…) para que los buscadores
@@ -38,17 +38,13 @@ function Raiz() {
       direccionEnIdioma(location.pathname, nuevo) + location.search + location.hash,
     );
     guardarIdioma(nuevo);
-    // Sin remontar la app (conserva scroll, foco y lo escrito): el popstate avisa al router de la dirección nueva y
-    // `onpopstate` (abajo) cambia el idioma en una transición, para que base y ruta nunca se vean desajustadas.
+    // Sin remontar la app (conserva scroll, foco y lo escrito): el popstate avisa al router, que cambia a la vez la
+    // ruta y el idioma (src/i18n/Enrutador.tsx).
     window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
   }, []);
 
-  // Al ir atrás o adelante entre idiomas, el idioma sigue a la dirección.
-  window.onpopstate = () =>
-    startTransition(() => setIdioma(idiomaDeRuta(location.pathname) ?? 'es'));
-
   return (
-    <Enrutador idioma={idioma}>
+    <Enrutador idioma={idioma} alNavegar={setIdioma}>
       <ProveedorIdioma idioma={idioma} cambiarIdioma={cambiarIdioma}>
         <App />
       </ProveedorIdioma>

@@ -68,6 +68,12 @@ describe('rutas en cada idioma', () => {
     expect(rutaPublica('es', '/proyectos/tarkor/')).toBe('/proyectos/tarkor/');
   });
 
+  it('el principio no distingue mayúsculas, como react-router; lo de detrás se queda como está', () => {
+    expect(rutaInterna('en', 'Projects/Tarkor/')).toBe('proyectos/Tarkor/');
+    expect(rutaInterna('gl', '/PROXECTOS')).toBe('/proyectos');
+    expect(rutaPublica('en', 'Proyectos/Tarkor')).toBe('projects/Tarkor');
+  });
+
   it.each(IDIOMAS)('ida y vuelta en %s, con slug y con barras', (idioma) => {
     for (const r of traducidas) {
       for (const ruta of [r, `/${r}/`, `${r}/un-slug`]) {

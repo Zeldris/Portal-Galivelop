@@ -53,3 +53,46 @@ test('con un idioma guardado y sin prefijo se entra en la dirección traducida',
   await abrir(page, 'proyectos/tarkor/#a');
   await expect.poll(() => direccion(page)).toBe('gl/proxectos/tarkor/#a');
 });
+
+test('lo escrito en el formulario sobrevive a EN, GL, ES y atrás', async ({ page }) => {
+  await abrir(page, 'en/get-involved/propose/');
+  const campo = page.locator('input[name="nombre"]');
+  await campo.fill('Ana');
+  await idioma(page, 'GL');
+  await expect.poll(() => direccion(page)).toBe('gl/participa/propor/');
+  await idioma(page, 'ES');
+  await expect.poll(() => direccion(page)).toBe('participa/proponer/');
+  await page.goBack();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'gl');
+  await expect(campo).toHaveValue('Ana');
+});
+
+test('adelante de GL a ES no mueve el foco', async ({ page }) => {
+  await abrir(page, 'gl/participa/propor/');
+  await idioma(page, 'ES');
+  await page.goBack();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'gl');
+  const campo = page.locator('input[name="nombre"]');
+  await campo.focus();
+  await page.goForward();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(campo).toBeFocused();
+});
+
+test('cambiar de idioma y pulsar un enlace aún sin traducir no deja la página en blanco', async ({
+  page,
+}) => {
+  await abrir(page, 'en/projects/');
+  // En la misma tarea, para que el enlace siga siendo el del idioma de antes (pasa con los trozos lentos).
+  await page.evaluate(() => {
+    const gl = [...document.querySelectorAll<HTMLButtonElement>('header button')].find(
+      (b) => b.textContent === 'GL',
+    )!;
+    const equipo = document.querySelector<HTMLAnchorElement>('header a[href$="/en/team/"]')!;
+    gl.click();
+    equipo.click();
+  });
+  await expect.poll(() => direccion(page)).toBe('en/team/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('main h1')).toBeVisible();
+});

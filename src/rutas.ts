@@ -70,12 +70,17 @@ export const RUTAS_TRADUCIDAS: Record<string, Record<Exclude<Idioma, 'es'>, stri
   muro: { gl: 'muro', en: 'feed' },
 };
 
-/** Cambia el principio de la ruta según los pares [de, a]; conserva las barras y lo que no conoce. */
+/**
+ * Cambia el principio de la ruta según los pares [de, a]; conserva las barras y lo que no conoce. El principio se
+ * compara sin distinguir mayúsculas, como react-router; lo de detrás (los slugs) no se toca.
+ */
 function cambiarPrincipio(ruta: string, pares: readonly (readonly [string, string])[]): string {
   const barra = ruta.startsWith('/') ? '/' : '';
   const resto = ruta.slice(barra.length);
+  const comparado = resto.toLowerCase();
   for (const [de, a] of pares) {
-    if (resto === de || resto.startsWith(`${de}/`)) return barra + a + resto.slice(de.length);
+    if (comparado === de || comparado.startsWith(`${de}/`))
+      return barra + a + resto.slice(de.length);
   }
   return ruta;
 }

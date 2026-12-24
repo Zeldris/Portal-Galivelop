@@ -2,7 +2,13 @@ import { renderToString } from 'react-dom/server';
 import { Route, Routes, useLocation, useSearchParams } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Link } from '../components/Enlace';
-import { crearHistorial, direccionEnIdioma, direccionInterna, Enrutador } from './Enrutador';
+import {
+  crearHistorial,
+  direccionEnIdioma,
+  direccionInterna,
+  Enrutador,
+  seguirDireccion,
+} from './Enrutador';
 
 const B = import.meta.env.BASE_URL;
 
@@ -134,6 +140,23 @@ describe('crearHistorial', () => {
   });
 });
 
+describe('seguirDireccion', () => {
+  it('da la ruta y el idioma de cada dirección nueva, también al navegar sin popstate', () => {
+    const v = ventanaFalsa(`${B}gl/proxectos/`);
+    const h = crearHistorial(v);
+    const vistas: string[] = [];
+    seguirDireccion(
+      h,
+      ({ location }) => vistas.push(location.pathname),
+      (idioma) => vistas.push(idioma),
+    );
+    h.push(`${B}en/equipo/`);
+    h.replace(`${B}equipo/`);
+    h.go(0);
+    expect(vistas).toEqual([`${B}en/equipo/`, 'en', `${B}equipo/`, 'es', `${B}equipo/`, 'es']);
+  });
+});
+
 describe('Enrutador', () => {
   function Pagina() {
     const { pathname, hash } = useLocation();
@@ -151,7 +174,7 @@ describe('Enrutador', () => {
   }
   const pintar = (url: string) =>
     renderToString(
-      <Enrutador idioma="en" ventana={ventanaFalsa(url)}>
+      <Enrutador idioma="en" alNavegar={() => {}} ventana={ventanaFalsa(url)}>
         <Routes>
           <Route path="/proyectos/:slug" element={<Pagina />} />
           <Route path="/" element={<Pagina />} />
