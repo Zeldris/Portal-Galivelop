@@ -17,7 +17,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   Dealer y Marketplace: igualarlas al confirmar cada texto. (5) Ficha de Marketplace, paso 4: «Funciona en Linux» sin
   la salvedad del .deb, que la propia ficha da más abajo. (6) `proyectos.md:111` de `gw-portal`: «los tres nuevos» ya no
   dice cuáles. (7) Guion en inglés de Image Generator, `avance`: «an installer with windows» suena a Microsoft Windows.
-- **URLs traducidas (2026-12-17, la persona dijo «sí» y «aparte»):** hoy solo el prefijo cambia (`/gl/`, `/en/`); los
+- **URLs traducidas (2026-12-17, la persona dijo «sí» y «aparte»; diseño del 2026-12-24 en `docs/tasks/urls-traducidas.md`):** hoy solo el prefijo cambia (`/gl/`, `/en/`); los
   segmentos fijos van en castellano (`/en/proyectos/`, `/en/participa/proponer`, `/gl/aviso-legal`). Hacer en rama
   propia: diseño corto de la tabla de segmentos por idioma (proyectos/proxectos/projects, equipo/equipo/team, diario,
   descargas/descargas/downloads, participa/participa/participate, proponer/propor/propose, unirse/unirse/join,

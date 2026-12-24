@@ -962,3 +962,24 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a
 - Answer: a
 - Answered: 2026-12-24
+
+## Q-108
+- Refs: urls-traducidas
+- Status: open
+- Asked: 2026-12-24
+- Question: URLs traducidas: cambian 54 direcciones ya indexadas (18 en gallego, 36 en inglés) y el dominio propio (Q-30: sí, pero sin fecha) las volverá a cambiar todas. ¿Cuándo? a) Ahora. b) Junto con el dominio, en una sola mudanza.
+- Recommendation: a: el dominio no tiene fecha y cada semana hay más direcciones que mudar
+
+## Q-109
+- Refs: urls-traducidas
+- Status: open
+- Asked: 2026-12-24
+- Question: URLs traducidas: ¿vale la tabla de palabras de docs/tasks/urls-traducidas.md (gl: proxectos, novidades, participa/propor, privacidade, termos; en: projects, news, team, downloads, journal, get-involved/propose y /join, legal-notice, privacy, terms)? a) Sí. b) Con cambios.
+- Recommendation: a: son las palabras que ya usan el menú y los títulos
+
+## Q-110
+- Refs: urls-traducidas
+- Status: open
+- Asked: 2026-12-24
+- Question: URLs traducidas: ¿cuánto tiempo siguen funcionando las direcciones antiguas? a) Siempre. b) Un año, el mínimo que recomienda Google.
+- Recommendation: a: son páginas mínimas que genera el script y así no se rompe ningún enlace compartido
