@@ -17,6 +17,7 @@ import { entradas, minutosLectura } from './data/diario';
 import { ANCHO_ESTADO, PORTADA_ESTADO, cuadradaDe } from './data/marca';
 import datosAtlas from './data/model-atlas.json';
 import type { EstadoProyecto, Idioma } from './data/tipos';
+import direccionesAntiguas from './direcciones-antiguas.json';
 import { textos } from './i18n/textos';
 import { rutaInterna, rutaPublica } from './rutas';
 
@@ -578,6 +579,15 @@ describe('direcciones en el idioma de cada página', () => {
     }
   });
 
+  it('las direcciones publicadas antes de traducir siguen teniendo su página', () => {
+    // Lista escrita a mano: si cambia una palabra ya publicada, aquí se ve el 404 que dejaría.
+    expect(direccionesAntiguas).toHaveLength(54);
+    const faltan = direccionesAntiguas.filter(
+      (d) => !existsSync(join(tmp, 'dist', d, 'index.html')),
+    );
+    expect(faltan, 'direcciones publicadas sin página').toEqual([]);
+  });
+
   it('no hay más pasos que esos, y ninguno lleva a otro paso ni a un archivo que falta', () => {
     const todas = readdirSync(join(tmp, 'dist'), { recursive: true, encoding: 'utf8' })
       .filter((f) => f.endsWith('index.html'))
@@ -602,9 +612,11 @@ describe('direcciones en el idioma de cada página', () => {
       const url = SITIO + nuevaDe(a);
       expect(html).toContain(`<html lang="${idiomaDe(a)}">`);
       expect(html).toContain(`<link rel="canonical" href="${url}" />`);
+      // El meta, suelto para quien lee el HTML; el <noscript> solo lo abre el guion al ejecutarse.
       expect(html).toContain(
-        `<noscript><meta http-equiv="refresh" content="0; url=${url}" /></noscript>`,
+        `+location.search+location.hash);document.write('<noscript>')</script>\n    <meta http-equiv="refresh" content="0; url=${url}" /></noscript>`,
       );
+      expect(html).not.toContain('<noscript><meta');
       expect(html.match(/http-equiv="refresh"/g)).toHaveLength(1);
       expect(html).toContain(`<a href="${BASE}${nuevaDe(a)}">`);
       expect(html).not.toContain('noindex');
@@ -615,15 +627,15 @@ describe('direcciones en el idioma de cada página', () => {
   });
 
   it('el guion del paso conserva los parámetros y el ancla', () => {
-    const guion =
-      leer('en/descargas') && leerDir('en/descargas').match(/<script>([^<]*)<\/script>/)![1];
+    const guion = leerDir('en/descargas').match(/<script>([\s\S]*?)<\/script>/)![1];
     const visitadas: string[] = [];
-    new Function('location', guion)({
-      search: '?proyecto=a%20b',
-      hash: '#c',
-      replace: (u: string) => visitadas.push(u),
-    });
+    const escrito: string[] = [];
+    new Function('location', 'document', guion)(
+      { search: '?proyecto=a%20b', hash: '#c', replace: (u: string) => visitadas.push(u) },
+      { write: (t: string) => escrito.push(t) },
+    );
     expect(visitadas).toEqual([`${BASE}en/downloads/?proyecto=a%20b#c`]);
+    expect(escrito).toEqual(['<noscript>']);
   });
 
   it('los hreflang son recíprocos y apuntan a direcciones del sitemap', () => {

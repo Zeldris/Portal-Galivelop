@@ -910,8 +910,9 @@ for (const pg of paginas) {
  * Página de paso en la dirección que tuvo una página antes de traducirse (`<prefijo><ruta castellana>/`), que sigue
  * enlazada e indexada: canónica y tarjeta del destino (copiadas de su HTML, así un enlace ya compartido conserva la
  * vista previa), sin noindex y fuera del sitemap. Con JavaScript, `location.replace` conserva `?…` y `#…` y no deja la
- * antigua en el historial. El meta refresh va en <noscript> porque no sabe conservarlos: con JavaScript ni se lee, así
- * que nunca le gana al guion, y quien no lo ejecuta lo ve en el HTML tal cual, a 0 segundos.
+ * antigua en el historial. El meta refresh no sabe conservarlos, así que el guion abre además un <noscript> que lo
+ * envuelve: con JavaScript el meta queda como texto y nunca le gana al guion; en el HTML crudo (un analizador, aunque
+ * tenga el scripting activo, o quien no lo ejecuta) es un meta suelto del <head>, a 0 segundos.
  */
 function escribePaso(pg, destino) {
   const url = urlDe(pg.idioma, pg.ruta);
@@ -921,7 +922,7 @@ function escribePaso(pg, destino) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     `${dir}/index.html`,
-    `<!doctype html>\n<html lang="${pg.idioma}">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <script>location.replace(${JSON.stringify(href).replace(/</g, '\\u003c')}+location.search+location.hash)</script>\n    <noscript><meta http-equiv="refresh" content="0; url=${url}" /></noscript>\n    <title>${esc(pg.titulo)}</title>\n    <link rel="canonical" href="${url}" />\n    ${tarjeta.join('\n    ')}\n  </head>\n  <body>\n    <p><a href="${href}">${esc(pg.titulo)}</a></p>\n  </body>\n</html>\n`,
+    `<!doctype html>\n<html lang="${pg.idioma}">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <script>location.replace(${JSON.stringify(href).replace(/</g, '\\u003c')}+location.search+location.hash);document.write('<noscript>')</script>\n    <meta http-equiv="refresh" content="0; url=${url}" /></noscript>\n    <title>${esc(pg.titulo)}</title>\n    <link rel="canonical" href="${url}" />\n    ${tarjeta.join('\n    ')}\n  </head>\n  <body>\n    <p><a href="${href}">${esc(pg.titulo)}</a></p>\n  </body>\n</html>\n`,
   );
 }
 

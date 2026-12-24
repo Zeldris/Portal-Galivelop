@@ -428,8 +428,8 @@ código. La más nueva sale primero. Campos:
 ## Feed de novedades
 
 `scripts/paginas-estaticas.mjs` escribe al construir un feed Atom por idioma con lo mismo que `/novedades` y en su orden
-(novedades de las fichas y publicaciones del muro): `novedades/feed.xml`, `gl/novedades/feed.xml` y
-`en/novedades/feed.xml`. Cada página lo anuncia en su `<head>` (`rel="alternate"`, el de su idioma) y `/novedades`
+(novedades de las fichas y publicaciones del muro): `novedades/feed.xml`, `gl/novidades/feed.xml` y
+`en/news/feed.xml` (las direcciones antiguas se siguen generando, ver «Páginas de paso»). Cada página lo anuncia en su `<head>` (`rel="alternate"`, el de su idioma) y `/novedades`
 lo enlaza («Seguir las novedades por RSS»). Sale solo de los datos: una novedad nueva entra en el feed en el siguiente
 build. Los `id` son URI `tag:zeldris.github.io,2026:novedades/<idioma>/…`, que no cambian con un dominio propio;
 llevan muro o ficha, proyecto, fecha y una huella del texto en castellano (`scripts/id-feed.mjs`), no la posición: meter
@@ -548,7 +548,9 @@ ruta nueva se añade en ese script. La dirección del portal y la clave están e
   añade a `RUTAS_TRADUCIDAS`.
 - **Páginas de paso:** donde estuvo una dirección de gallego o inglés (`<prefijo><ruta castellana>/`) queda una página
   mínima con la canónica y la tarjeta del destino, un guion que lleva a la nueva conservando `?…` y `#…` y, sin
-  JavaScript, un meta refresh de 0 s (en `<noscript>`). Sin `noindex` y fuera del sitemap; se quedan siempre.
+  JavaScript, un meta refresh de 0 s. El meta va suelto en el `<head>` del HTML; el propio guion abre antes, con
+  `document.write`, un `<noscript>` que lo envuelve, así con JavaScript no compite con él. Sin `noindex` y fuera del
+  sitemap; se quedan siempre.
   `/gl/novedades/feed.xml` y `/en/novedades/feed.xml` se siguen generando, iguales que los nuevos. IndexNow avisa
   también de las direcciones que salen del sitemap y siguen respondiendo.
 

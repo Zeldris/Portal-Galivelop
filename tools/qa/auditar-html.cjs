@@ -12,12 +12,16 @@ const { spawn } = require('node:child_process');
 const { existsSync, readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } = require('node:fs');
 const { join, relative } = require('node:path');
 const os = require('node:os');
+const { rutaInterna } = require('../../src/rutas.ts');
+// Se carga al ejecutar, no al importar: así las pruebas pueden usar lo puro sin Playwright.
 let chromium;
-try {
-  ({ chromium } = require('playwright'));
-} catch {
-  console.error('auditar-html: Playwright is not installed. Run: npm i --no-save playwright');
-  process.exit(2);
+function cargarPlaywright() {
+  try {
+    ({ chromium } = require('playwright'));
+  } catch {
+    console.error('auditar-html: Playwright is not installed. Run: npm i --no-save playwright');
+    process.exit(2);
+  }
 }
 
 const RAIZ = join(__dirname, '..', '..');
@@ -39,12 +43,16 @@ function htmls(dir) {
     return n.endsWith('.html') ? [p] : [];
   });
 }
-/** Ruta pública (`/gl/equipo/`) y idioma esperado de un archivo de dist. */
+/**
+ * Ruta pública (`/en/projects/x/`), idioma esperado y `base` de un archivo de dist. `base` es la ruta interna
+ * (castellana, `/proyectos/x/`): la que comparten las tres versiones de una página.
+ */
 function rutaDe(archivo) {
   const rel = relative(DIST, archivo).replace(/\\/g, '/');
   const ruta = '/' + rel.replace(/index\.html$/, '');
   const m = ruta.match(/^\/(gl|en)(\/|$)/);
-  return { rel, ruta, idioma: m ? m[1] : 'es', base: m ? ruta.replace(/^\/(gl|en)/, '') || '/' : ruta };
+  const idioma = m ? m[1] : 'es';
+  return { rel, ruta, idioma, base: m ? rutaInterna(idioma, ruta.replace(/^\/(gl|en)/, '') || '/') : ruta };
 }
 
 // ---------- Mini analizador de HTML ----------
@@ -87,14 +95,18 @@ const sinEtiquetas = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').r
 const contenidoRoot = (html) => (html.match(/<div id="root">([\s\S]*?)<\/div>\s*<\/body>/) || [, ''])[1];
 
 // ---------- a) HTML ----------
-const paginas = htmls(DIST).map((f) => {
-  const html = readFileSync(f, 'utf8');
-  const info = rutaDe(f);
-  return { f, html, ...info, ...analizar(html) };
-});
+let paginas = [];
+let reales = [];
 const noHtml = (p) => /^google[0-9a-f]+\.html$/.test(p.rel) || p.rel === '404.html';
-// Las páginas puente (meta refresh + noindex, como /productos) se saltan: son redirecciones a propósito.
-const reales = paginas.filter((p) => !noHtml(p) && !/http-equiv="refresh"/i.test(p.html));
+function leerDist() {
+  paginas = htmls(DIST).map((f) => {
+    const html = readFileSync(f, 'utf8');
+    return { f, html, ...rutaDe(f), ...analizar(html) };
+  });
+  // Las redirecciones (meta refresh) se saltan: ni las puente (/productos) ni las de paso de las direcciones antiguas
+  // son una versión más de su página, y a propósito no llevan su canónica, hreflang ni cuerpo.
+  reales = paginas.filter((p) => !noHtml(p) && !/http-equiv="refresh"/i.test(p.html));
+}
 
 function auditarHtml() {
   const titulos = new Map();
@@ -437,11 +449,13 @@ function auditarParidad() {
 }
 
 // ---------- Salida ----------
-(async () => {
+async function principal() {
+  cargarPlaywright();
   if (!existsSync(join(DIST, 'index.html'))) {
     console.error('auditar-html: dist/ is missing. Run: npm run build');
     process.exit(2);
   }
+  leerDist();
   auditarHtml();
   auditarJsonLd();
   auditarParidad();
@@ -467,8 +481,12 @@ function auditarParidad() {
   console.log(`\nauditar-html: ${paginas.length} HTML, ${cuenta('grave')} graves, ${cuenta('medio')} medios, ${cuenta('leve')} leves`);
   if (process.env.JSON) writeFileSync(process.env.JSON, JSON.stringify(hallazgos, null, 2));
   process.exit(cuenta('grave') + cuenta('medio') ? 1 : 0);
-})().catch((e) => {
-  console.error(e);
-  if (vista) parar(vista);
-  process.exit(2);
-});
+}
+
+if (require.main === module)
+  principal().catch((e) => {
+    console.error(e);
+    if (vista) parar(vista);
+    process.exit(2);
+  });
+module.exports = { rutaDe, DIST };
