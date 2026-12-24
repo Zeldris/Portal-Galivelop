@@ -1,6 +1,7 @@
 # Direcciones en el idioma de cada página
 
-**Estado:** diseño escrito (2026-12-24); espera a la persona (Q-108 a Q-110). Sin código. Riesgo alto: cambia rutas ya
+**Estado:** en curso; aprobado por la persona el 2026-12-24 (Q-108: ahora, sin esperar al dominio; Q-109: la tabla tal
+cual; Q-110: las antiguas se quedan siempre). Paso 1 hecho. Riesgo alto: cambia rutas ya
 indexadas. Rama `claude/urls-traducidas`: **no se fusiona con `claude/galivelop-dev-portal-1h89ci` hasta el sí de la
 persona**, porque la tarea del domingo publica esa rama sin preguntar.
 
@@ -59,7 +60,7 @@ GitHub Pages no permite redirecciones de servidor. Fuentes de Google (consultada
 
 ## Pasos
 
-1. Tabla, funciones y sus pruebas.
+1. Tabla, funciones y sus pruebas. **Hecho** (`src/rutas.ts`, `src/rutas.test.ts`).
 2. Router y precarga.
 3. Generador, páginas de paso y feeds.
 4. Barrido de `scripts/paginas-estaticas.mjs` (Q-107; lista en `docs/records/retro-2026-12-24-model-atlas-y-fichas.md`,
