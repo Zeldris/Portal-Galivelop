@@ -3,7 +3,8 @@
 Rama `claude/model-atlas-pagina`, commits 5a9ffba..a954bb1 (26; 154 archivos, +4653/−394). Incluye la medida de
 `gw-opt-tokens`.
 
-**Estado:** pendiente de la persona (P1 a P5 son Q-103 a Q-107 de `docs/questions.md`).
+**Estado:** aprobada (la persona, 2026-12-24: «seguimos tus recomendaciones»; Q-103 a Q-107). P1, P2 y P4 aplicadas; P3
+aplicada con `gvrun` en vez de `TMPDIR` («para lo del disco tienes que activar gvrun»); P5 aprobada para después de `main`.
 
 ## Medida (gw-opt-tokens)
 
@@ -45,12 +46,16 @@ pide la lectura completa.
 `TMPDIR=$HOME/.cache/portal-push-tmp` a mano. Fijarlo en `env` de `.claude/settings.local.json`, junto al `PATH`.
 Riesgo: ocupa disco (quedan 29 GB); la carpeta se puede vaciar cuando se quiera.
 
+**Aplicada con `gvrun`:** `checkWrapper` en `.claude/gw.json` pide una plaza de CPU antes de cada orden del check, como en
+los otros repos; si `gvrun` falta o falla, avisa y sigue. Lo que no cubre: `gvrun` no cambia dónde se escriben los
+temporales (la subida sigue con `TMPDIR` en el disco, a mano), y las pruebas de navegador del `pre-push` corren sin turno.
+
 ### P4. Que el check avise de una prueba que depende del contenido publicado (proyecto; comprobaciones)
 
 La regla de `REVIEW.md:153` (lógica con datos sintéticos) se rompió dos veces en esta rama (`atlas.test.ts` y
 `guion-duracion.test.mjs`), y cualquiera de las dos podía parar la publicación del domingo. Las vio la revisión, a
 costa de una ronda de arreglos cada vez. Prueba nueva: lista de los archivos de test que leen contenido real (hoy, 30);
-uno nuevo fuera de la lista falla con un mensaje que cita la regla. Coste: unas 30 líneas. Riesgo: un paso más al
+uno nuevo fuera de la lista (41 al aplicarla, contando los que importan módulos de contenido) falla con un mensaje que cita la regla. Coste: unas 30 líneas. Riesgo: un paso más al
 añadir una prueba legítima; no juzga si la prueba es buena, solo obliga a decidirlo.
 
 ### P5. Barrido de `scripts/paginas-estaticas.mjs`, junto a las URLs traducidas (proyecto; cierre de bloque)
@@ -92,3 +97,6 @@ El proyecto no tiene `plan`: el id se pone a mano al abrir la tarea.
   rechace: que la guía pida lanzarlo solo, con su salida a un archivo.
 - **`measure.py --since`:** sumar todas las sesiones de la rama en el periodo; hoy mide una y avisa, y hubo que
   lanzarlo cinco veces y sumar a mano.
+- **`pre-push`: `checkWrapper` no cubre `front.py run fast`**, que es lo que más carga la máquina y lo que falló por
+  tiempo. Envolver la subida entera no vale: un `gvrun hold cpu` dentro de otro espera otra plaza y, si no la hay, se
+  bloquea (probado el 2026-12-24 con una plaza).
