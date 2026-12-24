@@ -4,6 +4,10 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Leves de la revisión de la retro (1b34b0e, 2026-12-24):** (1) `checkWrapper` espera la plaza de CPU sin tope, con el candado del
+  check cogido, y el aviso de espera solo sale en el registro: es lo buscado (hacer cola), como en los otros repos; quién la tiene, `gvrun status`.
+  (2) `src/pruebas-contenido.test.ts` no detecta una prueba que llegue al contenido por una página (`../paginas`) o con `readFile` de
+  `node:fs/promises`: ampliar `SENALES` si aparece una.
 - **Leves de la revisión de bloque** (da70b7e..71be0bc, 2026-12-24; sin graves; el medio y dos textos, arreglados):
   (1) `src/data/legal.test.ts:62` admite la licencia de los datos del Model Atlas en cualquier enlace legal: limitarla al
   suyo y exigir `MARCA.licenciaContenido` en el resto. (2) Hecho (Q-101). (3) `actualizado` de Share Dealer (2026-12-20) es anterior a

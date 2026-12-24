@@ -61,6 +61,32 @@ for f in .claude/gw.json .claude/gw/scripts/config.py .claude/gw/scripts/is-code
 done
 tmp="$(mktemp -d)" || exit 1
 trap 'rm -rf "$tmp"' EXIT
+# checkWrapper (turno de CPU con gvrun): la orden corre siempre, con sus argumentos y su código de salida; un wrapper
+# que se los comiera daría el check por verde. Con un gvrun falso, que apunta en «turnos» cuándo da la plaza.
+wrapper="$(cfg checkWrapper)"
+mkdir "$tmp/falso"
+cat > "$tmp/falso/gvrun" <<'FALSO'
+#!/bin/bash
+[ "$GVRUN_FALSO" = 125 ] && exit 125
+[[ " $* " == *" --timeout 0 "* ]] && exit "$GVRUN_FALSO"
+while [ "$1" != -- ]; do shift; done
+shift; echo turno >> "$(dirname "$0")/turnos"; exec "$@"
+FALSO
+chmod +x "$tmp/falso/gvrun"
+envuelta() {  # envuelta <nombre> <PATH> <lo que devuelve la sonda de gvrun> <turnos esperados> <aviso esperado | ->
+  local salida r turnos
+  : > "$tmp/falso/turnos"
+  salida="$(PATH="$2" GVRUN_FALSO="$3" bash -c "$wrapper bash -c 'echo \"corre: a  b\"; exit 7'" 2>&1)"; r=$?
+  turnos="$(wc -l < "$tmp/falso/turnos")"
+  if [ "$r" != 7 ] || [ "$turnos" != "$4" ] || ! grep -qF 'corre: a  b' <<< "$salida"; then
+    echo "test-ganchos: checkWrapper «$1»: salió $r (se esperaba 7) con $turnos turnos (se esperaban $4): $salida"; fallos=1
+  fi
+  if [ "$5" != - ] && ! grep -qF -- "$5" <<< "$salida"; then echo "test-ganchos: checkWrapper «$1» no dice «$5»"; fallos=1; fi
+}
+envuelta "plaza libre"     "$tmp/falso:/usr/bin:/bin" 0   1 -
+envuelta "plazas ocupadas" "$tmp/falso:/usr/bin:/bin" 75  1 -
+envuelta "gvrun roto"      "$tmp/falso:/usr/bin:/bin" 125 0 "se corre sin turno de CPU"
+envuelta "sin gvrun"       "/usr/bin:/bin"            0   0 -
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 # Desde la 0.10.0 el pre-push no sube a main sin la lista de nombres privados (privateCheck.requireNames). Aquí se
 # prueba la regla de main, no esa lista: una de prueba, para que el resultado no dependa del equipo ni del entorno.
@@ -74,8 +100,9 @@ unset CLAUDECODE
   git config user.email t@t; git config user.name t; git config commit.gpgsign false; git config core.hooksPath /dev/null
   mkdir -p .githooks .claude/gw docs/records src/data public bin
   cp "$raiz/.githooks/pre-push" "$raiz/.githooks/pre-commit" .githooks/; cp -R "$raiz/.claude/gw/scripts" "$raiz/.claude/gw/schema" .claude/gw/; cp "$raiz/.claude/gw.json" .claude/
-  # Sin front/ en el repo de prueba: ni tokens ni generados que comprobar (generated-check.py sale en 0).
-  python3 -c 'import json,sys; p=sys.argv[1]; c=json.load(open(p)); c["front"]["tokens"]=None; c["generated"]=[]; json.dump(c,open(p,"w"),indent=2)' .claude/gw.json
+  # Sin front/ en el repo de prueba: ni tokens ni generados que comprobar (generated-check.py sale en 0). Sin
+  # checkWrapper: este test ya corre con la plaza de CPU de gvrun, y pedir otra desde dentro lo dejaría esperando.
+  python3 -c 'import json,sys; p=sys.argv[1]; c=json.load(open(p)); c["front"]["tokens"]=None; c["generated"]=[]; c.pop("checkWrapper",None); json.dump(c,open(p,"w"),indent=2)' .claude/gw.json
   printf '#!/bin/sh\nexit 0\n' > bin/npm; chmod +x bin/npm
   echo bin/ > .gitignore
   echo a > src/data/a.json; printf '# Pendiente\n\n## Pendiente\n' > docs/records/pending.md; echo d > docs/d.md; git add -A; git commit -qm base; git tag base

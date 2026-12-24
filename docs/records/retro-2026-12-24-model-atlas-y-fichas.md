@@ -47,7 +47,7 @@ pide la lectura completa.
 Riesgo: ocupa disco (quedan 29 GB); la carpeta se puede vaciar cuando se quiera.
 
 **Aplicada con `gvrun`:** `checkWrapper` en `.claude/gw.json` pide una plaza de CPU antes de cada orden del check, como en
-los otros repos; si `gvrun` falta o falla, avisa y sigue. Lo que no cubre: `gvrun` no cambia dónde se escriben los
+los otros repos; si `gvrun` falta, sigue; si falla, avisa y sigue. Lo que no cubre: `gvrun` no cambia dónde se escriben los
 temporales (la subida sigue con `TMPDIR` en el disco, a mano), y las pruebas de navegador del `pre-push` corren sin turno.
 
 ### P4. Que el check avise de una prueba que depende del contenido publicado (proyecto; comprobaciones)
