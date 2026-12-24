@@ -13,7 +13,7 @@ import { LICENCIA_DATOS, RUTA_ATLAS, TEXTO_ATLAS, tablasDelAtlas } from '../src/
 import { textos } from '../src/i18n/textos.ts';
 import { agruparPorMes, delDiario } from '../src/data/diario-indice.ts';
 import { mesCompleto } from '../src/i18n/meses.ts';
-import { paginaDeSegmentos } from '../src/rutas.ts';
+import { paginaDeSegmentos, rutaPublica } from '../src/rutas.ts';
 import { INDEXNOW_CLAVE, SITIO } from './sitio.mjs';
 import { idsFeed as idsDelFeed } from './id-feed.mjs';
 
@@ -159,7 +159,10 @@ const IDIOMAS = ['es', 'gl', 'en'];
 // Recorta un texto a `max` caracteres sin partir palabras, con «…» al final.
 const recorta = (t, max) => (t.length <= max ? t : `${t.slice(0, max - 1).replace(/[\s·,;:]+\S*$/, '')}…`);
 const prefijo = (i) => (i === 'es' ? '' : `${i}/`);
-const urlDe = (i, ruta) => `${SITIO}/${prefijo(i)}${ruta ? ruta + '/' : ''}`;
+// La dirección de una ruta interna (castellana) en un idioma, sin la base: `en`, `proyectos/x` → `en/projects/x/`.
+// Las rutas (`pg.ruta`, claves de FIJAS) se quedan siempre en castellano; solo se traducen al escribirlas.
+const direccion = (i, ruta) => `${prefijo(i)}${ruta ? rutaPublica(i, ruta) + '/' : ''}`;
+const urlDe = (i, ruta) => `${SITIO}/${direccion(i, ruta)}`;
 // Feed Atom de /novedades, uno por idioma (lo escribe el final de este script).
 const feedDe = (i) => `${urlDe(i, 'novedades')}feed.xml`;
 // El catálogo publicado de Model Atlas (src/data/atlas.ts).
@@ -371,7 +374,7 @@ const TIPO = {
 // src/i18n/textos.ts: sin JavaScript hay menú, selector de idioma y pie con enlaces reales; con JavaScript se ven igual
 // y React los sustituye al montar (el contenido estático se oculta hasta entonces: ver `data-estatico` en index.html).
 const T = (i, clave) => textos[i][clave];
-const hrefDe = (i, ruta) => `${BASE_404}${prefijo(i)}${ruta ? ruta + '/' : ''}`;
+const hrefDe = (i, ruta) => `${BASE_404}${direccion(i, ruta)}`;
 const enlace = (href, texto, extra = '') => `<a${extra} href="${href}">${esc(texto)}</a>`;
 // Monograma GV de src/components/Logo.tsx.
 const LOGO = (tamano) =>
@@ -897,9 +900,29 @@ for (const pg of paginas) {
   html = html
     .replace('</head>', `  ${precargas(pg)}\n    ${ESTILO_ESTATICO}\n  <script type="application/ld+json">${JSON.stringify(datos(pg, url)).replace(/</g, '\\u003c')}</script>\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${cabecera(pg.idioma, pg.ruta)}${cuerpo(pg)}${pie(pg.idioma)}</div>`);
-  const dir = `dist/${prefijo(pg.idioma)}${pg.ruta}`.replace(/\/$/, '');
+  const dir = `dist/${direccion(pg.idioma, pg.ruta)}`;
   mkdirSync(dir, { recursive: true });
-  writeFileSync(`${dir}/index.html`, html);
+  writeFileSync(`${dir}index.html`, html);
+  if (rutaPublica(pg.idioma, pg.ruta) !== pg.ruta) escribePaso(pg, html);
+}
+
+/**
+ * Página de paso en la dirección que tuvo una página antes de traducirse (`<prefijo><ruta castellana>/`), que sigue
+ * enlazada e indexada: canónica y tarjeta del destino (copiadas de su HTML, así un enlace ya compartido conserva la
+ * vista previa), sin noindex y fuera del sitemap. Con JavaScript, `location.replace` conserva `?…` y `#…` y no deja la
+ * antigua en el historial. El meta refresh va en <noscript> porque no sabe conservarlos: con JavaScript ni se lee, así
+ * que nunca le gana al guion, y quien no lo ejecuta lo ve en el HTML tal cual, a 0 segundos.
+ */
+function escribePaso(pg, destino) {
+  const url = urlDe(pg.idioma, pg.ruta);
+  const href = hrefDe(pg.idioma, pg.ruta);
+  const tarjeta = destino.match(/<meta\s+(?:name|property)="(?:description|og:|twitter:)[^"]*"\s+content="[^"]*"\s*\/?>/g);
+  const dir = `dist/${prefijo(pg.idioma)}${pg.ruta}`;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    `${dir}/index.html`,
+    `<!doctype html>\n<html lang="${pg.idioma}">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <script>location.replace(${JSON.stringify(href).replace(/</g, '\\u003c')}+location.search+location.hash)</script>\n    <noscript><meta http-equiv="refresh" content="0; url=${url}" /></noscript>\n    <title>${esc(pg.titulo)}</title>\n    <link rel="canonical" href="${url}" />\n    ${tarjeta.join('\n    ')}\n  </head>\n  <body>\n    <p><a href="${href}">${esc(pg.titulo)}</a></p>\n  </body>\n</html>\n`,
+  );
 }
 
 for (const idioma of IDIOMAS) {
@@ -974,11 +997,12 @@ for (const i of IDIOMAS) {
     return `  <entry>\n    <title>${esc(titulo)}</title>\n    <id>${ID_FEED}/${i}/${idsFeed[n]}</id>\n    <link rel="alternate" type="text/html" href="${esc(enlace)}" />\n    <updated>${x.fecha}T00:00:00Z</updated>\n    <summary>${esc(x.texto[i])}</summary>\n  </entry>\n`;
   });
   const [titulo, descripcion] = FIJAS.novedades[i];
-  mkdirSync(`dist/${prefijo(i)}novedades`, { recursive: true });
-  writeFileSync(
-    `dist/${prefijo(i)}novedades/feed.xml`,
-    `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${i}">\n  <title>${esc(titulo)}</title>\n  <subtitle>${esc(descripcion)}</subtitle>\n  <id>${ID_FEED}/${i}</id>\n  <link rel="self" type="application/atom+xml" href="${feedDe(i)}" />\n  <link rel="alternate" type="text/html" hreflang="${i}" href="${urlDe(i, 'novedades')}" />\n  <updated>${FECHA_FIJA.novedades}T00:00:00Z</updated>\n  <author>\n    <name>Galivelop</name>\n    <uri>${SITIO}/</uri>\n  </author>\n${entradasFeed.join('')}</feed>\n`,
-  );
+  const feed = `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${i}">\n  <title>${esc(titulo)}</title>\n  <subtitle>${esc(descripcion)}</subtitle>\n  <id>${ID_FEED}/${i}</id>\n  <link rel="self" type="application/atom+xml" href="${feedDe(i)}" />\n  <link rel="alternate" type="text/html" hreflang="${i}" href="${urlDe(i, 'novedades')}" />\n  <updated>${FECHA_FIJA.novedades}T00:00:00Z</updated>\n  <author>\n    <name>Galivelop</name>\n    <uri>${SITIO}/</uri>\n  </author>\n${entradasFeed.join('')}</feed>\n`;
+  // En la dirección nueva y también en la antigua: un lector de feeds no sigue un meta refresh.
+  for (const dir of new Set([direccion(i, 'novedades'), `${prefijo(i)}novedades/`])) {
+    mkdirSync(`dist/${dir}`, { recursive: true });
+    writeFileSync(`dist/${dir}feed.xml`, feed);
+  }
 }
 writeFileSync(`dist/${INDEXNOW_CLAVE}.txt`, INDEXNOW_CLAVE);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITIO}/sitemap.xml\n`);

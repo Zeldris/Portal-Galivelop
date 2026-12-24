@@ -300,7 +300,7 @@ async function sinJs(navegador) {
 
 async function impresion(navegador) {
   mkdirSync(PDF_DIR, { recursive: true });
-  const rutas = ['/', '/proyectos/tarkor/', '/aviso-legal/', '/gl/proyectos/tarkor/'];
+  const rutas = ['/', '/proyectos/tarkor/', '/aviso-legal/', '/gl/proxectos/tarkor/'];
   for (const tema of ['claro', 'oscuro']) {
     const ctx = await navegador.newContext({ viewport: { width: 1280, height: 800 } });
     await ctx.addInitScript((t) => localStorage.setItem('galivelop.tema', t), tema);

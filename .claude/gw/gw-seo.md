@@ -15,4 +15,9 @@ Rules: «Rutas y SEO» de REVIEW.md; «SEO» de docs/desarrollo.md; fuentes en d
   `duplicate-title` y `duplicate-description` con `equipo/`: es una redirección con `noindex` y la canónica en el destino.
 - Avisos aceptados (2026-11-05): `parity-same-title` en aviso-legal, equipo y los dos perfiles, es y gl. En gallego
   «Aviso legal» y «Equipo» se escriben igual, y los nombres no se traducen.
+- Avisos aceptados (2026-12-24): en las páginas de paso de las direcciones antiguas en gallego e inglés
+  (`gl/proyectos/…`, `en/diario/…`, las que llevan `location.replace`), `canonical-not-self`, `h1-missing`,
+  `duplicate-title` y `duplicate-description` con su destino, y `title-long`, `description-long` y
+  `og-image-size-missing` heredados de él: son redirecciones con la canónica en el destino, sin
+  `noindex` a propósito para que el buscador las siga.
 - Pendiente de la persona: la política de rastreadores de IA en `robots.txt` (hoy `Allow: /` para todos).

@@ -245,6 +245,7 @@ Una ruta nueva toca siempre los mismos sitios; al hacer `/productos` se olvidaro
   desplazable (`overflow-x: auto`) necesita `minmax(0, 1fr)` o `min-width: 0` en la columna.**
 - Claves en `src/i18n/textos.ts` en los tres idiomas; un componente que usan dos páginas, en `src/components/`.
 - Si cambia la portada, también las metas de `index.html` y el README.
+- Su nombre en gallego y en inglés, en `RUTAS_TRADUCIDAS` de `src/rutas.ts` (ver «SEO», direcciones).
 
 `src/rutas.test.ts` comprueba que cada ruta fija de `App.tsx` está en `FIJAS` y en `PAGINAS`.
 
@@ -539,6 +540,17 @@ HTML por ruta e idioma (con `hreflang`) (portada, cada proyecto, equipo, cada mi
 vista previa, con su texto en HTML para buscadores sin JavaScript y datos
 estructurados schema.org, y genera `sitemap.xml`, `robots.txt`, `llms.txt` y el archivo de la clave de IndexNow. Una
 ruta nueva se añade en ese script. La dirección del portal y la clave están en [`scripts/sitio.mjs`](../scripts/sitio.mjs).
+
+- **Direcciones por idioma:** las palabras de la ruta van traducidas (`/en/projects/`, `/gl/proxectos/`); los slugs de
+  contenido, los archivos de `public/` y el castellano no cambian. Dentro del código (`pg.ruta`, `FIJAS`, `App.tsx`) la
+  ruta es siempre la castellana: solo se traduce al escribir una dirección, con `rutaPublica` de
+  [`src/rutas.ts`](../src/rutas.ts) (en el generador, `urlDe` y `hrefDe`; no se monta ninguna a mano). Una ruta nueva se
+  añade a `RUTAS_TRADUCIDAS`.
+- **Páginas de paso:** donde estuvo una dirección de gallego o inglés (`<prefijo><ruta castellana>/`) queda una página
+  mínima con la canónica y la tarjeta del destino, un guion que lleva a la nueva conservando `?…` y `#…` y, sin
+  JavaScript, un meta refresh de 0 s (en `<noscript>`). Sin `noindex` y fuera del sitemap; se quedan siempre.
+  `/gl/novedades/feed.xml` y `/en/novedades/feed.xml` se siguen generando, iguales que los nuevos. IndexNow avisa
+  también de las direcciones que salen del sitemap y siguen respondiendo.
 
 - **`lastmod`:** el `actualizado` del proyecto o del muro; en las demás páginas, la fecha del último commit de los
   datos de su contenido principal (`equipo.json`, `marca.ts`…; no `textos.ts`, que es de todas las páginas). Sin historia completa de git se omite: por eso `pages.yml` clona con
