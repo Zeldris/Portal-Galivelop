@@ -4,6 +4,8 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 ## Pendiente
 
+- **Hito 1.12 de toVeriAI, por decidir por la persona (visto el 2026-12-10):** su repo lo marca pendiente con dos tareas hechas; la ficha dice
+  `pendiente`. Decidir si pasa a en curso.
 - **Leves de la revisión de la retro (1b34b0e, 2026-12-24):** (1) `checkWrapper` espera la plaza de CPU sin tope, con el candado del
   check cogido, y el aviso de espera solo sale en el registro: es lo buscado (hacer cola), como en los otros repos; quién la tiene, `gvrun status`.
   (2) `src/pruebas-contenido.test.ts` no detecta una prueba que llegue al contenido por una página (`../paginas`) o con `readFile` de
