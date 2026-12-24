@@ -1,6 +1,6 @@
 import { createElement, use, type ComponentType } from 'react';
 import { cargarFicha } from './data/proyectos';
-import { paginaDeSegmentos } from './rutas';
+import { paginaDeSegmentos, rutaInterna } from './rutas';
 import { leerAncla } from './utils/ancla';
 
 // Todas las páginas (la portada incluida) van en su propio chunk. Los import() viven aquí, en un mapa compartido, para que
@@ -94,13 +94,14 @@ export const Proyecto = perezosa('Proyecto');
 export const Proyectos = perezosa('Proyectos');
 export const Unirse = perezosa('Unirse');
 
-/** Partes de la ruta sin la base de Vite ni el prefijo de idioma (`/gl`, `/en`). */
+/** Partes de la ruta interna (castellana) de una dirección, sin la base de Vite ni el prefijo de idioma (`/gl`, `/en`). */
 function partesDeRuta(pathname: string): string[] {
   const base = import.meta.env.BASE_URL;
   const resto = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
   const partes = resto.split('/').filter(Boolean);
-  if (partes[0] === 'gl' || partes[0] === 'en') partes.shift();
-  return partes;
+  const [prefijo] = partes;
+  if (prefijo !== 'gl' && prefijo !== 'en') return partes;
+  return rutaInterna(prefijo, partes.slice(1).join('/')).split('/').filter(Boolean);
 }
 
 function slugDeRuta(pathname: string): string | undefined {
