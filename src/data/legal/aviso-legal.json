@@ -1,7 +1,7 @@
 {
   "slug": "aviso-legal",
   "orden": 1,
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-26",
   "titulo": {
     "es": "Aviso legal",
     "gl": "Aviso legal",
@@ -111,9 +111,9 @@
           "en": "The portal’s code is free software under the MIT licence: you may use, copy and modify it as long as you keep the copyright notice and the licence. Each project’s code is governed by the licence in its own repository."
         },
         {
-          "es": "Los textos del portal y las imágenes creadas por Galivelop se publican con licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0): puedes compartirlos y adaptarlos, también con fines comerciales, citando a «Galivelop» con un enlace al portal e indicando si hiciste cambios.",
-          "gl": "Os textos do portal e as imaxes creadas por Galivelop publícanse con licenza Creative Commons Recoñecemento 4.0 Internacional (CC BY 4.0): podes compartilos e adaptalos, tamén con fins comerciais, citando a «Galivelop» cunha ligazón ao portal e indicando se fixeches cambios.",
-          "en": "The portal’s texts and the images created by Galivelop are published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): you may share and adapt them, including for commercial purposes, by crediting “Galivelop” with a link to the portal and stating whether you made changes."
+          "es": "Los textos del portal y las imágenes, los vídeos y los sonidos creados por Galivelop se publican con licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0): puedes compartirlos y adaptarlos, también con fines comerciales, citando a «Galivelop» con un enlace al portal e indicando si hiciste cambios.",
+          "gl": "Os textos do portal e as imaxes, os vídeos e os sons creados por Galivelop publícanse con licenza Creative Commons Recoñecemento 4.0 Internacional (CC BY 4.0): podes compartilos e adaptalos, tamén con fins comerciais, citando a «Galivelop» cunha ligazón ao portal e indicando se fixeches cambios.",
+          "en": "The portal’s texts and the images, videos and sounds created by Galivelop are published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): you may share and adapt them, including for commercial purposes, by crediting “Galivelop” with a link to the portal and stating whether you made changes."
         },
         {
           "es": "Los datos del catálogo de Model Atlas que enseña el portal son una excepción: tienen licencia Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0), que no permite usarlos con fines comerciales y pide compartir las versiones adaptadas con la misma licencia.",
@@ -136,6 +136,11 @@
           "es": "los nombres, logotipos e imágenes de cada proyecto, que son de sus titulares (los de toVeriAI, de su equipo);",
           "gl": "os nomes, logotipos e imaxes de cada proxecto, que son dos seus titulares (os de toVeriAI, do seu equipo);",
           "en": "each project’s names, logos and images, which belong to their owners (toVeriAI’s, to its team);"
+        },
+        {
+          "es": "el material de terceros que nombran los créditos de un vídeo o un sonido, que conserva su propia licencia;",
+          "gl": "o material de terceiros que nomean os créditos dun vídeo ou dun son, que conserva a súa propia licenza;",
+          "en": "third-party material named in the credits of a video or sound, which keeps its own licence;"
         },
         {
           "es": "las fotografías de las personas del equipo;",

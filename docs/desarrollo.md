@@ -328,7 +328,7 @@ resalta cada sección: el lector flotante (`src/components/Lector.tsx`).
   `src/data/tarea-semanal.test.ts`). La privacidad describe lo que hace el portal: si se añade analítica, un
   formulario con servidor, fuentes o scripts de otro sitio, o un dato nuevo en `localStorage`, se actualiza antes.
 - **Titular y repositorio**, en `src/data/marca.ts` (`titular`, `repositorio`). Licencias: código MIT (`LICENSE`),
-  textos e imágenes propias CC BY 4.0, con las excepciones del aviso legal.
+  textos, imágenes, vídeos y sonidos propios CC BY 4.0, con las excepciones del aviso legal.
 - **El pie** (`src/components/Pie.tsx`) va en columnas: marca y redes, Taller (los proyectos), Galivelop,
   Participa y Legal (los textos de `src/data/legal/`, por `orden`); debajo, el titular y las licencias.
 
