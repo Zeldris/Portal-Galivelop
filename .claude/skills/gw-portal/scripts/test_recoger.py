@@ -302,5 +302,30 @@ class Medios(unittest.TestCase):
             ("2026-01-04", "content/c/03-tres", True)])
 
 
+
+class Faltas(unittest.TestCase):
+    def test_version_hablada(self):
+        for frase, v in (("la cero punto catorce punto cero: las demás", (0, 14, 0)), ("la uno punto seis, del", (1, 6)),
+                         ("el hito cero punto tres", (0, 3)), ("hay nueve facciones", None), ("", None)):
+            self.assertEqual(recoger.version_hablada(frase), v, frase)
+
+    def test_iconos_y_lecturas_atrasadas(self):
+        with tempfile.TemporaryDirectory() as t:
+            datos = Path(t) / "src/data"
+            (datos / "proyectos").mkdir(parents=True)
+            (datos / "guiones").mkdir()
+            (datos / "proximamente.json").write_text(json.dumps(
+                [{"slug": "sin"}, {"slug": "con", "iconoPropio": "x.svg"}]), encoding="utf-8")
+            for slug, fase, dicha in (("vieja", "v0.15.0", "la cero punto catorce punto cero"),
+                                      ("corta", "v0.3.0", "la cero punto tres"), ("al-dia", "v1.6.0", "la uno punto seis"),
+                                      ("sin-version", "Alpha", "el hito cero punto tres")):
+                (datos / "proyectos" / f"{slug}.json").write_text(json.dumps({"fase": {"es": fase}}), encoding="utf-8")
+                (datos / "guiones" / f"{slug}.json").write_text(json.dumps(
+                    {"trozos": [{"seccion": "avance", "es": "la nueve punto nueve"}, {"seccion": "vistazo", "es": dicha}]}),
+                    encoding="utf-8")
+            self.assertEqual(recoger.faltas(t), ["sin: sin icono propio en «próximamente»",
+                                                 "vieja: su lectura dice la 0.14.0 y la ficha, la 0.15.0"])
+
+
 if __name__ == "__main__":
     unittest.main()

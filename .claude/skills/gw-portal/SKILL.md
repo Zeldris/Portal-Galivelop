@@ -78,7 +78,8 @@ Se elige por lo que diga la persona o el prompt; sin indicación, **informe**.
      `guion.json`, como `pendiente-models/`) y la de «pasa a ficha» lleva además sus pedidos (5b); se publica cuando
      llegan portada, `-mini` y OG y la persona lo confirma. Una ficha adelantada se relee en cada pasada. En semanal,
      solo se apunta el veredicto en «Para la próxima publicación».
-   - **Faltas de lo existente**: de cada ficha y cada «próximamente», comprueba qué piezas de la lista le faltan (icono
+   - **Faltas de lo existente**: `recoger.py --faltas` lista los iconos y las lecturas atrasadas; compáralo con
+     `gvsd list --from portal-galivelop`. Además, de cada ficha y cada «próximamente», comprueba qué piezas de la lista le faltan (icono
      propio, guion sin audio, acento sin confirmar o sin contraste, enlace al código) y
      lístalas en «Pedidos pendientes».
    - lo que pediría tocar código del portal (un campo o una sección nueva, un `.ts`, un componente): no se hace aquí.

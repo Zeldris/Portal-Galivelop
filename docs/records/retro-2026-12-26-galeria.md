@@ -3,7 +3,7 @@
 Rama `claude/galeria-medios`, commits 021587d5..93c38ee7 (4; 49 archivos, +1400/−84). Incluye la medida de
 `gw-opt-tokens`.
 
-**Estado:** aprobada (la persona, 2026-12-26: «si»). P2 aplicada; P1 aprobada para después de `main`.
+**Estado:** aprobada (la persona, 2026-12-26: «si»). P2 aplicada; P1 aplicada tras publicar (`recoger.py --faltas`).
 
 ## Medida (gw-opt-tokens)
 

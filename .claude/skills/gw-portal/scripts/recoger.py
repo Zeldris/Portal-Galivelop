@@ -359,6 +359,45 @@ def informe_repo(nombre, visibilidad, cfg, clones):
     return r
 
 
+UNIDADES = ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete "
+            "dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete "
+            "veintiocho veintinueve").split()
+NUMERO = "(?:" + "|".join(sorted(UNIDADES, key=len, reverse=True)) + ")"
+HABLADA = re.compile(rf"\b{NUMERO}(?: punto {NUMERO}\b)+")
+
+
+def version_hablada(texto_es):
+    """La primera versión dicha con palabras: «la cero punto catorce punto cero» → (0, 14, 0); None si no hay."""
+    m = HABLADA.search(texto_es or "")
+    return tuple(UNIDADES.index(p) for p in m.group().split(" punto ")) if m else None
+
+
+def faltas(raiz=PORTAL):
+    """Piezas que el portal necesita y nadie ha pedido aún, o que se pidieron y no han llegado: entradas de «próximamente»
+    sin icono propio y lecturas cuyo `vistazo` dice otra versión que la fase de su ficha."""
+    datos, out = Path(raiz) / "src" / "data", []
+    for p in json.loads((datos / "proximamente.json").read_text(encoding="utf-8")):
+        if not p.get("iconoPropio"):
+            out.append(f"{p['slug']}: sin icono propio en «próximamente»")
+    for ruta in sorted((datos / "proyectos").glob("*.json")):
+        guion = datos / "guiones" / ruta.name
+        fase = re.search(r"\bv(\d+(?:\.\d+)+)", (json.loads(ruta.read_text(encoding="utf-8")).get("fase") or {}).get("es", ""))
+        if not fase or not guion.exists():
+            continue
+        trozos = json.loads(guion.read_text(encoding="utf-8")).get("trozos", [])
+        dicha = next((v for v in (version_hablada(t.get("es")) for t in trozos if t.get("seccion") == "vistazo") if v), None)
+        escrita = tuple(map(int, fase.group(1).split(".")))
+        # Se comparan solo las cifras que dan las dos: «cero punto tres» vale para la v0.3.0.
+        if dicha and any(a != b for a, b in zip(dicha, escrita)):
+            out.append(f"{ruta.stem}: su lectura dice la {'.'.join(map(str, dicha))} y la ficha, la {fase.group(1)}")
+    return out
+
+
+def texto_faltas(lista):
+    return "\n".join(["## Piezas que faltan en el portal (mira en `gvsd list --from portal-galivelop` si ya están pedidas)"]
+                     + ([f"- {f}" for f in lista] or ["- (ninguna)"]))
+
+
 def texto(informes, perdidos):
     out = []
     for r in informes:
@@ -413,18 +452,24 @@ def texto(informes, perdidos):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--repos", required=True, help="salida de list_repos en JSON")
+    p.add_argument("--repos", help="salida de list_repos en JSON")
+    p.add_argument("--faltas", action="store_true", help="solo las piezas que faltan en el portal, sin mirar repos")
     p.add_argument("--clones", default="/home/user", help="carpeta con los clones de los repos")
     p.add_argument("--fuentes", default=str(FUENTES))
     p.add_argument("--json", action="store_true", help="salida en JSON en vez de texto")
     a = p.parse_args(argv)
+    if a.faltas:
+        print(json.dumps(faltas(), ensure_ascii=False, indent=1) if a.json else texto_faltas(faltas()))
+        return 0
+    if not a.repos:
+        p.error("falta --repos (o usa --faltas)")
     listados = json.loads(Path(a.repos).read_text(encoding="utf-8"))
     listados = listados.get("repos", listados) if isinstance(listados, dict) else listados
     titular, extras, repos = cargar_fuentes(a.fuentes)
     elegidos, perdidos = clasificar(listados, titular, extras, repos)
     informes = [informe_repo(n, v, c, a.clones) for n, v, c in elegidos]
-    print(json.dumps({"repos": informes, "perdidos": perdidos}, ensure_ascii=False, indent=1) if a.json
-          else texto(informes, perdidos))
+    print(json.dumps({"repos": informes, "perdidos": perdidos, "faltas": faltas()}, ensure_ascii=False, indent=1) if a.json
+          else texto(informes, perdidos) + "\n\n" + texto_faltas(faltas()))
     return 0
 
 

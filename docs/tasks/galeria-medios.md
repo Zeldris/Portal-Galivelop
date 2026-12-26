@@ -84,3 +84,8 @@ No se publica antes: los diez dibujos del icono de Reputación (Discord, 4 de en
 CC BY 4.0 para los creados por Galivelop (la persona, 2026-12-26). Aplicado con su sí en `aviso-legal.json`,
 `terminos.json` y `README.md`, con una excepción nueva: el material de terceros que nombran los créditos conserva su
 propia licencia. El pie sigue diciendo «Textos e imágenes propias». Los vídeos de YouTube, con las condiciones de allí.
+
+## Decidido el 2026-12-26 (la persona)
+
+Los vídeos «demo de barras» y comercial de Workflow, no: son viejos. Acentos de Music y Video Generator, confirmados. El
+pedido de tarjetas P-fgrn36, retirado.
