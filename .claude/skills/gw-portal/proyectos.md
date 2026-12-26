@@ -121,7 +121,7 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 Lista por destino, la misma que en `SKILL.md` («Lo que necesita cada destino»). Imágenes: filas de la sección de proyectos nuevos de `docs/marca.md` (la H en 2026-11-27) y pedido en `docs/records/pedido-generador-<fecha>.md`; voz: `docs/records/pedido-voces-<fecha>.md`. Un pedido nace sin «entregado»: se anota en `marca.md` cuando llegue.
 
 - **ficha**: `src/data/proyectos/<slug>.json` (es, gl, en), `acento` con contraste 4,5:1 (`estiloAcento`), portada, `-mini`, OG e icono, guion de lectura, `fuentes.json`, esta sección, enlace al código si el repo es público, README e inicio si lo enumeran.
-- **proximamente**: entrada en `proximamente.json` con acento, `iconoPropio`, `imagen` (`proxima.webp` 720×405), `fases` y `siguiente`.
+- **proximamente**: entrada en `proximamente.json` con acento, `iconoPropio`, `fases` y `siguiente`. Sin imagen: la tarjeta no la pinta, no se pide.
 - **ignorar**: `fuentes.json` con su motivo.
 
 ## Vídeos y sonidos (campos `videos` y `sonidos` de una ficha)
@@ -129,6 +129,7 @@ Lista por destino, la misma que en `SKILL.md` («Lo que necesita cada destino»)
 El informe lista en «vídeos y audios que no están en el portal» las piezas de los repos con `medios` en `fuentes.json`: las que ninguna ficha ni `src/data/canal.ts` cita en `origen` (`<repo>:<carpeta>`). Lo que un repo deja fuera de git (la presentación del canal, «It drew a coin») no sale: se pregunta a la persona. Una pieza entra solo si se cumple todo:
 
 - **La persona la aprobó** (su hoja, `docs/questions.md` o `docs/records/escuchas.jsonl` de su repo lo dicen, con la pregunta o la fecha). «Sin publicar» o «propuesta» no es un sí.
+- **No está descartada.** La persona descartó el 2026-12-26, por viejas, «demo de barras» (`galivelop-terminal/2026-12-22/02-demo-barras`) y el vídeo comercial de Workflow (`galivelop-workflow/2026-12-22/01-video-comercial`), de `galivelop-video-generator`: no se vuelven a proponer.
 - **Su fecha ha llegado**: si acompaña a una publicación programada, o la adelanta, espera a ese día. Hoy esperan los dibujos del icono de Reputación (2027-01-04), «It drew a coin» (2027-01-12) y, por «Grito mi nombre» (2027-01-14), los gritos de los orcos y la pieza de música P-ghffwg.
 - **Lleva su crédito** en `creditos`, tal como lo pide la licencia de cada muestra, y no enseña a clientes ni nada privado.
 - **Cabe**: vídeo de 60 s y 10 MB como mucho (H.264, AAC, `faststart`), audio MP3 de 3 MB; lo mayor va a YouTube y aquí su portada con enlace. Nunca el reproductor incrustado (política de privacidad).

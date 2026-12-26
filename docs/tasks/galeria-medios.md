@@ -78,3 +78,19 @@ vídeo servido aquí; 3 MB por audio. Lo que no quepa va a YouTube.
 
 No se publica antes: los diez dibujos del icono de Reputación (Discord, 4 de enero de 2027) ni «It drew a coin»
 (12 de enero de 2027).
+
+## Licencia de los vídeos y sonidos
+
+La persona decidió el 2026-12-26 que los vídeos y sonidos de la web salgan con CC BY 4.0. Los textos legales son suyos:
+esto es una **propuesta, sin aplicar** hasta su sí. Los vídeos de la presentación siguen en YouTube, con sus condiciones.
+
+- `aviso-legal.json`, segundo párrafo de «Licencias», donde dice «Los textos del portal y las imágenes creadas por
+  Galivelop se publican…»:
+  - es: «Los textos del portal y las imágenes, los vídeos y los sonidos creados por Galivelop se publican…»
+  - gl: «Os textos do portal e as imaxes, os vídeos e os sons creados por Galivelop publícanse…»
+  - en: «The portal’s texts and the images, videos and sounds created by Galivelop are published…»
+- `aviso-legal.json`, una excepción más en la lista:
+  - es: «el material de terceros que nombran los créditos de un vídeo o un sonido, que conserva su propia licencia;»
+  - gl: «o material de terceiros que nomean os créditos dun vídeo ou dun son, que conserva a súa propia licenza;»
+  - en: «third-party material named in the credits of a video or sound, which keeps its own licence;»
+- `terminos.json` y `README.md`: el mismo añadido donde dicen «textos e imágenes».

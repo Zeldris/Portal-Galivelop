@@ -128,7 +128,7 @@ Para no dejar nada sin pedir (detalle de cada punto en [`proyectos.md`](proyecto
 - **ficha**: JSON en es/gl/en; `acento` con contraste 4,5:1; portada, `-mini`, OG e icono (filas de `docs/marca.md`);
   guion de lectura y su pedido de voz; entrada en `fuentes.json` y sección en `proyectos.md`; enlace al código si el
   repo es público; apartado en README e inicio si lo enumeran; páginas estáticas y sitemap (`npm run build`).
-- **próximamente**: entrada con acento, icono propio, imagen de tarjeta (`proxima.webp`), `fases` y `siguiente`.
+- **próximamente**: entrada con acento, icono propio, `fases` y `siguiente`. Sin imagen: la tarjeta no la pinta, no se pide.
 - **ignorar**: motivo en `fuentes.json`.
 
 ## Fuera de las fichas

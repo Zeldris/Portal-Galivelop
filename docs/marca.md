@@ -565,12 +565,13 @@ puede servir de partida.
 | 78  | **OG de Galivelop Share Dealer** (q2118, entregado 2026-12-23)            | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-shared-dealer/og-base.png` y `node tools/og/traducir.mjs galivelop-shared-dealer --es` | La portada                 | El faro con su banderín, a la derecha, y la botella con el mensaje junto a una boya (grabado) |
 | 79  | **Portada de Galivelop Marketplace** (q2121, entregado 2026-12-23) | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#1a85c8` | `public/proyectos/galivelop-marketplace/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | La tarjeta (q2069) | El muelle de su tarjeta, más grande, a la derecha, con cajas selladas y una balanza, junto a una baliza con el banderín en el acento (grabado sobre el mar q1670; sin texto) |
 | 80  | **OG de Galivelop Marketplace** (q2122, entregado 2026-12-23) | 1200×630, tercio izquierdo de agua tranquila | `tools/og/fuentes/galivelop-marketplace/og-base.png` y `node tools/og/traducir.mjs galivelop-marketplace --es` | La portada | La baliza con su banderín, a la derecha, y las cajas selladas con la balanza al pie (grabado) |
-| 81  | **Tarjeta de Galivelop Music Generator** (pedida 2026-12-26) | Igual que la 42; acento `#9b3b75` (ciruela, provisional) | `public/proyectos/galivelop-music-generator/proxima.webp` e `imagen` de su entrada | Ciruela plano con isobatas | Una campana de boya sobre el mar en calma, con ondas en el agua que salen de ella, y el banderín en el acento (grabado) |
-| 82  | **Tarjeta de Galivelop Video Generator** (pedida 2026-12-26) | Igual que la 42; acento `#798131` (oliva, provisional) | `public/proyectos/galivelop-video-generator/proxima.webp` e `imagen` de su entrada | Oliva plano con isobatas | Una linterna de proyección antigua en la punta de un muelle, con su haz sobre el agua, y el banderín en el acento (grabado) |
+| 81  | **Tarjeta de Galivelop Music Generator** (retirada 2026-12-26) | Igual que la 42; acento `#9b3b75` (ciruela) | `public/proyectos/galivelop-music-generator/proxima.webp` e `imagen` de su entrada | Ciruela plano con isobatas | Una campana de boya sobre el mar en calma, con ondas en el agua que salen de ella, y el banderín en el acento (grabado) |
+| 82  | **Tarjeta de Galivelop Video Generator** (retirada 2026-12-26) | Igual que la 42; acento `#798131` (oliva) | `public/proyectos/galivelop-video-generator/proxima.webp` e `imagen` de su entrada | Oliva plano con isobatas | Una linterna de proyección antigua en la punta de un muelle, con su haz sobre el agua, y el banderín en el acento (grabado) |
 
-Filas 81-82 (2026-12-26): Music Generator y Video Generator entran en próximamente (la persona, 2026-12-26). Pedido:
-`docs/records/pedido-generador-2026-12-26.md` (**P-fgrn36**). Sus repos no tienen acento ni marca: `#9b3b75` y `#798131` los eligió el
-portal por distancia a los demás acentos y son provisionales. Sus iconos son de lucide (`music`, `video`) hasta tener el suyo.
+Filas 81-82 (2026-12-26): Music Generator y Video Generator entran en próximamente (la persona, 2026-12-26). Pedido
+retirado el mismo día (**P-fgrn36**, `docs/records/pedido-generador-2026-12-26.md`): la tarjeta de «Próximamente» ya no pinta
+imagen. Sus repos no tienen acento ni marca: `#9b3b75` y `#798131` los eligió el portal por distancia a los demás acentos y la
+persona los confirmó (2026-12-26). Sus iconos son de lucide (`music`, `video`) hasta tener el suyo.
 
 Filas 77-78 (2026-12-20): Galivelop Share Dealer pasa de próximamente a ficha (la persona, 2026-12-20). Ficha y guion
 integrados el 2026-12-24 con las filas 77-80 (y los de Marketplace). Pedido:

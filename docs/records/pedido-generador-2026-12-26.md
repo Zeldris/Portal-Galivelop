@@ -1,6 +1,7 @@
 # Pedido al generador: tarjetas de Music Generator y Video Generator (2026-12-26)
 
-Enviado por gvsd como **P-fgrn36** (2026-12-26).
+Enviado por gvsd como **P-fgrn36** (2026-12-26) y **retirado** el mismo día con el sí de la persona: la tarjeta de «Próximamente» ya no
+pinta imagen. No hay nada que entregar.
 
 Texto para el generador (`Zeldris/galivelop-image-generator`); desde el portal no se modifica ese repo. Son las filas 81 y
 82 de `docs/marca.md`. Los dos proyectos entran en «Próximamente».
