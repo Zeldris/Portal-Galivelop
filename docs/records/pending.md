@@ -214,3 +214,6 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
   (3) `scripts/paginas-estaticas.mjs` (~506): la lista estática de próximamente no pinta el enlace `codigo` (sin JS no se ve el repo de ADE).
 - Prueba intermitente (2026-12-19): «cabecera: a ancho de escritorio, el menú abierto no oculta el lector» (front/tests/portal.spec.ts:188, chromium-escritorio) falló una vez en el pre-push de 1938d95 y pasó al repetir, sin cambios de código; mirar si depende de un tiempo de espera.
 - `scripts/monogramas.py` (2026-12-22): vuelve a crear los monogramas de Developer y Evaluator, retirados en c2494b7; siguen en su lista `PROYECTOS` y en `hoja.svg`. Decidir si salen de la lista; mientras, borrar esos dos SVG tras ejecutarlo.
+- **Galería con vídeos y sonido (revisión 2026-12-26, `claude/galeria-medios`; leves):**
+  (1) Las pestañas (teclado, cambio) y la pausa mutua con la lectura se probaron en navegador, sin test que lo repita: un caso en `front/tests/`.
+  (2) `public/proyectos/galivelop-voice-generator/sonidos/lectora-*.mp3` son copia de `public/audio/<idioma>/galivelop-voice-generator/01-cabecera.mp3`: si se regraba esa cabecera, volver a copiarlos y su transcripción.

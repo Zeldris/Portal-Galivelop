@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PRESENTACION } from './canal';
 import { MARCA, PORTADA_ESTADO } from './marca';
 
 // Los enlaces de la marca viven en marca.ts; las páginas estáticas (JSON-LD) y el README repite a mano los suyos. Un cambio
@@ -9,6 +10,13 @@ const leer = (ruta: string) => readFileSync(new URL(`../../${ruta}`, import.meta
 describe('enlaces de la marca', () => {
   it('la invitación de Discord es un enlace discord.gg', () => {
     expect(MARCA.discord).toMatch(/^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/);
+  });
+
+  it('el vídeo de presentación de cada idioma tiene su portada en public/ y abre en youtu.be', () => {
+    for (const v of Object.values(PRESENTACION)) {
+      expect(existsSync(`public/${v.portada.src}`), v.portada.src).toBe(true);
+      expect(v.youtube).toMatch(/^https:\/\/youtu\.be\/[\w-]{11}$/);
+    }
   });
 
   it('el JSON-LD de las páginas estáticas usa los de marca.ts', () => {

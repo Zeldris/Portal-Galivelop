@@ -1,6 +1,5 @@
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PRESENTACION } from '../data/canal';
 import type { Idioma, Imagen, Sonido, Video } from '../data/tipos';
 import { ProveedorIdioma } from '../i18n/Idioma';
 import { textos } from '../i18n/textos';
@@ -113,10 +112,8 @@ describe('solo suena una cosa a la vez', () => {
   });
 });
 
-describe('presentación del inicio', () => {
-  it('en gallego va la de castellano; las duraciones se escriben en minutos', () => {
-    expect(PRESENTACION.gl).toBe(PRESENTACION.es);
-    expect(reloj(PRESENTACION.es.duracion)).toBe('1:20');
-    expect(reloj(PRESENTACION.en.duracion)).toBe('1:21');
+describe('reloj', () => {
+  it('escribe los segundos en minutos, redondeados y con dos cifras', () => {
+    expect([9, 59.6, 80, 81].map(reloj)).toEqual(['0:09', '1:00', '1:20', '1:21']);
   });
 });
