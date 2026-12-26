@@ -9,6 +9,7 @@ import { ANCHO_ESTADO, MARCA, MEDIA_CUADRADA, PORTADA_ESTADO, SIZES_CABECERA, SI
 import { muroVisible } from '../src/data/muro-umbral.ts';
 import { etiquetaDescarga } from '../src/data/descargas.ts';
 import { TIPOS } from '../src/data/tipos.ts';
+import { PRESENTACION } from '../src/data/canal.ts';
 import { LICENCIA_DATOS, RUTA_ATLAS, TEXTO_ATLAS, tablasDelAtlas } from '../src/data/atlas.ts';
 import { textos } from '../src/i18n/textos.ts';
 import { agruparPorMes, delDiario } from '../src/data/diario-indice.ts';
@@ -249,7 +250,7 @@ if (hayMuro) {
 // textos de todas las páginas: con ellos, cualquier cambio movería todas las fechas a la vez.
 const D = 'src/data/';
 const FECHA_FIJA = {
-  '': masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`, `${D}lineas.ts`, `${D}marca.ts`), ...proyectos.map((p) => p.actualizado)),
+  '': masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`, `${D}lineas.ts`, `${D}marca.ts`, `${D}canal.ts`), ...proyectos.map((p) => p.actualizado)),
   proyectos: masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`), ...proyectos.map((p) => p.actualizado)),
   equipo: fechaGit(`${D}equipo.json`, `${D}proyectos`),
   descargas: masReciente(...proyectos.filter((p) => p.descargas).map((p) => p.actualizado)),
@@ -357,7 +358,7 @@ for (const idioma of IDIOMAS) {
   }
 }
 
-const ORG = { '@type': 'Organization', name: 'Galivelop', url: `${SITIO}/`, logo: `${SITIO}/marca/gv-logo-512.png`, email: 'alvarogarciagrana@gmail.com', sameAs: ['https://discord.gg/4pEBPb8YNr', 'https://github.com/Zeldris'] };
+const ORG = { '@type': 'Organization', name: 'Galivelop', url: `${SITIO}/`, logo: `${SITIO}/marca/gv-logo-512.png`, email: 'alvarogarciagrana@gmail.com', sameAs: ['https://discord.gg/4pEBPb8YNr', 'https://github.com/Zeldris', 'https://www.youtube.com/@Galivelop'] };
 // Tipo de schema.org de cada proyecto y sus datos propios (plataforma, categoría): van por proyecto, no por tipo.
 const TIPO = {
   tarkor: { '@type': 'VideoGame', genre: 'RPG', gamePlatform: ['Windows', 'Linux', 'Steam Deck'] },
@@ -399,6 +400,10 @@ const leerIcono = (archivo) => {
 };
 const ICONO_DISCORD = leerIcono('IconoDiscord.tsx');
 const ICONO_GITHUB = leerIcono('IconoGitHub.tsx');
+// El de YouTube es un trazo de la tabla de src/components/IconoRed.tsx.
+const TRAZO_YOUTUBE = readFileSync('src/components/IconoRed.tsx', 'utf8').match(/youtube:\s*'(M[^']+)'/)?.[1];
+if (!TRAZO_YOUTUBE) throw new Error('paginas-estaticas: no se encontró el trazo de YouTube en src/components/IconoRed.tsx');
+const ICONO_YOUTUBE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${TRAZO_YOUTUBE}"/></svg>`;
 
 function cabecera(i, ruta) {
   // Como src/components/MenuProyectos.tsx: por tipo, en columnas y, con muchos proyectos, sin miniaturas.
@@ -434,6 +439,7 @@ function pie(i) {
   return `<footer class="pie" data-estatico><img class="pie-rosa" src="${BASE_404}marca/rosa-vientos.webp" alt="" width="280" height="280" loading="lazy" /><div class="contenedor pie-rejilla"><div class="pie-marca">${LOGO(30)}<p>${esc(T(i, 'pie.hecho'))}</p><div class="pie-redes">`
     + externo(MARCA.discord, 'Discord', ICONO_DISCORD)
     + externo(MARCA.github, 'GitHub', ICONO_GITHUB)
+    + externo(MARCA.youtube, 'YouTube', ICONO_YOUTUBE)
     + `<a href="mailto:${MARCA.correo}" aria-label="${MARCA.correo}" title="${MARCA.correo}">${ICONOS.correo}</a></div></div>`
     + columna('pie-taller', T(i, 'nav.taller'), proyectos.map((p) => enlace(hrefDe(i, `proyectos/${p.slug}`), p.nombre)))
     + columna('pie-galivelop', 'Galivelop', [
@@ -615,7 +621,11 @@ function cuerpo(pg) {
   }
   // Portada: el bloque celeste con sus isobatas, como src/pages/Inicio.tsx, fuera de lo oculto (ver la ficha, abajo).
   if (pg.ruta === '') {
-    return `<main id="contenido"><section class="hero" data-guion="cabecera" data-cabecera-estatica><img class="hero-fondo" src="${BASE_404}marca/isobatas.svg" alt="" aria-hidden="true" /><div class="contenedor" data-estatico><h1>${h1De(pg)}</h1><p>${esc(pg.descripcion)}</p><ul>${enlaces}</ul></div></section></main>`;
+    const i = pg.idioma;
+    const video = PRESENTACION[i];
+    const aviso = video.idioma !== i ? `<p>${esc(T(i, `medios.idioma.${video.idioma}`))}</p>` : '';
+    const presentacion = `<section class="contenedor" data-estatico><h2>${esc(T(i, 'presentacion.titulo'))}</h2><p>${esc(T(i, 'presentacion.texto'))}</p>${aviso}<p><a href="${video.youtube}">${esc(T(i, 'medios.youtube'))}</a></p></section>`;
+    return `<main id="contenido"><section class="hero" data-guion="cabecera" data-cabecera-estatica><img class="hero-fondo" src="${BASE_404}marca/isobatas.svg" alt="" aria-hidden="true" /><div class="contenedor" data-estatico><h1>${h1De(pg)}</h1><p>${esc(pg.descripcion)}</p><ul>${enlaces}</ul></div></section>${presentacion}</main>`;
   }
   if (!p) return `<main id="contenido" class="contenedor" data-estatico><h1>${h1De(pg)}</h1><p>${esc(pg.descripcion)}</p><ul>${enlaces}</ul></main>`;
   const descargar = p.descargas ? `<li><a href="${urlDe(pg.idioma, 'descargas')}#${p.slug}">${esc(T(pg.idioma, 'descargas.boton'))}</a></li>` : '';
@@ -623,6 +633,11 @@ function cuerpo(pg) {
   const ext = descargar + propia + p.enlaces.map((e) => `<li><a href="${e.url}">${esc(e.etiqueta[pg.idioma])}</a></li>`).join('');
   // Animaciones paso a paso: sin JS no hay dibujo, pero cada paso queda leído (título y narración) en una lista.
   const anim = (p.animaciones ?? []).map((a) => `<section><h2>${esc(a.titulo[pg.idioma])}</h2><ol>${a.pasos.map((x) => `<li><strong>${esc(x.titulo[pg.idioma])}</strong>: ${esc(x.narracion[pg.idioma])}</li>`).join('')}</ol></section>`).join('');
+  // Vídeos y sonidos: sin reproductor, su título y lo que se ve u oye.
+  const medios = [...(p.videos ?? []), ...(p.sonidos ?? [])]
+    .map((x) => `<li><strong>${esc(x.titulo[pg.idioma])}</strong>: ${esc(x.descripcion[pg.idioma])}${x.youtube ? ` <a href="${x.youtube}">${esc(T(pg.idioma, 'medios.youtube'))}</a>` : ''}</li>`)
+    .join('');
+  const galeria = medios ? `<section><h2>${esc(T(pg.idioma, 'sec.galeria'))}</h2><ul>${medios}</ul></section>` : '';
   // La imagen de la cabecera va FUERA de lo oculto (`data-estatico`) y con la misma estructura y clases que la de
   // src/pages/Proyecto.tsx: pinta sin esperar al JS y, al montar React, no se mueve ni se vuelve a bajar (mismo src/srcset).
   const modo = p.cabecera ?? 'ilustracion';
@@ -637,7 +652,7 @@ function cuerpo(pg) {
     : modo === 'ilustracion' ? `<picture>${cuadrada}${img()}</picture>` : img();
   const acento = Object.entries(estiloAcento(p.acento)).map(([k, v]) => `${k}:${v}`).join(';');
   const cab = `<header data-guion="cabecera" data-cabecera-estatica class="proyecto-cabecera cabecera-${modo}${fondo ? ' cabecera-velada' : ''}">${imgFondo}<div class="contenedor proyecto-cabecera-contenido" data-estatico><div class="proyecto-cabecera-texto"><h1>${esc(p.nombre)}</h1><p class="proyecto-lema">${esc(p.lema[pg.idioma])}</p></div></div></header>`;
-  return `<main id="contenido"><article class="proyecto" style="${acento}">${cab}<div class="contenedor proyecto-cuerpo" data-estatico><p>${esc(p.resumen[pg.idioma])}</p>${p.descripcion.map((d) => `<p>${esc(d[pg.idioma])}</p>`).join('')}<ul>${p.caracteristicas.map((c) => `<li><strong>${esc(c.titulo[pg.idioma])}</strong>: ${esc(c.texto[pg.idioma])}</li>`).join('')}</ul>${anim}${bloqueDiario(pg.idioma, { proyecto: p.slug })}${ext ? `<ul>${ext}</ul>` : ''}<p><a href="${urlDe(pg.idioma, '')}">Galivelop</a></p><ul>${enlaces}</ul></div></article></main>`;
+  return `<main id="contenido"><article class="proyecto" style="${acento}">${cab}<div class="contenedor proyecto-cuerpo" data-estatico><p>${esc(p.resumen[pg.idioma])}</p>${p.descripcion.map((d) => `<p>${esc(d[pg.idioma])}</p>`).join('')}<ul>${p.caracteristicas.map((c) => `<li><strong>${esc(c.titulo[pg.idioma])}</strong>: ${esc(c.texto[pg.idioma])}</li>`).join('')}</ul>${galeria}${anim}${bloqueDiario(pg.idioma, { proyecto: p.slug })}${ext ? `<ul>${ext}</ul>` : ''}<p><a href="${urlDe(pg.idioma, '')}">Galivelop</a></p><ul>${enlaces}</ul></div></article></main>`;
 }
 
 function datos(pg, url) {

@@ -11,6 +11,7 @@ export const MARCA = {
   licenciaContenido: 'https://creativecommons.org/licenses/by/4.0/',
   github: 'https://github.com/Zeldris',
   discord: 'https://discord.gg/4pEBPb8YNr',
+  youtube: 'https://www.youtube.com/@Galivelop',
 };
 
 /** Portada de la marca por estado (recurso 6, en `public/`): fondo velado de las fichas con `cabecera: "color"`. */

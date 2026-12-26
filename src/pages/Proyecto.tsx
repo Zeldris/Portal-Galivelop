@@ -9,10 +9,10 @@ import { Link } from '../components/Enlace';
 import { Apartados } from '../components/Apartados';
 import { EtiquetaColaboracion } from '../components/Colaboracion';
 import { EstadoEtiqueta } from '../components/EstadoEtiqueta';
-import { Galeria } from '../components/Galeria';
 import { Icono } from '../components/Icono';
 import { IconoMarca, type NombreIcono } from '../components/IconoMarca';
 import { ListaRedes } from '../components/IconoRed';
+import { Medios } from '../components/Medios';
 import { Retrato } from '../components/Retrato';
 import { Separador } from '../components/Separador';
 import { buscarPersona } from '../data/equipo';
@@ -64,7 +64,8 @@ const ICONO_GRUPO: Record<Grupo, NombreIcono> = {
 function gruposDe(p: TipoProyecto): Grupo[] {
   const hay: Record<Grupo, boolean> = {
     resumen: true,
-    galeria: p.capturas.length + p.galeria.length > 0,
+    galeria:
+      p.capturas.length + p.galeria.length + (p.videos?.length ?? 0) + (p.sonidos?.length ?? 0) > 0,
     afondo: p.apartados.length > 0,
     tecnica: p.ficha.length + p.aprendizajes.length + p.decisiones.length > 0,
     avance:
@@ -472,7 +473,9 @@ export function FichaProyecto({ p }: { p: TipoProyecto }) {
               <IconoMarca nombre={ICONO_GRUPO.galeria} />
               {t('sec.galeria')}
             </h2>
-            <Galeria
+            <Medios
+              videos={p.videos}
+              sonidos={p.sonidos}
               grupos={[
                 { id: 'capturas', etiqueta: t('galeria.grupo.capturas'), imagenes: p.capturas },
                 { id: 'arte', etiqueta: t('galeria.grupo.arte'), imagenes: p.galeria },

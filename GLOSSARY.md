@@ -35,8 +35,10 @@ Vocabulario del portal Galivelop. Los términos de cada proyecto (Tarkor, toVeri
 - **Apartado**: sección propia de una ficha (mundo, bestiario…), con elementos (`items`) y, opcionalmente, una
   galería por pestañas (`grupos`).
 - **Línea de trabajo**: área en la que encaja un proyecto (`src/data/lineas.ts`).
-- **Galería**: el carrusel de la ficha. Junta `capturas` (de la interfaz) e ilustraciones (`galeria`) con una
-  pestaña por grupo.
+- **Galería**: el apartado de la ficha con lo que se ve y se oye del proyecto, en tres pestañas: **Imágenes** (el
+  carrusel, que junta `capturas` de la interfaz e ilustraciones, `galeria`), **Vídeos** y **Sonido**. Solo sale la que
+  tiene algo.
+- **Pieza**: un vídeo o un sonido hecho en uno de los generadores del taller. Entra en la galería cuando la persona la aprueba.
 - **Colaboración abierta / privada**: si se puede participar en el desarrollo de un proyecto.
 - **Tarea semanal**: la tarea programada «Proyectos semanal», que cada domingo actualiza las fichas de todos los proyectos y la
   publica.

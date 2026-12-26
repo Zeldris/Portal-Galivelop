@@ -2,6 +2,7 @@ import {
   AudioLines,
   BarChart3,
   BookOpen,
+  Clapperboard,
   CodeXml,
   Cpu,
   Crown,
@@ -12,6 +13,7 @@ import {
   Image,
   Languages,
   Map,
+  Music,
   ShieldCheck,
   Sparkles,
   Swords,
@@ -34,10 +36,12 @@ const ICONOS: Record<string, LucideIcon> = {
   image: Image,
   languages: Languages,
   map: Map,
+  music: Music,
   shield: ShieldCheck,
   sparkles: Sparkles,
   swords: Swords,
   users: Users,
+  video: Clapperboard,
 };
 
 export const NOMBRES_ICONOS = Object.keys(ICONOS);

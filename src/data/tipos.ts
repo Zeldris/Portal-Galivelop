@@ -34,6 +34,46 @@ export interface Imagen {
   cuadrada?: boolean;
 }
 
+/** Vídeo de una ficha: servido desde el portal (`src`) o en YouTube (`youtube`), uno de los dos. */
+export interface Video {
+  id: string;
+  titulo: Texto;
+  /** Qué se ve y qué se oye: es el texto alternativo del vídeo, siempre visible debajo. */
+  descripcion: Texto;
+  /** AAAA-MM-DD, la de publicación. */
+  fecha: string;
+  /** Segundos. */
+  duracion: number;
+  /** WebP en public/. */
+  portada: { src: string; ancho: number; alto: number };
+  /** MP4 (H.264 + AAC, faststart) en public/proyectos/<slug>/videos/. */
+  src?: string;
+  /** https://youtu.be/<id> */
+  youtube?: string;
+  /** Idioma del texto en pantalla o de la voz, si lo hay: se avisa cuando no es el de la página. */
+  idioma?: Idioma;
+  creditos?: Texto;
+  /** De qué pieza sale, `<repo>:<ruta>`; lo lee `recoger.py` (gw-portal) para no volver a proponerla. */
+  origen?: string;
+}
+
+/** Audio de una ficha: música, voces o efectos. */
+export interface Sonido {
+  id: string;
+  titulo: Texto;
+  descripcion: Texto;
+  fecha: string;
+  duracion: number;
+  /** MP3 en public/proyectos/<slug>/sonidos/. */
+  src: string;
+  /** Lo que se dice, si hay voz, en su idioma original. */
+  transcripcion?: string;
+  idioma?: Idioma;
+  creditos?: Texto;
+  /** De qué pieza sale, `<repo>:<ruta>`; lo lee `recoger.py` (gw-portal) para no volver a proponerla. */
+  origen?: string;
+}
+
 export interface Enlace {
   tipo: 'web' | 'descarga' | 'otro';
   url: string;
@@ -118,6 +158,10 @@ export interface Proyecto {
   galeria: Imagen[];
   /** Capturas reales del producto (la interfaz del juego, de la web…), en su propia sección. */
   capturas: Imagen[];
+  /** Vídeos de la galería (src/components/Medios.tsx). */
+  videos?: Video[];
+  /** Música, voces o efectos de la galería. */
+  sonidos?: Sonido[];
   /** Párrafos de «El proyecto»: el reto, el enfoque y dónde está hoy. */
   descripcion: Texto[];
   /** Líneas de trabajo del taller a las que pertenece (ids de src/data/lineas.ts). */

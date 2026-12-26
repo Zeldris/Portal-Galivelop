@@ -105,13 +105,15 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 - El número de productos de "cifras" es el de su catálogo publicado. El cliente (`gvmarket`) no tiene descarga hasta que publique ejecutable: entonces, "descargas".
 - Sin imágenes nuevas salvo que el usuario las pida.
 
-## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-forge, Zeldris/galivelop-watch y Zeldris/galivelop-ade; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
+## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-forge, Zeldris/galivelop-watch, Zeldris/galivelop-ade, Zeldris/galivelop-music-generator y Zeldris/galivelop-video-generator; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
 
 - Son los proyectos sin ficha que salen atenuados al final del inicio. De cada uno lee SOLO, en su rama por defecto (origin/HEAD), la tabla de fases de docs/plan.md y las filas «Fase / tarea» y «Siguiente paso» de su bitácora, docs/handoff.md o docs/traspaso.md (git show origin/HEAD:<ruta>). Actualiza "fases" (hechas = fases cerradas en main; total = fases del plan) y "siguiente" (el paso que viene, en pocas palabras, sin identificadores internos, en es/gl/en). No toques nombre, lema, icono ni acento, y no escribas novedades: no tienen ficha.
-- Dónde está la tabla de cada uno (el informe la trae en «roadmap» si `fuentes.json` la declara) y cómo se cuentan sus fases; la bitácora de los tres nuevos es docs/handoff.md:
+- Dónde está la tabla de cada uno (el informe la trae en «roadmap» si `fuentes.json` la declara) y cómo se cuentan sus fases; la bitácora de todos es docs/handoff.md:
   · galivelop-forge: la tabla «Versión | Hito | … | Estado» de docs/roadmap.md, de 0.0.1 a 1.0.0 (8); hechas = filas con «hecho». Sus etiquetas pueden ser de prelanzamiento (v0.1.0-pre.1): no cierran una fase.
   · galivelop-watch: la tabla de hitos (§7) de docs/ddd.md, gvwatch-H1 a H7 (7); hechas = hitos fusionados en main (hoy H1).
   · galivelop-ade: las versiones de docs/roadmap.md, 0.0 a 0.5 (6); hecha = fusionada en main (la 0.0, diseño y spike, está hecha). Repo público.
+  · galivelop-music-generator: las versiones de docs/roadmap.md, de 0.0.0 a 0.13.0 y 1.0.0 (15); hecha = cerrada y fusionada en main (hoy 0.0.0 y 0.1.0). Repo público; acento provisional.
+  · galivelop-video-generator: las versiones de docs/roadmap.md, de 0.0.0 a 0.7.0 y 1.0.0 (9); hecha = fusionada en main (hoy la 0.0.0). El roadmap aún no está en main: se lee en origin/v/0.1.0 (`git show origin/v/0.1.0:docs/roadmap.md`) hasta que se fusione; entonces, declara `roadmap` en `fuentes.json`. Repo público; acento provisional.
 - Si un repo tiene ya ficha en src/data/proyectos/, quita su entrada de proximamente.json. Un proyecto nuevo no se añade aquí: lo añade a mano una sesión de trabajo.
 
 ## Proyecto nuevo: lo que necesita
@@ -121,6 +123,17 @@ Lista por destino, la misma que en `SKILL.md` («Lo que necesita cada destino»)
 - **ficha**: `src/data/proyectos/<slug>.json` (es, gl, en), `acento` con contraste 4,5:1 (`estiloAcento`), portada, `-mini`, OG e icono, guion de lectura, `fuentes.json`, esta sección, enlace al código si el repo es público, README e inicio si lo enumeran.
 - **proximamente**: entrada en `proximamente.json` con acento, `iconoPropio`, `imagen` (`proxima.webp` 720×405), `fases` y `siguiente`.
 - **ignorar**: `fuentes.json` con su motivo.
+
+## Vídeos y sonidos (campos `videos` y `sonidos` de una ficha)
+
+El informe lista en «vídeos y audios que no están en el portal» las piezas de los repos con `medios` en `fuentes.json`: las que ninguna ficha ni `src/data/canal.ts` cita en `origen` (`<repo>:<carpeta>`). Lo que un repo deja fuera de git (la presentación del canal, «It drew a coin») no sale: se pregunta a la persona. Una pieza entra solo si se cumple todo:
+
+- **La persona la aprobó** (su hoja, `docs/questions.md` o `docs/records/escuchas.jsonl` de su repo lo dicen, con la pregunta o la fecha). «Sin publicar» o «propuesta» no es un sí.
+- **Su fecha ha llegado**: si acompaña a una publicación programada, o la adelanta, espera a ese día. Hoy esperan los dibujos del icono de Reputación (2027-01-04), «It drew a coin» (2027-01-12) y, por «Grito mi nombre» (2027-01-14), los gritos de los orcos y la pieza de música P-ghffwg.
+- **Lleva su crédito** en `creditos`, tal como lo pide la licencia de cada muestra, y no enseña a clientes ni nada privado.
+- **Cabe**: vídeo de 60 s y 10 MB como mucho (H.264, AAC, `faststart`), audio MP3 de 3 MB; lo mayor va a YouTube y aquí su portada con enlace. Nunca el reproductor incrustado (política de privacidad).
+
+Los archivos .mp4 y .mp3 **no son contenido** para `.claude/gw.json`: van con revisión. En semanal solo se listan en «Para la próxima publicación».
 
 ## Escaparate (todas las fichas y próximamente)
 

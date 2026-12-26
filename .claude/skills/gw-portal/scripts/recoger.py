@@ -8,12 +8,13 @@ Clasifica cada repo del titular y de los extras de fuentes.json (ficha, proximam
 repo con destino, lee su clon en --clones (por defecto /home/user; vale <clones>/<repo> o <clones>/<owner>/<repo>):
 trae su rama por defecto y sus etiquetas, ahonda un clon superficial hasta las fechas de la ficha y saca los commits
 desde la última novedad, la etiqueta más alta, la cabecera de la bitácora, los cambios en las rutas vigiladas y las
-piezas de difusión listas. Del portal, por proyecto, saca su escaparate: las imágenes y diagramas que lo muestran (con
+piezas de difusión listas; con `medios` en fuentes.json, también los vídeos y audios que ninguna ficha cita. Del portal, por proyecto, saca su escaparate: las imágenes y diagramas que lo muestran (con
 la fecha de su último cambio) y los demás archivos que lo nombran, marcados como contenido o código según `content` de
 .claude/gw.json. Solo lee los repos (fetch incluido); nunca escribe en ellos ni en el portal.
 """
 import argparse
 import datetime as dt
+import fnmatch
 import json
 import os
 import re
@@ -286,6 +287,21 @@ def difusion_lista(clon, rama):
     return [l.split(":", 1)[1] for l in salida.splitlines() if ":" in l]
 
 
+def medios(clon, rama, patrones, raiz=PORTAL):
+    """Vídeos y audios que produce el repo: una fila por hoja que case con `patrones` (la pieza es su carpeta, o el
+    propio archivo si es un .json), la más reciente primero. `en_portal`: una ficha o canal.ts la cita en `origen`. Que esté
+    aquí no dice que la persona la haya aprobado: eso se lee en su hoja o en las preguntas del repo."""
+    citan = [*(raiz / "src/data/proyectos").glob("*.json"), *(raiz / "src/data").glob("canal.ts")]
+    citas = re.findall(r"""["']([\w.-]+:[^"'\s]+)["']""", "\n".join(f.read_text(encoding="utf-8") for f in citan))
+    filas = []
+    for ruta in git(clon, "ls-tree", "-r", "--name-only", rama, check=False).splitlines():
+        if any(fnmatch.fnmatch(ruta, p) for p in patrones):
+            pieza = ruta if ruta.endswith(".json") else ruta.rsplit("/", 1)[0]
+            filas.append({"pieza": pieza, "fecha": git(clon, "log", "-1", "--format=%cs", rama, "--", ruta).strip(),
+                          "en_portal": f"{clon.name}:{pieza}" in citas})
+    return sorted(filas, key=lambda f: (f["fecha"], f["pieza"]), reverse=True)
+
+
 def informe_repo(nombre, visibilidad, cfg, clones):
     r = {"repo": nombre, "visibilidad": visibilidad, "destino": cfg["destino"] if cfg else "nuevo"}
     if not cfg:
@@ -336,6 +352,8 @@ def informe_repo(nombre, visibilidad, cfg, clones):
     if cfg["destino"] == "proximamente":
         rutas = ["docs/plan.md", cfg.get("bitacora", "docs/traspaso.md")]
     r["bitacora"] = dict(cabecera_bitacora(clon, rama, ruta) for ruta in rutas)
+    if cfg.get("medios"):
+        r["medios"] = medios(clon, rama, cfg["medios"])
     if cfg.get("roadmap"):
         r["roadmap"] = seccion_roadmap(clon, rama, cfg["roadmap"])
     return r
@@ -368,6 +386,10 @@ def texto(informes, perdidos):
             out += [f"    {v}" for v in r["vigilados"]]
         if r.get("difusion_lista"):
             out.append("- difusión marcada «listo»: " + ", ".join(r["difusion_lista"]))
+        if "medios" in r:
+            out.append("- vídeos y audios que no están en el portal (comprueba que la persona los aprobó y su fecha):")
+            nuevas = [m for m in r["medios"] if not m["en_portal"]]
+            out += [f"    {m['fecha']} {m['pieza']}" for m in nuevas] or ["    (ninguno)"]
         for ruta, filas in (r.get("bitacora") or {}).items():
             out.append(f"- {ruta}:" + ("" if filas else " (no existe o sin tabla)"))
             out += [f"    {f}" for f in filas]

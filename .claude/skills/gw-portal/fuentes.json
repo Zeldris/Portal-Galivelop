@@ -146,6 +146,24 @@
       },
       "motivo": "lo pidió la persona el 2026-11-29; antes ignorado por estar solo en diseño (7 hitos, ninguno hecho)"
     },
+    "Zeldris/galivelop-music-generator": {
+      "destino": "proximamente",
+      "slug": "galivelop-music-generator",
+      "bitacora": "docs/handoff.md",
+      "medios": ["encargos/*.entrega.json"],
+      "motivo": "la persona decide que entra en próximamente (2026-12-26); repo público, enlazado en su entrada"
+    },
+    "Zeldris/galivelop-video-generator": {
+      "destino": "proximamente",
+      "slug": "galivelop-video-generator",
+      "bitacora": "docs/handoff.md",
+      "medios": ["content/*/sheet.md"],
+      "motivo": "la persona decide que entra en próximamente (2026-12-26); repo público, enlazado en su entrada"
+    },
+    "Zeldris/galivelop-anime-generator": {
+      "destino": "ignorar",
+      "motivo": "espera a que la persona dé el visto bueno a su pieza del faro (2026-12-26); entonces se propone para próximamente"
+    },
     "Zeldris/galivelop-terminal": {
       "destino": "ficha",
       "slug": "galivelop-terminal",

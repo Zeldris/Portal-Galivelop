@@ -16,6 +16,7 @@ describe('enlaces de la marca', () => {
     expect(org, 'const ORG en paginas-estaticas.mjs').not.toBe('');
     expect(org).toContain(`'${MARCA.discord}'`);
     expect(org).toContain(`'${MARCA.github}'`);
+    expect(org).toContain(`'${MARCA.youtube}'`);
     expect(org).toContain(`'${MARCA.correo}'`);
   });
 

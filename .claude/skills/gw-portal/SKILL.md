@@ -59,6 +59,8 @@ Se elige por lo que diga la persona o el prompt; sin indicación, **informe**.
      ya no sean verdad se reescriben en los tres idiomas, sus `enfoques` se revisan y su audio queda pendiente («Guiones de lectura» de [`proyectos.md`](proyectos.md)).
    - `enlace`: un repo que pasó a público sin enlace en la ficha (ADR 0003) se enlaza (`enlaces`, tipo `otro`); uno
      privado enlazado, se desenlaza. Es contenido.
+   - **Vídeos y sonidos** (la lista «vídeos y audios que no están en el portal» del informe): cuáles pueden entrar en la
+     galería de su ficha, con las condiciones de «Vídeos y sonidos» de [`proyectos.md`](proyectos.md). En semanal solo se apuntan.
    - `descargas`: de cada ficha con `descargas` (o repo con instaladores), `gh release view -R Zeldris/<repo> --json tagName,assets`
      da la última release; si es posterior, se actualizan `version`, `sumas` y las `url` de `archivos` (enlace fijo a
      `releases/download/v<version>/…`, nunca `latest`) y el hito `hecho` que la acompaña. Solo releases no preliminares con etiqueta `vX.Y.Z`; `descargas` se actualiza solo si el hito de ese mayor.menor ya está `hecho` en la ficha (si no, se deja y se apunta en el informe); solo archivos de los formatos de `FORMATOS` en `src/data/descargas.ts` (los demás se saltan y se apuntan); `sumas` apunta al `SHA256SUMS` de la misma release. Formato en «Descargas» de `docs/desarrollo.md`. Es contenido.

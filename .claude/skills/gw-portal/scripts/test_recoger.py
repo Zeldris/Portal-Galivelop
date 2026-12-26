@@ -273,5 +273,34 @@ class Escaparate(unittest.TestCase):
                                           "código src/i18n/textos.ts"])
 
 
+class Medios(unittest.TestCase):
+    def test_lista_las_piezas_y_marca_las_que_cita_una_ficha(self):
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.com", GIT_COMMITTER_NAME="t",
+                   GIT_COMMITTER_EMAIL="t@example.com")
+        with tempfile.TemporaryDirectory() as d:
+            clon, portal = Path(d) / "videos", Path(d) / "portal"
+            subprocess.run(["git", "init", "-q", str(clon)], check=True)
+            for ruta, fecha in (("content/a/01-uno/sheet.md", "2026-01-05"), ("content/b/02-dos/sheet.md", "2026-01-07"),
+                                ("content/c/03-tres/sheet.md", "2026-01-04"),
+                                ("encargos/P-x.entrega.json", "2026-01-06"), ("docs/sheet.md", "2026-01-08")):
+                (clon / ruta).parent.mkdir(parents=True, exist_ok=True)
+                (clon / ruta).write_text("x", encoding="utf-8")
+                subprocess.run(["git", "-C", str(clon), "add", "."], check=True)
+                f = f"{fecha}T10:00:00"
+                subprocess.run(["git", "-C", str(clon), "commit", "-q", "-m", ruta], check=True,
+                               env=dict(env, GIT_AUTHOR_DATE=f, GIT_COMMITTER_DATE=f))
+            (portal / "src/data/proyectos").mkdir(parents=True)
+            # «01-uno» citada entera; «02-dos-bis» no vale por «02-dos».
+            (portal / "src/data/proyectos/p.json").write_text(
+                '{"origen": "videos:content/a/01-uno", "otro": "videos:content/b/02-dos-bis"}', encoding="utf-8")
+            (portal / "src/data/canal.ts").write_text("origen: 'videos:content/c/03-tres',\n", encoding="utf-8")
+            m = recoger.medios(clon, "HEAD", ["content/*/sheet.md", "encargos/*.entrega.json"], raiz=portal)
+        self.assertEqual([(f["fecha"], f["pieza"], f["en_portal"]) for f in m], [
+            ("2026-01-07", "content/b/02-dos", False),
+            ("2026-01-06", "encargos/P-x.entrega.json", False),
+            ("2026-01-05", "content/a/01-uno", True),
+            ("2026-01-04", "content/c/03-tres", True)])
+
+
 if __name__ == "__main__":
     unittest.main()

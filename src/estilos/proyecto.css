@@ -855,3 +855,149 @@
   inset: -10px 0;
 }
 
+
+/* Galería con vídeos y sonido (src/components/Medios.tsx). Las pestañas de fuera se apoyan en una línea y van en la
+   letra de datos, para no confundirse con los grupos de imágenes de dentro. */
+.medios-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-4);
+  margin-bottom: var(--espacio-20);
+  border-bottom: 2px solid var(--borde);
+}
+
+.medios-pestana {
+  border-bottom: 0;
+  font: var(--datos);
+  letter-spacing: var(--datos-espaciado);
+  text-transform: uppercase;
+}
+
+.medios-pestana[aria-selected='true'] {
+  color: var(--blanco);
+  background: var(--acento-bloque);
+  border-color: var(--acento-bloque);
+}
+
+.medios-pestana[aria-selected='true'] .galeria-grupo-total {
+  background: rgb(0 0 0 / 0.22);
+}
+
+.medios-videos,
+.medios-sonidos {
+  display: grid;
+  gap: var(--espacio-32);
+  padding: 0;
+  list-style: none;
+}
+
+.medios-videos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+.medios-videos li,
+.medios-sonidos li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.medios-videos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  background: var(--noche);
+  border: 1px solid var(--borde);
+}
+
+.medios-sonidos audio {
+  display: block;
+  width: 100%;
+  margin-top: var(--espacio-10);
+}
+
+.medios-titulo {
+  margin-top: var(--espacio-12);
+  font-size: var(--letra-100);
+}
+
+.medios-sonidos .medios-titulo {
+  margin-top: 0;
+}
+
+.medios-dato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-4) var(--espacio-12);
+  font: var(--datos);
+  color: var(--texto-2);
+}
+
+.medios-descripcion {
+  margin-top: var(--espacio-8);
+  color: var(--texto-2);
+}
+
+.medios-creditos {
+  margin-top: var(--espacio-8);
+  font-size: var(--letra-80);
+  color: var(--texto-3);
+}
+
+.medios-transcripcion {
+  margin-top: var(--espacio-8);
+}
+
+.medios-transcripcion summary {
+  cursor: pointer;
+  padding-block: var(--espacio-10);
+  font-weight: 600;
+}
+
+/* Portada de un vídeo de YouTube (src/components/PortadaYouTube.tsx). */
+.portada-youtube {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--noche);
+  border: 1px solid var(--borde);
+}
+
+.portada-youtube img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portada-youtube-icono {
+  position: absolute;
+  /* En una esquina: en el centro taparía el rótulo de la portada. */
+  top: var(--espacio-10);
+  right: var(--espacio-10);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--celeste-intenso);
+  color: var(--sobre-intenso);
+}
+
+.portada-youtube-aviso {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: var(--espacio-4) var(--espacio-10);
+  background: var(--velo-denso);
+  color: var(--blanco);
+  font: var(--datos);
+}
+
+.portada-youtube:focus-visible,
+.medios-videos video:focus-visible,
+.medios-sonidos audio:focus-visible,
+.medios-transcripcion summary:focus-visible,
+.medios-pestana:focus-visible,
+.medios-pestanas + div:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: var(--foco-fuera);
+}

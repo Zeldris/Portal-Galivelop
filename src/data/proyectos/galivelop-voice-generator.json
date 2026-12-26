@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "servicio",
   "acento": "#D9467A",
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-26",
   "categoria": {
     "es": "Generador de voces con IA local",
     "gl": "Xerador de voces con IA local",
@@ -84,6 +84,62 @@
   ],
   "galeria": [],
   "capturas": [],
+  "sonidos": [
+    {
+      "id": "lectora-es",
+      "titulo": {
+        "es": "Voz lectora en castellano",
+        "gl": "Voz lectora en castelán",
+        "en": "Reading voice in Spanish"
+      },
+      "descripcion": {
+        "es": "Una voz hecha con este generador, en el equipo del taller. Lee el principio de la lectura de esta página.",
+        "gl": "Unha voz feita con este xerador, no equipo do obradoiro. Le o principio da lectura desta páxina.",
+        "en": "A voice made with this generator, on the workshop’s own computer. It reads the start of this page’s narration."
+      },
+      "fecha": "2026-12-26",
+      "duracion": 15,
+      "src": "proyectos/galivelop-voice-generator/sonidos/lectora-es.mp3",
+      "transcripcion": "¿Cómo se consigue una voz que suene siempre igual, hecha con inteligencia artificial en tu propio equipo? Eso es Galivelop Voice Generator. Un servicio local para diseñar, elegir y producir voces para los proyectos del taller.",
+      "idioma": "es"
+    },
+    {
+      "id": "lectora-gl",
+      "titulo": {
+        "es": "Voz lectora en gallego",
+        "gl": "Voz lectora en galego",
+        "en": "Reading voice in Galician"
+      },
+      "descripcion": {
+        "es": "Una voz hecha con este generador, en el equipo del taller. Lee el principio de la lectura de esta página.",
+        "gl": "Unha voz feita con este xerador, no equipo do obradoiro. Le o principio da lectura desta páxina.",
+        "en": "A voice made with this generator, on the workshop’s own computer. It reads the start of this page’s narration."
+      },
+      "fecha": "2026-12-26",
+      "duracion": 15,
+      "src": "proyectos/galivelop-voice-generator/sonidos/lectora-gl.mp3",
+      "transcripcion": "Como se consegue unha voz que soe sempre igual, feita con intelixencia artificial no teu propio equipo? Iso é Galivelop Voice Generator. Un servizo local para deseñar, elixir e producir voces para os proxectos do obradoiro.",
+      "idioma": "gl"
+    },
+    {
+      "id": "lectora-en",
+      "titulo": {
+        "es": "Voz lectora en inglés",
+        "gl": "Voz lectora en inglés",
+        "en": "Reading voice in English"
+      },
+      "descripcion": {
+        "es": "Una voz hecha con este generador, en el equipo del taller. Lee el principio de la lectura de esta página.",
+        "gl": "Unha voz feita con este xerador, no equipo do obradoiro. Le o principio da lectura desta páxina.",
+        "en": "A voice made with this generator, on the workshop’s own computer. It reads the start of this page’s narration."
+      },
+      "fecha": "2026-12-26",
+      "duracion": 14,
+      "src": "proyectos/galivelop-voice-generator/sonidos/lectora-en.mp3",
+      "transcripcion": "How do you get a voice that always sounds the same, made with artificial intelligence on your own computer? That is Galivelop Voice Generator. A local service to design, choose and produce voices for the workshop's projects.",
+      "idioma": "en"
+    }
+  ],
   "descripcion": [
     {
       "es": "Hacen falta voces para las páginas, los juegos y las herramientas del taller, y las voces generadas con IA tienen un problema: la misma semilla no da la misma toma en cualquier máquina, y una voz que gusta hoy cuesta repetirla mañana. Sin un proceso, cada proyecto acaba con voces sueltas que nadie sabe rehacer.",
@@ -664,6 +720,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-26",
+      "texto": {
+        "es": "En la galería de esta ficha ya se oyen las tres voces lectoras del Portal, en castellano, gallego e inglés.",
+        "gl": "Na galería desta ficha xa se oen as tres voces lectoras do Portal, en castelán, galego e inglés.",
+        "en": "This page’s gallery now lets you hear the Portal’s three reading voices, in Spanish, Galician and English."
+      }
+    },
     {
       "fecha": "2026-12-14",
       "texto": {

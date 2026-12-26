@@ -5,11 +5,14 @@ import { FiltroBotones } from '../components/FiltroBotones';
 import { IconoDiscord } from '../components/IconoDiscord';
 import { IconoGitHub } from '../components/IconoGitHub';
 import { IconoMarca, iconoMarca } from '../components/IconoMarca';
+import { IconoRed } from '../components/IconoRed';
+import { PortadaYouTube } from '../components/PortadaYouTube';
 import { MarcaGV } from '../components/Logo';
 import { Pliegue } from '../components/Pliegue';
 import { Separador } from '../components/Separador';
 import { TarjetaProxima } from '../components/TarjetaProxima';
 import { TarjetaProyecto } from '../components/TarjetaProyecto';
+import { PRESENTACION } from '../data/canal';
 import { LINEAS, type Linea } from '../data/lineas';
 import { MARCA } from '../data/marca';
 import { FICHAS_VISIBLES, PROXIMOS_VISIBLES, tiposPresentes } from '../data/porTipo';
@@ -50,6 +53,7 @@ function listar(nombres: string[], idioma: string) {
 export function Inicio() {
   const { t, tx, idioma } = useIdioma();
   const ultimaEntrada = entradas[0];
+  const presentacion = PRESENTACION[idioma];
   const [filtro, setFiltro] = useState<TipoProyecto | 'todos'>('todos');
 
   const conContacto = proyectos.filter((p) => p.contacto);
@@ -137,6 +141,25 @@ export function Inicio() {
                 <span key={activo.slug}>{activo.nombre}</span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sin `data-guion`: la lectura de la página no tiene audio para este bloque. */}
+      <section className="presentacion" aria-labelledby="presentacion-titulo">
+        <div className="contenedor presentacion-fila">
+          <PortadaYouTube
+            url={presentacion.youtube}
+            portada={presentacion.portada}
+            titulo={t('presentacion.titulo')}
+            duracion={presentacion.duracion}
+          />
+          <div>
+            <h2 id="presentacion-titulo">{t('presentacion.titulo')}</h2>
+            <p>{t('presentacion.texto')}</p>
+            {presentacion.idioma !== idioma && (
+              <p className="medios-dato">{t(`medios.idioma.${presentacion.idioma}`)}</p>
+            )}
           </div>
         </div>
       </section>
@@ -414,6 +437,12 @@ export function Inicio() {
             </span>
             <a href={MARCA.github} target="_blank" rel="noreferrer">
               <IconoGitHub tamano={15} /> GitHub
+            </a>
+            <span className="contacto-sep" aria-hidden="true">
+              ·
+            </span>
+            <a href={MARCA.youtube} target="_blank" rel="noreferrer">
+              <IconoRed red="youtube" tamano={15} /> YouTube
             </a>
           </p>
           {conContacto.length > 0 && (
