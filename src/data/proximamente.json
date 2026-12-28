@@ -74,6 +74,7 @@
     "tipo": "herramienta",
     "nombre": "Galivelop Music Generator",
     "acento": "#9b3b75",
+    "iconoPropio": "proyectos/galivelop-music-generator/icono.svg",
     "icono": "music",
     "lema": {
       "es": "Música hecha en tu propio equipo para los vídeos y los juegos del taller, con el crédito de cada instrumento.",
@@ -96,6 +97,7 @@
     "tipo": "herramienta",
     "nombre": "Galivelop Video Generator",
     "acento": "#798131",
+    "iconoPropio": "proyectos/galivelop-video-generator/icono.svg",
     "icono": "video",
     "lema": {
       "es": "Los vídeos del taller, hechos con código a partir de lo que cada proyecto ya puede enseñar.",
