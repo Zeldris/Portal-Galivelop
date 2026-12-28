@@ -18,8 +18,7 @@
 
   /* Diagonal del chaflán: era un `background`, que queda en lienzo; pasa a ser del color del texto. */
   .tarjeta::before,
-  .persona::before,
-  .tarjeta-producto::before {
+  .persona::before {
     background: CanvasText;
   }
 

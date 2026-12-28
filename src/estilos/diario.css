@@ -437,7 +437,7 @@
   }
 }
 
-/* Banda al final del inicio, tras la de productos */
+/* Banda al final del inicio, antes del pie */
 .banda-diario {
   padding-block: 0 var(--espacio-40);
 }

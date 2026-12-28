@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { estiloAcento } from '../src/data/tonos.ts';
-import { ANCHO_ESTADO, MARCA, MEDIA_CUADRADA, PORTADA_ESTADO, SIZES_CABECERA, SIZES_PORTADA_PRODUCTO, cuadradaDe, srcsetCabecera, srcsetPortadaProducto } from '../src/data/marca.ts';
+import { ANCHO_ESTADO, MARCA, MEDIA_CUADRADA, PORTADA_ESTADO, SIZES_CABECERA, cuadradaDe, srcsetCabecera } from '../src/data/marca.ts';
 import { muroVisible } from '../src/data/muro-umbral.ts';
 import { etiquetaDescarga } from '../src/data/descargas.ts';
 import { TIPOS } from '../src/data/tipos.ts';
@@ -31,8 +31,6 @@ const ALT_PORTAL = {
   gl: 'Portada de Galivelop: «Facemos reais os proxectos que semellan imposibles», xunto a unha rosa dos ventos flotando no mar gravado',
   en: 'Galivelop cover: “We make seemingly impossible projects real”, beside a compass rose floating in an engraved sea',
 };
-// Texto alternativo de la vista previa de un producto (tools/og/producto.html): «<nombre> (<alias>), <esto>: «<lema>»», con las comillas de cada idioma.
-const ALT_PRODUCTO = { es: ['producto de Galivelop', '«', '»'], gl: ['produto de Galivelop', '«', '»'], en: ['a Galivelop product', '“', '”'] };
 const conImagen = (html, url, alt) => {
   html = html
     .replace(/(property="og:image" content=")[^"]*/, `$1${url}`)
@@ -114,13 +112,6 @@ const publicaciones = readdirSync('src/data/muro', { withFileTypes: true })
 const umbralDeTest = /^[1-9]\d*$/.test(process.env.MURO_UMBRAL ?? '') && process.env.VITEST ? Number(process.env.MURO_UMBRAL) : undefined;
 const hayMuro = muroVisible(publicaciones.length, umbralDeTest);
 
-// Productos de la marca (src/data/productos/<slug>.json), en el mismo orden que src/data/productos.ts.
-const productos = (existsSync('src/data/productos') ? readdirSync('src/data/productos') : [])
-  .filter((f) => f.endsWith('.json'))
-  .map((f) => ({ ...JSON.parse(readFileSync(`src/data/productos/${f}`, 'utf8')), archivo: `src/data/productos/${f}` }))
-  .sort((a, b) => a.orden - b.orden);
-// Los de un miembro, como responsable o colaborador (ADR 0004), como `productosDe` de src/data/productos.ts.
-const productosDe = (id) => productos.filter((x) => x.responsable === id || x.colaboradores.includes(id));
 // Entradas del diario del taller (src/data/diario/<slug>.json), de la más nueva a la más vieja, como src/data/diario.ts.
 const entradas = readdirSync('src/data/diario')
   .filter((f) => f.endsWith('.json'))
@@ -143,8 +134,6 @@ const minutosLectura = (e, i) => {
   }
   return Math.max(1, Math.ceil(t.reduce((n, x) => n + x.split(/\s+/).filter(Boolean).length, 0) / 200));
 };
-const PROXIMAMENTE = { es: 'Próximamente', gl: 'Proximamente', en: 'Coming soon' };
-const TITULO_PRODUCTOS = { es: 'Productos', gl: 'Produtos', en: 'Products' };
 
 // Lo que enseña /novedades, como src/data/novedades.ts: novedades de las fichas y publicaciones del muro, lo más
 // reciente primero; el mismo día, las publicaciones antes y luego por proyecto (juntarNovedades). Se calcula una vez.
@@ -232,8 +221,8 @@ const FIJAS = {
   },
 };
 // Páginas de paso: rutas ya compartidas que llevan a otra. Noindex, fuera del sitemap y con la canónica en el destino;
-// sin JS, un meta refresh; con JS, el `<Navigate>` de su página en src/pages/. Hoy no hay ninguna (`/productos` lo fue
-// de ADR 0004 a 2026-11-24, y ahora es el índice de los productos).
+// sin JS, un meta refresh; con JS, el `<Navigate>` de su página en src/pages/. Hoy no hay ninguna (las de
+// `/productos` van a otro sitio y tienen su lista, abajo).
 const DE_PASO = {};
 // Los productos viven en la web de empresa (P-9h2jzm): las rutas que tuvieron en el Portal se quedan como página mínima
 // con canónica y meta refresh hacia galivelop.com (noindex, fuera del sitemap). Developer y Evaluator ya no existen aquí.
@@ -266,9 +255,9 @@ const FECHA_FIJA = {
   // Los textos legales: la fecha que muestran («Última actualización»).
   ...Object.fromEntries(legales.map((d) => [d.slug, d.actualizado])),
 };
-// Página de miembro: su ficha en equipo.json, la de sus proyectos y la de sus productos.
+// Página de miembro: su ficha en equipo.json y la de sus proyectos.
 const fechaMiembro = (m) =>
-  fechaGit(`${D}equipo.json`, ...m.proyectos.map((slug) => `${D}proyectos/${slug}.json`), ...productosDe(m.id).map((x) => x.archivo));
+  fechaGit(`${D}equipo.json`, ...m.proyectos.map((slug) => `${D}proyectos/${slug}.json`));
 
 // Idioma de la tarjeta en redes (Open Graph; sin él, en_US).
 const LOCALE = { es: 'es_ES', gl: 'gl_ES', en: 'en_US' };
@@ -306,28 +295,6 @@ for (const idioma of IDIOMAS) {
       vista,
       fecha: p.actualizado,
       proyecto: p,
-    });
-  }
-  // Página de cada producto que la tiene (/productos/<slug>, ADR 0005): el alias va en el título para que se encuentre
-  // por los dos nombres. La vista previa es su og.jpg (og-gl.jpg, og-en.jpg; las genera tools/og/producto.mjs) y, sin
-  // ella, su portada (WebP, sin medidas) o la del portal.
-  for (const x of productos.filter((x) => x.pagina)) {
-    const og = [`productos/${x.slug}/og-${idioma}.jpg`, `productos/${x.slug}/og.jpg`].find((f) => existsSync(`public/${f}`));
-    const vista = og
-      ? { imagen: imagenDe(og), medidas: true, alt: x.pagina.ogAlt?.[idioma] ?? `${x.nombre}${x.alias ? ` (${x.alias})` : ''}, ${ALT_PRODUCTO[idioma][0]}: ${ALT_PRODUCTO[idioma][1]}${x.pagina.lema.map((t) => t[idioma]).join(' ')}${ALT_PRODUCTO[idioma][2]}` }
-      : x.pagina.portada
-        ? { imagen: imagenDe(x.pagina.portada.src), medidas: false, alt: x.pagina.portada.alt[idioma] }
-        : undefined;
-    paginas.push({
-      idioma,
-      ruta: `productos/${x.slug}`,
-      titulo: `${x.nombre}${x.alias ? ` (${x.alias})` : ''} · ${x.pagina.seo.titulo[idioma]} · Galivelop`,
-      descripcion: x.pagina.seo.descripcion[idioma],
-      // Sin og ni portada, la vista previa es la del portal.
-      imagen: vista?.imagen ?? IMAGEN[idioma],
-      vista,
-      fecha: x.pagina.actualizado,
-      producto: x,
     });
   }
   // Página de cada entrada del diario (/diario/<slug>): su fecha es la `fecha` de la entrada (lastmod y datePublished).
@@ -529,15 +496,6 @@ function cuerpo(pg) {
     const miembros = equipo.map((x) => `<li><a href="${urlDe(pg.idioma, `equipo/${x.id}`)}">${esc(x.nombre)}</a>: ${esc(x.rol[pg.idioma])}</li>`).join('');
     return `<main id="contenido" class="contenedor" data-estatico><h1>${h1De(pg)}</h1><p>${esc(pg.descripcion)}</p><ul>${miembros}</ul><ul>${enlaces}</ul></main>`;
   }
-  if (pg.ruta === 'productos') {
-    const i = pg.idioma;
-    const tarjetas = productos.map((x) => {
-      const r = equipo.find((e) => e.id === x.responsable);
-      const nombre = `${x.nombre}${x.alias ? ` · ${x.alias}` : ''}`;
-      return `<li><h2>${x.pagina ? `<a href="${urlDe(i, `productos/${x.slug}`)}">${esc(nombre)}</a>` : esc(nombre)}</h2>${x.estado === 'proximamente' ? `<p>${esc(PROXIMAMENTE[i])}</p>` : ''}<p>${esc(x.queOfrece[i])}</p>${r ? `<p>${esc(T(i, 'productos.responsable'))}: <a href="${urlDe(i, `equipo/${r.id}`)}">${esc(r.nombre)}</a></p>` : ''}</li>`;
-    }).join('');
-    return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'productos.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'productos.intro'))}</p><ul>${tarjetas}</ul><p>${esc(T(i, 'productos.nota'))}</p></main>`;
-  }
   if (pg.ruta === 'descargas') {
     const i = pg.idioma;
     const bloques = proyectos.filter((x) => x.descargas).map((x) => {
@@ -591,36 +549,12 @@ function cuerpo(pg) {
     const meta = `<p><time datetime="${entrada.fecha}">${entrada.fecha}</time> · ${esc(T(i, `diario.tipo.${entrada.tipo ?? 'taller'}`))}${autor ? ` · ${esc(T(i, 'diario.escribe'))}: <a href="${urlDe(i, `equipo/${autor.id}`)}">${esc(autor.nombre)}</a>` : ''} · ${esc(T(i, 'diario.lectura'))}: ${esc(T(i, 'diario.lecturaMin').replace('{min}', minutosLectura(entrada, i)))}${ficha ? ` · ${esc(T(i, 'diario.proyecto'))}: <a href="${urlDe(i, `proyectos/${ficha.slug}`)}">${esc(ficha.nombre)}</a>` : ''}</p>`;
     return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'diario.inicio'))}</a> / <a href="${urlDe(i, 'diario')}">${esc(T(i, 'diario.titulo'))}</a> / ${esc(entrada.titulo[i])}</nav><article><h1>${esc(entrada.titulo[i])}</h1><p>${esc(entrada.bajada[i])}</p>${entrada.portada ? figura(entrada.portada, true) : ''}${meta}${secciones}</article><ul>${pie}</ul></main>`;
   }
-  const x = pg.producto;
-  if (x) {
-    // Lo mismo que src/pages/Producto.tsx, en HTML simple: sin precios y sin enlace al repositorio (es privado).
-    const i = pg.idioma;
-    const g = x.pagina;
-    const par = (lista) => lista.map((e) => `<li><strong>${esc(e.titulo[i])}</strong>: ${esc(e.texto[i])}</li>`).join('');
-    const asunto = encodeURIComponent(T(i, 'productos.asunto').replace('{producto}', x.nombre));
-    const tecnico = g.tecnico.datos.map((d) => `<dt>${esc(d.etiqueta[i])}</dt><dd>${esc(d.valor[i])}</dd>`).join('');
-    const responsable = equipo.find((e) => e.id === x.responsable);
-    const datosProducto = [x.alias ? `${esc(T(i, 'producto.alias'))}: ${esc(x.alias)}` : '', x.estado === 'proximamente' ? PROXIMAMENTE[i] : '']
-      .filter(Boolean)
-      .join(' · ');
-    const lista = (t, items) => `<h2>${esc(t[i])}</h2><ul>${items.map((e) => `<li>${esc(e[i])}</li>`).join('')}</ul>`;
-    const problema = g.problema ? `<h2>${esc(g.problema.titulo[i])}</h2><p>${esc(g.problema.texto[i])}</p>` : '';
-    const beneficios = g.beneficios ? `<h2>${esc(g.beneficios.titulo[i])}</h2><ul>${par(g.beneficios.items)}</ul>` : '';
-    const figuras = (g.figuras ?? []).map((f) => `<figure><img src="${SITIO}/${f.src.replace(/^\//, '')}" width="${f.ancho}" height="${f.alto}" alt="${esc(f.alt[i])}" loading="lazy">${f.pie ? `<figcaption>${esc(f.pie[i])}</figcaption>` : ''}</figure>`).join('');
-    const paraQuien = g.paraQuien ? lista(g.paraQuien.titulo, g.paraQuien.items) : '';
-    const estado = g.estadoTexto ? `<p>${esc(g.estadoTexto[i])}</p>` : '';
-    const requisitos = g.requisitos.items.length ? `<h2>${esc(T(i, 'producto.requisitos.titulo'))}</h2>${g.requisitos.intro ? `<p>${esc(g.requisitos.intro[i])}</p>` : ''}<dl>${g.requisitos.items.map((d) => `<dt>${esc(d.etiqueta[i])}</dt><dd>${esc(d.valor[i])}</dd>`).join('')}</dl>` : '';
-    const papeles = g.tecnico.papeles?.length ? `<p>${g.tecnico.papeles.map((r) => esc(r[i])).join(' · ')}.${g.tecnico.papelesTexto ? ` ${esc(g.tecnico.papelesTexto[i])}` : ''}</p>` : '';
-    return `<main id="contenido" class="contenedor" data-estatico><h1>${esc(x.nombre)}</h1>${datosProducto ? `<p>${datosProducto}</p>` : ''}<p>${g.lema.map((l) => esc(l[i])).join(' ')}</p><p>${esc(g.entrada[i])}</p>${problema}${beneficios}<h2>${esc(g.pasosTitulo[i])}</h2><ol>${par(g.pasos)}</ol>${figuras}<h2>${esc(g.garantiasTitulo[i])}</h2><ul>${par(g.garantias)}</ul>${paraQuien}<h2>${esc(g.contacto.titulo[i])}</h2>${estado}<p>${esc(g.contacto.texto[i])}</p><p><a href="mailto:${MARCA.correo}?subject=${asunto}">${esc(T(i, 'producto.interesa'))}</a> · ${esc(MARCA.correo)}</p>${requisitos}<h2>${esc(T(i, 'producto.tecnico.titulo'))}</h2>${papeles}<dl>${tecnico}</dl>${responsable ? `<p><a href="${urlDe(i, `equipo/${responsable.id}`)}">${esc(responsable.nombre)}</a></p>` : ''}<ul>${enlaces}</ul></main>`;
-  }
   const m = pg.persona;
   if (m) {
     const suyos = m.proyectos.map((slug) => proyectos.find((x) => x.slug === slug)).filter(Boolean)
       .map((x) => `<li><a href="${urlDe(pg.idioma, `proyectos/${x.slug}`)}">${esc(x.nombre)}</a>: ${esc(x.lema[pg.idioma])}</li>`).join('');
-    const productosSuyos = productosDe(m.id)
-      .map((x) => `<li>${x.pagina ? `<a href="${urlDe(pg.idioma, `productos/${x.slug}`)}"><strong>${esc(x.nombre)}</strong></a>` : `<strong>${esc(x.nombre)}</strong>`}${x.estado === 'proximamente' ? ` (${PROXIMAMENTE[pg.idioma]})` : ''}: ${esc(x.queOfrece[pg.idioma])}</li>`).join('');
     const colabora = m.colabora ? `<p>${esc(m.colabora.texto[pg.idioma])} <a href="mailto:${m.colabora.correo}">${esc(m.colabora.correo)}</a></p>` : '';
-    return `<main id="contenido" class="contenedor" data-estatico><h1>${esc(m.nombre)}</h1><p>${esc(m.rol[pg.idioma])}</p><p>${esc(m.bio[pg.idioma])}</p>${suyos ? `<ul>${suyos}</ul>` : ''}${productosSuyos ? `<h2>${esc(TITULO_PRODUCTOS[pg.idioma])}</h2><ul>${productosSuyos}</ul>` : ''}${bloqueDiario(pg.idioma, { autor: m.id })}${colabora}<p><a href="${urlDe(pg.idioma, 'equipo')}">${esc(FIJAS.equipo[pg.idioma][0])}</a></p><ul>${enlaces}</ul></main>`;
+    return `<main id="contenido" class="contenedor" data-estatico><h1>${esc(m.nombre)}</h1><p>${esc(m.rol[pg.idioma])}</p><p>${esc(m.bio[pg.idioma])}</p>${suyos ? `<ul>${suyos}</ul>` : ''}${bloqueDiario(pg.idioma, { autor: m.id })}${colabora}<p><a href="${urlDe(pg.idioma, 'equipo')}">${esc(FIJAS.equipo[pg.idioma][0])}</a></p><ul>${enlaces}</ul></main>`;
   }
   // Portada: el bloque celeste con sus isobatas, como src/pages/Inicio.tsx, fuera de lo oculto (ver la ficha, abajo).
   if (pg.ruta === '') {
@@ -683,21 +617,6 @@ function datos(pg, url) {
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: proyectos.map((x, n) => ({ '@type': 'ListItem', position: n + 1, name: x.nombre, url: urlDe(pg.idioma, `proyectos/${x.slug}`) })),
-      },
-    };
-  }
-  if (pg.ruta === 'productos') {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: pg.titulo,
-      description: pg.descripcion,
-      url,
-      inLanguage: pg.idioma,
-      ...(pg.fecha ? { dateModified: pg.fecha } : {}),
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: productos.filter((x) => x.pagina).map((x, n) => ({ '@type': 'ListItem', position: n + 1, name: x.nombre, url: urlDe(pg.idioma, `productos/${x.slug}`) })),
       },
     };
   }
@@ -779,23 +698,6 @@ function datos(pg, url) {
       image: pg.imagen,
     };
   }
-  const x = pg.producto;
-  if (x) {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: x.nombre,
-      ...(x.alias ? { alternateName: x.alias } : {}),
-      description: pg.descripcion,
-      url,
-      image: pg.imagen,
-      inLanguage: pg.idioma,
-      dateModified: x.pagina.actualizado,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Linux',
-      creator: ORG,
-    };
-  }
   if (!p) return { '@context': 'https://schema.org', '@graph': [ORG, { '@type': 'WebSite', name: 'Galivelop', url: urlDe(pg.idioma, ''), inLanguage: pg.idioma, publisher: { '@type': 'Organization', name: 'Galivelop', url: `${SITIO}/` } }] };
   return {
     '@context': 'https://schema.org',
@@ -832,7 +734,6 @@ const imagenLcp = (pg) => {
   if (pg.ruta === '') return 'marca/isobatas.svg';
   // La ilustración del formulario tiene versión clara y oscura (src/components/ImagenTema.tsx): el tema claro es el de por defecto.
   if (pg.ruta === 'participa/unirse') return 'marca/como-funciona.webp';
-  if (pg.producto) return pg.producto.pagina.portada?.src;
   if (pg.entrada) return pg.entrada.portada?.src;
   const p = pg.proyecto;
   if (!p) return undefined;
@@ -840,12 +741,10 @@ const imagenLcp = (pg) => {
   return modo === 'color' ? PORTADA_ESTADO[p.estado] : modo === 'captura' ? 'marca/isobatas.svg' : p.portada.src;
 };
 // `imagesrcset`/`imagesizes` de la precarga: los mismos que el `<img>` de la app, para que el navegador baje la misma
-// versión (las portadas de ficha y las de estado, src/pages/Proyecto.tsx; la de producto, src/pages/Producto.tsx).
-// Sin ellos, en /productos/galivelop-developer/ se precargaba el original (245 KB) y React pintaba la miniatura.
+// versión (las portadas de ficha y las de estado, src/pages/Proyecto.tsx).
+// Sin ellos se precarga el original y React pinta otra versión.
 const versionesLcp = (pg, img) => {
   const enBase = (s) => BASE_404 + s;
-  const portada = pg.producto?.pagina.portada;
-  if (portada) return ` imagesrcset="${srcsetPortadaProducto(portada, enBase)}" imagesizes="${SIZES_PORTADA_PRODUCTO}"`;
   const p = pg.proyecto;
   if (!p) return '';
   const modo = p.cabecera ?? 'ilustracion';

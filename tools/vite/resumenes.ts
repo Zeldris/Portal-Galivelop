@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { Plugin } from 'vite';
 
 // Módulo virtual `virtual:proyectos-resumen`: la lista ligera de proyectos (los campos que usan el menú, el pie, la
-// portada, las tarjetas, el muro, el equipo y los productos). Las fichas enteras (tarkor.json pesa 168 KB) no entran
+// portada, las tarjetas, el muro, el equipo). Las fichas enteras (tarkor.json pesa 168 KB) no entran
 // en el chunk inicial: la página Proyecto las carga bajo demanda (src/data/proyectos.ts). `ResumenProyecto` sale de
 // esta lista (solo tipos), así que un campo nuevo se añade aquí y en ningún otro sitio.
 export const CAMPOS_RESUMEN = [
