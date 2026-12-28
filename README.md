@@ -118,13 +118,13 @@ open to anyone who wants to take part. Some members of the workshop take on comm
 - **Código del portal:** [MIT](LICENSE). Las skills de [mattpocock/skills](https://github.com/mattpocock/skills)
   de `.claude/skills/` conservan su licencia MIT ([`LICENSE-mattpocock-skills`](LICENSE-mattpocock-skills)); ver
   [`CREDITS.md`](CREDITS.md).
-- **Textos e imágenes creadas por Galivelop:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), citando a
+- **Textos, imágenes, vídeos y sonidos creados por Galivelop:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), citando a
   «Galivelop» con un enlace al portal.
 - **Datos del catálogo de Model Atlas** (`src/data/model-atlas.json`):
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), la licencia de su repositorio.
 - **Fuera de esas licencias**, con todos sus derechos: el nombre, el logotipo y el monograma GV de Galivelop; los
-  nombres, logotipos e imágenes de cada proyecto (de sus titulares); las fotos del equipo y los logotipos de
-  terceros. El código de cada proyecto, con la licencia de su repositorio.
+  nombres, logotipos e imágenes de cada proyecto (de sus titulares); las fotos del equipo, los logotipos de
+  terceros y el material de terceros que nombran los créditos de un vídeo o un sonido (con su propia licencia). El código de cada proyecto, con la licencia de su repositorio.
 
 Detalle en el [aviso legal](https://zeldris.github.io/Portal-Galivelop/aviso-legal); también la
 [privacidad](https://zeldris.github.io/Portal-Galivelop/privacidad) y los

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 // La tarea semanal publica contenido sin revisar código: una prueba de lógica atada a las fichas, entradas o guiones
 // publicados le puede parar la publicación (REVIEW.md, «Tests»). Esto obliga a decidirlo al escribir la prueba.
 const CARGAN_CONTENIDO =
-  'diario|equipo|fichasCompletas|legal|muro|muro-umbral|novedades|productos|proximamente|proyectos';
+  'canal|diario|equipo|fichasCompletas|legal|muro|muro-umbral|novedades|productos|proximamente|proyectos';
 const SENALES = [
   /from\s+['"][^'"]*\.json['"]/,
   /import\(\s*['"`][^'"`]*\.json/,

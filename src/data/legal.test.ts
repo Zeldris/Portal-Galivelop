@@ -105,9 +105,21 @@ describe('la política de privacidad y el código', () => {
     }
   });
 
-  it('no se carga nada de otro dominio: scripts, hojas, imágenes, marcos ni @import', () => {
-    const externo =
-      /<(script|link|iframe|img)\b[^>]*\b(src|href)\s*=\s*["'{]?\s*["'`]?(https?:)?\/\/|(@import|url\()\s*["']?(https?:)?\/\//gi;
+  const externo =
+    /<(script|link|iframe|img|video|audio|source)\b[^>]*\b(src|srcset|href|poster)\s*=\s*["'{]?\s*["'`]?(https?:)?\/\/|(@import|url\()\s*["']?(https?:)?\/\//gi;
+
+  it('el patrón caza un vídeo, un audio y una fuente de otro dominio', () => {
+    for (const malo of [
+      '<video src="https://ejemplo.com/a.mp4">',
+      '<video controls poster="//ejemplo.com/a.webp">',
+      '<audio controls src={`https://ejemplo.com/a.mp3`}>',
+      "<source type='audio/mpeg' src='https://ejemplo.com/a.mp3'>",
+    ])
+      expect(malo.match(externo), malo).not.toBeNull();
+    expect('<video src={ruta(v.src)} poster={ruta(v.portada.src)}>'.match(externo)).toBeNull();
+  });
+
+  it('no se carga nada de otro dominio: scripts, hojas, imágenes, marcos, vídeos, audios ni @import', () => {
     const hallados = fuentes().flatMap(([ruta, codigo]) =>
       [...codigo.matchAll(externo)].map((m) => `${ruta}: ${m[0]}`),
     );

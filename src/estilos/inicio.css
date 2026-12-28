@@ -648,3 +648,19 @@
 .pliegue > :not(summary) {
   margin-top: var(--espacio-24);
 }
+
+/* Vídeo de presentación, entre la cabecera y los proyectos. */
+.presentacion {
+  padding-block: var(--espacio-bloque-corto);
+}
+
+.presentacion-fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: center;
+  gap: var(--espacio-tarjeta);
+}
+
+.presentacion-fila > * {
+  min-width: 0;
+}

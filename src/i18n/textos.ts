@@ -94,6 +94,19 @@ const es = {
   'galeria.grupo.capturas': 'Capturas',
   'galeria.grupo.arte': 'Ilustraciones',
   'galeria.posicion': 'Imagen {n} de {total}',
+  'medios.pestanas': 'Tipo de contenido',
+  'medios.imagenes': 'Imágenes',
+  'medios.videos': 'Vídeos',
+  'medios.sonidos': 'Sonido',
+  'medios.youtube': 'Se abre en YouTube',
+  'medios.transcripcion': 'Transcripción',
+  'medios.creditos': 'Créditos:',
+  'medios.idioma.es': 'En castellano',
+  'medios.idioma.gl': 'En gallego',
+  'medios.idioma.en': 'En inglés',
+  'presentacion.titulo': 'El taller, en vídeo',
+  'presentacion.texto':
+    'La voz sale de una Steam Deck. En menos de minuto y medio te contamos qué hacemos, cómo lo hacemos y alguna vez que salió mal.',
 
   'sobre.titulo': 'Cómo trabajamos',
   'sobre.texto1':
@@ -533,6 +546,19 @@ const gl: Record<Clave, string> = {
   'galeria.grupo.capturas': 'Capturas',
   'galeria.grupo.arte': 'Ilustracións',
   'galeria.posicion': 'Imaxe {n} de {total}',
+  'medios.pestanas': 'Tipo de contido',
+  'medios.imagenes': 'Imaxes',
+  'medios.videos': 'Vídeos',
+  'medios.sonidos': 'Son',
+  'medios.youtube': 'Ábrese en YouTube',
+  'medios.transcripcion': 'Transcrición',
+  'medios.creditos': 'Créditos:',
+  'medios.idioma.es': 'En castelán',
+  'medios.idioma.gl': 'En galego',
+  'medios.idioma.en': 'En inglés',
+  'presentacion.titulo': 'O obradoiro, en vídeo',
+  'presentacion.texto':
+    'A voz sae dunha Steam Deck. En menos de minuto e medio contámosche que facemos, como o facemos e algunha vez que saíu mal.',
 
   'sobre.titulo': 'Como traballamos',
   'sobre.texto1':
@@ -971,6 +997,19 @@ const en: Record<Clave, string> = {
   'galeria.grupo.capturas': 'Screenshots',
   'galeria.grupo.arte': 'Artwork',
   'galeria.posicion': 'Image {n} of {total}',
+  'medios.pestanas': 'Type of content',
+  'medios.imagenes': 'Images',
+  'medios.videos': 'Videos',
+  'medios.sonidos': 'Sound',
+  'medios.youtube': 'Opens on YouTube',
+  'medios.transcripcion': 'Transcript',
+  'medios.creditos': 'Credits:',
+  'medios.idioma.es': 'In Spanish',
+  'medios.idioma.gl': 'In Galician',
+  'medios.idioma.en': 'In English',
+  'presentacion.titulo': 'The workshop, on video',
+  'presentacion.texto':
+    'The voice comes from a Steam Deck. In under a minute and a half: what we make, how we make it and a time it went wrong.',
 
   'sobre.titulo': 'How we work',
   'sobre.texto1':

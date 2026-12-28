@@ -7,7 +7,7 @@
   "tipo": "servicio",
   "acento": "#7C5CD6",
   "icono": "proyectos/galivelop-image-generator/icono.svg",
-  "actualizado": "2026-12-24",
+  "actualizado": "2026-12-26",
   "categoria": {
     "es": "Servicio local de generación de imágenes",
     "gl": "Servizo local de xeración de imaxes",
@@ -319,6 +319,36 @@
     }
   ],
   "capturas": [],
+  "videos": [
+    {
+      "id": "taller",
+      "titulo": {
+        "es": "Lo que el generador pintó antes de acertar",
+        "gl": "O que o xerador pintou antes de acertar",
+        "en": "What the generator painted before getting it right"
+      },
+      "descripcion": {
+        "es": "Pedí un portal y salió una esfera de luz. El vídeo recorre las ocho rondas de prueba: la esfera, la puerta que llegó al pedirla con más cuidado y dos dibujos de Tarkor que se quedaron fuera. Casi nada se usa hoy; lo que quedó fue aprender a pedir. Lleva música y sonido de mar, sin voz.",
+        "gl": "Pedín un portal e saíu unha esfera de luz. O vídeo percorre as oito roldas de proba: a esfera, a porta que chegou ao pedila con máis coidado e dous debuxos de Tarkor que quedaron fóra. Case nada se usa hoxe; o que quedou foi aprender a pedir. Leva música e son de mar, sen voz.",
+        "en": "I asked for a portal and got a sphere of light. The video goes through the eight test rounds: the sphere, the door that came once I asked more carefully, and two Tarkor drawings that were left out. Almost none of it is used today; what stayed was learning how to ask. It has music and the sound of the sea, with no voice."
+      },
+      "fecha": "2026-12-26",
+      "duracion": 34,
+      "portada": {
+        "src": "proyectos/galivelop-image-generator/videos/taller-portada.webp",
+        "ancho": 1280,
+        "alto": 720
+      },
+      "src": "proyectos/galivelop-image-generator/videos/taller.mp4",
+      "idioma": "es",
+      "creditos": {
+        "es": "Música propia. Piano: Salamander Grand Piano, Alexander Holm, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), modificado: ecualizado y mezclado.",
+        "gl": "Música propia. Piano: Salamander Grand Piano, Alexander Holm, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), modificado: ecualizado e mesturado.",
+        "en": "Our own music. Piano: Salamander Grand Piano, Alexander Holm, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), modified: equalised and mixed."
+      },
+      "origen": "galivelop-video-generator:content/proyectos/galivelop-image-generator/2026-12-22/01-video-taller"
+    }
+  ],
   "descripcion": [
     {
       "es": "Cada proyecto del taller necesita imágenes de marca: fondos para redes, piezas por formato, avatares. No queremos que esas imágenes ni sus pedidos salgan del equipo, y tampoco repetir el mismo montaje de modelos, colas y carpetas en cada repositorio.",
@@ -1240,6 +1270,22 @@
   ],
   "novedades": [
     {
+      "fecha": "2026-12-26",
+      "texto": {
+        "es": "En la galería de esta ficha, un vídeo de medio minuto con lo que el generador pintó antes de acertar.",
+        "gl": "Na galería desta ficha, un vídeo de medio minuto co que o xerador pintou antes de acertar.",
+        "en": "In this page’s gallery, a half-minute video of what the generator painted before getting it right."
+      }
+    },
+    {
+      "fecha": "2026-12-24",
+      "texto": {
+        "es": "Puesta al día de la forma de trabajar en el proyecto; la aplicación no cambia.",
+        "gl": "Posta ao día da forma de traballar no proxecto; a aplicación non cambia.",
+        "en": "The way of working on the project has been brought up to date; the application does not change."
+      }
+    },
+    {
       "fecha": "2026-12-23",
       "texto": {
         "es": "Publicada la versión 0.15.0: la orden pasa de llamarse gimg a gvig. El nombre viejo sigue funcionando hasta la 1.0.0 y las carpetas se trasladan solas cuando no hay nada en marcha. Tiene un fallo conocido, también presente en la 0.14.0: con el archivo de recursos en el formato nuevo de otra herramienta del taller no genera hasta que se aparta.",
@@ -1333,22 +1379,6 @@
         "es": "Trabajo de fondo: el servicio pone al día su forma de trabajar con la nueva versión del flujo del taller; quien lo usa no nota cambios.",
         "gl": "Traballo de fondo: o servizo pon ao día a súa forma de traballar coa nova versión do fluxo do obradoiro; quen o usa non nota cambios.",
         "en": "Behind the scenes: the service brings its way of working up to date with the new version of the workshop's workflow; nothing changes for those who use it."
-      }
-    },
-    {
-      "fecha": "2026-11-18",
-      "texto": {
-        "es": "Hoja de marca como datos: cada proyecto describe su marca en una hoja con datos, que puede heredar de otra. El servicio arma el texto de cada tipo de pieza y avisa si incumple los vetos o el rango de palabras. Desde la línea de órdenes se crea, se prueba y se genera la hoja, y la pestaña Marca la enseña. El Portal y sus cuatro productos ya están migrados; llega con la 0.7.",
-        "gl": "Folla de marca como datos: cada proxecto describe a súa marca nunha folla con datos, que pode herdar doutra. O servizo arma o texto de cada tipo de peza e avisa se incumpre os vetos ou o rango de palabras. Desde a liña de ordes créase, próbase e xérase a folla, e a lapela Marca ensínaa. O Portal e os seus catro produtos xa están migrados; chega coa 0.7.",
-        "en": "Brand sheet as data: each project describes its brand in a data sheet, which can inherit from another. The service builds the text for each type of piece and warns if it breaks the vetoes or the word range. From the command line the sheet is created, tested and generated, and the Brand tab shows it. The Portal and its four products are already migrated; it arrives with 0.7."
-      }
-    },
-    {
-      "fecha": "2026-11-17",
-      "texto": {
-        "es": "Las marcas salen con los colores bien: el taller de logos y el cuadrado de marca se han ajustado para que ningún color se pierda ni se duplique al pasar a imagen, y el taller avisa si la tolerancia no es menor que el suavizado.",
-        "gl": "As marcas saen cos colores ben: o obradoiro de logos e o cadrado de marca axustáronse para que ningunha cor se perda nin se duplique ao pasar a imaxe, e o obradoiro avisa se a tolerancia non é menor que o suavizado.",
-        "en": "Brands come out with the right colours: the logo workshop and the brand square were adjusted so no colour is lost or duplicated when turning into an image, and the workshop warns if the tolerance is not smaller than the smoothing."
       }
     }
   ],

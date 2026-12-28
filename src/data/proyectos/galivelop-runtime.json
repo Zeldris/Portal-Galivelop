@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#e3a008",
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-26",
   "categoria": {
     "es": "Núcleo de ejecución local",
     "gl": "Núcleo de execución local",
@@ -18,9 +18,9 @@
     "en": "The shared core of the local generators: queue, turns and a shared machine lock."
   },
   "resumen": {
-    "es": "Un paquete pequeño, sin dependencias, que resuelve una vez lo que todo generador de IA local necesita: poner los trabajos en cola, esperar a que la máquina esté libre, ejecutarlos de uno en uno y dejar constancia. Se conoce por su paquete, grun.",
-    "gl": "Un paquete pequeno, sen dependencias, que resolve unha vez o que todo xerador de IA local necesita: poñer os traballos en cola, agardar a que a máquina estea libre, executalos dun en un e deixar constancia. Coñécese polo seu paquete, grun.",
-    "en": "A small package with no dependencies that solves once what every local AI generator needs: queueing jobs, waiting for the machine to be free, running them one at a time and keeping a record. It is known by its package name, grun."
+    "es": "Un paquete pequeño, sin dependencias, que resuelve una vez lo que todo generador de IA local necesita: poner los trabajos en cola, esperar a que la máquina esté libre, ejecutarlos de uno en uno y dejar constancia. Se conoce por su paquete, gvrun (grun en la versión 0.3.0).",
+    "gl": "Un paquete pequeno, sen dependencias, que resolve unha vez o que todo xerador de IA local necesita: poñer os traballos en cola, agardar a que a máquina estea libre, executalos dun en un e deixar constancia. Coñécese polo seu paquete, gvrun (grun na versión 0.3.0).",
+    "en": "A small package with no dependencies that solves once what every local AI generator needs: queueing jobs, waiting for the machine to be free, running them one at a time and keeping a record. It is known by its package name, gvrun (grun in version 0.3.0)."
   },
   "seo": {
     "descripcion": {
@@ -189,9 +189,9 @@
         "en": "A doctor that tells you"
       },
       "texto": {
-        "es": "Con una orden, «grun doctor», se ve quién tiene el candado, qué espera, qué trabajos huérfanos hay y si algo está estropeado, con el motivo.",
-        "gl": "Cunha orde, «grun doctor», vese quen ten o cadeado, que agarda, que traballos orfos hai e se algo está estragado, co motivo.",
-        "en": "With one command, “grun doctor”, you see who holds the lock, what is waiting, which orphaned jobs there are and whether anything is broken, with the reason."
+        "es": "Con una orden, «gvrun doctor», se ve quién tiene el candado, qué espera, qué trabajos huérfanos hay y si algo está estropeado, con el motivo.",
+        "gl": "Cunha orde, «gvrun doctor», vese quen ten o cadeado, que agarda, que traballos orfos hai e se algo está estragado, co motivo.",
+        "en": "With one command, “gvrun doctor”, you see who holds the lock, what is waiting, which orphaned jobs there are and whether anything is broken, with the reason."
       }
     },
     {
@@ -215,9 +215,9 @@
         "en": "Reserve the GPU for any program"
       },
       "texto": {
-        "es": "Con una orden, «grun hold gpu», cualquier programa corre con la máquina reservada y espera su turno si está ocupada, aunque no esté escrito en Python. Ya está en el código principal, aún sin versión etiquetada.",
-        "gl": "Cunha orde, «grun hold gpu», calquera programa corre coa máquina reservada e agarda a súa quenda se está ocupada, aínda que non estea escrito en Python. Xa está no código principal, aínda sen versión etiquetada.",
-        "en": "With one command, «grun hold gpu», any program runs with the machine reserved and waits its turn if it is busy, even if it is not written in Python. It is already in the main code, not yet in a tagged version."
+        "es": "Con una orden, «gvrun hold gpu», cualquier programa corre con la máquina reservada y espera su turno si está ocupada, aunque no esté escrito en Python. Ya está en el código principal, aún sin versión etiquetada.",
+        "gl": "Cunha orde, «gvrun hold gpu», calquera programa corre coa máquina reservada e agarda a súa quenda se está ocupada, aínda que non estea escrito en Python. Xa está no código principal, aínda sen versión etiquetada.",
+        "en": "With one command, «gvrun hold gpu», any program runs with the machine reserved and waits its turn if it is busy, even if it is not written in Python. It is already in the main code, not yet in a tagged version."
       }
     },
     {
@@ -228,9 +228,9 @@
         "en": "The state of the machine"
       },
       "texto": {
-        "es": "«grun status» enseña qué aplicaciones hay registradas, quién espera a quién y qué plazas de cada recurso están ocupadas, de la GPU y de la CPU. «grun doctor» avisa de registros muertos y de puertos repetidos. En el código principal, aún sin versión etiquetada.",
-        "gl": "«grun status» ensina que aplicacións hai rexistradas, quen agarda por quen e que prazas de cada recurso están ocupadas, da GPU e da CPU. «grun doctor» avisa de rexistros mortos e de portos repetidos. No código principal, aínda sen versión etiquetada.",
-        "en": "«grun status» shows which applications are registered, who is waiting for whom and which slots of each resource are taken, for the GPU and the CPU. «grun doctor» warns about dead records and repeated ports. In the main code, not yet in a tagged version."
+        "es": "«gvrun status» enseña qué aplicaciones hay registradas, quién espera a quién y qué plazas de cada recurso están ocupadas, de la GPU y de la CPU. «gvrun doctor» avisa de registros muertos y de puertos repetidos. En el código principal, aún sin versión etiquetada.",
+        "gl": "«gvrun status» ensina que aplicacións hai rexistradas, quen agarda por quen e que prazas de cada recurso están ocupadas, da GPU e da CPU. «gvrun doctor» avisa de rexistros mortos e de portos repetidos. No código principal, aínda sen versión etiquetada.",
+        "en": "«gvrun status» shows which applications are registered, who is waiting for whom and which slots of each resource are taken, for the GPU and the CPU. «gvrun doctor» warns about dead records and repeated ports. In the main code, not yet in a tagged version."
       }
     }
   ],
@@ -493,7 +493,7 @@
           "gl": "Cadeado de máquina (flock)",
           "en": "Machine lock (flock)"
         },
-        "Reserva de recursos con «grun hold»"
+        "Reserva de recursos con «gvrun hold»"
       ]
     },
     {
@@ -509,9 +509,9 @@
           "en": "Python 3.10 or later (standard library)"
         },
         {
-          "es": "Paquete grun, copiado en cada herramienta",
-          "gl": "Paquete grun, copiado en cada ferramenta",
-          "en": "grun package, copied into each tool"
+          "es": "Paquete gvrun, copiado en cada herramienta",
+          "gl": "Paquete gvrun, copiado en cada ferramenta",
+          "en": "gvrun package, copied into each tool"
         }
       ]
     },
@@ -522,9 +522,9 @@
         "en": "Protocols"
       },
       "tecnologias": [
-        "grun.lock/1",
-        "grun.run/1",
-        "grun.slot/1",
+        "gvrun.lock/1",
+        "gvrun.run/1",
+        "gvrun.slot/1",
         {
           "es": "Esquemas JSON",
           "gl": "Esquemas JSON",
@@ -681,6 +681,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-22",
+      "texto": {
+        "es": "La orden «grun» pasa a llamarse «gvrun», sin conservar el nombre antiguo. Está en el código principal, aún sin versión etiquetada: en la 0.3.0, la publicada, sigue siendo «grun».",
+        "gl": "A orde «grun» pasa a chamarse «gvrun», sen conservar o nome antigo. Está no código principal, aínda sen versión etiquetada: na 0.3.0, a publicada, segue a ser «grun».",
+        "en": "The “grun” command is now called “gvrun”, and the old name is not kept. It is in the main code, not yet in a tagged version: in 0.3.0, the published one, it is still “grun”."
+      }
+    },
     {
       "fecha": "2026-12-21",
       "texto": {

@@ -117,6 +117,13 @@ página de ese miembro (`colabora`), en una banda discreta de Participa, en «C�
      muestran juntas en la galería de arriba: primero las capturas, luego las ilustraciones, con una
      pestaña por grupo si hay los dos. Rota sola cada 6 s en bucle; al usarla a mano se para y
      vuelve a rotar tras 3 minutos sin tocarla (`src/components/Galeria.tsx`).
+   - `videos` y `sonidos` (opcionales): con ellos la galería gana las pestañas «Vídeos» y «Sonido»
+     (`src/components/Medios.tsx`); con una sola clase no hay pestañas. Un vídeo lleva `src` (MP4 servido desde aquí, 60 s
+     y 10 MB como mucho) o `youtube` (un enlace con nuestra portada: **nunca el reproductor incrustado**, la política de
+     privacidad dice que no se carga nada de otros sitios). Un sonido, MP3 de 3 MB como mucho. `creditos` es obligatorio si
+     la licencia de una muestra lo pide; `idioma` avisa cuando la pieza no está en el de la página; `origen` dice de qué
+     repo sale. Van en `public/proyectos/<slug>/videos/` y `sonidos/`. Cuándo entra una pieza: «Vídeos y sonidos» de
+     [`proyectos.md`](../.claude/skills/gw-portal/proyectos.md). El canal y su vídeo del inicio, en `src/data/canal.ts`.
    - `hitos[].estado`: `hecho`, `curso` o `pendiente`. El porcentaje de avance sale de ahí.
    - `caracteristicas[].icono`: uno de los nombres de [`src/components/Icono.tsx`](../src/components/Icono.tsx).
    - `lineas`: líneas de trabajo del taller a las que pertenece (`ia-local`, `mundos`,
@@ -322,7 +329,7 @@ resalta cada sección: el lector flotante (`src/components/Lector.tsx`).
   `src/data/tarea-semanal.test.ts`). La privacidad describe lo que hace el portal: si se añade analítica, un
   formulario con servidor, fuentes o scripts de otro sitio, o un dato nuevo en `localStorage`, se actualiza antes.
 - **Titular y repositorio**, en `src/data/marca.ts` (`titular`, `repositorio`). Licencias: código MIT (`LICENSE`),
-  textos e imágenes propias CC BY 4.0, con las excepciones del aviso legal.
+  textos, imágenes, vídeos y sonidos propios CC BY 4.0, con las excepciones del aviso legal.
 - **El pie** (`src/components/Pie.tsx`) va en columnas: marca y redes, Taller (los proyectos), Galivelop,
   Participa y Legal (los textos de `src/data/legal/`, por `orden`); debajo, el titular y las licencias.
 
