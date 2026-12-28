@@ -176,15 +176,10 @@ function fechas(carpeta: string): Record<string, string> {
 describe('fecha de los guiones', () => {
   it('avisa (sin fallar) de cada guion más viejo que la página que narra', () => {
     const proy = fechas('proyectos');
-    const prod = existsSync(join(__dirname, 'productos')) ? fechas('productos') : {};
-    // Ficha de proyecto o producto: su `actualizado`; inicio y productos: el más nuevo de lo que listan. Sin fecha
+    // Ficha de proyecto: su `actualizado`; inicio: el más nuevo de lo que lista. Sin fecha
     // en los datos (equipo, proponer, unirse, novedades y los miembros): se omiten.
     const fechaDe = (clave: string): string | undefined =>
-      clave === 'inicio'
-        ? fechaMasNueva(Object.values(proy))
-        : clave === 'productos'
-          ? fechaMasNueva(Object.values(prod))
-          : (proy[clave] ?? prod[clave]);
+      clave === 'inicio' ? fechaMasNueva(Object.values(proy)) : proy[clave];
     const avisos = claves.flatMap((c) => {
       const narra = (leer(c) as Guion & { narra?: string }).narra;
       const f = fechaDe(c);

@@ -61,7 +61,6 @@ const COLUMNAS = {
   '.mosaico': { escritorio: 4, movil: 2 },
   '.cifras': { escritorio: 5, movil: 2, 'movil-360': 2, 'movil-320': 2 },
   '.caracteristicas': { escritorio: 4 },
-  '.rejilla-productos': { escritorio: 4 },
   '.flujo-debajo': { escritorio: 2 },
   '.flujo-lista': { escritorio: 2, movil: 2 },
 };

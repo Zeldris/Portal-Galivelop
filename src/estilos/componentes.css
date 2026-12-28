@@ -239,8 +239,7 @@
    dentro de la tarjeta, así que el recorte no lo toca. */
 .tarjeta,
 .tarjeta-proxima,
-.persona,
-.tarjeta-producto {
+.persona {
   --borde-chaflan: var(--borde);
   position: relative;
   clip-path: polygon(0 0, calc(100% - var(--chaflan)) 0, 100% var(--chaflan), 100% 100%, 0 100%);
@@ -248,8 +247,7 @@
 
 .tarjeta::before,
 .tarjeta-proxima::before,
-.persona::before,
-.tarjeta-producto::before {
+.persona::before {
   content: '';
   position: absolute;
   /* Respecto a la caja de relleno: se compensa el ancho del borde para caer sobre el corte del clip-path. */
@@ -267,10 +265,6 @@
   background: none;
   border-top: 1px dashed var(--borde-chaflan);
   height: 0;
-}
-
-.tarjeta-producto {
-  --borde-sup: 3px;
 }
 
 .tarjeta:hover,

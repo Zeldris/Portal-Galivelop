@@ -69,11 +69,10 @@
   /* Espaciado fluido, por papel. */
   --espacio-seccion: clamp(56px, 8vw, 96px); /* relleno vertical de una sección */
   --espacio-hero: clamp(40px, 7vw, 88px); /* relleno vertical del hero */
-  --espacio-bloque: clamp(40px, 6vw, 64px); /* relleno vertical de un bloque de producto o de cabecera */
+  --espacio-bloque: clamp(40px, 6vw, 64px); /* relleno vertical de un bloque de cabecera */
   --espacio-bloque-corto: clamp(32px, 5vw, 56px); /* bloque más bajo */
   --espacio-columnas: clamp(32px, 5vw, 64px); /* hueco entre columnas grandes */
   --espacio-tarjeta: clamp(20px, 4vw, 32px); /* relleno de tarjetas y hueco de rejillas medias */
-  --espacio-cabeza-producto: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 32px); /* relleno vertical (arriba, abajo) de la cabecera de producto */
   --espacio-salto: clamp(40px, 8vw, 110px); /* salto bajo un bloque de cabecera */
   --espacio-lateral: clamp(16px, 8vw, 96px); /* margen lateral de un panel a sangre */
   /* Letra: el nombre es el tamaño en centésimas de rem. */
@@ -92,10 +91,10 @@
   --letra-200: 2rem;
   --letra-225: 2.25rem;
   /* Letra fluida, por papel. */
-  --letra-hero: clamp(2.75rem, 7.5vw, 5.25rem); /* h1 del hero y de la cabeza de producto */
+  --letra-hero: clamp(2.75rem, 7.5vw, 5.25rem); /* h1 del hero */
   --letra-titulo-1: clamp(2.75rem, 9vw, 6rem); /* h1 por defecto */
-  --letra-titulo-2: clamp(1.8rem, 4.5vw, 2.6rem); /* h1 de miembro, h2 de contacto, lema de producto */
-  --letra-titulo-3: clamp(1.7rem, 3.4vw, 2.2rem); /* título de bloque de producto */
+  --letra-titulo-2: clamp(1.8rem, 4.5vw, 2.6rem); /* h1 de miembro, h2 de contacto */
+  --letra-titulo-3: clamp(1.7rem, 3.4vw, 2.2rem); /* título de bloque */
   --letra-titulo-4: clamp(1.4rem, 3.5vw, 1.8rem); /* título de grupo */
   --letra-titulo-5: clamp(1.15rem, 2.4vw, 1.4rem); /* título de publicación */
   --letra-entrada: clamp(1.05rem, 1.4vw, 1.2rem); /* párrafo de entrada */
