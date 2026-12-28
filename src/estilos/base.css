@@ -57,7 +57,6 @@
   --espacio-72: 72px;
   /* Negativos para márgenes que tiran hacia fuera. */
   --espacio-neg-2: calc(var(--espacio-2) * -1);
-  --espacio-neg-4: calc(var(--espacio-4) * -1);
   --espacio-neg-8: calc(var(--espacio-8) * -1);
   --espacio-neg-16: calc(var(--espacio-16) * -1);
   --espacio-neg-18: calc(var(--espacio-18) * -1);
