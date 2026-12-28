@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-image-generator",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 246, "gl": 261, "en": 253 },
+  "duracion": { "es": 251, "gl": 264, "en": 257 },
   "secciones": 8,
   "narra": "2026-12-23",
   "notas": [
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto catorce punto cero: las demás aplicaciones del taller ya pueden preguntarle si está en marcha, qué modelo tiene cargado y en qué trabaja. Antes llegaron instalar la aplicación sin clonar el repositorio y compartir la tarjeta gráfica por turnos. Lo siguiente es un instalador gráfico. Y faltan cosas importantes, y lo contamos igual: probar a mano el recorrido completo de la interfaz y la bandeja, y probar el servicio con el juego World-Maker-Fantasy. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto catorce punto cero: as demais aplicacións do obradoiro xa poden preguntarlle se está en marcha, que modelo ten cargado e en que traballa. Antes chegaron instalar a aplicación sen clonar o repositorio e compartir a tarxeta gráfica por quendas. O seguinte é un instalador gráfico. E faltan cousas importantes, e contámolo igual: probar á man o percorrido completo da interface e a bandexa, e probar o servizo co xogo World-Maker-Fantasy. O último que cambiou telo nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with open code. The latest published version is zero point fourteen point zero: the workshop's other applications can now ask it whether it is running, which model it has loaded and what it is working on. Before that came installing the application without cloning the repository and sharing the graphics card in turns. Next comes a graphical installer. Important things are still missing, and we tell you anyway: trying by hand the full path through the interface and the tray, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto quince: la orden para la terminal cambia de nombre, y el antiguo sigue funcionando por ahora. Antes llegaron que las demás aplicaciones del taller puedan preguntarle si está en marcha y en qué trabaja, instalar la aplicación sin clonar el repositorio y compartir la tarjeta gráfica por turnos. Lo siguiente es un instalador gráfico. Y faltan cosas importantes, y lo contamos igual: probar a mano el recorrido completo de la interfaz y la bandeja, y probar el servicio con el juego World-Maker-Fantasy. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto quince: a orde para o terminal cambia de nome, e o antigo segue a funcionar por agora. Antes chegaron que as demais aplicacións do obradoiro poidan preguntarlle se está en marcha e en que traballa, instalar a aplicación sen clonar o repositorio e compartir a tarxeta gráfica por quendas. O seguinte é un instalador gráfico. E faltan cousas importantes, e contámolo igual: probar á man o percorrido completo da interface e a bandexa, e probar o servizo co xogo World-Maker-Fantasy. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The latest published version is zero point fifteen: the command for the terminal gets a new name, and the old one still works for now. Before that, the workshop's other applications became able to ask it whether it is running and what it is working on, and it became possible to install the application without cloning the repository and to share the graphics card in turns. Next comes a graphical installer. Important things are still missing, and we tell you anyway: trying by hand the full path through the interface and the tray, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's new section, further down."
     },
     {
       "seccion": "resumen",
