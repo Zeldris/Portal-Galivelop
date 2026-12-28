@@ -38,6 +38,7 @@ const REVISADAS: string[] = [
   'src/data/og.test.ts',
   'src/data/pendiente.test.ts',
   'src/data/porTipo.test.ts',
+  'src/estatico-sintetico.test.ts',
   'src/data/proximamente.test.ts',
   'src/data/proyectos.test.ts',
   'src/data/tarea-semanal.test.ts',

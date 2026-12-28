@@ -21,7 +21,7 @@ export interface ImagenDiario {
   enlace?: { url: string; texto: Texto };
 }
 
-import { TIPOS_ENTRADA, type TipoEntrada } from './diario-indice';
+import { TIPOS_ENTRADA, srcDe, type TipoEntrada } from './diario-indice';
 export { TIPOS_ENTRADA, type TipoEntrada };
 
 export type Bloque =
@@ -72,12 +72,7 @@ export function miniDe(src: string): string {
   return /-mini\.webp$/.test(src) ? src : src.replace(/\.webp$/, '-mini.webp');
 }
 
-/** El `src` de una imagen en un idioma: el mismo con `idiomas` en castellano, `<nombre>-gl|en.<ext>` en los otros. */
-export function srcDe(imagen: Pick<ImagenDiario, 'src' | 'idiomas'>, idioma: Idioma): string {
-  return imagen.idiomas && idioma !== 'es'
-    ? imagen.src.replace(/\.([a-z0-9]+)$/i, `-${idioma}.$1`)
-    : imagen.src;
-}
+export { srcDe };
 
 /** Ruta pública (con la base de Vite) de la miniatura de la portada. */
 export const rutaMini = (src: string): string => ruta(miniDe(src));

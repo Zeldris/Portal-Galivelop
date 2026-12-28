@@ -8,11 +8,11 @@ import { estiloAcento } from '../src/data/tonos.ts';
 import { ANCHO_ESTADO, MARCA, MEDIA_CUADRADA, PORTADA_ESTADO, SIZES_CABECERA, cuadradaDe, srcsetCabecera } from '../src/data/marca.ts';
 import { muroVisible } from '../src/data/muro-umbral.ts';
 import { etiquetaDescarga } from '../src/data/descargas.ts';
-import { TIPOS } from '../src/data/tipos.ts';
+import { MENU_COMPACTO_DESDE, agruparPorTipo } from '../src/data/tipos.ts';
 import { PRESENTACION } from '../src/data/canal.ts';
 import { LICENCIA_DATOS, RUTA_ATLAS, TEXTO_ATLAS, tablasDelAtlas } from '../src/data/atlas.ts';
 import { textos } from '../src/i18n/textos.ts';
-import { agruparPorMes, delDiario } from '../src/data/diario-indice.ts';
+import { agruparPorMes, delDiario, srcDe } from '../src/data/diario-indice.ts';
 import { mesCompleto } from '../src/i18n/meses.ts';
 import { paginaDeSegmentos, rutaPublica } from '../src/rutas.ts';
 import { INDEXNOW_CLAVE, SITIO } from './sitio.mjs';
@@ -96,11 +96,6 @@ const proyectos = readdirSync('src/data/proyectos')
 
 // Los que aún no tienen ficha (src/data/proximamente.json), en el orden del archivo, como src/data/proximamente.ts.
 const proximos = JSON.parse(readFileSync('src/data/proximamente.json', 'utf8'));
-// Lista agrupada por tipo, en el orden de `TIPOS` y sin los grupos vacíos, como `agruparPorTipo` de src/data/porTipo.ts.
-const agruparPorTipo = (lista) => TIPOS.map((tipo) => ({ tipo, items: lista.filter((x) => x.tipo === tipo) })).filter((g) => g.items.length > 0);
-// Con más proyectos que estos, el menú va sin miniaturas (MENU_COMPACTO_DESDE de src/data/porTipo.ts).
-const MENU_COMPACTO_DESDE = 8;
-
 // Publicaciones del muro (src/data/muro/<proyecto>/<pieza>.json), la más reciente primero, como src/data/muro.ts.
 const publicaciones = readdirSync('src/data/muro', { withFileTypes: true })
   .filter((d) => d.isDirectory())
@@ -158,11 +153,18 @@ const feedDe = (i) => `${urlDe(i, 'novedades')}feed.xml`;
 // El catálogo publicado de Model Atlas (src/data/atlas.ts).
 const atlas = JSON.parse(readFileSync('src/data/model-atlas.json', 'utf8'));
 const fichaAtlas = proyectos.find((p) => p.slug === 'galivelop-models');
+// El mismo título que pone src/pages/Inicio.tsx.
+const tituloInicio = (i) => `Galivelop · ${textos[i]['hero.antetitulo'].replace(':', ',')}`;
+// Los sistemas que de verdad tienen instalador, para la descripción de /descargas.
+const NOMBRE_SISTEMA = { linux: 'Linux', windows: 'Windows', mac: 'macOS' };
+const sistemasDe = (archivos) => Object.keys(NOMBRE_SISTEMA).filter((s) => archivos.some((a) => a.sistema === s)).map((s) => NOMBRE_SISTEMA[s]);
+const sistemasPublicados = sistemasDe(proyectos.flatMap((p) => p.descargas?.archivos ?? []));
+const enLista = (y) => [sistemasPublicados.slice(0, -1).join(', '), sistemasPublicados.at(-1)].filter(Boolean).join(` ${y} `);
 const FIJAS = {
   '': {
-    es: ['Galivelop · Marca de software, un taller abierto', 'Galivelop es un taller abierto de software que crea, investiga y aprende a la vista. Lo maduro tiene el código abierto y se puede montar en tu proyecto.'],
-    gl: ['Galivelop · Marca de software, un obradoiro aberto', 'Galivelop é un obradoiro de software aberto que crea, investiga e aprende á vista. O maduro ten o código aberto e pódese montar no teu proxecto.'],
-    en: ['Galivelop · Software brand, an open workshop', 'Galivelop is an open software workshop that creates, researches and learns in public. Mature work is open source and can be set up in your project.'],
+    es: [tituloInicio('es'), 'Galivelop es un taller abierto de software que crea, investiga y aprende a la vista. Lo maduro tiene el código abierto y se puede montar en tu proyecto.'],
+    gl: [tituloInicio('gl'), 'Galivelop é un obradoiro de software aberto que crea, investiga e aprende á vista. O maduro ten o código aberto e pódese montar no teu proxecto.'],
+    en: [tituloInicio('en'), 'Galivelop is an open software workshop that creates, researches and learns in public. Mature work is open source and can be set up in your project.'],
   },
   equipo: {
     es: ['Equipo · Galivelop', 'Las personas que hacen Galivelop. Cada una con su camino, todas con ganas de construir y aprender.'],
@@ -175,9 +177,9 @@ const FIJAS = {
     en: ['Projects · Galivelop', 'Every project in the Galivelop workshop, grouped by type: games, apps, services, tools and components, with their status.'],
   },
   descargas: {
-    es: ['Descargas · Galivelop', 'Instaladores de los proyectos de Galivelop para Linux y Windows, con su versión y sus sumas SHA256. Y Galivelop Marketplace, en beta, para instalarlos desde un solo lugar.'],
-    gl: ['Descargas · Galivelop', 'Instaladores dos proxectos de Galivelop para Linux e Windows, coa súa versión e as súas sumas SHA256. E Galivelop Marketplace, en beta, para instalalos desde un só lugar.'],
-    en: ['Downloads · Galivelop', 'Installers for the Galivelop projects on Linux and Windows, with their version and SHA256 sums. And Galivelop Marketplace, in beta, to install them from one place.'],
+    es: ['Descargas · Galivelop', `Instaladores de Galivelop para ${enLista('y')}, con versión y sumas SHA256. Y Galivelop Marketplace, en beta, para instalarlos desde un solo lugar.`],
+    gl: ['Descargas · Galivelop', `Instaladores de Galivelop para ${enLista('e')}, con versión e sumas SHA256. E Galivelop Marketplace, en beta, para instalalos desde un só lugar.`],
+    en: ['Downloads · Galivelop', `Galivelop installers for ${enLista('and')}, with version and SHA256 sums. Plus Galivelop Marketplace, in beta, to install them from one place.`],
   },
   'proyectos/galivelop-models/atlas': {
     es: ['Catálogo de modelos de IA local · Model Atlas · Galivelop', 'Modelos de IA local de texto, imagen, voz y transcripción, con su variante, su tamaño y su licencia, y las máquinas de referencia. El catálogo de Model Atlas.'],
@@ -200,9 +202,9 @@ const FIJAS = {
     en: ['Join the workshop · Galivelop', 'We are looking for people who want to cooperate and learn, with or without experience. Tell us who you are and how you would like to take part.'],
   },
   novedades: {
-    es: ['Novedades · Galivelop', 'Lo último de cada proyecto del taller de Galivelop, lo más reciente primero: versiones, cambios y publicaciones del muro.'],
-    gl: ['Novidades · Galivelop', 'O último de cada proxecto do obradoiro de Galivelop, o máis recente primeiro: versións, cambios e publicacións do muro.'],
-    en: ["What's new · Galivelop", 'The latest from each Galivelop workshop project, newest first: releases, changes and feed posts.'],
+    es: ['Novedades · Galivelop', `Lo último de cada proyecto del taller de Galivelop, lo más reciente primero: ${hayMuro ? 'versiones, cambios y publicaciones del muro' : 'versiones y cambios'}.`],
+    gl: ['Novidades · Galivelop', `O último de cada proxecto do obradoiro de Galivelop, o máis recente primeiro: ${hayMuro ? 'versións, cambios e publicacións do muro' : 'versións e cambios'}.`],
+    en: ["What's new · Galivelop", `The latest from each Galivelop workshop project, newest first: ${hayMuro ? 'releases, changes and feed posts' : 'releases and changes'}.`],
   },
   'aviso-legal': {
     es: ['Aviso legal · Galivelop', 'Quién es el titular del portal de Galivelop, con qué licencias se publican su código y su contenido y qué ley se aplica.'],
@@ -220,10 +222,6 @@ const FIJAS = {
     en: ['Terms of use · Galivelop', 'Terms for using the Galivelop portal and for reusing its code and content.'],
   },
 };
-// Páginas de paso: rutas ya compartidas que llevan a otra. Noindex, fuera del sitemap y con la canónica en el destino;
-// sin JS, un meta refresh; con JS, el `<Navigate>` de su página en src/pages/. Hoy no hay ninguna (las de
-// `/productos` van a otro sitio y tienen su lista, abajo).
-const DE_PASO = {};
 // Los productos viven en la web de empresa (P-9h2jzm): las rutas que tuvieron en el Portal se quedan como página mínima
 // con canónica y meta refresh hacia galivelop.com (noindex, fuera del sitemap). Developer y Evaluator ya no existen aquí.
 const PRODUCTOS_WEB = { es: 'https://galivelop.com/es/productos', gl: 'https://galivelop.com/gl/produtos', en: 'https://galivelop.com/products' };
@@ -241,13 +239,15 @@ if (hayMuro) {
 // src/pages/). No cuentan los de la cabecera y el pie (el menú de proyectos) ni src/i18n/textos.ts, que tiene los
 // textos de todas las páginas: con ellos, cualquier cambio movería todas las fechas a la vez.
 const D = 'src/data/';
+// Una entrada del diario: su `fecha` o, si se corrigió después, el último commit de su archivo.
+const fechaEntrada = (e) => masReciente(e.fecha, fechaGit(`${D}diario/${e.slug}.json`));
 const FECHA_FIJA = {
   '': masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`, `${D}lineas.ts`, `${D}marca.ts`, `${D}canal.ts`), ...proyectos.map((p) => p.actualizado)),
   proyectos: masReciente(fechaGit(`${D}proyectos`, `${D}proximamente.json`), ...proyectos.map((p) => p.actualizado)),
   equipo: fechaGit(`${D}equipo.json`, `${D}proyectos`),
   descargas: masReciente(...proyectos.filter((p) => p.descargas).map((p) => p.actualizado)),
   [RUTA_ATLAS]: fechaGit(`${D}model-atlas.json`, `${D}atlas.ts`),
-  diario: masReciente(...entradas.map((e) => e.fecha)),
+  diario: masReciente(...entradas.map((e) => fechaEntrada(e))),
   'participa/proponer': fechaGit(`${D}marca.ts`),
   'participa/unirse': fechaGit(`${D}marca.ts`, `${D}proyectos`),
   novedades: masReciente(...novedadesTodas.map((n) => n.fecha)),
@@ -297,7 +297,7 @@ for (const idioma of IDIOMAS) {
       proyecto: p,
     });
   }
-  // Página de cada entrada del diario (/diario/<slug>): su fecha es la `fecha` de la entrada (lastmod y datePublished).
+  // Página de cada entrada del diario (/diario/<slug>): `fecha` es datePublished; el lastmod, `fechaEntrada`.
   for (const e of entradas) {
     paginas.push({
       idioma,
@@ -307,7 +307,7 @@ for (const idioma of IDIOMAS) {
       // La portada de la entrada, si la hay (URL absoluta con ?v=, como las fichas); si no, la del portal.
       imagen: e.portada ? imagenDe(e.portada.src) : IMAGEN[idioma],
       vista: e.portada ? { imagen: imagenDe(e.portada.src), medidas: false, alt: e.portada.alt[idioma] } : undefined,
-      fecha: e.fecha,
+      fecha: fechaEntrada(e),
       entrada: e,
     });
   }
@@ -489,7 +489,7 @@ function cuerpo(pg) {
   if (pg.ruta === 'proyectos') {
     const i = pg.idioma;
     const grupos = agruparPorTipo(proyectos).map(({ tipo, items }) => `<section><h2>${esc(T(i, `tipo.${tipo}`))}</h2><ul>${items.map((x) => `<li><a href="${urlDe(i, `proyectos/${x.slug}`)}">${esc(x.nombre)}</a> (${esc(T(i, `estado.${x.estado}`))}): ${esc(x.lema[i])}</li>`).join('')}</ul></section>`).join('');
-    const proximas = proximos.length ? `<section><h2>${esc(T(i, 'proximamente.titulo'))}</h2><p>${esc(T(i, 'proximamente.texto'))}</p><ul>${proximos.map((x) => `<li>${esc(x.nombre)} (${esc(T(i, `tipo.${x.tipo}.uno`))}): ${esc(x.lema[i])}</li>`).join('')}</ul></section>` : '';
+    const proximas = proximos.length ? `<section><h2>${esc(T(i, 'proximamente.titulo'))}</h2><p>${esc(T(i, 'proximamente.texto'))}</p><ul>${proximos.map((x) => `<li>${esc(x.nombre)} (${esc(T(i, `tipo.${x.tipo}.uno`))}): ${esc(x.lema[i])}${x.codigo ? ` <a href="${esc(x.codigo)}">${esc(T(i, 'proximamente.codigo'))}</a>` : ''}</li>`).join('')}</ul></section>` : '';
     return `<main id="contenido" class="contenedor" data-estatico><nav aria-label="${esc(T(i, 'productos.migas'))}"><a href="${urlDe(i, '')}">${esc(T(i, 'productos.inicio'))}</a> / ${esc(T(i, 'proyectos.titulo'))}</nav><h1>${h1De(pg)}</h1><p>${esc(T(i, 'proyectos.pagina.intro'))}</p>${grupos}${proximas}</main>`;
   }
   if (pg.ruta === 'equipo') {
@@ -531,7 +531,7 @@ function cuerpo(pg) {
     const autor = equipo.find((m) => m.id === entrada.autor);
     const ficha = proyectos.find((x) => x.slug === entrada.proyecto);
     // La portada es la imagen LCP: sin lazy y con prioridad alta; las del cuerpo, lazy. Con width/height, como en la app.
-    const figura = (g, portada = false) => `<figure><img src="${BASE_404}${g.idiomas && i !== 'es' ? g.src.replace(/\.([a-z0-9]+)$/i, `-${i}.$1`) : g.src}" width="${g.ancho}" height="${g.alto}" alt="${esc(g.alt[i])}"${portada ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />${g.pie ? `<figcaption>${esc(g.pie[i])}</figcaption>` : ''}${g.enlace ? `<a href="${esc(g.enlace.url)}" target="_blank" rel="noreferrer">${esc(g.enlace.texto[i])}</a>` : ''}</figure>`;
+    const figura = (g, portada = false) => `<figure><img src="${BASE_404}${srcDe(g, i)}" width="${g.ancho}" height="${g.alto}" alt="${esc(g.alt[i])}"${portada ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />${g.pie ? `<figcaption>${esc(g.pie[i])}</figcaption>` : ''}${g.enlace ? `<a href="${esc(g.enlace.url)}" target="_blank" rel="noreferrer">${esc(g.enlace.texto[i])}</a>` : ''}</figure>`;
     const bloque = (b) => {
       if (b.tipo === 'imagen') return figura(b);
       if (b.tipo === 'galeria') return b.imagenes.map(figura).join('');
@@ -639,8 +639,8 @@ function datos(pg, url) {
             name: x.nombre,
             url: `${urlDe(pg.idioma, 'descargas')}#${x.slug}`,
             description: x.resumen[pg.idioma],
-            applicationCategory: 'DeveloperApplication',
-            operatingSystem: [...new Set(x.descargas.archivos.map((a) => ({ linux: 'Linux', windows: 'Windows', mac: 'macOS' })[a.sistema]))].join(', '),
+            applicationCategory: TIPO[x.slug]?.applicationCategory ?? 'DeveloperApplication',
+            operatingSystem: sistemasDe(x.descargas.archivos).join(', '),
             softwareVersion: x.descargas.version,
             downloadUrl: x.descargas.archivos.map((a) => a.url),
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
@@ -690,6 +690,7 @@ function datos(pg, url) {
       headline: e.titulo[pg.idioma],
       description: pg.descripcion,
       datePublished: e.fecha,
+      ...(pg.fecha > e.fecha ? { dateModified: pg.fecha } : {}),
       ...(autor ? { author: { '@type': 'Person', name: autor.nombre, url: urlDe(pg.idioma, `equipo/${autor.id}`) } } : {}),
       inLanguage: pg.idioma,
       publisher: ORG,
@@ -841,39 +842,6 @@ function escribePaso(pg, destino) {
 }
 
 for (const idioma of IDIOMAS) {
-  for (const [ruta, destino] of Object.entries(DE_PASO)) {
-    const url = urlDe(idioma, destino);
-    const titulo = esc(FIJAS[destino][idioma][0]);
-    const descripcion = esc(FIJAS[destino][idioma][1] ?? FIJAS[''][idioma][1]);
-    // Un enlace viejo que se comparte aún enseña la tarjeta de su destino: título, descripción e imagen en su idioma.
-    const tarjeta = [
-      `<meta name="description" content="${descripcion}" />`,
-      '<meta property="og:type" content="website" />',
-      '<meta property="og:site_name" content="Galivelop" />',
-      `<meta property="og:locale" content="${LOCALE[idioma]}" />`,
-      `<meta property="og:url" content="${url}" />`,
-      `<meta property="og:title" content="${titulo}" />`,
-      `<meta property="og:description" content="${descripcion}" />`,
-      `<meta property="og:image" content="${IMAGEN[idioma]}" />`,
-      '<meta property="og:image:type" content="image/jpeg" />',
-      '<meta property="og:image:width" content="1200" />',
-      '<meta property="og:image:height" content="630" />',
-      `<meta property="og:image:alt" content="${esc(ALT_PORTAL[idioma])}" />`,
-      '<meta name="twitter:card" content="summary_large_image" />',
-      `<meta name="twitter:title" content="${titulo}" />`,
-      `<meta name="twitter:description" content="${descripcion}" />`,
-      `<meta name="twitter:image" content="${IMAGEN[idioma]}" />`,
-      `<meta name="twitter:image:alt" content="${esc(ALT_PORTAL[idioma])}" />`,
-    ].join('\n    ');
-    mkdirSync(`dist/${prefijo(idioma)}${ruta}`, { recursive: true });
-    writeFileSync(
-      `dist/${prefijo(idioma)}${ruta}/index.html`,
-      `<!doctype html>\n<html lang="${idioma}">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <title>${titulo}</title>\n    ${tarjeta}\n    <meta name="robots" content="noindex" />\n    <link rel="canonical" href="${url}" />\n    <meta http-equiv="refresh" content="0; url=${url}" />\n  </head>\n  <body>\n    <p><a href="${url}">${titulo}</a></p>\n  </body>\n</html>\n`,
-    );
-  }
-}
-
-for (const idioma of IDIOMAS) {
   const url = PRODUCTOS_WEB[idioma];
   const titulo = esc({ es: 'Productos · Galivelop', gl: 'Produtos · Galivelop', en: 'Products · Galivelop' }[idioma]);
   for (const ruta of A_WEB_DE_EMPRESA) {
@@ -897,7 +865,7 @@ writeFileSync(
     .map((p) => `- [${p.nombre}](${urlDe('es', `proyectos/${p.slug}`)}): ${p.resumen.es}`)
     .join('\n')}\n\n## Productos\n\n- [Productos](${PRODUCTOS_WEB.es}): los productos de Galivelop, en la web de empresa\n\n## Diario\n\n${entradas
     .map((e) => `- [${e.titulo.es}](${urlDe('es', `diario/${e.slug}`)}): ${e.descripcion.es}`)
-    .join('\n')}\n\n## Más\n\n- [Proyectos](${urlDe('es', 'proyectos')}): todos los proyectos agrupados por tipo, con filtros por tipo y por estado\n${hayMuro ? `- [Muro](${urlDe('es', 'muro')}): publicaciones de los proyectos\n` : ''}- [Novedades](${urlDe('es', 'novedades')}): lo último de cada proyecto\n- [${TEXTO_ATLAS.titulo.es}](${urlDe('es', RUTA_ATLAS)}): modelos de IA local con su variante, tamaño y licencia\n- [Descargas](${urlDe('es', 'descargas')}): los instaladores de los proyectos, con su versión y sus sumas SHA256\n- [Productos](${urlDe('es', 'productos')}): lo que hacen por su cuenta quienes forman el taller, sin precios\n- [Equipo](${urlDe('es', 'equipo')}): las personas y, en su perfil, los productos que lleva cada una (Galivelop Developer y Galivelop Evaluator, privados, sin precios)\n- [Únete al taller](${urlDe('es', 'participa/unirse')})\n- [Propón un proyecto](${urlDe('es', 'participa/proponer')})\n- Versiones: [galego](${urlDe('gl', '')}), [English](${urlDe('en', '')})\n`,
+    .join('\n')}\n\n## Más\n\n- [Proyectos](${urlDe('es', 'proyectos')}): todos los proyectos agrupados por tipo, con filtros por tipo y por estado\n${hayMuro ? `- [Muro](${urlDe('es', 'muro')}): publicaciones de los proyectos\n` : ''}- [Novedades](${urlDe('es', 'novedades')}): lo último de cada proyecto\n- [${TEXTO_ATLAS.titulo.es}](${urlDe('es', RUTA_ATLAS)}): modelos de IA local con su variante, tamaño y licencia\n- [Descargas](${urlDe('es', 'descargas')}): los instaladores de los proyectos, con su versión y sus sumas SHA256\n- [Equipo](${urlDe('es', 'equipo')}): las personas que forman el taller\n- [Únete al taller](${urlDe('es', 'participa/unirse')})\n- [Propón un proyecto](${urlDe('es', 'participa/proponer')})\n- Versiones: [galego](${urlDe('gl', '')}), [English](${urlDe('en', '')})\n`,
 );
 // Feed Atom de /novedades por idioma, con lo mismo que la página y en su orden. Los `id` son URI `tag:` que no
 // dependen de la dirección del sitio (no cambian con un dominio propio) ni del orden: salen del contenido de cada
@@ -912,7 +880,9 @@ for (const i of IDIOMAS) {
     return `  <entry>\n    <title>${esc(titulo)}</title>\n    <id>${ID_FEED}/${i}/${idsFeed[n]}</id>\n    <link rel="alternate" type="text/html" href="${esc(enlace)}" />\n    <updated>${x.fecha}T00:00:00Z</updated>\n    <summary>${esc(x.texto[i])}</summary>\n  </entry>\n`;
   });
   const [titulo, descripcion] = FIJAS.novedades[i];
-  const feed = `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${i}">\n  <title>${esc(titulo)}</title>\n  <subtitle>${esc(descripcion)}</subtitle>\n  <id>${ID_FEED}/${i}</id>\n  <link rel="self" type="application/atom+xml" href="${feedDe(i)}" />\n  <link rel="alternate" type="text/html" hreflang="${i}" href="${urlDe(i, 'novedades')}" />\n  <updated>${FECHA_FIJA.novedades}T00:00:00Z</updated>\n  <author>\n    <name>Galivelop</name>\n    <uri>${SITIO}/</uri>\n  </author>\n${entradasFeed.join('')}</feed>\n`;
+  // Sin novedades ni publicaciones, Atom pide igualmente <updated>: el de la ficha más reciente.
+  const fechaFeed = FECHA_FIJA.novedades ?? masReciente(...proyectos.map((p) => p.actualizado));
+  const feed = `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${i}">\n  <title>${esc(titulo)}</title>\n  <subtitle>${esc(descripcion)}</subtitle>\n  <id>${ID_FEED}/${i}</id>\n  <link rel="self" type="application/atom+xml" href="${feedDe(i)}" />\n  <link rel="alternate" type="text/html" hreflang="${i}" href="${urlDe(i, 'novedades')}" />\n  <updated>${fechaFeed}T00:00:00Z</updated>\n  <author>\n    <name>Galivelop</name>\n    <uri>${SITIO}/</uri>\n  </author>\n${entradasFeed.join('')}</feed>\n`;
   // En la dirección nueva y también en la antigua: un lector de feeds no sigue un meta refresh.
   for (const dir of new Set([direccion(i, 'novedades'), `${prefijo(i)}novedades/`])) {
     mkdirSync(`dist/${dir}`, { recursive: true });

@@ -17,6 +17,24 @@ export type EstadoProyecto = 'publicado' | 'desarrollo' | 'diseno';
 export const TIPOS = ['juego', 'aplicacion', 'servicio', 'herramienta', 'componente'] as const;
 export type TipoProyecto = (typeof TIPOS)[number];
 
+/** Con más proyectos que estos, el menú de proyectos va sin miniaturas (entrada compacta). */
+export const MENU_COMPACTO_DESDE = 8;
+
+/** Los tipos que tienen al menos un elemento, en el orden de `TIPOS`. */
+export function tiposPresentes(lista: { tipo: TipoProyecto }[]): TipoProyecto[] {
+  return TIPOS.filter((t) => lista.some((x) => x.tipo === t));
+}
+
+/** La lista agrupada por tipo, en el orden de `TIPOS` y sin los grupos vacíos; dentro de cada grupo, el orden de entrada. */
+export function agruparPorTipo<T extends { tipo: TipoProyecto }>(
+  lista: T[],
+): { tipo: TipoProyecto; items: T[] }[] {
+  return tiposPresentes(lista).map((tipo) => ({
+    tipo,
+    items: lista.filter((x) => x.tipo === tipo),
+  }));
+}
+
 export type EstadoHito = 'hecho' | 'curso' | 'pendiente';
 
 export interface Imagen {

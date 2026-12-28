@@ -4,6 +4,16 @@
 export type TipoEntrada = 'taller' | 'proyecto' | 'relato';
 export const TIPOS_ENTRADA: TipoEntrada[] = ['taller', 'proyecto', 'relato'];
 
+/** El `src` de una imagen en un idioma: con `idiomas`, gl y en llevan sufijo antes de la extensión. */
+export function srcDe(
+  imagen: { src: string; idiomas?: boolean },
+  idioma: 'es' | 'gl' | 'en',
+): string {
+  return imagen.idiomas && idioma !== 'es'
+    ? imagen.src.replace(/\.([a-z0-9]+)$/i, `-${idioma}.$1`)
+    : imagen.src;
+}
+
 /** Con menos entradas que estas, el índice no muestra filtros. */
 export const MIN_ENTRADAS_FILTROS = 10;
 /** Entradas que muestra el índice de entrada y las que suma cada «Ver más». */
