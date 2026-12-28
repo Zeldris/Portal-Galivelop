@@ -579,9 +579,9 @@ describe('direcciones en el idioma de cada página', () => {
     }
   });
 
-  it('las direcciones publicadas antes de traducir siguen teniendo su página', () => {
+  it('las direcciones publicadas, de antes y de después de traducir, siguen teniendo su página', () => {
     // Lista escrita a mano: si cambia una palabra ya publicada, aquí se ve el 404 que dejaría.
-    expect(direccionesAntiguas).toHaveLength(54);
+    expect(direccionesAntiguas).toHaveLength(128);
     const faltan = direccionesAntiguas.filter(
       (d) => !existsSync(join(tmp, 'dist', d, 'index.html')),
     );
