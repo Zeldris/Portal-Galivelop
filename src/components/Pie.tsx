@@ -7,6 +7,7 @@ import { proyectos, ruta } from '../data/proyectos';
 import { useIdioma } from '../i18n/Idioma';
 import { IconoDiscord } from './IconoDiscord';
 import { IconoGitHub } from './IconoGitHub';
+import { IconoRed } from './IconoRed';
 import { Logo } from './Logo';
 
 /** Pie en columnas: marca y redes, taller, Galivelop, Participa y Legal; debajo, titular y licencias. */
@@ -45,6 +46,15 @@ export function Pie() {
               title="GitHub"
             >
               <IconoGitHub />
+            </a>
+            <a
+              href={MARCA.youtube}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="YouTube"
+              title="YouTube"
+            >
+              <IconoRed red="youtube" />
             </a>
             <a href={`mailto:${MARCA.correo}`} aria-label={MARCA.correo} title={MARCA.correo}>
               <Mail size={18} />

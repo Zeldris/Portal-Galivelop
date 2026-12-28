@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { fichasCompletas as proyectos } from './fichasCompletas';
@@ -8,9 +8,102 @@ import { textosIncompletos } from './textosIncompletos';
 import { textos } from '../i18n/textos';
 import { NOMBRES_ICONOS } from '../components/Icono';
 import { LINEAS } from './lineas';
-import { TIPOS } from './tipos';
+import { TIPOS, type Proyecto } from './tipos';
 
 const PUBLIC = join(__dirname, '../../public');
+
+const MB = 1024 * 1024;
+
+/** Lo que no cumple de los vídeos y sonidos de una ficha. `peso` da los bytes de un archivo de public/, o nada si no está. */
+function fallosDeMedios(
+  p: Pick<Proyecto, 'slug' | 'videos' | 'sonidos'>,
+  peso: (src: string) => number | undefined,
+): string[] {
+  const fallos: string[] = [];
+  const videos = p.videos ?? [];
+  const sonidos = p.sonidos ?? [];
+  const archivo = (id: string, src: string, carpeta: string | null, tope = Infinity) => {
+    if (carpeta && !src.startsWith(`proyectos/${p.slug}/${carpeta}/`))
+      fallos.push(`${id}: ${src} fuera de ${carpeta}/`);
+    const bytes = peso(src);
+    if (bytes === undefined) fallos.push(`${id}: falta ${src}`);
+    else if (bytes > tope) fallos.push(`${id}: ${src} pesa demasiado`);
+  };
+  const ids = [...videos, ...sonidos].map((m) => m.id);
+  if (new Set(ids).size !== ids.length) fallos.push('ids repetidos');
+  for (const m of [...videos, ...sonidos]) {
+    for (const [campo, texto] of Object.entries({
+      titulo: m.titulo,
+      descripcion: m.descripcion,
+      ...(m.creditos ? { creditos: m.creditos } : {}),
+    }))
+      if (!(['es', 'gl', 'en'] as const).every((i) => texto?.[i]?.trim()))
+        fallos.push(`${m.id}: ${campo} sin los tres idiomas`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(m.fecha)) fallos.push(`${m.id}: fecha`);
+    if (!(m.duracion > 0)) fallos.push(`${m.id}: duración`);
+  }
+  for (const v of videos) {
+    archivo(v.id, v.portada.src, null);
+    if (!v.src === !v.youtube) fallos.push(`${v.id}: exactamente uno de src o youtube`);
+    if (v.youtube && !/^https:\/\/youtu\.be\/[\w-]{11}$/.test(v.youtube))
+      fallos.push(`${v.id}: dirección de YouTube`);
+    if (v.src) {
+      archivo(v.id, v.src, 'videos', 10 * MB);
+      if (v.duracion > 60) fallos.push(`${v.id}: más de 60 s`);
+    }
+  }
+  for (const s of sonidos) archivo(s.id, s.src, 'sonidos', 3 * MB);
+  return fallos;
+}
+
+const pesoEnPublic = (src: string) =>
+  existsSync(join(PUBLIC, src)) ? statSync(join(PUBLIC, src)).size : undefined;
+
+describe('fallosDeMedios (la comprobación de vídeos y sonidos de cada ficha)', () => {
+  const texto = { es: 'a', gl: 'a', en: 'a' };
+  const video = {
+    id: 'v',
+    titulo: texto,
+    descripcion: texto,
+    fecha: '2026-12-26',
+    duracion: 30,
+    portada: { src: 'proyectos/x/videos/v.webp', ancho: 1280, alto: 720 },
+    src: 'proyectos/x/videos/v.mp4',
+  };
+  const sonido = { ...video, id: 's', src: 'proyectos/x/sonidos/s.mp3' };
+  const hay = () => MB;
+
+  it('da por buenos un vídeo servido, uno de YouTube y un sonido', () => {
+    const yt = { ...video, id: 'y', src: undefined, youtube: 'https://youtu.be/jUzNEYf-zxM' };
+    expect(fallosDeMedios({ slug: 'x', videos: [video, yt], sonidos: [sonido] }, hay)).toEqual([]);
+  });
+
+  it('nombra cada cosa que falla', () => {
+    const malos = [
+      { ...video, youtube: 'https://youtu.be/jUzNEYf-zxM', duracion: 61 },
+      {
+        ...video,
+        src: undefined,
+        youtube: 'https://www.youtube.com/watch?v=jUzNEYf-zxM',
+        titulo: { es: 'a', gl: '', en: 'a' },
+      },
+    ];
+    const fallos = fallosDeMedios({ slug: 'x', videos: malos, sonidos: [sonido] }, () => 11 * MB);
+    for (const motivo of [
+      'ids repetidos',
+      'exactamente uno de src o youtube',
+      'dirección de YouTube',
+      'titulo sin los tres idiomas',
+      'más de 60 s',
+      'v.mp4 pesa demasiado',
+      's.mp3 pesa demasiado',
+    ])
+      expect(fallos.join('\n')).toContain(motivo);
+    expect(fallosDeMedios({ slug: 'x', videos: [video] }, () => undefined)).toContain(
+      'v: falta proyectos/x/videos/v.mp4',
+    );
+  });
+});
 
 describe('resumen de proyectos (lo que entra en el chunk inicial)', () => {
   it('trae los valores de la ficha entera, en el mismo orden, el mismo avance y nada más que los campos del resumen', () => {
@@ -93,6 +186,10 @@ describe('proyectos', () => {
         ].flatMap((i) => [i.src, i.mini]);
         if (p.icono) imagenes.push(p.icono);
         expect(imagenes.filter((src) => !existsSync(join(PUBLIC, src)))).toEqual([]);
+      });
+
+      it('sus vídeos y sonidos cumplen: archivos, origen, idiomas, ids y topes', () => {
+        expect(fallosDeMedios(p, pesoEnPublic)).toEqual([]);
       });
 
       it('solo usa iconos que existen en components/Icono.tsx', () => {
