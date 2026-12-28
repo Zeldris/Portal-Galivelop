@@ -109,7 +109,7 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 
 - **Ficha de Galivelop Developer, cuando se cree** (2026-11-11): su portada es el barco de papel sobre mar con olas, ya en `public/proyectos/galivelop-developer/portada.webp` y `portada-mini.webp`; esa imagen es solo de Developer (ver `docs/marca.md`, fila 15 Developer).
 
-- **Leves de la revisión de la segunda tanda del 2026-11-14** (no se vuelven a revisar en este cambio): `TarjetaProducto` no mira `iconoPropio` (Voice saldría con su icono de lucide si pasa a producto); el icono de Voice lleva sus colores fijos y no sigue el tema (aceptado hasta que llegue el de contorno).
+- **Leves de la revisión de la segunda tanda del 2026-11-14** (no se vuelven a revisar en este cambio): el icono de Voice lleva sus colores fijos y no sigue el tema (aceptado hasta que llegue el de contorno).
 
 - **Leves de la revisión de la entrega del 2026-11-14** (no se vuelven a revisar en este cambio): la banda 29 de `Proyecto.tsx` sigue con su propio par de imágenes y sus selectores en vez de `ImagenTema` (2026-11-14: ya lo usan formularios, 404 y avisos; a la banda le falta el `srcSet`); ningún test comprueba que se vea una sola imagen por tema (que existan, sí: `marca.test.ts`, 2026-11-14).
 
@@ -198,3 +198,5 @@ Lo que queda abierto; la bitácora solo apunta aquí. Se añade y se quita en es
 - **Galería con vídeos y sonido (revisión 2026-12-26, `claude/galeria-medios`; leves):**
   (1) Las pestañas (teclado, cambio) y la pausa mutua con la lectura se probaron en navegador, sin test que lo repita: un caso en `front/tests/`.
   (2) `public/proyectos/galivelop-voice-generator/sonidos/lectora-*.mp3` son copia de `public/audio/<idioma>/galivelop-voice-generator/01-cabecera.mp3`: si se regraba esa cabecera, volver a copiarlos y su transcripción.
+
+- **Leve de la revisión de las URLs traducidas (2026-12-28):** `src/estilos/componentes.css` usa `var(--borde-sup, 1px)` y ya nadie define `--borde-sup`: puede quedar en `1px`.

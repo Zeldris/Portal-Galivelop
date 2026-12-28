@@ -143,8 +143,8 @@ El portal enseña más que las fichas; lo que sigue también se revisa (informe 
 - **Diario** (`src/data/diario/`). Cada entrada con `proyecto` se relee contra su ficha: cifras, fases, qué existe
   ya. Una versión publicada o un hito cerrado de un proyecto es motivo para **proponer** (no escribir) una entrada
   nueva. El diario es código con revisión: ni semanal ni este flujo lo editan; se apunta en «Para la próxima publicación».
-- **Guiones de otras páginas** (`productos`, `equipo`, `novedades`, `proponer`, `unirse`, además del inicio y las
-  fichas): si cambia lo que cuentan (un producto, un miembro, un proyecto que entra o sale), se revisan igual.
+- **Guiones de otras páginas** (`equipo`, `novedades`, `proponer`, `unirse`, además del inicio y las
+  fichas): si cambia lo que cuentan (un miembro, un proyecto que entra o sale), se revisan igual.
 - **Productos privados, equipo y legal** se mantienen a mano: se leen para avisar de lo que ya no sea verdad, no se editan.
 - **Etiquetas:** `"etiquetas": true` en `fuentes.json` para todo repo cuya ficha nombre una versión (hoy solo el
   flujo; el generador de imágenes, con la 0.6.0 publicada, también debería).

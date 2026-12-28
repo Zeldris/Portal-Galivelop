@@ -7,14 +7,10 @@ Vocabulario del portal Galivelop. Los términos de cada proyecto (Tarkor, toVeri
   es una sociedad: cada integrante es autónomo.
 - **Taller**: la parte de Galivelop que crea, investiga, innova y aprende; expone sus proyectos, no los vende. Es
   para aprender.
-- **Productos**: la parte de la marca que ofrece lo que se puede contratar. Desde la
-  [ADR 0006](docs/adr/0006-galivelop-evaluator-segundo-producto.md) hay **dos productos**, los dos de Álvaro y privados:
-  Galivelop Developer (alias GalivelopCode) y Galivelop Evaluator (alias GVE), cada uno con página propia
-  (`/productos/<slug>`) y su tarjeta en el perfil de su responsable;
-  `/productos` es el índice de los productos (desde el 2026-11-24; antes, paso a `/equipo`; [ADR 0004](docs/adr/0004-productos-en-el-perfil.md)). Sin
-  precios: lo legal y lo financiero, por correo con Álvaro.
-- **Producto**: lo que la marca ofrece en Productos; código privado. Tiene un responsable (el creador) y, si los hay,
-  colaboradores. Datos en `src/data/productos/<slug>.json`; estado `disponible` o `proximamente`. Los proyectos de
+- **Productos**: la parte de la marca que ofrece lo que se puede contratar. Viven fuera del Portal, en galivelop.com:
+  aquí quedan el enlace «Productos» de la cabecera (`src/data/productosWeb.ts`) y las rutas `/productos*` que tuvo el
+  Portal, como páginas de paso hacia allí ([«Mensaje»](docs/desarrollo.md#mensaje)).
+- **Producto**: lo que la marca ofrece en Productos; código privado. El Portal no guarda sus datos. Los proyectos de
   código abierto (Galivelop-workflow, Galivelop IG) **no** son productos: su ficha dice que también se implantan
   ([ADR 0003](docs/adr/0003-codigo-abierto-e-implantacion.md), ajustada por la 0005).
 - **Diario**: el diario del taller (`/diario`), entradas en llano, para cualquier lector, sobre por qué se hacen las cosas como se hacen (lo técnico vive en las fichas). Cada

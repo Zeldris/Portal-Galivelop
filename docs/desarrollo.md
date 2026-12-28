@@ -359,7 +359,7 @@ cada proyecto, no aquí. Normas (la persona, 2026-11-27; fuentes en [`investigac
 `src/data/diario/<slug>.json` (el slug es su dirección, `/diario/<slug>`), que carga `src/data/diario.ts`; no hace falta tocar
 código. La más nueva sale primero. Campos:
 
-- `slug`, `fecha` (AAAA-MM-DD: sale en la página, es el `lastmod` del sitemap y el `datePublished`), `autor` (id de
+- `slug`, `fecha` (AAAA-MM-DD: sale en la página y es el `datePublished`; el `lastmod` del sitemap y el `dateModified` son la más reciente entre ella y el último commit de su JSON), `autor` (id de
   `src/data/equipo.json`; la firma enlaza a su perfil), `proyecto` (opcional, slug de una ficha), `titulo`, `bajada`
   (entradilla) y `descripcion` (para buscadores y redes, 160 caracteres como máximo).
 - `secciones`: cada una con `etiqueta`, `titulo` (el `h2`) y `bloques`. Tipos de bloque: `parrafo` (`texto`; `` `código` `` se
@@ -382,7 +382,7 @@ código. La más nueva sale primero. Campos:
   proyecto existen, que los slugs no se repiten y que la animación está en la ficha.
 - **Lectura:** los minutos se calculan (palabras del idioma / 200, hacia arriba, mínimo 1); no se escriben.
 - **Estática y SEO:** `scripts/paginas-estaticas.mjs` genera una página por entrada e idioma (`og:type` `article`, JSON-LD
-  `BlogPosting` con autor, `datePublished` y editor), el índice lleva `Blog` con `blogPost`, el sitemap pone `lastmod` = `fecha`
+  `BlogPosting` con autor, `datePublished` y editor), el índice lleva `Blog` con `blogPost`, el sitemap pone de `lastmod` (y el JSON-LD de `dateModified`) la más reciente entre `fecha` y el último commit del JSON
   y `llms.txt` tiene una sección «Diario». Tests: `src/estatico.test.ts`, «diario del taller». La tarea semanal no toca
   `src/data/diario/`; una entrada nueva es código y lleva su `/code-review`.
 
