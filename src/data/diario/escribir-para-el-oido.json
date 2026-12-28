@@ -109,9 +109,9 @@
         {
           "tipo": "parrafo",
           "texto": {
-            "es": "El resultado es que cada página tiene dos textos: el que lees y el que escuchas. Dicen lo mismo, pero el segundo está escrito para el oído.",
-            "gl": "O resultado é que cada páxina ten dous textos: o que les e o que escoitas. Din o mesmo, pero o segundo está escrito para o oído.",
-            "en": "The result is that every page has two texts: the one you read and the one you hear. They say the same thing, but the second is written for the ear."
+            "es": "El resultado es que las páginas principales tienen dos textos: el que lees y el que escuchas. Dicen lo mismo, pero el segundo está escrito para el oído.",
+            "gl": "O resultado é que as páxinas principais teñen dous textos: o que les e o que escoitas. Din o mesmo, pero o segundo está escrito para o oído.",
+            "en": "The result is that the main pages have two texts: the one you read and the one you hear. They say the same thing, but the second is written for the ear."
           }
         }
       ]
