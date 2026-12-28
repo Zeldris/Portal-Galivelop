@@ -43,8 +43,8 @@ export function Cabecera() {
           className={`cabecera-nav${menuAbierto ? ' abierta' : ''}`}
           aria-label={t('nav.menu')}
         >
-          {/* El taller, con su etiqueta (ADR 0002). Los productos no son del taller (ADR 0004): van aparte,
-              en gris, tras un filete y sin la etiqueta del taller. */}
+          {/* El taller, con su etiqueta (ADR 0002). El enlace a Productos va fuera de
+              este grupo. */}
           <div className="nav-grupo nav-taller" role="group" aria-labelledby="nav-taller-etiqueta">
             <span className="nav-etiqueta" id="nav-taller-etiqueta">
               {t('nav.taller')}
@@ -60,7 +60,7 @@ export function Cabecera() {
               {t('nav.contacto')}
             </Link>
           </div>
-          {/* Los productos viven en la web de empresa (galivelop.com): enlace externo. */}
+          {/* Los productos viven en la web de empresa (galivelop.com): enlace externo, en gris y tras un filete. */}
           <a
             href={PRODUCTOS_WEB[idioma]}
             className="nav-productos"

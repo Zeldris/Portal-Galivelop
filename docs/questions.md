@@ -992,14 +992,18 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 
 ## Q-111
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-28
 - Question: ¿Aceptas P-88v63n (corregir «cada página tiene dos textos» en el diario, publicada antes del 2027-01-12)? a) sí b) no
 - Recommendation: a
+- Answer: a
+- Answered: 2026-12-28
 
 ## Q-112
 - Refs:
-- Status: open
+- Status: answered
 - Asked: 2026-12-28
 - Question: ¿Integro ya en una rama de contenido desde main las voces de P-shas8r y los iconos de P-fg9jnk (candidatas a recomendadas por el generador)? a) sí, con los iconos a b) elijo yo los iconos c) más tarde
 - Recommendation: a
+- Answer: a
+- Answered: 2026-12-28

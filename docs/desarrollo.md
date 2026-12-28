@@ -56,22 +56,15 @@ Traído de `AGENTS.md` (retro 2026-11-02).
 
 Mensaje de la marca (2026-10-04, ampliado el 2026-10-27 con la [ADR 0002](adr/0002-marca-taller-y-productos.md)):
 **Galivelop es la marca** que contiene el **taller** (crear, investigar, innovar, aprender; abierto a colaborar y
-sin vender: expone los proyectos) y **Productos** (lo que sale del taller; sin precios, todo por correo
-con Álvaro; cada integrante es autónomo). Desde la [ADR 0004](adr/0004-productos-en-el-perfil.md) (2026-11-10), los
-productos no tienen página, enlace en el menú ni franja en la portada: se ven en el perfil de cada miembro que los lleva,
-y `/productos` era una página de paso a `/equipo` (desde el 2026-11-24 es el índice de los productos, con enlace discreto en la cabecera y una banda al final del inicio, sin tocar que cada producto es de su responsable). Desde la [ADR 0003](adr/0003-codigo-abierto-e-implantacion.md)
+sin vender: expone los proyectos). Los **productos** viven fuera del Portal, en la web de empresa (galivelop.com,
+P-9h2jzm, 2026-12-15): aquí queda el enlace «Productos» de la cabecera (`src/data/productosWeb.ts`) y las rutas
+`/productos*` que tuvo el Portal, como páginas de paso hacia allí. Desde la [ADR 0003](adr/0003-codigo-abierto-e-implantacion.md)
 (2026-11-02), lo maduro tiene el repo público y se ofrece como implantación y servicio de Álvaro (comprarlo sigue
 siendo posible); todo lo público admite colaboración (toVeriAI queda fuera, privado). En la portada, los proyectos
-van primero (y, desde la 0004, Productos ya no sale en ella). Lo que aún no está maduro se oferta limpio como «próximamente», sin explicar en la web cómo va. Galicia es solo una mención (el nombre), no la
+van primero. Lo que aún no está maduro se oferta limpio como «próximamente», sin explicar en la web cómo va. Galicia es solo una mención (el nombre), no la
 base del mensaje. Marca: azul celeste y blanco de la bandera gallega, sin copiar su composición.
-**Dos productos** ([ADR 0005](adr/0005-galivelopcode-unico-producto.md), 2026-11-22, y
-[ADR 0006](adr/0006-galivelop-evaluator-segundo-producto.md), 2026-11-24, que corrige el «único producto» de la 0005):
-Galivelop Developer, alias **GalivelopCode**, nacido de Galivelop-workflow, y Galivelop Evaluator, alias **GVE**, que
-mide si un cambio en un sistema de IA lo mejora; los dos de Álvaro y privados para siempre. Cada uno tiene página propia
-(`/productos/<slug>`), que explica en llano para qué sirve (con tono de marca, sin prometer lo que no existe), con un
-apartado técnico breve, y invita a escribir. Su código no se enlaza ni se
-cuenta. Workflow, IG y Voice son proyectos de código abierto, no productos: la ficha de Workflow y la de IG dicen que
-también se implantan. Donde este párrafo y los de arriba choquen, manda este.
+Workflow, IG y Voice son proyectos de código abierto, no productos: la ficha de Workflow y la de IG dicen que
+también se implantan.
 **Encargos por miembro** ([ADR 0001](adr/0001-encargos-por-miembro.md), publicado el 2026-10-26): el
 taller no vende, pero cada miembro puede colaborar por su cuenta en proyectos de otras personas. Se dice en la
 página de ese miembro (`colabora`), en una banda discreta de Participa, en «Cómo trabajamos» y en el README, sin
@@ -164,45 +157,6 @@ Correo (recibe los formularios), Discord y GitHub de la marca: [`src/data/marca.
 JSON-LD de `scripts/paginas-estaticas.mjs` y el README los repiten, y `src/data/marca.test.ts` exige que coincidan.
 La invitación de Discord se crea con «Caducar: nunca»: una de 7 o 30 días deja rotos todos los botones del portal.
 
-## Añadir o actualizar un producto
-
-**Productos** ([ADR 0002](adr/0002-marca-taller-y-productos.md); desde la
-[0004](adr/0004-productos-en-el-perfil.md), en el perfil de su responsable y sus colaboradores) sale de
-`src/data/productos/<slug>.json` (formato en [`src/data/productos.ts`](../src/data/productos.ts)); los decide
-Álvaro y se mantienen a mano, no con la tarea semanal.
-
-- `slug`, `nombre`, `orden` (de menor a mayor), `acento` (color hex: el vivo; el hondo y el oscuro los calcula `src/data/tonos.ts`, ver `docs/marca.md`, «Acento de cada proyecto») e `icono` (nombre de `Icono`).
-- `proyecto` (slug de la ficha del taller) **o** `proximo` (slug de `src/data/proximamente.json`): uno de los dos, para
-  enlazar con el taller.
-- `estado`: `disponible` o `proximamente` (sale con la etiqueta «Próximamente» y se oferta igual, sin explicar
-  cómo va). `version` es opcional (solo la que se ofrece).
-- `queOfrece` y cada entrada de `servicios`, en los tres idiomas.
-- `responsable` (id de `equipo.json`, el creador) y `colaboradores` (ids).
-- Sin precio ni forma de conseguirlo: el botón «Me interesa» abre un correo a la marca con el producto en el asunto.
-
-- `alias` (opcional): el otro nombre por el que se le conoce; sale bajo el título y en el `<title>` de su página.
-- Sin precio ni enlace al repositorio si es privado.
-
-**Su página, `/productos/<slug>`** ([ADR 0005](adr/0005-galivelopcode-unico-producto.md)): la tiene el producto con el bloque
-`pagina` en su JSON (tipo `PaginaProducto`); sin él, solo sale en el perfil y la ruta da 404. La pinta
-[`src/pages/Producto.tsx`](../src/pages/Producto.tsx) y la tarjeta del perfil la enlaza con «Ver el producto».
-
-- `actualizado` (AAAA-MM-DD; el `lastmod` del sitemap: se cambia al tocar los textos), `seo` (título y descripción),
-  `portada` (opcional: `src` de 1600 × 900 y `mini` de 720 × 405 y `-movil` de 960 (`node scripts/miniatura-webp.mjs <portada.webp>`), en `public/`, con `alt`; sin ella la cabecera es solo
-  texto), `lema` (un texto por renglón), `entrada`, `problema`, `beneficios` (`titulo` e `items`), `pasosTitulo`,
-  `pasos` (cuatro), `figuras` (diagramas bajo los pasos: `src`, `mini`, `srcOscuro`, `miniOscuro` (la versión del tema oscuro), `ancho`, `alto`, `alt` y `pie`, este opcional; los SVG de
-  Developer y Evaluator salen de `scripts/diagramas/productos.py` y sus webp, de `node scripts/diagramas-webp.mjs gd-harness gd-harness-oscuro gve-evaluacion gve-evaluacion-oscuro`), `garantiasTitulo`, `garantias`, `paraQuien` (`titulo` e `items`), `estadoTexto`,
-  `contacto` y `tecnico` (`papeles` y `papelesTexto`, opcionales; `datos`; `codigo: true` si el valor es una orden). Todo, en los tres idiomas.
-- El estado es solo la etiqueta «Próximamente»: la página no cuenta versiones hechas ni lo que falta.
-- El botón abre un correo a `MARCA.correo` con el asunto `productos.asunto` («<nombre>: Primer contacto», traducido).
-- Su guion de lectura es `src/data/guiones/<slug>.json` (`"pagina": "/productos/<slug>"`); si cambian los pasos o las
-  garantías, se reescribe su trozo y se vuelve a grabar.
-- Un producto nuevo con página: su ruta, en `PAGINAS` de `tools/qa/medir-paginas.cjs`. El sitemap, el `<title>`, la
-  vista previa, el JSON-LD y la línea de `llms.txt` salen solos de `scripts/paginas-estaticas.mjs`.
-
-`npm run check` comprueba todo esto (`src/data/productos.test.ts`) y `scripts/paginas-estaticas.mjs` lista los
-productos en la página estática de cada miembro; `/productos` (2026-11-24) es el índice de los productos, con un enlace gris en la cabecera y una banda al final del inicio; `DE_PASO` quedó vacío.
-
 ## Descargas
 
 La página `/descargas` lista los instaladores de los proyectos. Los datos viven en la ficha, en el campo opcional
@@ -286,7 +240,7 @@ resalta cada sección: el lector flotante (`src/components/Lector.tsx`).
 
 - `narra`: la fecha de lo que cuenta (en una ficha, su `actualizado`). Si la página cambia, se revisa el guion y la fecha.
   `npm run check` **avisa** (línea `AVISO guion «…»`, nunca falla; `src/data/guiones.test.ts`, `src/data/guionFecha.ts`) de cada guion
-  con `narra` anterior al `actualizado` de su ficha o producto; inicio y productos, contra el más nuevo de los que listan. Equipo, proponer, unirse, novedades y los miembros no tienen fecha en los datos y se omiten.
+  con `narra` anterior al `actualizado` de su ficha; inicio, contra el más nuevo de los que lista. Equipo, proponer, unirse, novedades y los miembros no tienen fecha en los datos y se omiten.
 - `trozos`: uno por sección, en orden; `seccion` es el `id` del elemento (`proyectos`, `resumen`, `avance`…) o, si no
   tiene, un nombre fijo (`cabecera`, `vistazo`, `participar`). Cada uno lleva `es` (a mano); `gl` y `en`, traducidos.
 - `enfoques` (opcional, por trozo): en una sección más alta que la pantalla, o que recorre varios elementos (tarjetas,
@@ -295,7 +249,7 @@ resalta cada sección: el lector flotante (`src/components/Lector.tsx`).
   la cabecera, la barra de grupos de la ficha ni la barra del lector: centrado si cabe, su inicio si no, y sin mover
   la vista si ya se ve entero (así no tiembla en móvil al pasar de una tarjeta a la de al lado). El momento sale de la posición de la frase en el texto (`audio.duration` × posición / longitud),
   así que no hay tiempos a mano y vale si se regraba. Los elementos llevan `data-guion` derivado de los datos
-  (`proyecto-<slug>`, `producto-<slug>`, `linea-<id>`, `hito-<versión>-<nombre>` y `caracteristica-<título>` (slug del castellano, `anclaGuion`), `decision-<n>`, `paso-<n>`, `campo-<x>`; los apartados, su
+  (`proyecto-<slug>`, `linea-<id>`, `hito-<versión>-<nombre>` y `caracteristica-<título>` (slug del castellano, `anclaGuion`), `decision-<n>`, `paso-<n>`, `campo-<x>`; los apartados, su
   `ap-<id>`).
   Un test comprueba que cada frase está una vez en su trozo y que cada `seccion` y `ver` existe en la página.
 - `audio`: idiomas con audio grabado (`"audio": ["es"]`); obligatorio, `[]` si el guion no tiene audio (el build lo
@@ -582,11 +536,6 @@ ruta nueva se añade en ese script. La dirección del portal y la clave están e
   `presentacion` (o el de la portada), en el idioma de la página. Una
   tarjeta ya compartida no se refresca sola: Facebook (Sharing Debugger), LinkedIn (Post Inspector), Telegram
   (`@WebpageBot`); en Discord y WhatsApp solo cambia si cambia la URL.
-  La de cada **producto con página** es `public/productos/<slug>/og.jpg` (`og-gl.jpg`, `og-en.jpg`): nombre, alias y
-  lema de su JSON con su acento, sobre su portada o, sin ella, junto a su primera figura (versión oscura). La pinta
-  `tools/og/producto.html` y la renderiza `node tools/og/producto.mjs [slug]`; se vuelve a correr al cambiar el lema,
-  el estado, la portada o la figura. Su texto alternativo lo compone el generador («<nombre> (<alias>), producto de
-  Galivelop: «<lema>»»); `src/data/productos.test.ts` exige las tres.
 - **Título y descripción:** los de cada página van en `FIJAS` del script; los de un proyecto salen de su lema y su
   resumen, salvo que la ficha traiga `seo` (`titulo`, `descripcion`), más cortos: Google corta el título a unos 60
   caracteres y la descripción a unos 160 (`src/data/proyectos.test.ts` lo comprueba para `seo`).

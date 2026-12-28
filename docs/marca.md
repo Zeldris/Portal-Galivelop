@@ -92,13 +92,9 @@ voice `#D9467A` → hondo `#ce3c71`, oscura `#db487b`; developer `#0E9A93` → h
   elegido): el hondo, en los dos temas.
 - Sin proyecto, `--acento-texto` es `--enlace` y `--acento-bloque` es `--celeste-hondo`.
 
-Acentos de producto (`src/data/productos/*.json`, la persona, 2026-11-12): workflow manda `#3D6FD9` (el de su ficha de
-proyecto; el `#1AA6DF` era el celeste del Portal) y voice pasa a `#D9467A` (también en `proximamente.json`).
-
-Acentos de los productos (la persona, 2026-11-24; hondo y variante oscura de `estiloAcento`): **Developer** `#0E9A93`
-(hondo `#16827c`; en oscuro el vivo ya cumple, `#0e9a93`) y **Evaluator** `#B4C424`, el amarillo verdoso de
-su propia marca (la persona, 2026-11-29: casa con el banderín de su portada; antes `#C27A1A`, ámbar). Hondo `#6b7509`,
-el de su hoja (aviso A-sm4svy, 2026-12-26: el `#6f7a05` de antes no llegaba a 4,5:1); en oscuro el vivo ya cumple. El vivo da 1,88:1 sobre el papel: el texto de acento va en el hondo. `filter:
+Acentos (la persona, 2026-11-12): workflow manda `#3D6FD9` (el de su ficha de proyecto; el `#1AA6DF` era el celeste del
+Portal) y voice pasa a `#D9467A` (en `proximamente.json`). Los de Developer y Evaluator se fueron con sus páginas a la
+web de empresa (P-9h2jzm, 2026-12-15). `filter:
 saturate(0.7)` en `.proxima-icono` (icono de la tarjeta «Próximamente») es una excepción anotada de la regla 2.
 
 Acentos de los proyectos nuevos (**confirmados por la persona**, 2026-11-27; el hondo y la variante
@@ -478,43 +474,16 @@ pedido. Llegan a `src/img/galivelop-workflow/31-portada-workflow.png` y
 | 31  | **Portada de Galivelop-workflow** | 1600×900 y `-mini` 720×405 (perfil `portada`), tercio inferior de agua tranquila; acento `#3D6FD9` | Tarjeta del proyecto y portada de su ficha; el esquema del flujo pasa a la galería | El esquema del flujo                | El relevo: el historial de commits como una fila de boyas unidas por un cabo que cruza el agua; la última, con un banderín en el acento (grabado)  |
 | 32  | **Portada de Galivelop IG**       | Igual que la 31; acento `#7C5CD6`                                                                  | Tarjeta del proyecto y portada de su ficha; el banner actual pasa a la galería     | El banner de producto de la persona | «Pide, prueba, elige»: hojas de papel con marco, en blanco, flotando en abanico sobre el agua; una, con el borde más grueso en el acento (grabado) |
 
-#### G. Productos (Developer y Evaluator)
+#### G. Productos (Developer y Evaluator): fuera del Portal
 
-Los dos productos de Álvaro (ADR 0004 y 0006) llevan su portada, su vista previa y su icono, con el acento del producto
-donde el Portal usa el alga (ver «Acento de cada proyecto»). Los archivos de producto nuevos van en
-`public/productos/<slug>/`, y los `alt` de sus imágenes, en `src/data/productos/<slug>.json` (es, gl y en); la portada
-de Developer sigue en `public/proyectos/galivelop-developer/` hasta que se mueva. Aprobado por la persona (2026-11-24).
+Sus páginas, imágenes y datos salieron del Portal (P-9h2jzm, 2026-12-15): viven en la web de empresa. Aquí solo queda
+`public/productos/galivelop-developer/` (la figura que usa una entrada del diario; sale de `scripts/diagramas/productos.py`
+y `scripts/diagramas-webp.mjs`). De sus huecos de estilo siguen en `src/estilos/productos-taller.css`:
 
-| #   | Recurso                     | Medidas y forma                                                                 | Dónde va                                                                                                         | Hasta entonces    | Motivo (registro)                                                                                                                                                                                                                                                                                                            |
-| --- | --------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 33  | **Portada de Evaluator**    | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#C27A1A` | `public/productos/galivelop-evaluator/portada.webp` y `-mini`; `portada` del JSON con `alt` es/gl/en             | Ninguna           | Balanza de dos brazos en el agua, con dos boyas a distinta altura y la banderola en el acento sobre la que mejora (grabado). Sin texto ni números                                                                                                                                                                            |
-| 34  | **OG de Evaluator**         | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-evaluator/og-base.png` y `node tools/og/traducir.mjs galivelop-evaluator --es`       | La portada        | La misma balanza a la derecha (grabado)                                                                                                                                                                                                                                                                                      |
-| 35  | **OG de Developer** (q1756, entregado) | Igual que la 34                                                                 | `tools/og/fuentes/galivelop-developer/og-base.png`                                                               | La portada        | El barco de papel de su portada, a la derecha, con banderín `#0E9A93` (grabado)                                                                                                                                                                                                                                              |
-| 36  | **Icono de Evaluator**      | SVG 512, línea simple, `#C27A1A`                                                | `public/productos/galivelop-evaluator/icono.svg`                                                                 | `chart` de lucide | Dos barras de distinta altura con una marca de visto en la mayor                                                                                                                                                                                                                                                             |
-| 37  | **Figuras de producto**     | SVG de 1600 de ancho, a mano                                                    | `docs/diagramas/<nombre>.svg` → `scripts/diagramas-webp.mjs` → `public/productos/<slug>/<nombre>.webp` y `-mini` | Las actuales      | Regla 11. Salen de `scripts/diagramas/productos.py`, no del generador. Versión clara y oscura (fondo noche, nunca el papel claro). Texto dentro del dibujo, en castellano: excepción a «sin texto» (alt es/gl/en en el JSON). Retícula con el token `--reticula`; nodos cuadrados, sin círculos; el acento solo en el rótulo |
-
-Convenciones de los diagramas de producto: ✓ y ✗ en cuadrados de 46 px; trazo discontinuo para «opcional» y «copia
-aparte»; caja oscura (tinta con celeste) para la decisión humana; etiquetas en mono mayúsculas.
-
-##### Huecos: la página de producto y su entorno
-
-Lo que hace hoy el CSS (`src/estilos/*.css`) y la hoja no recogía:
-
-- **Cabecera** (`.producto-cabeza`): texto con lema y, si la hay, la portada a la derecha (`.producto-portada`, chaflán
-  grande de 28 px).
-- **Título de bloque** (`.producto-titulo`): filete de 2 px de tinta debajo (regla 4).
-- **Filete superior de 3 px en el acento** (`--acento-bloque`) en `.tarjeta-producto`, `.producto-garantia` y
-  `.producto-papeles`, con chaflán de 14 px; el filete del chaflán se repite en un pseudoelemento.
-- **`.producto-franja`**: banda de `--fondo-alterno` que separa los bloques.
-- **Contacto** (`.producto-contacto`): bloque de celeste hondo con isobatas y texto blanco; el correo en mono mayúsculas
-  con el botón `.producto-copiar` (borde de 1 px y chaflán de 10 px, `--chaflan-pequeno`).
-- **Figuras** (`.producto-figura`): marco con chaflán de 14 px, como las garantías.
 - **`.migas`**: ruta en mono mayúsculas con `/` entre niveles y enlaces en `--texto-2`.
 - **`.nav-productos`**: «Productos» en gris (`--texto-3`) tras un filete vertical de 1 px; en el menú móvil, tras un
   filete horizontal.
 - **`.productos-nota`**: nota de 68 caracteres de ancho con filete izquierdo de 3 px.
-- **`banda-productos`** (final del inicio): fila sobria con filete superior de 1 px, título, texto y los nombres de los
-  productos en Big Shoulders separados por «·».
 
 Orden de trabajo: lo que más se ve primero: 7-9 (iconos de la portada), 6 «diseno» y «publicado», la 15 de Developer y
 las versiones oscuras; luego A y el resto de C según se vaya aplicando la hoja.
