@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="459" height="512" viewBox="10 34 104 116" role="img" aria-labelledby="t">
+  <title id="t">Galivelop Marketplace</title>
+  <!-- Monograma GVMK en dos líneas: GV sobre MK. La línea GV es la de GVADE (62c), GVCE (67) y GVCC (70); la línea MK es más baja (caja 48 frente a 60) y ocupa el mismo ancho, 104; trazo 12/128; interlínea 8; una tinta, sin fondo; remates rectos y uniones a inglete. -->
+  <defs>
+    <clipPath id="l1"><rect x="10" y="34" width="104" height="60"/></clipPath>
+    <clipPath id="l2"><rect x="0" y="0" width="104" height="48"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1a85c8" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4">
+    <g clip-path="url(#l1)">
+      <path d="M55.4 45.6 A24 24 0 1 0 64 64"/>
+      <path d="M50 64 H83.8"/>
+      <path d="M66.6 22 L89.5 78 L112.4 22"/>
+    </g>
+    <g transform="translate(10 102)"><g clip-path="url(#l2)">
+      <path d="M6 60 V6 L25 27 L44 6 V60"/>
+      <path d="M66 -6 V54"/>
+      <path d="M107.5 -12 L71.5 24 L107.5 60"/>
+    </g></g>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 // Saca los webp de los diagramas (docs/diagramas/*.svg; las figuras del diario, scripts/diagramas/*.svg → public/marca/) con las fuentes de la marca (docs/marca.md).
 // Uso: node scripts/diagramas-webp.mjs [arquitectura versiones …]   (sin nombres, todos; «flujo» = galivelop-workflow.svg, el esquema de la galería)
 // Deja <destino>/<n>.webp (1600 de ancho) y <n>-mini.webp (720), con PIL. Los del flujo van a
-// public/proyectos/galivelop-workflow/; los de un producto (PRODUCTOS), a public/productos/<slug>/.
+// public/proyectos/galivelop-workflow/; la figura de Developer que usa el diario (PRODUCTOS), a public/productos/<slug>/.
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
@@ -17,13 +17,11 @@ try {
 }
 
 const NOMBRES = { flujo: 'galivelop-workflow', arquitectura: 'gw-arquitectura', fases: 'gw-fases', 'pre-push': 'gw-pre-push', sesion: 'gw-sesion', subagentes: 'gw-subagentes', versiones: 'gw-versiones' };
-// Diagramas de las páginas de producto: nombre del svg → slug del producto. Cada uno, con su versión del tema oscuro
+// Figura de Developer (sus páginas salieron del Portal): nombre del svg → carpeta de public/productos/. Con su versión del tema oscuro
 // (<nombre>-oscuro.svg, que también dibuja scripts/diagramas/productos.py).
 const PRODUCTOS = {
   'gd-harness': 'galivelop-developer',
   'gd-harness-oscuro': 'galivelop-developer',
-  'gve-evaluacion': 'galivelop-evaluator',
-  'gve-evaluacion-oscuro': 'galivelop-evaluator',
 };
 for (const n of Object.keys(PRODUCTOS)) NOMBRES[n] = n;
 // Figuras del diario: el svg está en scripts/diagramas/ (lo dibuja scripts/diagramas/diario-proyectos.py, sin texto, o
@@ -34,6 +32,22 @@ const DIARIO = {
   'diario-proyectos-ida-vuelta': false,
   'diario-proyectos-cinco-nombres': false,
   'diario-proyectos-banco': false,
+  'diario-gvsd-local': false,
+  'diario-gvsd-local-gl': false,
+  'diario-gvsd-local-en': false,
+  'diario-gvsd-nube': false,
+  'diario-gvsd-nube-gl': false,
+  'diario-gvsd-nube-en': false,
+  'diario-gvsd-equipos': false,
+  'diario-gvsd-equipos-gl': false,
+  'diario-gvsd-equipos-en': false,
+  'diario-modelos': true,
+  'diario-modelos-tabla': false,
+  'diario-modelos-tabla-gl': false,
+  'diario-modelos-tabla-en': false,
+  'diario-modelos-tiempos': false,
+  'diario-modelos-tiempos-gl': false,
+  'diario-modelos-tiempos-en': false,
   'diario-terminal-datos': false,
   'diario-terminal-datos-gl': false,
   'diario-terminal-datos-en': false,

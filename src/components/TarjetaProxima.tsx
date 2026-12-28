@@ -5,7 +5,7 @@ import { useIdioma } from '../i18n/Idioma';
 import { EtiquetaTipo } from './EtiquetaTipo';
 import { Icono } from './Icono';
 
-/** Tarjeta compacta, atenuada y sin enlace, de un proyecto que aún no tiene ficha. */
+/** Tarjeta compacta, atenuada y sin página propia, de un proyecto que aún no tiene ficha; solo enlaza su código, si es público. */
 export function TarjetaProxima({ proximo: p }: { proximo: Proximo }) {
   const { t, tx } = useIdioma();
   const avance = Math.round((p.fases.hechas / p.fases.total) * 100);
@@ -28,6 +28,17 @@ export function TarjetaProxima({ proximo: p }: { proximo: Proximo }) {
         <p className="proxima-lema" title={tx(p.lema)}>
           {tx(p.lema)}
         </p>
+        {p.codigo && (
+          <a
+            className="proxima-codigo"
+            href={p.codigo}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${t('proximamente.codigo')} · ${p.nombre}`}
+          >
+            {t('proximamente.codigo')}
+          </a>
+        )}
       </div>
       <div className="proxima-avance">
         <EtiquetaTipo tipo={p.tipo} />

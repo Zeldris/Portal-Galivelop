@@ -8,7 +8,8 @@ import { Separador } from '../components/Separador';
 import { hayMuro } from '../data/muro';
 import { entradas } from '../data/novedades';
 import { buscarProyecto, proyectos, ruta } from '../data/proyectos';
-import { useIdioma } from '../i18n/Idioma';
+import { baseDeIdioma, useIdioma } from '../i18n/Idioma';
+import { rutaPublica } from '../rutas';
 import { LectorInvita } from '../components/LectorInvita';
 
 /** Las que se ven al entrar; «Ver más» enseña otras tantas. */
@@ -66,7 +67,7 @@ export function Novedades() {
           {/* El feed lo escribe scripts/paginas-estaticas.mjs al construir: en `npm run dev` no existe. */}
           <a
             className="enlace-feed"
-            href={`${import.meta.env.BASE_URL}${idioma === 'es' ? '' : `${idioma}/`}novedades/feed.xml`}
+            href={`${baseDeIdioma(idioma)}${rutaPublica(idioma, 'novedades/feed.xml')}`}
             type="application/atom+xml"
           >
             <Rss size={18} aria-hidden="true" />

@@ -156,7 +156,7 @@ def portada():
     for c, p in ((img, p_imagen), (voz, p_voz), (run, p_runtime), (atl, p_atlas), (frg, p_forge), (wld, p_worlds), (tak, p_tarkor)):
         s += tarjeta(*c, L, p)
     s += cinta(80, 736, 1440, 88)
-    return hoja(900, s, 'Portada: los siete proyectos y el flujo como cinta bajo todos. Solo voz → Runtime es continua.')
+    return hoja(900, s, 'Portada: los siete proyectos y el flujo como cinta bajo todos. Son continuas voz → Runtime y Tarkor → Forge.')
 
 
 def ida_vuelta():

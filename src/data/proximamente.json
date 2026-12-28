@@ -34,7 +34,7 @@
       "en": "A report on the temperatures, memory and cooling pauses of each local job."
     },
     "fases": {
-      "hechas": 0,
+      "hechas": 1,
       "total": 7
     },
     "siguiente": {
@@ -58,14 +58,61 @@
       "en": "A local development environment for working with agents on your repos: the workflow status, the changes and the approvals, in a single window."
     },
     "fases": {
-      "hechas": 0,
+      "hechas": 2,
       "total": 6
     },
     "siguiente": {
-      "es": "el armazón: abrir un repo y una sesión de Claude Code",
-      "gl": "o armazón: abrir un repo e unha sesión de Claude Code",
-      "en": "the shell: opening a repo and a Claude Code session"
+      "es": "los modelos locales, con la tarjeta gráfica compartida",
+      "gl": "os modelos locais, coa tarxeta gráfica compartida",
+      "en": "local models, with a shared graphics card"
     },
+    "codigo": "https://github.com/Zeldris/galivelop-ade",
     "imagen": "proyectos/galivelop-ade/proxima.webp"
+  },
+  {
+    "slug": "galivelop-music-generator",
+    "tipo": "herramienta",
+    "nombre": "Galivelop Music Generator",
+    "acento": "#9b3b75",
+    "iconoPropio": "proyectos/galivelop-music-generator/icono.svg",
+    "icono": "music",
+    "lema": {
+      "es": "Música hecha en tu propio equipo para los vídeos y los juegos del taller, con el crédito de cada instrumento.",
+      "gl": "Música feita no teu propio equipo para os vídeos e os xogos do obradoiro, co crédito de cada instrumento.",
+      "en": "Music made on your own computer for the workshop’s videos and games, with credit for every instrument."
+    },
+    "fases": {
+      "hechas": 2,
+      "total": 15
+    },
+    "siguiente": {
+      "es": "comprobar cada audio antes de escucharlo",
+      "gl": "comprobar cada audio antes de escoitalo",
+      "en": "checking each audio file before anyone listens to it"
+    },
+    "codigo": "https://github.com/Zeldris/galivelop-music-generator"
+  },
+  {
+    "slug": "galivelop-video-generator",
+    "tipo": "herramienta",
+    "nombre": "Galivelop Video Generator",
+    "acento": "#798131",
+    "iconoPropio": "proyectos/galivelop-video-generator/icono.svg",
+    "icono": "video",
+    "lema": {
+      "es": "Los vídeos del taller, hechos con código a partir de lo que cada proyecto ya puede enseñar.",
+      "gl": "Os vídeos do obradoiro, feitos con código a partir do que cada proxecto xa pode ensinar.",
+      "en": "The workshop’s videos, made with code from what each project can already show."
+    },
+    "fases": {
+      "hechas": 1,
+      "total": 9
+    },
+    "siguiente": {
+      "es": "cerrar la primera versión, la del vídeo de presentación",
+      "gl": "pechar a primeira versión, a do vídeo de presentación",
+      "en": "closing the first version, the one with the introduction video"
+    },
+    "codigo": "https://github.com/Zeldris/galivelop-video-generator"
   }
 ]

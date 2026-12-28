@@ -17,6 +17,24 @@ export type EstadoProyecto = 'publicado' | 'desarrollo' | 'diseno';
 export const TIPOS = ['juego', 'aplicacion', 'servicio', 'herramienta', 'componente'] as const;
 export type TipoProyecto = (typeof TIPOS)[number];
 
+/** Con más proyectos que estos, el menú de proyectos va sin miniaturas (entrada compacta). */
+export const MENU_COMPACTO_DESDE = 8;
+
+/** Los tipos que tienen al menos un elemento, en el orden de `TIPOS`. */
+export function tiposPresentes(lista: { tipo: TipoProyecto }[]): TipoProyecto[] {
+  return TIPOS.filter((t) => lista.some((x) => x.tipo === t));
+}
+
+/** La lista agrupada por tipo, en el orden de `TIPOS` y sin los grupos vacíos; dentro de cada grupo, el orden de entrada. */
+export function agruparPorTipo<T extends { tipo: TipoProyecto }>(
+  lista: T[],
+): { tipo: TipoProyecto; items: T[] }[] {
+  return tiposPresentes(lista).map((tipo) => ({
+    tipo,
+    items: lista.filter((x) => x.tipo === tipo),
+  }));
+}
+
 export type EstadoHito = 'hecho' | 'curso' | 'pendiente';
 
 export interface Imagen {
@@ -32,6 +50,46 @@ export interface Imagen {
    * en la cabecera de la ficha la eligen los teléfonos (`MEDIA_CUADRADA`), que solo ven ese trozo y bajan la mitad.
    */
   cuadrada?: boolean;
+}
+
+/** Vídeo de una ficha: servido desde el portal (`src`) o en YouTube (`youtube`), uno de los dos. */
+export interface Video {
+  id: string;
+  titulo: Texto;
+  /** Qué se ve y qué se oye: es el texto alternativo del vídeo, siempre visible debajo. */
+  descripcion: Texto;
+  /** AAAA-MM-DD, la de publicación. */
+  fecha: string;
+  /** Segundos. */
+  duracion: number;
+  /** WebP en public/. */
+  portada: { src: string; ancho: number; alto: number };
+  /** MP4 (H.264 + AAC, faststart) en public/proyectos/<slug>/videos/. */
+  src?: string;
+  /** https://youtu.be/<id> */
+  youtube?: string;
+  /** Idioma del texto en pantalla o de la voz, si lo hay: se avisa cuando no es el de la página. */
+  idioma?: Idioma;
+  creditos?: Texto;
+  /** De qué pieza sale, `<repo>:<ruta>`; lo lee `recoger.py` (gw-portal) para no volver a proponerla. */
+  origen?: string;
+}
+
+/** Audio de una ficha: música, voces o efectos. */
+export interface Sonido {
+  id: string;
+  titulo: Texto;
+  descripcion: Texto;
+  fecha: string;
+  duracion: number;
+  /** MP3 en public/proyectos/<slug>/sonidos/. */
+  src: string;
+  /** Lo que se dice, si hay voz, en su idioma original. */
+  transcripcion?: string;
+  idioma?: Idioma;
+  creditos?: Texto;
+  /** De qué pieza sale, `<repo>:<ruta>`; lo lee `recoger.py` (gw-portal) para no volver a proponerla. */
+  origen?: string;
 }
 
 export interface Enlace {
@@ -111,11 +169,17 @@ export interface Proyecto {
    */
   ogAlt?: Texto;
   enlaces: Enlace[];
+  /** Página propia del proyecto dentro del portal, opcional (hoy, el catálogo de Model Atlas): `ruta` empieza por `/`. */
+  pagina?: { ruta: string; etiqueta: Texto };
   /** Instaladores descargables, opcional: con ellos el proyecto sale en `/descargas` y su ficha lleva «Descargar». */
   descargas?: Descargas;
   galeria: Imagen[];
   /** Capturas reales del producto (la interfaz del juego, de la web…), en su propia sección. */
   capturas: Imagen[];
+  /** Vídeos de la galería (src/components/Medios.tsx). */
+  videos?: Video[];
+  /** Música, voces o efectos de la galería. */
+  sonidos?: Sonido[];
   /** Párrafos de «El proyecto»: el reto, el enfoque y dónde está hoy. */
   descripcion: Texto[];
   /** Líneas de trabajo del taller a las que pertenece (ids de src/data/lineas.ts). */

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 # Merges a subagent's branch into the current one (merge, never rebase: branches are pushed), runs the config's
 # `check` commands and the related tests (`relatedTests`) on the result and, if they pass, cleans up the subagent's
 # worktree and branch.
@@ -31,6 +31,11 @@
 #    by hand once the agent ends, and the exit stays 0 (the merge succeeded);
 #    never the current branch, the protected branch or claude/* (branchPrefixes.keep: session branches). mergeCleanup
 #    false skips the cleanup altogether.
+#  - E172 (as merge-main.py, E65): the metrics ledger (`metrics.ledger`) never stops it. A ledger the hooks left dirty in
+#    the current tree is committed alone (`chore(<id>): ...`, `Refs:` and the next-step trailer) before the merge, when
+#    the branch brings something and `metrics.commitLedger` is not false; and a subagent worktree whose only dirty file
+#    is the ledger gets its new lines appended to the current tree's ledger and its copy restored before
+#    `git worktree remove`. Any other dirty file still stops the removal as before.
 #  - Refs (D16): the ids of the branch (the one in a name agent/<id>-<topic>, if it looks like a task id, and the
 #    `Refs:` trailers of the commits it brings, read with git interpret-trailers) are joined with the ones the
 #    message already has into ONE `Refs: A, B` trailer, without repeats; with no ids the message stays as it is.
@@ -190,9 +195,6 @@ open_wave() {  # records a new wave's base; fails closed, since without it the l
   { mkdir -p "$common/gw" && printf '%s\n' "$wave_base" > "$wave_file"; } 2>/dev/null || {
     echo "merge-branch: cannot record the wave base in $wave_file, so the last merge of the wave would miss its related tests; free space or fix its permissions, then run: mkdir -p $(printf '%q' "$common/gw") && echo $wave_base > $(printf '%q' "$wave_file")" >&2; exit 2; }
 }
-# The files the related tests look at: the whole open wave, or this merge alone.
-diff_base="${wave_base:-$before}"
-related_cmd="f=\$(mktemp) && git diff --name-only --no-renames ${diff_base:0:7} HEAD > \"\$f\" && bash $here/related-tests.sh \"\$f\""
 
 # The ids the merge message carries as ONE `Refs:` trailer: the message's own, then the branch name's, then the
 # `Refs:` of the commits the branch brings (oldest first). Values split on commas and whitespace; order kept, no repeats.
@@ -236,6 +238,54 @@ if [ -n "$joined" ]; then
   message="$(printf '%s\n' "$stripped" | git interpret-trailers --where start --if-exists add --if-missing add --trailer "Refs: $joined")" \
     || refs_fail "writing the trailer"
 fi
+
+# E172: the metrics ledger is dirty almost all the time (the hooks write it), as merge-main.py (E65) knows.
+ledger="$(python3 "$config" --root "$root" get metrics.ledger 2>/dev/null)" || ledger=""
+commit_ledger="$(python3 "$config" --root "$root" get metrics.commitLedger 2>/dev/null)" || commit_ledger="true"
+commit_refs="$(python3 "$config" --root "$root" get commitRefs 2>/dev/null)" || commit_refs="false"
+ledger="${ledger#./}"
+ledger_commit=""
+if [ -n "$ledger" ] && [ "$commit_ledger" != "false" ] && ! git merge-base --is-ancestor "$branch" HEAD 2>/dev/null \
+   && [ -n "$(git status --porcelain --untracked-files=all -- "$ledger" 2>/dev/null)" ]; then
+  first_id="${joined%%,*}"
+  # An exploration branch carries no `Refs:` and no scope (AGENTS.md, four modes), as merge-main.py does.
+  cur_spike=""
+  if [ -n "$spike_prefix" ] && [ -n "$current_branch" ] && is_spike "$current_branch"; then cur_spike=1; first_id=""; fi
+  # Another dirty file the branch also changes makes git refuse the merge: do not leave a ledger commit behind then.
+  { git diff --name-only --no-renames HEAD; git ls-files --others --exclude-standard; } 2>/dev/null | grep -v -x -F -- "$ledger" > "$logs/dirty" || true
+  git diff --name-only --no-renames "HEAD...$branch" > "$logs/brings" 2>/dev/null || : > "$logs/brings"
+  if [ -s "$logs/dirty" ] && grep -q -x -F -f "$logs/dirty" "$logs/brings"; then
+    ledger_commit=""
+  else
+    ledger_commit=1
+  fi
+fi
+if [ -n "${ledger_commit:-}" ]; then
+  if [ -z "$first_id" ] && [ -z "$cur_spike" ] && [ "$commit_refs" = "true" ]; then
+    echo "merge-branch: the ledger ($ledger) needs a commit before the merge but there is no task id for its Refs: trailer, so nothing was merged; put one in the merge message (Refs: <id>) and retry: bash $0 $branch \"<merge message>\"" >&2
+    exit 2
+  fi
+  doc_lang="${lang:-}"
+  [ -n "$doc_lang" ] || doc_lang="$(python3 "$config" --root "$root" get languages.docs.primary 2>/dev/null)"
+  case "$doc_lang" in
+    es) nw="Siguiente"; lsubject="commitea el ledger de métricas antes de fusionar $branch" ;;
+    *) nw="Next"; lsubject="commit the metrics ledger before merging $branch" ;;
+  esac
+  lmsg="chore${first_id:+($first_id)}: $lsubject
+
+${first_id:+Refs: $first_id
+}$nw: merge $branch"
+  if ! { git add -- "$ledger" && git commit -q -m "$lmsg" -- "$ledger"; } > "$logs/ledger.log" 2>&1; then
+    echo "merge-branch: committing the ledger ($ledger) failed, so nothing was merged ($(tail -n 1 "$logs/ledger.log")); commit it by hand: git add $ledger && git commit -m \"chore: ledger\" -- $ledger, then retry" >&2
+    exit 2
+  fi
+  echo "merge-branch: committed $ledger before merging"
+  before="$(git rev-parse HEAD)"
+fi
+[ -z "$new_wave" ] || wave_base="$before"  # a new wave starts after the ledger commit, which is not the merge's
+# The files the related tests look at: the whole open wave, or this merge alone.
+diff_base="${wave_base:-$before}"
+related_cmd="f=\$(mktemp) && git diff --name-only --no-renames ${diff_base:0:7} HEAD > \"\$f\" && bash $here/related-tests.sh \"\$f\""
 
 if ! git merge --no-ff "$branch" -m "$message" > "$logs/merge.log" 2>&1; then
   # core.quotePath=false: git quotes non-ASCII paths ("bit\303\241cora.md") and they would never match `log`.
@@ -404,6 +454,17 @@ cleanup_branch() {
         if worktree_locked "$wt"; then
           echo "merge-branch: worktree $wt is locked (${lock_reason:-no reason given}); it may be a live agent or a stale lock of a dead one. It and $branch stay (merged). If no agent uses it: git worktree unlock $(printf '%q' "$wt") && git worktree remove $(printf '%q' "$wt") && git branch -d $(printf '%q' "$branch")"
           return 0
+        fi
+        # E172: a worktree dirty only in the ledger hands its new lines over to the current tree's ledger first.
+        wt_other=$(git -C "$wt" status --porcelain --untracked-files=all | grep -v -F -- " $ledger")
+        wt_ledger=$(git -C "$wt" status --porcelain -- "$ledger")
+        if [ -n "$ledger" ] && [ -f "$wt/$ledger" ] && [ -z "$wt_other" ] && [ -n "$wt_ledger" ]; then
+          new_lines="$logs/ledger-new.txt"
+          grep -v -x -F -f "$root/$ledger" "$wt/$ledger" > "$new_lines" 2>/dev/null
+          if [ $? -le 1 ] && cat "$new_lines" >> "$root/$ledger" \
+             && git -C "$wt" checkout -- "$ledger" > "$logs/wt.log" 2>&1; then
+            echo "merge-branch: the ledger lines of $wt went to $ledger."
+          fi
         fi
         if git worktree remove "$wt" > "$logs/wt.log" 2>&1; then
           echo "merge-branch: worktree $wt removed."

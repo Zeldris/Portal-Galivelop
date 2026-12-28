@@ -5,7 +5,7 @@ disable-model-invocation: true
 license: MIT
 compatibility: Claude Code or any Agent Skills agent; git and python3 3.8+; the Galivelop-workflow repo cloned or added to the session
 metadata:
-  version: "0.10.2"
+  version: "0.11.0"
   source: "Galivelop workshop"
 ---
 
@@ -31,13 +31,24 @@ one. A new branch plus the merge of the old one collides with the ledger left un
 
 `<workflow>` is the clone of `Galivelop-workflow`: the first folder that `python3 .claude/gw/scripts/config.py get workflowClone`
 and `workflowCloneAlso` give that exists (a sibling `../Galivelop-workflow`, or the cloud's `/home/user/<owner>/<repo>`,
-letter case ignored), or the one attached to the session; else ask the user. Read it, never edit it. Bring it to the latest
-published tag, not to the tip of whatever branch the clone follows (a single-branch clone of an old branch has neither
-`main` nor the tags): `git -C <workflow> fetch origin --tags --prune --prune-tags --force` (a stale or moved tag in the
-clone would otherwise win), then `git -C <workflow> tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname` (the first
-line is the latest `vX.Y.Z`) and `git -C <workflow> checkout vX.Y.Z`. No tags listed (or `origin` unreachable): stop and
-tell the user the workflow has no published version to update to; do not
-fall back to `pull`.
+letter case ignored), or the one attached to the session; else ask the user. Read it, never edit it, and never move it
+with `checkout`: another session may be using that clone. Bring it to the latest published tag, not to the tip of
+whatever branch it follows (a single-branch clone of an old branch has neither `main` nor the tags), in one command
+with `set -e` (a failed step in a `;` chain once left the branch uncreated and the update ran on `main`). The tags
+are fetched into the clone (a stale or moved one would otherwise win) and the tag is read in a detached worktree in the scratchpad:
+
+```bash
+set -e
+git -C <workflow> fetch origin --tags --prune --prune-tags --force
+vY="$(git -C <workflow> tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)"
+test -n "$vY"                                    # no tags (or origin unreachable): stop, never fall back to `pull`
+git -C <workflow> worktree add --detach <scratchpad>/workflow-"$vY" "$vY"
+```
+
+`<workflow>` is then `<scratchpad>/workflow-vY`; remove it at the end with `git -C <clone> worktree remove --force
+<scratchpad>/workflow-vY`. No tags: tell the user the workflow has no published version to update to. Deal out the
+clone and the reading of the CHANGELOG to a read-only `gw-worker` that returns `X`, `Y`, the worktree path and the
+entries between them (`changelog.py --from X --to Y`), not the file.
 
 - Project version: `version` in `.claude/gw.json`.
 - Copied headers: `# galivelop-workflow vX.Y.Z` in `.claude/gw/scripts/*`, `.claude/agents/*` and `.githooks/*`.
@@ -89,6 +100,9 @@ git -C <workflow> show v<X>:templates/<language>/<file> > "$old/<file>"      # t
 git diff --no-index "$old/<file>" <workflow>/templates/<language>/<file>     # old template vs new template
 ```
 
+When a `.gw-new` or a template hunk only re-wraps lines, compare the two tags with no context instead of the whole
+diff (one full diff cost 225k tokens): `git -C <workflow> diff -U0 v<X> v<Y> -- templates/<language>`.
+
 If there is no tag `v<X>`, take the commit where `plugin.json` said X: `git -C <workflow> log -S'"version": "<X>"'
 --oneline -- .claude-plugin/plugin.json`. Placeholders (`{{key}}`) stay unrendered on both sides, so the diff
 shows only the template's own change. Offer each hunk to the user; apply the ones accepted to the project's file by
@@ -109,7 +123,8 @@ user from the tables and opens a file only for a row in doubt.
 
 ## 4. Apply what the user confirms
 
-1. Workflow-owned files with no local edits update in place:
+1. Be on a working branch first (the bare `--update` refuses on the protected branch; `--allow-protected` only if the
+   user asks). Workflow-owned files with no local edits update in place:
    `python3 <workflow>/scripts/apply.py <project> --update`. Use `--update` only after the user confirms, because
    it also replaces local edits in workflow-owned files. Auto mode may ask permission to edit `.claude/settings.json`
    and `.githooks/`; tell the user first. The run also writes the migrated `.claude/gw.json` (one write, together with

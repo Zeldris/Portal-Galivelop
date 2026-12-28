@@ -2,7 +2,6 @@ import { leerEstilos } from '../estilos/leer-estilos';
 import { describe, expect, it } from 'vitest';
 import { PAPEL_CLARO, PAPEL_OSCURO, contraste, tonosAcento } from './tonos';
 import { proyectos } from './proyectos';
-import { productos } from './productos';
 import { proximos } from './proximamente';
 
 describe('tonos del acento', () => {
@@ -22,7 +21,7 @@ describe('tonos del acento', () => {
   });
 
   it('cada acento de la web llega a 4,5:1 en los dos temas, y el blanco sobre el hondo también', () => {
-    const acentos = [...proyectos, ...productos, ...proximos].map((p) => p.acento);
+    const acentos = [...proyectos, ...proximos].map((p) => p.acento);
     for (const a of acentos) {
       const t = tonosAcento(a);
       expect(contraste(t.hondo, PAPEL_CLARO), a).toBeGreaterThanOrEqual(4.5);

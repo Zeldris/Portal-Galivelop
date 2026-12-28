@@ -15,8 +15,7 @@ import {
   Muro,
   NoEncontrado,
   Novedades,
-  Producto,
-  Productos,
+  Atlas,
   Descargas,
   Proponer,
   Proyecto,
@@ -73,9 +72,8 @@ function Rutas() {
       <Route path="/muro" element={<Muro />} />
       <Route path="/equipo" element={<Equipo />} />
       <Route path="/equipo/:id" element={<Miembro />} />
-      <Route path="/productos" element={<Productos />} />
-      <Route path="/productos/:slug" element={<Producto />} />
       <Route path="/descargas" element={<Descargas />} />
+      <Route path="/proyectos/galivelop-models/atlas" element={<Atlas />} />
       <Route path="/diario" element={<Diario />} />
       <Route path="/diario/:slug" element={<EntradaDiario />} />
       <Route path="/participa/proponer" element={<Proponer />} />

@@ -9,6 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { conDuracion } from './guion-duracion.mjs';
 
 const RAIZ = join(import.meta.dirname, '..');
 const DIR = join(RAIZ, 'src', 'data', 'guiones');
@@ -33,17 +34,13 @@ for (const f of SOLO_INDICE ? [] : archivos) {
     const mp3 = readdirSync(carpeta).filter((x) => x.endsWith('.mp3'));
     duracion[idioma] = Math.round(mp3.reduce((s, x) => s + segundos(join(carpeta, x)), 0));
   }
-  const lineas = texto.split('\n').filter((l) => !/^ {2}"(duracion|secciones)":/.test(l));
-  const i = lineas.findIndex((l) => /^ {2}"audio":/.test(l));
-  if (i < 0) throw new Error(`${f}: sin "audio" en una línea`);
-  const pares = Object.entries(duracion).map(([k, v]) => `"${k}": ${v}`);
-  lineas.splice(
-    i + 1,
-    0,
-    `  "duracion": {${pares.length ? ` ${pares.join(', ')} ` : ''}},`,
-    `  "secciones": ${guion.trozos.length},`,
-  );
-  writeFileSync(ruta, lineas.join('\n'));
+  let nuevo;
+  try {
+    nuevo = conDuracion(texto, duracion);
+  } catch (e) {
+    throw new Error(`${f}: ${e.message}`);
+  }
+  writeFileSync(ruta, nuevo);
   console.log(`${clave}: ${JSON.stringify(duracion)} · ${guion.trozos.length} secciones`);
 }
 

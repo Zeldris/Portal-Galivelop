@@ -81,6 +81,13 @@ describe('muro en las páginas estáticas', () => {
     expect(leer('novedades/index.html')).toContain('muro/?proyecto=tarkor');
   });
 
+  it('en inglés se publica en /en/feed/ y la dirección antigua es un paso', () => {
+    const { leer } = generar({ MURO_UMBRAL: '2' });
+    expect(leer('en/news/index.html')).toContain('en/feed/?proyecto=tarkor');
+    expect(leer('en/muro/index.html')).toContain('location.replace("/Portal-Galivelop/en/feed/"');
+    expect(leer('sitemap.xml')).not.toContain('/en/muro/');
+  });
+
   it.each(['', 'abc', '0', '-1', '1.5'])(
     'un MURO_UMBRAL inválido (%j) se ignora: el muro sigue oculto',
     (valor) => {

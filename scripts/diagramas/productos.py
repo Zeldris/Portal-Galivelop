@@ -1,8 +1,9 @@
 # Dibuja los diagramas de los productos: docs/diagramas/gd-harness.svg (Galivelop Developer) y gve-evaluacion.svg
 # (Galivelop Evaluator), cada uno con su versión del tema oscuro (<nombre>-oscuro.svg: fondo noche, nunca el papel claro).
 # Uso: python3 scripts/diagramas/productos.py [carpeta]   (por defecto, docs/diagramas)
-# y luego: node scripts/diagramas-webp.mjs gd-harness gd-harness-oscuro gve-evaluacion gve-evaluacion-oscuro
-# Los textos van en castellano dentro del dibujo; los alt y pies en es, gl y en están en src/data/productos/<slug>.json.
+# y luego: node scripts/diagramas-webp.mjs gd-harness gd-harness-oscuro
+# Los productos salieron del Portal: solo se exporta a webp la figura de Developer, que usa una entrada del diario (con su
+# alt en es, gl y en en ese JSON); los SVG de GVE quedan como fuente. Los textos van en castellano dentro del dibujo.
 import sys
 # Colores por tema, de la tabla de tokens de docs/marca.md. Cada nombre es un papel en el dibujo, no un color:
 #   PAPEL --papel · RET --reticula · SUP --superficie · SUP2 --superficie-2 (casillas) · FIL --filete · TINTA --tinta

@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-voice-generator",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 169, "gl": 179, "en": 174 },
+  "duracion": { "es": 181, "gl": 181, "en": 181 },
   "secciones": 7,
   "narra": "2026-12-04",
   "notas": [
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código público. La versión publicada es la cero punto dos. Ya trae el motor de voz real, la línea de órdenes y la interfaz web. En la rama principal hay más: la voz desde una muestra y la ficha de escucha. Falta algo importante, y lo contamos igual: la comprobación final a mano en la Steam Deck. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código público. A versión publicada é a cero punto dous. Xa trae o motor de voz real, a liña de ordes e a interface web. Na rama principal hai máis: a voz desde unha mostra e a ficha de escoita. Falta algo importante, e contámolo igual: a comprobación final a man na Steam Deck. O último que cambiou telo nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with public code. The published version is zero point two. It already brings the real voice engine, the command line and the web interface. The main branch has more: voice from a sample and the listening sheet. Something important is still missing, and we tell you anyway: the final hands-on check on the Steam Deck. What changed most recently is in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código público. La versión publicada es la cero punto tres. Trae el motor de voz real, la línea de órdenes, la interfaz web, la voz desde una muestra, un filtro que juzga cada toma y una primera auditoría fonética del gallego. Falta algo importante, y lo contamos igual: la comprobación a mano en la Steam Deck. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código público. A versión publicada é a cero punto tres. Trae o motor de voz real, a liña de ordes, a interface web, a voz desde unha mostra, un filtro que xulga cada toma e unha primeira auditoría fonética do galego. Falta algo importante, e contámolo igual: a comprobación á man na Steam Deck. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with public code. The published version is zero point three. It brings the real voice engine, the command line, the web interface, voice from a sample, a filter that judges every take and a first phonetic audit for Galician. Something important is still missing, and we tell you anyway: the hands-on check on the Steam Deck. What changed most recently is in the What's new section, further down."
     },
     {
       "seccion": "resumen",
@@ -114,9 +114,9 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Ya están hechas la primera versión, con el motor y la interfaz, y la segunda, con los efectos. Están en curso la voz desde una muestra y la ficha de escucha, que falta probar a mano en la Steam Deck. Después vienen el paquete de voces para los juegos, la conversión de voz y el servicio local. Y al final, el piloto y la fauna. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. Xa están feitas a primeira versión, co motor e a interface, e a segunda, cos efectos. Están en curso a voz desde unha mostra e a ficha de escoita, que falta probar a man na Steam Deck. Despois veñen o paquete de voces para os xogos, a conversión de voz e o servizo local. E ao final, o piloto e a fauna. Debaixo están as novidades, semana a semana.",
-      "en": "In the progress section you see the road. The first version, with the engine and the interface, and the second, with the effects, are already done. In progress are voice from a sample and the listening sheet, which still need testing by hand on the Steam Deck. Then come the voice package for games, voice conversion and the local service. And at the end, the pilot and fauna. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Ya están hechas la primera versión, con el motor y la interfaz, la segunda, con los efectos, y la tercera, con la voz desde una muestra. Están en curso la ficha de escucha, que falta probar a mano en la Steam Deck, y la auditoría fonética. Después vienen el paquete de voces para los juegos, la conversión de voz y el servicio local. Y al final, el piloto y la fauna. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Xa están feitas a primeira versión, co motor e a interface, a segunda, cos efectos, e a terceira, coa voz desde unha mostra. Están en curso a ficha de escoita, que falta probar á man na Steam Deck, e a auditoría fonética. Despois veñen o paquete de voces para os xogos, a conversión de voz e o servizo local. E ao final, o piloto e a fauna. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. The first version, with the engine and the interface, the second, with the effects, and the third, with voice from a sample, are already done. In progress are the listening sheet, which still needs testing by hand on the Steam Deck, and the phonetic audit. Then come the voice package for games, voice conversion and the local service. And at the end, the pilot and fauna. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "la primera versión, con el motor y la interfaz",
@@ -135,6 +135,12 @@
           "gl": "a voz desde unha mostra",
           "en": "voice from a sample",
           "ver": "hito-0-3-voz-desde-muestra"
+        },
+        {
+          "frase": "la auditoría fonética",
+          "gl": "a auditoría fonética",
+          "en": "the phonetic audit",
+          "ver": "hito-0-5-auditoria-fonetica"
         },
         {
           "frase": "la ficha de escucha",

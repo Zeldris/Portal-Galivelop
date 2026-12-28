@@ -5,16 +5,18 @@ import { FiltroBotones } from '../components/FiltroBotones';
 import { IconoDiscord } from '../components/IconoDiscord';
 import { IconoGitHub } from '../components/IconoGitHub';
 import { IconoMarca, iconoMarca } from '../components/IconoMarca';
+import { IconoRed } from '../components/IconoRed';
+import { PortadaYouTube } from '../components/PortadaYouTube';
 import { MarcaGV } from '../components/Logo';
 import { Pliegue } from '../components/Pliegue';
 import { Separador } from '../components/Separador';
 import { TarjetaProxima } from '../components/TarjetaProxima';
 import { TarjetaProyecto } from '../components/TarjetaProyecto';
+import { PRESENTACION } from '../data/canal';
 import { LINEAS, type Linea } from '../data/lineas';
 import { MARCA } from '../data/marca';
 import { FICHAS_VISIBLES, PROXIMOS_VISIBLES, tiposPresentes } from '../data/porTipo';
 import { entradas } from '../data/diario';
-import { productos } from '../data/productos';
 import { proximos } from '../data/proximamente';
 import { proyectos, ruta } from '../data/proyectos';
 import type { EstadoProyecto, TipoProyecto } from '../data/tipos';
@@ -50,6 +52,7 @@ function listar(nombres: string[], idioma: string) {
 export function Inicio() {
   const { t, tx, idioma } = useIdioma();
   const ultimaEntrada = entradas[0];
+  const presentacion = PRESENTACION[idioma];
   const [filtro, setFiltro] = useState<TipoProyecto | 'todos'>('todos');
 
   const conContacto = proyectos.filter((p) => p.contacto);
@@ -137,6 +140,25 @@ export function Inicio() {
                 <span key={activo.slug}>{activo.nombre}</span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sin `data-guion`: la lectura de la página no tiene audio para este bloque. */}
+      <section className="presentacion" aria-labelledby="presentacion-titulo">
+        <div className="contenedor presentacion-fila">
+          <PortadaYouTube
+            url={presentacion.youtube}
+            portada={presentacion.portada}
+            titulo={t('presentacion.titulo')}
+            duracion={presentacion.duracion}
+          />
+          <div>
+            <h2 id="presentacion-titulo">{t('presentacion.titulo')}</h2>
+            <p>{t('presentacion.texto')}</p>
+            {presentacion.idioma !== idioma && (
+              <p className="medios-dato">{t(`medios.idioma.${presentacion.idioma}`)}</p>
+            )}
           </div>
         </div>
       </section>
@@ -415,6 +437,12 @@ export function Inicio() {
             <a href={MARCA.github} target="_blank" rel="noreferrer">
               <IconoGitHub tamano={15} /> GitHub
             </a>
+            <span className="contacto-sep" aria-hidden="true">
+              ·
+            </span>
+            <a href={MARCA.youtube} target="_blank" rel="noreferrer">
+              <IconoRed red="youtube" tamano={15} /> YouTube
+            </a>
           </p>
           {conContacto.length > 0 && (
             <div className="contacto-proyectos">
@@ -431,25 +459,6 @@ export function Inicio() {
           )}
         </div>
       </section>
-
-      {productos.length > 0 && (
-        <section className="banda-productos" data-guion="productos">
-          <div className="contenedor banda-productos-fila">
-            <div>
-              <h2>{t('productos.banda.titulo')}</h2>
-              <p>{t('productos.banda.texto')}</p>
-            </div>
-            <ul className="banda-productos-nombres">
-              {productos.map((p) => (
-                <li key={p.slug}>{p.alias ?? p.nombre}</li>
-              ))}
-            </ul>
-            <Link to="/productos" className="enlace-flecha">
-              {t('productos.banda.ver')} <ArrowRight size={14} />
-            </Link>
-          </div>
-        </section>
-      )}
 
       {ultimaEntrada && (
         <section className="banda-diario" data-guion="diario">

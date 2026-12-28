@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { Link } from './Enlace';
 import { IDIOMAS } from '../data/tipos';
 import { useIdioma } from '../i18n/Idioma';
+import { PRODUCTOS_WEB } from '../data/productosWeb';
 import { Logo } from './Logo';
 import { MenuProyectos } from './MenuProyectos';
 import { useTema } from './Tema';
@@ -42,8 +43,8 @@ export function Cabecera() {
           className={`cabecera-nav${menuAbierto ? ' abierta' : ''}`}
           aria-label={t('nav.menu')}
         >
-          {/* El taller, con su etiqueta (ADR 0002). Los productos son de cada miembro, no del taller (ADR 0004): van aparte,
-              en gris, tras un filete y sin la etiqueta del taller; su índice es /productos. */}
+          {/* El taller, con su etiqueta (ADR 0002). El enlace a Productos va fuera de
+              este grupo. */}
           <div className="nav-grupo nav-taller" role="group" aria-labelledby="nav-taller-etiqueta">
             <span className="nav-etiqueta" id="nav-taller-etiqueta">
               {t('nav.taller')}
@@ -59,9 +60,14 @@ export function Cabecera() {
               {t('nav.contacto')}
             </Link>
           </div>
-          <Link to="/productos" className="nav-productos" onClick={() => setMenuAbierto(false)}>
+          {/* Los productos viven en la web de empresa (galivelop.com): enlace externo, en gris y tras un filete. */}
+          <a
+            href={PRODUCTOS_WEB[idioma]}
+            className="nav-productos"
+            onClick={() => setMenuAbierto(false)}
+          >
             {t('productos.titulo')}
-          </Link>
+          </a>
           <Link to="/diario" className="nav-diario" onClick={() => setMenuAbierto(false)}>
             {t('nav.diario')}
           </Link>

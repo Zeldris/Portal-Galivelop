@@ -491,6 +491,7 @@ def main():
     call_models = []  # model of each call (or None)
     per_model = collections.defaultdict(lambda: [0, 0, 0])  # (who, model) -> calls, input, output
     clipped = False  # with --hours/--since: the session started before the period
+    first_stamp = None  # the first timestamp of the log, to tell when it starts after the period
     own_log = is_subagent_log(path)  # a subagent's log is measured like a main one: its lines are all sidechain
     with open(path, encoding='utf-8') as log:
         for line in log:
@@ -499,6 +500,8 @@ def main():
             except json.JSONDecodeError:
                 continue
             stamp = d.get('timestamp')
+            if stamp and first_stamp is None:
+                first_stamp = parse_time(stamp)
             if since and stamp and parse_time(stamp) < since:
                 clipped = True
                 continue
@@ -580,6 +583,9 @@ def main():
     print(f'Session: {os.path.basename(path)}  |  period: {period}')
     if note:
         print(note)
+    if since and not cut and not clipped and first_stamp and first_stamp > since:  # explicit --since/--hours
+        print(f'Note: the log starts at {first_stamp:%Y-%m-%d %H:%M} UTC, after the period start: it measures only the '
+              f'closing, not the whole period since {since:%Y-%m-%d %H:%M} UTC')
     print(f'API calls: {api_calls}  |  compactions: {len(cuts)}')
     print(f'Input {total_in:,.0f} tokens (cache read {usage["cache_read_input_tokens"]:,.0f} = '
           f'{100 * usage["cache_read_input_tokens"] / max(total_in, 1):.0f} %, written '

@@ -33,8 +33,7 @@ describe('Inicio (reintento tras un fallo)', () => {
     const segunda = cargarPagina('Inicio');
     expect(segunda).not.toBe(primera);
     await expect(segunda).resolves.toBeTypeOf('function');
-    // El import real de Inicio, en frío, pasa de los 5 s por defecto en la Deck con la suite entera.
-  }, 20_000);
+  });
 });
 
 const BASE = import.meta.env.BASE_URL;
@@ -51,12 +50,7 @@ describe('paginaDeRuta (qué chunk se espera antes del primer render)', () => {
     ['muro/', 'Muro'],
     ['en/equipo/', 'Equipo'],
     ['equipo/ana/', 'Miembro'],
-    ['productos/', 'Productos'],
-    ['productos/galivelop-developer/', 'Producto'],
-    ['gl/productos/galivelop-developer/', 'Producto'],
-    ['productos/galivelop-evaluator/', 'Producto'],
-    ['gl/productos/galivelop-evaluator/', 'Producto'],
-    ['productos/galivelop-developer/otra/', 'NoEncontrado'],
+    ['productos/un-producto/otra/', 'NoEncontrado'],
     ['diario/', 'Diario'],
     ['gl/diario/', 'Diario'],
     ['diario/railes-no-solo-instrucciones/', 'EntradaDiario'],
@@ -64,6 +58,17 @@ describe('paginaDeRuta (qué chunk se espera antes del primer render)', () => {
     ['diario/railes-no-solo-instrucciones/otra/', 'NoEncontrado'],
     ['participa/proponer/', 'Proponer'],
     ['gl/participa/unirse/', 'Unirse'],
+    ['en/projects/tarkor/', 'Proyecto'],
+    ['en/projects/tarkor', 'Proyecto'],
+    ['gl/proxectos/tarkor/', 'Proyecto'],
+    ['en/projects/', 'Proyectos'],
+    ['en/journal/railes-no-solo-instrucciones/', 'EntradaDiario'],
+    ['en/get-involved/propose/', 'Proponer'],
+    ['gl/participa/propor/', 'Proponer'],
+    ['en/legal-notice/', 'Legal'],
+    ['gl/novidades/', 'Novedades'],
+    ['en/feed/', 'Muro'],
+    ['projects/tarkor/', 'NoEncontrado'],
     ['aviso-legal/', 'Legal'],
     ['privacidad/', 'Legal'],
     ['terminos/', 'Legal'],
@@ -71,6 +76,10 @@ describe('paginaDeRuta (qué chunk se espera antes del primer render)', () => {
     ['proyectos', 'Proyectos'],
     ['gl/proyectos/', 'Proyectos'],
     ['proyectos/tarkor/otra/', 'NoEncontrado'],
+    ['proyectos/galivelop-models/atlas/', 'Atlas'],
+    ['en/proyectos/galivelop-models/atlas', 'Atlas'],
+    ['proyectos/tarkor/atlas/', 'NoEncontrado'],
+    ['proyectos/galivelop-models/atlas/otra/', 'NoEncontrado'],
     ['muro/otra/', 'NoEncontrado'],
     ['no-existe/', 'NoEncontrado'],
   ])('%s -> %s', (ruta, pagina) => {

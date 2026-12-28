@@ -5,7 +5,7 @@ import type { EstadoHito, Proyecto } from './tipos';
 import type { CAMPOS_RESUMEN } from '../../tools/vite/resumenes';
 
 /**
- * Lo que las listas (menú, pie, portada, tarjetas, muro, equipo, productos) necesitan de un proyecto. Sale de la
+ * Lo que las listas (menú, pie, portada, tarjetas, muro, equipo) necesitan de un proyecto. Sale de la
  * ficha en la compilación (tools/vite/resumenes.ts, que fija los campos en `CAMPOS_RESUMEN`) y entra en el chunk
  * inicial; la ficha entera se carga con `cargarFicha` solo en la página del proyecto.
  */

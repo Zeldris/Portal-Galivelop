@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 # Checks that a new test FAILS without the fix it covers (a test that passes either way proves nothing).
 # With the fix still uncommitted: it copies the fix files aside (no git stash), puts back their HEAD version, runs the test command (it must fail), restores them and
 # runs it again (it must pass).
@@ -81,6 +81,8 @@ if [ -z "$compile_re" ]; then
 fi
 test_re="$(python3 "$here/config.py" --root "$root" get redWithoutFix.testRegex)" || {
   echo "red-without-fix: cannot read redWithoutFix.testRegex; fix .claude/gw.json: python3 $here/config.py --root $root validate" >&2; exit 2; }
+inline_note="$(python3 "$here/config.py" --root "$root" get redWithoutFix.inlineTestNote)" || {
+  echo "red-without-fix: cannot read redWithoutFix.inlineTestNote; fix .claude/gw.json: python3 $here/config.py --root $root validate" >&2; exit 2; }
 path_re="$(python3 "$here/config.py" --root "$root" get redWithoutFix.testPathRegex)" || {
   echo "red-without-fix: cannot read redWithoutFix.testPathRegex; fix .claude/gw.json: python3 $here/config.py --root $root validate" >&2; exit 2; }
 for re in "$pattern" "$one" "$compile_re" "$test_re" "$path_re"; do  # an invalid regex would make grep print nothing and the check pass: refuse it now
@@ -158,7 +160,9 @@ for f in "$@"; do
     hit=""
   fi
   [ -z "$hit" ] || {
-    echo "red-without-fix: $f has $kindchg changes that touch test code ($hit); reverting the fix would remove that test too, so the check could not tell if the test covers the fix. Put the test in its own file or commit it first (git add -p), then rerun with only the fix files: bash $0 \"$cmd\" <fix-file>..." >&2; exit 2; }
+    echo "red-without-fix: $f has $kindchg changes that touch test code ($hit); reverting the fix would remove that test too, so the check could not tell if the test covers the fix. Put the test in its own file or commit it first (git add -p), then rerun with only the fix files: bash $0 \"$cmd\" <fix-file>..." >&2
+    [ -z "$inline_note" ] || echo "red-without-fix: note (redWithoutFix.inlineTestNote): $inline_note" >&2
+    exit 2; }
 done
 out="$(mktemp -d "${TMPDIR:-/tmp}/gw-rojo.XXXXXX")" || { echo "red-without-fix: cannot create a temp dir; free space and retry" >&2; exit 2; }
 restored=""

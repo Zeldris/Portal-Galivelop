@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 """Run the Python test suites in parallel, one test class per process (E45).
 
   python3 test-run.py [DIR ...] [--jobs N] [--python CMD] [--times N]

@@ -329,6 +329,16 @@ class Measure(unittest.TestCase):
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn('--since: "no-such-xyz" is neither a commit nor an ISO-8601 date', bad.stderr)
 
+    def test_since_notes_when_the_log_starts_after_the_period(self):  # E178
+        """With an explicit `--since`, a log that starts after it measures only the closing, and says so."""
+        parts = [response('m0', 10, timestamp=ago(3)), response('m1', 20, timestamp=ago(2))]
+        late = self.measure(parts, extra=('--since', ago(10)))
+        self.assertIn('Note: the log starts at ', late)
+        self.assertIn('after the period start: it measures only the closing, not the whole period since ', late)
+        covered = self.measure(parts, extra=('--since', ago(2.5)))
+        self.assertNotIn('measures only the closing', covered)
+        self.assertNotIn('measures only the closing', self.measure(parts))  # no explicit period
+
     def test_since_picks_the_session_that_covers_the_period(self):
         """D70: the newest log (a later session) must not win over the one that has the calls of the period."""
         home, repo = folder(), folder()

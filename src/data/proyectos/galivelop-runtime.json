@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "componente",
   "acento": "#e3a008",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-12-26",
   "categoria": {
     "es": "Núcleo de ejecución local",
     "gl": "Núcleo de execución local",
@@ -18,9 +18,9 @@
     "en": "The shared core of the local generators: queue, turns and a shared machine lock."
   },
   "resumen": {
-    "es": "Un paquete pequeño, sin dependencias, que resuelve una vez lo que todo generador de IA local necesita: poner los trabajos en cola, esperar a que la máquina esté libre, ejecutarlos de uno en uno y dejar constancia. Se conoce por su paquete, grun.",
-    "gl": "Un paquete pequeno, sen dependencias, que resolve unha vez o que todo xerador de IA local necesita: poñer os traballos en cola, agardar a que a máquina estea libre, executalos dun en un e deixar constancia. Coñécese polo seu paquete, grun.",
-    "en": "A small package with no dependencies that solves once what every local AI generator needs: queueing jobs, waiting for the machine to be free, running them one at a time and keeping a record. It is known by its package name, grun."
+    "es": "Un paquete pequeño, sin dependencias, que resuelve una vez lo que todo generador de IA local necesita: poner los trabajos en cola, esperar a que la máquina esté libre, ejecutarlos de uno en uno y dejar constancia. Se conoce por su paquete, gvrun (grun en la versión 0.3.0).",
+    "gl": "Un paquete pequeno, sen dependencias, que resolve unha vez o que todo xerador de IA local necesita: poñer os traballos en cola, agardar a que a máquina estea libre, executalos dun en un e deixar constancia. Coñécese polo seu paquete, gvrun (grun na versión 0.3.0).",
+    "en": "A small package with no dependencies that solves once what every local AI generator needs: queueing jobs, waiting for the machine to be free, running them one at a time and keeping a record. It is known by its package name, gvrun (grun in version 0.3.0)."
   },
   "seo": {
     "descripcion": {
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.3.0 · próxima: la política de Ollama",
-    "gl": "En desenvolvemento · v0.3.0 · próxima: a política de Ollama",
-    "en": "In development · v0.3.0 · next: the Ollama policy"
+    "es": "En desarrollo · v0.3.0 · próxima: la prueba en la Steam Deck",
+    "gl": "En desenvolvemento · v0.3.0 · próxima: a proba na Steam Deck",
+    "en": "In development · v0.3.0 · next: the Steam Deck test"
   },
   "etiquetas": [
     {
@@ -189,9 +189,9 @@
         "en": "A doctor that tells you"
       },
       "texto": {
-        "es": "Con una orden, «grun doctor», se ve quién tiene el candado, qué espera, qué trabajos huérfanos hay y si algo está estropeado, con el motivo.",
-        "gl": "Cunha orde, «grun doctor», vese quen ten o cadeado, que agarda, que traballos orfos hai e se algo está estragado, co motivo.",
-        "en": "With one command, “grun doctor”, you see who holds the lock, what is waiting, which orphaned jobs there are and whether anything is broken, with the reason."
+        "es": "Con una orden, «gvrun doctor», se ve quién tiene el candado, qué espera, qué trabajos huérfanos hay y si algo está estropeado, con el motivo.",
+        "gl": "Cunha orde, «gvrun doctor», vese quen ten o cadeado, que agarda, que traballos orfos hai e se algo está estragado, co motivo.",
+        "en": "With one command, “gvrun doctor”, you see who holds the lock, what is waiting, which orphaned jobs there are and whether anything is broken, with the reason."
       }
     },
     {
@@ -215,9 +215,9 @@
         "en": "Reserve the GPU for any program"
       },
       "texto": {
-        "es": "Con una orden, «grun hold gpu», cualquier programa corre con la máquina reservada y espera su turno si está ocupada, aunque no esté escrito en Python. Ya está en el código principal, aún sin versión etiquetada.",
-        "gl": "Cunha orde, «grun hold gpu», calquera programa corre coa máquina reservada e agarda a súa quenda se está ocupada, aínda que non estea escrito en Python. Xa está no código principal, aínda sen versión etiquetada.",
-        "en": "With one command, «grun hold gpu», any program runs with the machine reserved and waits its turn if it is busy, even if it is not written in Python. It is already in the main code, not yet in a tagged version."
+        "es": "Con una orden, «gvrun hold gpu», cualquier programa corre con la máquina reservada y espera su turno si está ocupada, aunque no esté escrito en Python. Ya está en el código principal, aún sin versión etiquetada.",
+        "gl": "Cunha orde, «gvrun hold gpu», calquera programa corre coa máquina reservada e agarda a súa quenda se está ocupada, aínda que non estea escrito en Python. Xa está no código principal, aínda sen versión etiquetada.",
+        "en": "With one command, «gvrun hold gpu», any program runs with the machine reserved and waits its turn if it is busy, even if it is not written in Python. It is already in the main code, not yet in a tagged version."
       }
     },
     {
@@ -228,9 +228,9 @@
         "en": "The state of the machine"
       },
       "texto": {
-        "es": "«grun status» enseña qué aplicaciones hay registradas, quién espera a quién y qué plazas de cada recurso están ocupadas, de la GPU y de la CPU. «grun doctor» avisa de registros muertos y de puertos repetidos. En el código principal, aún sin versión etiquetada.",
-        "gl": "«grun status» ensina que aplicacións hai rexistradas, quen agarda por quen e que prazas de cada recurso están ocupadas, da GPU e da CPU. «grun doctor» avisa de rexistros mortos e de portos repetidos. No código principal, aínda sen versión etiquetada.",
-        "en": "«grun status» shows which applications are registered, who is waiting for whom and which slots of each resource are taken, for the GPU and the CPU. «grun doctor» warns about dead records and repeated ports. In the main code, not yet in a tagged version."
+        "es": "«gvrun status» enseña qué aplicaciones hay registradas, quién espera a quién y qué plazas de cada recurso están ocupadas, de la GPU y de la CPU. «gvrun doctor» avisa de registros muertos y de puertos repetidos. En el código principal, aún sin versión etiquetada.",
+        "gl": "«gvrun status» ensina que aplicacións hai rexistradas, quen agarda por quen e que prazas de cada recurso están ocupadas, da GPU e da CPU. «gvrun doctor» avisa de rexistros mortos e de portos repetidos. No código principal, aínda sen versión etiquetada.",
+        "en": "«gvrun status» shows which applications are registered, who is waiting for whom and which slots of each resource are taken, for the GPU and the CPU. «gvrun doctor» warns about dead records and repeated ports. In the main code, not yet in a tagged version."
       }
     }
   ],
@@ -317,11 +317,11 @@
             "gl": "Protocolos",
             "en": "Protocols"
           },
-          "valor": "3",
+          "valor": "4",
           "texto": {
-            "es": "El del candado, para clientes que no son de Python; el del resumen de cada ejecución, para quien lee las medidas; y el de las plazas de cada recurso, este último en el código principal y aún sin versión etiquetada.",
-            "gl": "O do cadeado, para clientes que non son de Python; o do resumo de cada execución, para quen le as medidas; e o das prazas de cada recurso, este último no código principal e aínda sen versión etiquetada.",
-            "en": "The lock one, for clients that are not Python; the one for each run's summary, for whoever reads the measurements; and the one for each resource's slots, the last in the main code and not yet in a tagged version."
+            "es": "El del candado, para clientes que no son de Python; el del resumen de cada ejecución; el de las plazas de cada recurso y el de las cuotas, estos dos en el código principal y aún sin versión etiquetada.",
+            "gl": "O do cadeado, para clientes que non son de Python; o do resumo de cada execución; o das prazas de cada recurso e o das cuotas, estes dous no código principal e aínda sen versión etiquetada.",
+            "en": "The lock protocol, for non-Python clients; the run summary one; and the resource slots and quota ones, both in the main code and not tagged yet."
           }
         },
         {
@@ -359,9 +359,9 @@
         "en": "Who uses it"
       },
       "intro": {
-        "es": "Las herramientas del taller que lo conectan o lo conectarán. Hoy es un diseño comprobado contra ellas; que cada una borre su copia y pase a usar este núcleo está en camino.",
-        "gl": "As ferramentas do obradoiro que o conectan ou o conectarán. Hoxe é un deseño comprobado contra elas; que cada unha borre a súa copia e pase a usar este núcleo está en camiño.",
-        "en": "The workshop tools that plug it in or will. Today it is a design checked against them; each one deleting its copy and moving to this core is under way."
+        "es": "Las herramientas del taller que lo conectan o lo conectarán. El generador de voces ya lo lleva; que las demás borren su copia y pasen a usar este núcleo está en camino.",
+        "gl": "As ferramentas do obradoiro que o conectan ou o conectarán. O xerador de voces xa o leva; que as demais borren a súa copia e pasen a usar este núcleo está en camiño.",
+        "en": "The workshop tools that plug it in or will. The voice generator already carries it; having the others delete their copy and move to this core is on the way."
       },
       "items": [
         {
@@ -383,9 +383,9 @@
             "en": "Voice generator"
           },
           "texto": {
-            "es": "Copió la cola del generador de imágenes y añadió el primer candado de máquina.",
-            "gl": "Copiou a cola do xerador de imaxes e engadiu o primeiro cadeado de máquina.",
-            "en": "It copied the image generator's queue and added the first machine lock."
+            "es": "Copió la cola del generador de imágenes y añadió el primer candado de máquina. Ya lleva dentro el núcleo en su versión cero punto seis y registra en él su servidor.",
+            "gl": "Copiou a cola do xerador de imaxes e engadiu o primeiro cadeado de máquina. Xa leva dentro o núcleo na súa versión cero punto seis e rexistra nel o seu servidor.",
+            "en": "It copied the image generator's queue and added the first machine lock. It now carries the core at version zero point six and registers its server with it."
           }
         },
         {
@@ -493,7 +493,7 @@
           "gl": "Cadeado de máquina (flock)",
           "en": "Machine lock (flock)"
         },
-        "Reserva de recursos con «grun hold»"
+        "Reserva de recursos con «gvrun hold»"
       ]
     },
     {
@@ -509,9 +509,9 @@
           "en": "Python 3.10 or later (standard library)"
         },
         {
-          "es": "Paquete grun, copiado en cada herramienta",
-          "gl": "Paquete grun, copiado en cada ferramenta",
-          "en": "grun package, copied into each tool"
+          "es": "Paquete gvrun, copiado en cada herramienta",
+          "gl": "Paquete gvrun, copiado en cada ferramenta",
+          "en": "gvrun package, copied into each tool"
         }
       ]
     },
@@ -522,9 +522,9 @@
         "en": "Protocols"
       },
       "tecnologias": [
-        "grun.lock/1",
-        "grun.run/1",
-        "grun.slot/1",
+        "gvrun.lock/1",
+        "gvrun.run/1",
+        "gvrun.slot/1",
         {
           "es": "Esquemas JSON",
           "gl": "Esquemas JSON",
@@ -646,9 +646,9 @@
       },
       "estado": "curso",
       "detalle": {
-        "es": "Ya en el código principal: reservar la GPU con una orden, el registro de aplicaciones con su estado y las plazas por recurso. Falta la política de Ollama y la prueba en la Steam Deck con varias herramientas a la vez; sin versión etiquetada todavía.",
-        "gl": "Xa no código principal: reservar a GPU cunha orde, o rexistro de aplicacións co seu estado e as prazas por recurso. Falta a política de Ollama e a proba na Steam Deck con varias ferramentas á vez; sen versión etiquetada aínda.",
-        "en": "Already in the main code: reserving the GPU with one command, the registry of applications with its status, and slots per resource. Still missing: the Ollama policy and the test on the Steam Deck with several tools at once; no tagged version yet."
+        "es": "Ya en el código principal: reservar la GPU con una orden, el registro de aplicaciones con su estado, las plazas por recurso y la política de Ollama. Falta la prueba en la Steam Deck con varias herramientas a la vez; sin versión etiquetada todavía.",
+        "gl": "Xa no código principal: reservar a GPU cunha orde, o rexistro de aplicacións co seu estado, as prazas por recurso e a política de Ollama. Falta a proba na Steam Deck con varias ferramentas á vez; aínda sen versión etiquetada.",
+        "en": "Already in the main code: reserving the GPU with one command, the registry of applications with their status, the slots per resource and the Ollama policy. Still missing: the Steam Deck test with several tools at once; no tagged version yet."
       }
     },
     {
@@ -658,11 +658,11 @@
         "gl": "Cuotas",
         "en": "Quotas"
       },
-      "estado": "pendiente",
+      "estado": "curso",
       "detalle": {
-        "es": "Un contador de cuotas de las APIs externas, para que las herramientas no se pasen del límite de cada proveedor.",
-        "gl": "Un contador de cuotas das APIs externas, para que as ferramentas non pasen do límite de cada provedor.",
-        "en": "A counter for external API quotas, so tools do not exceed each provider’s limit."
+        "es": "Ya en el código principal: el contador de cuotas de las APIs externas, para no pasarse del límite de cada proveedor. Falta que lo use una herramienta; sin versión etiquetada todavía.",
+        "gl": "Xa no código principal: o contador de cuotas das APIs externas, para non pasarse do límite de cada provedor. Falta que o use unha ferramenta; aínda sen versión etiquetada.",
+        "en": "Already in the main code: the quota counter for external APIs, to stay within each provider's limit. No tool uses it yet; no tagged version so far."
       }
     },
     {
@@ -681,6 +681,46 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-22",
+      "texto": {
+        "es": "La orden «grun» pasa a llamarse «gvrun», sin conservar el nombre antiguo. Está en el código principal, aún sin versión etiquetada: en la 0.3.0, la publicada, sigue siendo «grun».",
+        "gl": "A orde «grun» pasa a chamarse «gvrun», sen conservar o nome antigo. Está no código principal, aínda sen versión etiquetada: na 0.3.0, a publicada, segue a ser «grun».",
+        "en": "The “grun” command is now called “gvrun”, and the old name is not kept. It is in the main code, not yet in a tagged version: in 0.3.0, the published one, it is still “grun”."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "texto": {
+        "es": "Nuevo contador de cuotas: los programas de una misma máquina comparten la cuenta de lo que han gastado en cada servicio de IA externo y no se pasan del límite. En el código principal, sin versión etiquetada.",
+        "gl": "Novo contador de cuotas: os programas dunha mesma máquina comparten a conta do gastado en cada servizo de IA externo e non pasan do límite. No código principal, sen versión etiquetada.",
+        "en": "New quota counter: programs on one machine share a tally of what they have used on each external AI service and stay within its limit. In the main code, not tagged yet."
+      }
+    },
+    {
+      "fecha": "2026-12-21",
+      "texto": {
+        "es": "La orden «grun» ya se puede instalar para usarla desde cualquier carpeta, y su diagnóstico enseña además el hardware del equipo si Model Atlas está instalado.",
+        "gl": "A orde «grun» xa se pode instalar para usala desde calquera cartafol, e o seu diagnóstico amosa ademais o hardware do equipo se Model Atlas está instalado.",
+        "en": "The “grun” command can now be installed and run from any folder, and its diagnostics also show the computer's hardware if Model Atlas is installed."
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "texto": {
+        "es": "Todas las pruebas automáticas corren ya lejos del Ollama real, desde un solo sitio, y se arreglaron los fallos que halló la revisión de ese aislamiento. Con eso, la parte de la máquina completa (reserva de la GPU, estado, plazas y política de Ollama) está en el código principal, aún sin etiqueta.",
+        "gl": "Todas as probas automáticas corren xa lonxe do Ollama real, desde un só sitio, e arranxáronse os fallos que atopou a revisión dese illamento. Con iso, a parte da máquina completa (reserva da GPU, estado, prazas e política de Ollama) está no código principal, aínda sen etiqueta.",
+        "en": "All automated tests now run away from the real Ollama, from a single place, and the problems found when reviewing that isolation were fixed. With that, the whole machine part (GPU reservation, status, slots and Ollama policy) is in the main code, not tagged yet."
+      }
+    },
+    {
+      "fecha": "2026-12-05",
+      "texto": {
+        "es": "La política de Ollama ya está escrita, y «grun status» y «grun doctor» avisan si hay modelos cargados sin que nadie tenga el turno de la GPU. En el código principal desde el 6 de diciembre, sin etiqueta aún.",
+        "gl": "A política de Ollama xa está escrita, e «grun status» e «grun doctor» avisan se hai modelos cargados sen que ninguén teña a quenda da GPU. No código principal desde o 6 de decembro, sen etiqueta aínda.",
+        "en": "The Ollama policy is now written down, and \"grun status\" and \"grun doctor\" warn when models are loaded while nobody holds the GPU turn. In the main code since 6 December, not tagged yet."
+      }
+    },
     {
       "fecha": "2026-12-05",
       "texto": {
@@ -756,11 +796,11 @@
       }
     },
     {
-      "valor": "3",
+      "valor": "4",
       "etiqueta": {
-        "es": "protocolos publicados",
-        "gl": "protocolos publicados",
-        "en": "published protocols"
+        "es": "protocolos escritos",
+        "gl": "protocolos escritos",
+        "en": "written protocols"
       }
     },
     {
@@ -772,7 +812,7 @@
       }
     },
     {
-      "valor": "701",
+      "valor": "927",
       "etiqueta": {
         "es": "pruebas automáticas",
         "gl": "probas automáticas",

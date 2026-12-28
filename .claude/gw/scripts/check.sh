@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 # Runs the project's `check` (every command of .claude/gw.json, prefixed by `checkWrapper` exactly as the pre-push
 # does) at the repo root with GW_PUSH_PROTECTED=false, stopping at the first failure, then prints a summary (each
 # command, ok/FAILED, seconds) and ends with one line `CHECK <ok|FAILED>: <what failed>`.
-# E44: on a branch that matches a `releaseCheckBranches` pattern (shell glob, `*` crosses `/`; default version/*) it
+# E44: on a branch that matches a `releaseCheckBranches` pattern (shell glob, `*` crosses `/`; default version/* and v/*) it
 # runs with GW_PUSH_PROTECTED=true instead, so what only goes before the protected branch (version.py --release in
 # the workflow repo) fails on the version branch, not at the push to main. A detached HEAD matches nothing.
 # The output of every command always goes to a log: <git common dir>/gw/check-<sha>.log (<sha> = HEAD, plus -dirty

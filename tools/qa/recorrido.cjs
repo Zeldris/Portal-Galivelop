@@ -41,7 +41,7 @@ const CLAVE_TEMA = 'galivelop.tema';
 /** Rutas del sitemap de dist/ (sin el origen publicado); si no hay sitemap, una lista fija. */
 function rutas() {
   const mapa = join(RAIZ, 'dist', 'sitemap.xml');
-  const fija = ['', 'equipo/', 'novedades/', 'productos/', 'muro/', 'proyectos/tarkor/'];
+  const fija = ['', 'equipo/', 'novedades/', 'muro/', 'proyectos/tarkor/'];
   const lista = existsSync(mapa) ? rutasDelSitemap(readFileSync(mapa, 'utf8'), BASE) : fija;
   return [...new Set(lista)];
 }

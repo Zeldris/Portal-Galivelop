@@ -1,8 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PRESENTACION } from './canal';
 import { MARCA, PORTADA_ESTADO } from './marca';
 
-// Los enlaces de la marca viven en marca.ts; las páginas estáticas (JSON-LD) y el README los repiten a mano. Un cambio
+// Los enlaces de la marca viven en marca.ts; las páginas estáticas (JSON-LD) y el README repite a mano los suyos. Un cambio
 // de invitación de Discord tocó los tres sitios (2026-10-31): este test avisa si alguno se queda atrás.
 const leer = (ruta: string) => readFileSync(new URL(`../../${ruta}`, import.meta.url), 'utf8');
 
@@ -11,18 +12,26 @@ describe('enlaces de la marca', () => {
     expect(MARCA.discord).toMatch(/^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/);
   });
 
+  it('el vídeo de presentación de cada idioma tiene su portada en public/ y abre en youtu.be', () => {
+    for (const v of Object.values(PRESENTACION)) {
+      expect(existsSync(`public/${v.portada.src}`), v.portada.src).toBe(true);
+      expect(v.youtube).toMatch(/^https:\/\/youtu\.be\/[\w-]{11}$/);
+    }
+  });
+
   it('el JSON-LD de las páginas estáticas usa los de marca.ts', () => {
     const org = leer('scripts/paginas-estaticas.mjs').match(/^const ORG = .*$/m)?.[0] ?? '';
     expect(org, 'const ORG en paginas-estaticas.mjs').not.toBe('');
     expect(org).toContain(`'${MARCA.discord}'`);
     expect(org).toContain(`'${MARCA.github}'`);
+    expect(org).toContain(`'${MARCA.youtube}'`);
     expect(org).toContain(`'${MARCA.correo}'`);
   });
 
-  it('el README enlaza la misma invitación de Discord', () => {
+  it('el README enlaza su propia invitación de Discord, la de GitHub (P-5j564g)', () => {
     const readme = leer('README.md');
     const invitaciones = [...new Set(readme.match(/https:\/\/discord\.gg\/[A-Za-z0-9-]+/g) ?? [])];
-    expect(invitaciones).toEqual([MARCA.discord]);
+    expect(invitaciones).toEqual(['https://discord.gg/aum5n9UteR']);
   });
 });
 

@@ -1,8 +1,12 @@
 // Pruebas del portal sobre la web construida: cada página carga sin errores de consola, sin scroll horizontal y sin
 // fallos graves de accesibilidad; las capturas (@visual) solo corren en `front.py run full` (Linux o Docker).
-import { test, expect, gotoStable, whenStable } from '../fixtures/stable';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test, expect } from '../fixtures/stable';
 import { expectNoOverflow } from '../helpers/layout';
 import { expectNoSeriousA11y } from '../helpers/a11y';
+import { abrir, esperarMontada } from '../helpers/montada';
+import { rutaPublica } from '../../src/rutas';
 
 // Rutas relativas al baseURL (que acaba en /Portal-Galivelop/).
 const PAGINAS = [
@@ -12,10 +16,14 @@ const PAGINAS = [
     titulo: /Galivelop · Marca de software/,
     h1: /Hacemos reales los proyectos/,
   },
-  { nombre: 'productos', ruta: 'productos', titulo: /^Productos · Galivelop/, h1: /^Productos$/ },
   { nombre: 'ficha', ruta: 'proyectos/tarkor', titulo: /Tarkor/, h1: /Tarkor/ },
   { nombre: 'equipo', ruta: 'equipo', titulo: /^Equipo · Galivelop/, h1: /^Equipo$/ },
 ];
+
+// El nombre de un modelo sale del catálogo: así la prueba sobrevive a una versión nueva.
+const MODELO: string = JSON.parse(
+  readFileSync(join(__dirname, '../../src/data/model-atlas.json'), 'utf8'),
+).models[0].id;
 
 for (const p of PAGINAS) {
   test(`${p.nombre}: carga sin errores de consola ni de página`, async ({ page }) => {
@@ -31,7 +39,7 @@ for (const p of PAGINAS) {
     page.on('pageerror', (e) => errores.push(e.message));
     const respuesta = await page.goto(p.ruta);
     expect(respuesta?.status()).toBe(200);
-    await whenStable(page);
+    await esperarMontada(page);
     await expect(page).toHaveTitle(p.titulo);
     await expect(page.locator('h1').first()).toHaveText(p.h1);
     await expect(page.locator('main').first()).toBeVisible();
@@ -39,18 +47,20 @@ for (const p of PAGINAS) {
   });
 
   test(`${p.nombre}: sin scroll horizontal`, async ({ page }) => {
-    await gotoStable(page, p.ruta);
+    await abrir(page, p.ruta);
     await expectNoOverflow(page);
   });
 
   test(`${p.nombre}: sin fallos graves de accesibilidad`, async ({ page }) => {
-    await gotoStable(page, p.ruta);
+    // axe recorre toda la página: con la máquina cargada pasa de los 30 s (2026-12-22). Triplica el límite, no lo que exige.
+    test.slow();
+    await abrir(page, p.ruta);
     // El logotipo (celeste de la marca sobre papel, 2,8:1) es un logotipo: WCAG 1.4.3 lo exime de contraste.
     await expectNoSeriousA11y(page, { exclude: ['.logo'] });
   });
 
   test(`${p.nombre}: captura de la cabecera @visual`, async ({ page }) => {
-    await gotoStable(page, p.ruta);
+    await abrir(page, p.ruta);
     // Solo una franja (menos de lfsThresholdKb por captura): la página entera pesa más de 900 kB. Se centra en el h1
     // propio de la página, para que cada captura sea distinta (la cabecera es la misma en todas).
     const ancho = page.viewportSize()!.width;
@@ -67,11 +77,66 @@ for (const p of PAGINAS) {
   });
 }
 
+test('catálogo de Model Atlas: se llega desde la ficha y no tiene fallos graves de accesibilidad', async ({
+  page,
+}) => {
+  test.slow();
+  await abrir(page, 'proyectos/galivelop-models');
+  await page.getByRole('link', { name: 'Ver el catálogo' }).click();
+  await expect(page).toHaveURL(/proyectos\/galivelop-models\/atlas\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Catálogo de Model Atlas');
+  await expect(page.getByRole('rowheader', { name: MODELO, exact: true }).first()).toBeVisible();
+  await expectNoSeriousA11y(page, { exclude: ['.logo'] });
+});
+
+// Ninguna página se sale de la pantalla en móvil (2026-12-17: los filtros de /diario medían 484 px a 390 y dejaban
+// ampliar). Antes solo se probaban tres páginas. Es una lista aparte de `PAGINAS` de tools/qa/medir-paginas.cjs (que
+// es CJS y no se importa): `src/rutas.test.ts` comprueba que cada ruta fija está en las dos. A 320 px es el reflow
+// de WCAG 1.4.10.
+const RUTAS_SIN_DESBORDE = [
+  '',
+  'proyectos',
+  'proyectos/tarkor',
+  'novedades',
+  'equipo',
+  'equipo/alvaro-garcia-grana',
+  'descargas',
+  'diario',
+  'diario/railes-no-solo-instrucciones',
+  'diario/que-modelos-aguanta-una-steam-deck',
+  'proyectos/toveriai',
+  'proyectos/galivelop-workflow',
+  'proyectos/galivelop-models/atlas',
+  'privacidad',
+  'terminos',
+  'participa/proponer',
+  'participa/unirse',
+  'muro',
+  'aviso-legal',
+];
+for (const idioma of ['', 'gl/', 'en/']) {
+  for (const ruta of RUTAS_SIN_DESBORDE) {
+    test(`sin desborde en móvil: /${idioma}${ruta} a 390 y 320 px`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'chromium-movil', 'solo el proyecto móvil');
+      for (const ancho of [390, 320]) {
+        await page.setViewportSize({ width: ancho, height: 844 });
+        await abrir(
+          page,
+          idioma + rutaPublica(idioma ? (idioma.slice(0, 2) as 'gl' | 'en') : 'es', ruta),
+        );
+        // Los filtros de /diario solo salen con 10 entradas o más: si faltan, la prueba no protegería nada.
+        if (ruta === 'diario') await expect(page.locator('.diario-filtros')).toBeVisible();
+        await expectNoOverflow(page);
+      }
+    });
+  }
+}
+
 // Colores forzados (Windows Alto contraste): el foco de un campo era un `box-shadow` con `outline: none`, que el
 // navegador descarta; el contorno tiene que seguir ahí.
 test('proponer: el foco de un campo se ve con colores forzados', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active' });
-  await gotoStable(page, 'participa/proponer');
+  await abrir(page, 'participa/proponer');
   const campo = page.locator('.campo input').first();
   await campo.focus();
   const contorno = await campo.evaluate((el) => {
@@ -93,7 +158,7 @@ for (const ancho of [1101, 1280, 1920]) {
     );
     await page.setViewportSize({ width: ancho, height: 800 });
     for (const idioma of ['', 'gl/', 'en/']) {
-      await gotoStable(page, idioma);
+      await abrir(page, idioma);
       await expect(page.locator('.cabecera-nav .nav-descargas')).toBeVisible();
       // Recién cargada, la fila puede medir aún 0 (y pasaría): se espera a que tenga ancho.
       const fila = page.locator('.cabecera-fila');
@@ -113,7 +178,7 @@ test('cabecera: con el menú del móvil abierto, el lector no tapa Descargas', a
 }, info) => {
   test.skip(info.project.name !== 'chromium-movil', 'es del menú del móvil');
   await page.setViewportSize({ width: 390, height: 740 });
-  await gotoStable(page, '');
+  await abrir(page, '');
   await page.locator('.boton-menu').click();
   await page.locator('.cabecera-nav .submenu-boton').click();
   await page.locator('.cabecera-nav').evaluate((n) => n.scrollTo(0, n.scrollHeight));
@@ -152,7 +217,7 @@ test('cabecera: a ancho de escritorio, el menú abierto no oculta el lector', as
 }, info) => {
   test.skip(info.project.name !== 'chromium-escritorio', 'fija su propio ancho: basta un proyecto');
   await page.setViewportSize({ width: 1024, height: 768 });
-  await gotoStable(page, '');
+  await abrir(page, '');
   await page.locator('.boton-menu').click();
   await page.setViewportSize({ width: 1366, height: 1024 });
   await expect(page.locator('.cabecera-nav')).toHaveClass(/abierta/);
@@ -167,7 +232,7 @@ test('cabecera: a ancho de escritorio, el menú abierto no oculta el lector', as
 for (const tema of ['claro', 'oscuro']) {
   test(`cabecera: Descargas se lee al pasar por encima, tema ${tema}`, async ({ page }, info) => {
     test.skip(info.project.name !== 'chromium-movil', 'el icono fijo es del móvil');
-    await gotoStable(page, '');
+    await abrir(page, '');
     await page.evaluate((t) => document.documentElement.setAttribute('data-tema', t), tema);
     const icono = page.locator('.cabecera-ajustes .descargas-movil');
     await icono.hover();

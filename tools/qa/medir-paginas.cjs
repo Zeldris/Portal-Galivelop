@@ -35,14 +35,15 @@ try {
 }
 
 const { normalizarRuta, normalizarBase } = require('./pagina-estatica.cjs');
+const { rutaPublica } = require('../../src/rutas.ts');
 
 const BASE = normalizarBase(process.env.BASE || 'http://localhost:4173/Portal-Galivelop/');
 const RAIZ = join(__dirname, '..', '..');
-const PAGINAS = ['', 'proyectos', 'proyectos/tarkor', 'proyectos/toveriai', 'proyectos/galivelop-workflow', 'novedades', 'equipo', 'equipo/alvaro-garcia-grana', 'productos', 'productos/galivelop-developer', 'productos/galivelop-evaluator', 'descargas', 'diario', 'diario/railes-no-solo-instrucciones', 'participa/proponer', 'participa/unirse', 'muro', 'aviso-legal', 'privacidad', 'terminos'];
+const PAGINAS = ['', 'proyectos', 'proyectos/tarkor', 'proyectos/toveriai', 'proyectos/galivelop-workflow', 'proyectos/galivelop-models/atlas', 'novedades', 'equipo', 'equipo/alvaro-garcia-grana', 'descargas', 'diario', 'diario/railes-no-solo-instrucciones', 'participa/proponer', 'participa/unirse', 'muro', 'aviso-legal', 'privacidad', 'terminos'];
 const RUTAS = (
   process.argv.slice(2).length
     ? process.argv.slice(2)
-    : [...PAGINAS, ...['gl/', 'en/'].flatMap((idioma) => PAGINAS.map((r) => idioma + r)), 'no-existe']
+    : [...PAGINAS, ...['gl', 'en'].flatMap((idioma) => PAGINAS.map((r) => `${idioma}/${rutaPublica(idioma, r)}`)), 'no-existe']
 ).map(normalizarRuta);
 const VENTANAS = [
   ['escritorio', 1280, 800],
@@ -60,7 +61,6 @@ const COLUMNAS = {
   '.mosaico': { escritorio: 4, movil: 2 },
   '.cifras': { escritorio: 5, movil: 2, 'movil-360': 2, 'movil-320': 2 },
   '.caracteristicas': { escritorio: 4 },
-  '.rejilla-productos': { escritorio: 4 },
   '.flujo-debajo': { escritorio: 2 },
   '.flujo-lista': { escritorio: 2, movil: 2 },
 };

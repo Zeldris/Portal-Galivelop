@@ -41,6 +41,8 @@
   button,
   dialog,
   .galeria,
+  video,
+  audio,
   .hero-fondo,
   .hero-collage,
   .proyecto-isobatas {
@@ -92,7 +94,6 @@
 
   .tarjeta,
   .tarjeta-proxima,
-  .tarjeta-producto,
   .persona,
   .hito,
   .bloque,

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-<!-- Portada: los siete proyectos y el flujo como cinta bajo todos. Solo voz → Runtime es continua. Lo dibuja scripts/diagramas/diario-proyectos.py: no se edita a mano. -->
+<!-- Portada: los siete proyectos y el flujo como cinta bajo todos. Son continuas voz → Runtime y Tarkor → Forge. Lo dibuja scripts/diagramas/diario-proyectos.py: no se edita a mano. -->
 <defs><pattern id="rejilla" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#eef3f6" stroke-width="2"/></pattern></defs>
 <rect width="1600" height="900" fill="#fbfcfd"/>
 <rect width="1600" height="900" fill="url(#rejilla)"/>

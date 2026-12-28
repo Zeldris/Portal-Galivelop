@@ -5,7 +5,28 @@ la hoja del generador (2026-11-11), y puesta al día con su entrega del 2026-11-
 [`investigacion/estilo-marca.md`](investigacion/estilo-marca.md). El mensaje (qué decimos) sigue en
 [`desarrollo.md#mensaje`](desarrollo.md#mensaje); aquí va cómo se ve.
 
-## Carácter
+Galivelop es una marca con dos líneas (la persona, 2026-12-13): un **núcleo común** y una línea por cara. El núcleo lo
+comparten el taller (este Portal) y la web de empresa, y **se cambia primero aquí**. La **línea de empresa** (web de
+empresa, repo `galivelop`) se define en el `docs/marca.md` de ese repo; aquí no se copia.
+
+## Núcleo común
+
+Los valores y el detalle son los de la línea de taller, más abajo; esto dice qué parte es común.
+
+- **Monograma GV** (cuadrado celeste plano, trazo 12/128, chaflán 28/128 arriba a la derecha) y **filete** de 1-2 px.
+- **Color:** celeste `#1aa6df`, celeste hondo `#0072a8` y tinta `#13212b` (valores del tema claro); contraste AA;
+  sin degradados, resplandores ni desenfoques.
+- **Letra:** Big Shoulders Display en títulos y JetBrains Mono en datos.
+- **Forma:** chaflán (10, 14 y 28 px), nunca esquinas redondeadas; líneas antes que sombras.
+- **Movimiento:** curva `cubic-bezier(0.2, 0.7, 0.3, 1)`, 200 ms al pasar, y en reposo con `prefers-reduced-motion`.
+- **Tono:** sin prometer lo que no existe ([«Mensaje»](desarrollo.md#mensaje)).
+
+## Línea de taller
+
+Lo propio del Portal: tema claro de papel, Literata en el texto, carta náutica (retícula, isobatas, rosa de los
+vientos), ilustraciones de objetos en el mar y densidad de fichas.
+
+### Carácter
 
 **Cuaderno de taller sobre carta náutica.** Un taller enseña cómo trabaja: papel claro, retícula fina, filetes, datos
 en monoespaciada. El mar de Galicia entra como lo dibuja una carta: isobatas, coordenadas, escalas, numeración de
@@ -14,7 +35,7 @@ como hacen las marcas con un color propio (Razer con su verde), no como acento t
 
 Cinco adjetivos: **técnico, sereno, atlántico, artesano, abierto.**
 
-## Reglas
+### Reglas
 
 Lo que nos separa de las webs genéricas hechas con IA. Cada regla pasa a comprobación en cuanto se rompa dos veces.
 
@@ -42,7 +63,7 @@ Lo que nos separa de las webs genéricas hechas con IA. Cada regla pasa a compro
     colores de la paleta (celeste hondo, alga y tinta-2 para las categorías; celeste para lo que pasa, tinta para lo
     rechazado) y nada de degradados. Ningún número que cambie cada semana (la cifra de pruebas va en la ficha).
 
-## Alcance
+### Alcance
 
 **Toda la web va con esta hoja** (la persona, 2026-11-12): inicio, equipo, perfiles, muro, novedades, legales,
 formularios, avisos, estados vacíos y de error, y **también la página de cada proyecto** (Tarkor, toVeriAI y los
@@ -56,7 +77,7 @@ menús, fichas, textos, botones, pie, iconos, estados, separadores) sigue esta h
 desenfoques, degradados, sombras difusas ni esquinas redondeadas) y colores solo de los tokens (fuera de una
 definición `--token:`, solo blanco, negro y la noche con transparencia).
 
-### Acento de cada proyecto
+#### Acento de cada proyecto
 
 Del proyecto, en el marco, solo entra **su acento, donde el Portal usa el alga**: nunca su paleta entera (hoja del
 generador, «Familia Galivelop», decisiones 1-3, 2026-11-12). El hex de la ficha (`acento`) es el **vivo**; el **hondo**
@@ -71,13 +92,9 @@ voice `#D9467A` → hondo `#ce3c71`, oscura `#db487b`; developer `#0E9A93` → h
   elegido): el hondo, en los dos temas.
 - Sin proyecto, `--acento-texto` es `--enlace` y `--acento-bloque` es `--celeste-hondo`.
 
-Acentos de producto (`src/data/productos/*.json`, la persona, 2026-11-12): workflow manda `#3D6FD9` (el de su ficha de
-proyecto; el `#1AA6DF` era el celeste del Portal) y voice pasa a `#D9467A` (también en `proximamente.json`).
-
-Acentos de los productos (la persona, 2026-11-24; hondo y variante oscura de `estiloAcento`): **Developer** `#0E9A93`
-(hondo `#16827c`; en oscuro el vivo ya cumple, `#0e9a93`) y **Evaluator** `#B4C424`, el amarillo verdoso de
-su propia marca (la persona, 2026-11-29: casa con el banderín de su portada; antes `#C27A1A`, ámbar). Hondo `#6f7a05`
-(cerca del `#6b7509` de su hoja); en oscuro el vivo ya cumple. El vivo da 1,88:1 sobre el papel: el texto de acento va en el hondo. `filter:
+Acentos (la persona, 2026-11-12): workflow manda `#3D6FD9` (el de su ficha de proyecto; el `#1AA6DF` era el celeste del
+Portal) y voice pasa a `#D9467A` (en `proximamente.json`). Los de Developer y Evaluator se fueron con sus páginas a la
+web de empresa (P-9h2jzm, 2026-12-15). `filter:
 saturate(0.7)` en `.proxima-icono` (icono de la tarjeta «Próximamente») es una excepción anotada de la regla 2.
 
 Acentos de los proyectos nuevos (**confirmados por la persona**, 2026-11-27; el hondo y la variante
@@ -89,7 +106,7 @@ con **Artifacts** `#B0683A` (monograma GVA) y **Client Catcher** `#159A5C`. Lo q
 
 Acento de **Tarkor** (petición P-j0ckw7, 2026-12-08): oro `#b8862b` (antes `#E0703A`); el hondo y la variante oscura, de `estiloAcento`. Su tipografía de titulares es **Cinzel 700**, solo en la marca de Tarkor (su repo y sus piezas): la web del portal no la carga.
 
-## Tokens
+### Tokens
 
 Los nombres actuales de `global.css` (hoy `base.css`) se conservan donde coinciden; los nuevos se añaden; `--brillo` pasó a ser
 `--tinte` (un plano, no un resplandor) y `--sombra` queda solo para el panel.
@@ -118,7 +135,7 @@ Los nombres actuales de `global.css` (hoy `base.css`) se conservan donde coincid
 | `--tinte`                                                                                                                                                                                                                              | celeste al 12 %                                                                                                                                                                                                                          | celeste al 18 %                     | Plano translúcido de celeste (fondos de hover y chips)                                                                                    |
 | `--noche`                                                                                                                                                                                                                              | `#03090f`                                                                                                                                                                                                                                | igual                               | Fondo de los escenarios de imagen                                                                                                         |
 | `--velo` / `--velo-medio` / `--velo-denso`                                                                                                                                                                                             | tinta al 62 / 68 / 78 %                                                                                                                                                                                                                  | igual                               | Velo plano sobre fotos y botones sobre imagen                                                                                             |
-| `--estado-publicado` / `--estado-desarrollo`                                                                                                                                                                                           | `--celeste` / alga aclarada                                                                                                                                                                                                              | `--celeste-hondo` / alga oscurecida | Puntos de estado sobre la píldora de tinta; «en diseño» va hueco                                                                          |
+| `--estado-publicado` / `--estado-desarrollo` | `#3ecf7a` / `--celeste` | `#1d7f45` / `--celeste-hondo` | Puntos de estado sobre la píldora de tinta: verde, versión estable (1.0 o posterior); celeste, en desarrollo; «en diseño» va hueco (la persona, 2026-12-22) |
 | `--peligro` / `--sobre-peligro`                                                                                                                                                                                                        | `#a3135f` / `#ffffff`                                                                                                                                                                                                                    | `#f27ab0` / `#0d171e`               | Fallo, rechazo o bloqueo (animaciones del flujo); siempre con ✗ y texto                                                                   |
 | `--peligro-tinte`                                                                                                                                                                                                                      | peligro al 10 %                                                                                                                                                                                                                          | peligro al 16 %                     | Fondo plano de una caja de fallo                                                                                                          |
 | `--ok-texto`                                                                                                                                                                                                                           | `#3f5a4b`                                                                                                                                                                                                                                | `#8fb09e`                           | Texto y ✓ de «hecho» sobre el papel                                                                                                       |
@@ -141,7 +158,7 @@ rechaza en `src/estilos/*.css` un `margin`, `padding`, `gap` o `font-size` con v
 
 Chaflán en CSS: `clip-path: polygon(0 0, calc(100% - var(--chaflan)) 0, 100% var(--chaflan), 100% 100%, 0 100%)`.
 
-### Tipografía
+#### Tipografía
 
 Tres papeles: **títulos** (condensada o cuadrada, mayúsculas, tracking corto), **texto** (serif sobria) y **datos**
 (monoespaciada). Candidatas, todas con licencia OFL y paquete `@fontsource` (comprobado en npm el 2026-11-08):
@@ -156,13 +173,13 @@ Decisión de la persona: **B** (2026-11-08, «Tipografia b»); en el código, `-
 `--fuente-datos` de `src/estilos/base.css` (paquetes `@fontsource-variable/*`). Escala: texto 17 px / 1.6; datos 12 px con tracking `.06em` (`--datos-espaciado`; manda el código); h3 32 px, h2 36 px,
 h1 `clamp(44px, 9vw, 96px)` con interlineado 1.02 (más apretado monta las cajas de color; visto en el prototipo).
 
-## Recursos de imagen para el generador (Galivelop IG)
+### Recursos de imagen para el generador (Galivelop IG)
 
 Se generan en local, así que la lista es larga a propósito; lo que manda es la calidad y que todo salga de la misma
 familia. Mientras no existan, la web usa el sustituto de la columna «Hasta entonces». Cada recurso entregado se apunta
 aquí con fecha y ruta.
 
-### Dónde va cada recurso
+#### Dónde va cada recurso
 
 Al recibir una imagen, se copia a su destino y se ejecuta la orden. Cada imagen del generador que entra en la web se nombra también en la ficha de Galivelop IG (`src/data/proyectos/galivelop-image-generator.json`, último párrafo de `descripcion`), que dice qué partes de la web salen de él (la persona, 2026-11-12). Los números son los de las tablas de abajo; los nombres de archivo que no fija otro sitio (`rosa-vientos.svg`, `sello.svg`, `gv-logo-negativo.svg`, los de `iconos/`) son la propuesta: se puede cambiar al recibirlos.
 
@@ -185,7 +202,7 @@ Al recibir una imagen, se copia a su destino y se ejecuta la orden. Cada imagen 
 
 La vista previa (`og`) de un proyecto es siempre `tools/og/fuentes/<slug>/og-fuente.png` + `python3 tools/og/generar.py`, nunca el `og.jpg` a mano.
 
-### Entregados
+#### Entregados
 
 | #                            | Fecha      | Ruta                                                                                                                                                                                                                                                                                              | Dónde se ve                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ---------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -243,8 +260,8 @@ La vista previa (`og`) de un proyecto es siempre `tools/og/fuentes/<slug>/og-fue
 | 33 (Evaluator, q1202)       | 2026-11-29 | `public/productos/galivelop-evaluator/portada.webp` (1600×900, `cwebp -q 75 -m 6`), `-mini.webp` (720×405) y `-movil.webp` (960×540, `cwebp -q 82`), de `33-portada-gve.png` (regla de mareas con banderín en el mar grabado) | `pagina.portada` de `src/data/productos/galivelop-evaluator.json` (alt es/gl/en): cabecera de su página y tarjeta de `/productos` y del perfil; sus `og*.jpg` rehechos desde ella (`tools/og/producto.mjs`). Llevaba en `src/img/` desde el 2026-11-17 sin usarse. El banderín sale en el `#b4c424` de la marca de GVE, no en el acento `#C27A1A` del portal |
 | 55 (Tarkor, q1952) | 2026-11-30 | `public/proyectos/tarkor/portada.webp` (1600×900, `cwebp -q 75 -m 6`), `-mini.webp` (720×405) y `-movil.webp` (960×540, `cwebp -q 82`), de `55-portada-tarkor.png` (dos colmillos atados con cordón y cuenta naranja mate `#e0703a`, arriba a la derecha, mar grabado) | `portada` de la ficha de Tarkor y de su tarjeta (`ancho` 1600, `alto` 900, alt es/gl/en). La que tenía (los Pilares Rotos, 1600×640) pasa a la galería: `arte/pilares-rotos-portada.webp` y `-mini` |
 | 56 (toVeriAI, q1961) | 2026-11-30 | `public/proyectos/toveriai/portada.webp` (1600×900), `-mini.webp` (720×405) y `-movil.webp` (960×540), de `56-portada-toveriai.png` (un nivel de burbuja flotando arriba a la derecha, con anillos de espuma y la burbuja en verde vivo; no es una boya) | `portada` de la ficha de toVeriAI y de su tarjeta (alt es/gl/en). La captura de su inicio que hacía de portada (1440×900) pasa a la galería como `inicio.webp` y `-mini` |
-| 36 (Evaluator, q1982) | 2026-11-30 | `public/productos/galivelop-evaluator/icono.svg` (`36-icono-gve.svg`, línea ámbar `#C27A1A`: dos barras huecas sobre una base y un visto) | `iconoPropio` del producto: sustituye al `chart` de lucide en su tarjeta de `/productos` y del perfil. Cambio de código: `src/data/productos.ts`, `TarjetaProducto.tsx` y `Productos.tsx` |
-| 24 (Evaluator, q1983) | 2026-11-30 | `tools/og/fuentes/galivelop-evaluator/og-base.png` (1200×630, `24-og-gve.png`: balanza con una boya en cada platillo, la izquierda más hundida, banderola ámbar; tercio izquierdo libre) y `public/productos/galivelop-evaluator/og.jpg`, `og-gl.jpg` y `og-en.jpg`, rehechos con `node tools/og/producto.mjs galivelop-evaluator` | Vista previa en redes de `/productos/galivelop-evaluator` en es/gl/en, en vez de la que salía de su portada. `producto.mjs` usa la `og-base.png` de la carpeta del producto si existe (ningún otro producto la tiene) y `pagina.ogAlt` (es/gl/en, describe la balanza) es el texto alternativo si lo hay |
+| 36 (Evaluator, q1982; no es su marca, A-sm4svy) | 2026-11-30 | `public/productos/galivelop-evaluator/icono.svg` (`36-icono-gve.svg`, línea ámbar `#C27A1A`: dos barras huecas sobre una base y un visto) | `iconoPropio` del producto: sustituye al `chart` de lucide en su tarjeta de `/productos` y del perfil. Cambio de código: `src/data/productos.ts`, `TarjetaProducto.tsx` y `Productos.tsx` |
+| 24 (Evaluator, q1983; no es su marca, A-sm4svy) | 2026-11-30 | `tools/og/fuentes/galivelop-evaluator/og-base.png` (1200×630, `24-og-gve.png`: balanza con una boya en cada platillo, la izquierda más hundida, banderola ámbar; tercio izquierdo libre) y `public/productos/galivelop-evaluator/og.jpg`, `og-gl.jpg` y `og-en.jpg`, rehechos con `node tools/og/producto.mjs galivelop-evaluator` | Vista previa en redes de `/productos/galivelop-evaluator` en es/gl/en, en vez de la que salía de su portada. `producto.mjs` usa la `og-base.png` de la carpeta del producto si existe (ningún otro producto la tiene) y `pagina.ogAlt` (es/gl/en, describe la balanza) es el texto alternativo si lo hay |
 | 44 (Runtime, q1946) | 2026-11-30 | `public/proyectos/galivelop-runtime/proxima.webp` (720×405, `cwebp -q 75 -m 6`), de `44-tarjeta-runtime.png` (tres boyas iguales en fila, la de la derecha en ámbar, arriba a la derecha en el mar grabado) | `imagen` de su tarjeta «Próximamente» (decorativa, sin alt, como las demás) |
 | 53 (Artifacts, q1916) | 2026-11-30 | `public/proyectos/galivelop-artifacts/proxima.webp` (720×405), de `53-tarjeta-artifacts.png` (botella tumbada con tapón de cobre, arriba a la derecha en el mar grabado) | `imagen` de su tarjeta «Próximamente» |
 | 54 (Watch, q1915) | 2026-11-30 | `public/proyectos/galivelop-watch/proxima.webp` (720×405), de `54-tarjeta-watch.png` (faro de bandas naranjas sobre un islote, arriba a la derecha en el mar grabado) | `imagen` de su tarjeta «Próximamente» |
@@ -267,7 +284,7 @@ Por CSS, sin imagen (cancelados en el generador, 2026-11-11): 11, 16, 20 y 21 (e
 
 Las imágenes llegan a `src/img/<slug>/` (fuera de git; `portal` para las de la marca), con sus SVG en `svg/`, lo aprobado sin sitio en la web en `aprobadas/` y lo rechazado en `descartes/`, y se convierten aquí con `cwebp -q 80`. Las series 25 y 26 llegaron completas (2026-11-13) y las versiones oscuras de 10, 18, 19, 27 y 28, el 2026-11-14 (fondo noche, nunca el papel claro). **Excepción:** las de una sola tinta sobre transparente —el separador (12), la rosa (4) y el sello (5)— no tienen versión oscura: se invierten por CSS (`filter: invert(1) hue-rotate(180deg)` en `.separador`, `.pie-rosa` y `.sobre-sello`), que da tinta clara sobre noche sin otro archivo (auditoría D11, 2026-11-24).
 
-### Cómo pedirlas
+#### Cómo pedirlas
 
 La fuente de cómo se piden es la hoja del Portal en el generador (`galivelop-image-generator`,
 `docs/marcas/portal/hoja.md`, «Identidad vigente», y los pedidos de `examples/portal/orders/marca/`); lo de aquí es su
@@ -310,7 +327,7 @@ y decide la persona.
 - **A sangre:** sin marco ni banda blanca; el chaflán del logo lo pone el SVG, no el modelo. El único marco permitido
   es el que es la pieza (17).
 - **Transparencia:** el generador no la da. Lo que se recorta (logo, sello, rosa, marcos, iconos) se genera sobre croma
-  plano `#00ff00` (`#ff00ff` si lleva verde alga) y se recorta y vectoriza en el generador (`gimg brand`); llega como
+  plano `#00ff00` (`#ff00ff` si lleva verde alga) y se recorta y vectoriza en el generador (`gvig brand`, antes `gimg`); llega como
   `-alpha.png` y `.svg`.
 - **Versión oscura:** líneas `#e6eef3` sobre `#0d171e`, cerúleo y alga iguales. Iconos y logos, por CSS
   (`currentColor`; el 1b es el 1 en negativo); los grabados, una segunda generación con la misma semilla y las tintas
@@ -382,7 +399,7 @@ tinta sobre papel, toque de alga); el mar y la carta solo de fondo, el motivo pr
 4. ~~**El engranaje de la tarjeta de Developer (15).**~~ Resuelta (2026-11-11): la persona le da el barco de papel
    sobre mar con olas (ver § Entregados).
 
-### A. Marca (prioridad 1)
+#### A. Marca (prioridad 1)
 
 El motivo de cada recurso es el del pedido del generador (`examples/portal/orders/marca/<n>-*.json`), que lleva el prompt
 entero; aquí va resumido.
@@ -396,7 +413,7 @@ entero; aquí va resumido.
 | 4   | **Rosa de los vientos**                    | SVG 256×256, ocho puntas (se fijan al vectorizar)                                                                                                                                            | Pie de página, marca de agua del muro                | Nada                                                         | Rosa de los vientos de trazo fino, sobre croma (línea simple)                                                                    |
 | 5   | **Sello del taller**                       | SVG 320×320, dos anillos con marcas de grados y el monograma en el centro, sin texto                                                                                                         | Junto a «Cómo trabajamos», pie                       | Nada                                                         | Sello técnico redondo con marcas de grados, sobre croma (línea simple)                                                           |
 
-### B. Portada y secciones (prioridad 2)
+#### B. Portada y secciones (prioridad 2)
 
 | #   | Recurso                                         | Medidas y forma                                                  | Dónde va                                       | Hasta entonces                  | Motivo (registro)                                                                                                                                                                                                                                                                                          |
 | --- | ----------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -408,7 +425,7 @@ entero; aquí va resumido.
 | 11  | **Fondo de «Es para ti si…»**                   | 1200×1200 sobre papel (perfil `fondo`), muy tenue (al 30 %)      | Detrás de la lista de `/unirse`                | Papel liso                      | Costa de una ría con sondas y curvas de nivel, muy tenue (grabado). **Cancelada: por CSS** (confirmado por la persona el 2026-11-12)                                                                                                                                                                       |
 | 12  | **Separador de sección**                        | 1200×100 sobre transparencia (WebP)                              | Entre bloques largos de la portada             | Filete 1 px                     | Filete fino con puntos en los extremos y una rosa de ocho puntas grabada en el centro (la persona, 2026-11-12: «me gusta más la idea del que te pasé»; sustituye a la línea que se vuelve costa; en el generador, q564 «con estrella», versión transparente). **Entregada**, con su componente `Separador` |
 
-### C. Páginas interiores (prioridad 3)
+#### C. Páginas interiores (prioridad 3)
 
 | #   | Recurso                                                                           | Medidas y forma                                               | Dónde va                                                                                  | Hasta entonces              | Motivo (registro)                                                                                                                                                                                               |
 | --- | --------------------------------------------------------------------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -423,14 +440,14 @@ entero; aquí va resumido.
 | 21  | **Patrón de fondo del pie**                                                       | 1200×300 repetible en los dos ejes, cerúleo                   | `Pie.tsx`                                                                                 | Celeste plano               | Curvas de nivel sin costuras sobre cerúleo (grabado). **Cancelado: por CSS**, cerúleo liso (2026-11-12)                                                                                                         |
 | 22  | **Textura de papel** (opcional)                                                   | 512×512 repetible, grano casi invisible                       | Fondo de página bajo la retícula                                                          | Color plano                 | Grano de papel finísimo, casi blanco (sin pedido aún). **Cancelada: por CSS**, el fondo sigue en color plano (2026-11-11)                                                                                       |
 
-### D. Por proyecto (cuando se toque su ficha)
+#### D. Por proyecto (cuando se toque su ficha)
 
 | #   | Recurso                                                                   | Medidas y forma                                                                           | Dónde va                                | Hasta entonces     | Motivo (registro)                                                                                                                                                                           |
 | --- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 23  | **Icono de proyecto** para los que no tienen (Tarkor, Galivelop-workflow) | 512×512 (perfil `icono`), cuadrado con chaflán                                            | `icono` de la ficha, `MenuProyectos`    | Inicial del nombre | Tarkor: anillo tallado con cuatro puntas y una piedra partida en seis gajos (el seis se fija al vectorizar) · Workflow: tres nodos encadenados, el último con marca de visto (línea simple) |
 | 24  | **`og.jpg` por proyecto** en el mismo estilo                              | 1200×630, tercio izquierdo de agua tranquila para el icono («left third calm open water») | `tools/og/fuentes/<slug>/og-fuente.png` | Los actuales       | Como la 3 con el motivo del proyecto, como objeto dentro del agua (ver «Motivo»); el acento del producto, en el lugar del verde alga (ver «Dudas», 2)                                       |
 
-### E. Pedidos del Portal del 2026-11-12 (en cola en el generador)
+#### E. Pedidos del Portal del 2026-11-12 (en cola en el generador)
 
 | #   | Recurso                                     | Medidas y forma                                          | Dónde va (propuesta)                     | Hasta entonces                   | Motivo (registro)                                                                                                                                                                                 |
 | --- | ------------------------------------------- | -------------------------------------------------------- | ---------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -441,7 +458,7 @@ entero; aquí va resumido.
 | 29  | **Banda «Participar»**                      | 1200×240, muy tenue, dos tercios de la izquierda limpios | «¿Quieres participar en…?» de la ficha   | Filete con el acento             | Dos ramas de commits que confluyen a la derecha (grabado)                                                                                                                                         |
 | 30  | **Cabecera de Novedades**                   | 1600×400                                                 | Arriba de `/novedades`                   | Sin cabecera                     | Historial largo de commits con ramas y nodos de distinto tamaño (grabado)                                                                                                                         |
 
-### F. Pedidos del Portal del 2026-11-13 (en cola en el generador)
+#### F. Pedidos del Portal del 2026-11-13 (en cola en el generador)
 
 Todo proyecto Galivelop lleva una portada propia en grabado, como el barco de papel de Developer y las ondas de Voice
 (15); faltaban Workflow y GVIG (la persona, 2026-11-13). El acento del producto va donde el Portal usa el alga.
@@ -457,48 +474,21 @@ pedido. Llegan a `src/img/galivelop-workflow/31-portada-workflow.png` y
 | 31  | **Portada de Galivelop-workflow** | 1600×900 y `-mini` 720×405 (perfil `portada`), tercio inferior de agua tranquila; acento `#3D6FD9` | Tarjeta del proyecto y portada de su ficha; el esquema del flujo pasa a la galería | El esquema del flujo                | El relevo: el historial de commits como una fila de boyas unidas por un cabo que cruza el agua; la última, con un banderín en el acento (grabado)  |
 | 32  | **Portada de Galivelop IG**       | Igual que la 31; acento `#7C5CD6`                                                                  | Tarjeta del proyecto y portada de su ficha; el banner actual pasa a la galería     | El banner de producto de la persona | «Pide, prueba, elige»: hojas de papel con marco, en blanco, flotando en abanico sobre el agua; una, con el borde más grueso en el acento (grabado) |
 
-### G. Productos (Developer y Evaluator)
+#### G. Productos (Developer y Evaluator): fuera del Portal
 
-Los dos productos de Álvaro (ADR 0004 y 0006) llevan su portada, su vista previa y su icono, con el acento del producto
-donde el Portal usa el alga (ver «Acento de cada proyecto»). Los archivos de producto nuevos van en
-`public/productos/<slug>/`, y los `alt` de sus imágenes, en `src/data/productos/<slug>.json` (es, gl y en); la portada
-de Developer sigue en `public/proyectos/galivelop-developer/` hasta que se mueva. Aprobado por la persona (2026-11-24).
+Sus páginas, imágenes y datos salieron del Portal (P-9h2jzm, 2026-12-15): viven en la web de empresa. Aquí solo queda
+`public/productos/galivelop-developer/` (la figura que usa una entrada del diario; sale de `scripts/diagramas/productos.py`
+y `scripts/diagramas-webp.mjs`). De sus huecos de estilo siguen en `src/estilos/productos-taller.css`:
 
-| #   | Recurso                     | Medidas y forma                                                                 | Dónde va                                                                                                         | Hasta entonces    | Motivo (registro)                                                                                                                                                                                                                                                                                                            |
-| --- | --------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 33  | **Portada de Evaluator**    | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#C27A1A` | `public/productos/galivelop-evaluator/portada.webp` y `-mini`; `portada` del JSON con `alt` es/gl/en             | Ninguna           | Balanza de dos brazos en el agua, con dos boyas a distinta altura y la banderola en el acento sobre la que mejora (grabado). Sin texto ni números                                                                                                                                                                            |
-| 34  | **OG de Evaluator**         | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-evaluator/og-base.png` y `node tools/og/traducir.mjs galivelop-evaluator --es`       | La portada        | La misma balanza a la derecha (grabado)                                                                                                                                                                                                                                                                                      |
-| 35  | **OG de Developer** (q1756, entregado) | Igual que la 34                                                                 | `tools/og/fuentes/galivelop-developer/og-base.png`                                                               | La portada        | El barco de papel de su portada, a la derecha, con banderín `#0E9A93` (grabado)                                                                                                                                                                                                                                              |
-| 36  | **Icono de Evaluator**      | SVG 512, línea simple, `#C27A1A`                                                | `public/productos/galivelop-evaluator/icono.svg`                                                                 | `chart` de lucide | Dos barras de distinta altura con una marca de visto en la mayor                                                                                                                                                                                                                                                             |
-| 37  | **Figuras de producto**     | SVG de 1600 de ancho, a mano                                                    | `docs/diagramas/<nombre>.svg` → `scripts/diagramas-webp.mjs` → `public/productos/<slug>/<nombre>.webp` y `-mini` | Las actuales      | Regla 11. Salen de `scripts/diagramas/productos.py`, no del generador. Versión clara y oscura (fondo noche, nunca el papel claro). Texto dentro del dibujo, en castellano: excepción a «sin texto» (alt es/gl/en en el JSON). Retícula con el token `--reticula`; nodos cuadrados, sin círculos; el acento solo en el rótulo |
-
-Convenciones de los diagramas de producto: ✓ y ✗ en cuadrados de 46 px; trazo discontinuo para «opcional» y «copia
-aparte»; caja oscura (tinta con celeste) para la decisión humana; etiquetas en mono mayúsculas.
-
-#### Huecos: la página de producto y su entorno
-
-Lo que hace hoy el CSS (`src/estilos/*.css`) y la hoja no recogía:
-
-- **Cabecera** (`.producto-cabeza`): texto con lema y, si la hay, la portada a la derecha (`.producto-portada`, chaflán
-  grande de 28 px).
-- **Título de bloque** (`.producto-titulo`): filete de 2 px de tinta debajo (regla 4).
-- **Filete superior de 3 px en el acento** (`--acento-bloque`) en `.tarjeta-producto`, `.producto-garantia` y
-  `.producto-papeles`, con chaflán de 14 px; el filete del chaflán se repite en un pseudoelemento.
-- **`.producto-franja`**: banda de `--fondo-alterno` que separa los bloques.
-- **Contacto** (`.producto-contacto`): bloque de celeste hondo con isobatas y texto blanco; el correo en mono mayúsculas
-  con el botón `.producto-copiar` (borde de 1 px y chaflán de 10 px, `--chaflan-pequeno`).
-- **Figuras** (`.producto-figura`): marco con chaflán de 14 px, como las garantías.
 - **`.migas`**: ruta en mono mayúsculas con `/` entre niveles y enlaces en `--texto-2`.
 - **`.nav-productos`**: «Productos» en gris (`--texto-3`) tras un filete vertical de 1 px; en el menú móvil, tras un
   filete horizontal.
 - **`.productos-nota`**: nota de 68 caracteres de ancho con filete izquierdo de 3 px.
-- **`banda-productos`** (final del inicio): fila sobria con filete superior de 1 px, título, texto y los nombres de los
-  productos en Big Shoulders separados por «·».
 
 Orden de trabajo: lo que más se ve primero: 7-9 (iconos de la portada), 6 «diseno» y «publicado», la 15 de Developer y
 las versiones oscuras; luego A y el resto de C según se vaya aplicando la hoja.
 
-### H. Proyectos nuevos (2026-11-27)
+#### H. Proyectos nuevos (2026-11-27)
 
 Cinco repos de la cuenta entran al portal: **Model Atlas** (`galivelop-models`) con ficha; **Forge**, **Runtime** y
 **Worlds** como tarjeta «Próximamente». Todo es propuesta hasta que la persona la apruebe; ninguna fila está entregada.
@@ -528,14 +518,36 @@ puede servir de partida.
 | 52  | **OG de Worlds** (cuando tenga ficha)       | Igual que la 48                                                                 | `tools/og/fuentes/galivelop-worlds/og-base.png`                                                      | La portada                 | La esfera armilar, a la derecha (grabado)                                                                                                           |
 | 57  | **Portada de Galivelop Terminal**           | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#6C5CE7`, banda en su hondo `#5341c9` | `public/proyectos/galivelop-terminal/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | Ninguna                    | Una terminal de papel flotando en el mar grabado, con una banda en el hondo del acento y un barco de papel en la línea de estado (grabado)           |
 | 58  | **OG de Galivelop Terminal**                | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-terminal/og-base.png` y `node tools/og/traducir.mjs galivelop-terminal --es` | La portada                 | La terminal de papel con su barco en la línea de estado, a la derecha (grabado)                                                                     |
-| 59  | **Icono de Galivelop Terminal**             | SVG 512, línea simple, `#6C5CE7`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-terminal/icono.svg` e `iconoPropio`                                      | Icono de lucide            | Monograma GVT de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                          |
+| 59  | **Icono de Galivelop Terminal** (entregado) | SVG 512, línea simple, `#6C5CE7`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-terminal/icono.svg` e `iconoPropio`                                      | Icono de lucide            | Monograma GVT de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                          |
 | 60  | **Portada de Galivelop Voice Generator**    | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#D9467A` | `public/proyectos/galivelop-voice-generator/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | La tarjeta (15v)           | Una boya de campana con ondas de sonido en el agua y un banderín en el acento (rosa), grabada sobre el mar                                          |
 | 61  | **OG de Galivelop Voice Generator**         | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-voice-generator/og-base.png` y `node tools/og/traducir.mjs galivelop-voice-generator --es` | La portada                 | La boya de campana con sus ondas, a la derecha (grabado)                                                                                            |
 | 62  | **Icono de Galivelop ADE** (entregado)      | SVG 512, línea simple, `#0097ac`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-ade/icono.svg` e `iconoPropio`                                           | Icono de lucide (`code`)   | Monograma GVADE de su marca (trazo 12/128), en línea; el mismo que el repo espera del generador                                                     |
 | 63  | **Tarjeta de Galivelop ADE** (q1994, entregado) | Igual que la 42; acento `#0097ac` (petróleo)                                    | `public/proyectos/galivelop-ade/proxima.webp` e `imagen` de su entrada                               | Celeste plano con isobatas | Una baliza cuadrada flotando, con la esquina de arriba a la derecha cortada a 45°, unida por cabos a tres boyas pequeñas; banderín en el acento (grabado) |
 | 64  | **Portada de Galivelop Artifacts**          | Igual que la 47; acento `#b0683a`                                               | `public/proyectos/galivelop-artifacts/portada.webp`, `-mini` y `-movil`                              | Celeste plano con isobatas | La botella tumbada con tapón de cobre de su tarjeta (53), más grande, flotando en el mar grabado q1670; sin texto. Pedido: `docs/records/pedido-generador-2026-12-06.md` |
-| 73  | **Icono de Tarkor en oro**                  | SVG 512, línea simple, `#b8862b`; el mismo colmillo hueco con cordón y cuenta (q1417), solo cambia el color; `viewBox` recortado al dibujo | `public/proyectos/tarkor/icono.svg` (sustituye al de `#E0703A`) |
-| 74  | **OG de Tarkor en oro**                     | 1200×630, tercio izquierdo de agua tranquila; los dos colmillos de marfil atados (q1438) con el acento `#b8862b` donde iba el naranja | `tools/og/fuentes/tarkor/og-base.png` (sustituye a la q1438) |
+| 71  | **Icono de Galivelop Share Dealer** (entregado)         | SVG 512, línea simple, `#4391d7`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-shared-dealer/icono.svg` e `iconoPropio` de su entrada                   | `users` de lucide          | Monograma GVSD de su marca (trazo 12/128), en línea                                                                                                 |
+| 72  | **Tarjeta de Galivelop Share Dealer** (q2024, entregado) | Igual que la 42; acento `#4391d7`                                               | `public/proyectos/galivelop-shared-dealer/proxima.webp` e `imagen` de su entrada                     | Celeste plano con isobatas | Un faro pequeño de práctico en un muelle, con dos boyas unidas por un cabo y una botella con mensaje pasando de una a otra; banderín en el acento (grabado) |
+| 73  | **Icono de Tarkor en oro** (q1417 recoloreado, entregado) | SVG 512, línea simple, `#b8862b`; el mismo colmillo hueco con cordón y cuenta (q1417), solo cambia el color; `viewBox` recortado al dibujo | `public/proyectos/tarkor/icono.svg` (sustituye al de `#E0703A`) |
+| 74  | **OG de Tarkor en oro** (q1438 recoloreado, entregado)                     | 1200×630, tercio izquierdo de agua tranquila; los dos colmillos de marfil atados (q1438) con el acento `#b8862b` donde iba el naranja | `tools/og/fuentes/tarkor/og-base.png` (sustituye a la q1438) |
+| 75  | **Icono de Galivelop Marketplace** (por código, sin q, entregado)          | SVG 512, línea simple, `#1a85c8`; `viewBox` recortado al dibujo                 | `public/proyectos/galivelop-marketplace/icono.svg` e `iconoPropio`                                   | Icono de lucide (`globe`)  | Monograma GVMK de su marca (trazo 12/128), en línea; `GV` arriba y `MK` debajo, más pequeño |
+| 76  | **Tarjeta de Galivelop Marketplace** (q2069, entregado)        | Igual que la 42; acento `#1a85c8` (celeste)                                     | `public/proyectos/galivelop-marketplace/proxima.webp` e `imagen` de su entrada                       | Celeste plano con isobatas | Un muelle con cajas selladas y una balanza, junto a una baliza con el banderín en el acento (grabado) |
+| 77  | **Portada de Galivelop Share Dealer** (q2115, entregado 2026-12-23)       | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#4391d7` | `public/proyectos/galivelop-shared-dealer/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | La tarjeta (q2024)         | El faro de práctico de su tarjeta, más grande, en un muelle a la derecha, con las dos boyas unidas por un cabo y la botella con mensaje pasando de una a otra; banderín en el acento (grabado sobre el mar q1670; sin texto) |
+| 78  | **OG de Galivelop Share Dealer** (q2118, entregado 2026-12-23)            | 1200×630, tercio izquierdo de agua tranquila                                    | `tools/og/fuentes/galivelop-shared-dealer/og-base.png` y `node tools/og/traducir.mjs galivelop-shared-dealer --es` | La portada                 | El faro con su banderín, a la derecha, y la botella con el mensaje junto a una boya (grabado) |
+| 79  | **Portada de Galivelop Marketplace** (q2121, entregado 2026-12-23) | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#1a85c8` | `public/proyectos/galivelop-marketplace/portada.webp` y `-mini`; `portada` de la ficha con `alt` es/gl/en | La tarjeta (q2069) | El muelle de su tarjeta, más grande, a la derecha, con cajas selladas y una balanza, junto a una baliza con el banderín en el acento (grabado sobre el mar q1670; sin texto) |
+| 80  | **OG de Galivelop Marketplace** (q2122, entregado 2026-12-23) | 1200×630, tercio izquierdo de agua tranquila | `tools/og/fuentes/galivelop-marketplace/og-base.png` y `node tools/og/traducir.mjs galivelop-marketplace --es` | La portada | La baliza con su banderín, a la derecha, y las cajas selladas con la balanza al pie (grabado) |
+| 81  | **Tarjeta de Galivelop Music Generator** (retirada 2026-12-26) | Igual que la 42; acento `#9b3b75` (ciruela) | `public/proyectos/galivelop-music-generator/proxima.webp` e `imagen` de su entrada | Ciruela plano con isobatas | Una campana de boya sobre el mar en calma, con ondas en el agua que salen de ella, y el banderín en el acento (grabado) |
+| 82  | **Tarjeta de Galivelop Video Generator** (retirada 2026-12-26) | Igual que la 42; acento `#798131` (oliva) | `public/proyectos/galivelop-video-generator/proxima.webp` e `imagen` de su entrada | Oliva plano con isobatas | Una linterna de proyección antigua en la punta de un muelle, con su haz sobre el agua, y el banderín en el acento (grabado) |
+| 83  | **Icono de Galivelop Music Generator** (P-fg9jnk, q2269, entregado 2026-12-27) | SVG 512, línea simple, `#9b3b75`; `viewBox` recortado al dibujo | `public/proyectos/galivelop-music-generator/icono.svg` e `iconoPropio` de su entrada | Icono de lucide (`music`) | Dos corcheas unidas con una onda a cada lado, hermanas del micrófono de Voice |
+| 84  | **Icono de Galivelop Video Generator** (P-fg9jnk, q2271, entregado 2026-12-27) | SVG 512, línea simple, `#798131`; `viewBox` recortado al dibujo | `public/proyectos/galivelop-video-generator/icono.svg` e `iconoPropio` de su entrada | Icono de lucide (`video`) | El marco de Image Generator con un triángulo de reproducir y la estrella |
+
+Filas 81-82 (2026-12-26): Music Generator y Video Generator entran en próximamente (la persona, 2026-12-26). Pedido
+retirado el mismo día (**P-fgrn36**, `docs/records/pedido-generador-2026-12-26.md`): la tarjeta de «Próximamente» ya no pinta
+imagen. Sus repos no tienen acento ni marca: `#9b3b75` y `#798131` los eligió el portal por distancia a los demás acentos y la
+persona los confirmó (2026-12-26). Sus iconos son de lucide (`music`, `video`) hasta tener el suyo.
+
+Filas 77-78 (2026-12-20): Galivelop Share Dealer pasa de próximamente a ficha (la persona, 2026-12-20). Ficha y guion
+integrados el 2026-12-24 con las filas 77-80 (y los de Marketplace). Pedido:
+`docs/records/pedido-generador-2026-12-20.md`. El acento `#4391d7` da 3,26:1 sobre el papel claro: el portal deriva su
+tono «hondo» (`tonosAcento`); sobre el oscuro pasa (5,41:1).
 
 Filas 57-61 (2026-12-04): Galivelop Terminal y Galivelop Voice Generator pasan a ficha. Pedido:
 `docs/records/pedido-generador-2026-12-04.md`, que repite las filas 38-39 de Model Atlas con su acento actual
@@ -567,7 +579,7 @@ boyas), **49** Runtime (q2006), **51** Worlds (q2003, nota 7,5: el reflejo de la
 `tools/og/<slug>-og.html` (no existen para Models, Terminal ni Voice) y, con ellas, `traducir.mjs` y `generar.py` para los
 `og*.jpg`; las fichas siguen en `docs/records/pendiente-*` hasta publicarlas con sus audios. 48 (OG de Forge) sigue sin integrar hasta que tenga ficha (los de Runtime, 50, y Worlds, 52, ya están integrados); 62-63 (ADE) y la 59 (cubierta por el monograma GVT), sin cambio.
 
-### I. Portadas de Tarkor y toVeriAI (2026-11-29)
+#### I. Portadas de Tarkor y toVeriAI (2026-11-29)
 
 Sus portadas no salieron del generador (Tarkor, arte del juego; toVeriAI, captura de su web): solo tienen la vista
 previa en redes (24e, q1438, y 24, q935). La persona pide una portada propia en grabado, como Workflow e IG
@@ -578,7 +590,7 @@ previa en redes (24e, q1438, y 24, q935). La persona pide una portada propia en 
 | 53  | **Portada de Tarkor**    | 1600×900 y `-mini` 720×405, tercio inferior de agua tranquila; acento `#E0703A` | `public/proyectos/tarkor/portada.webp`, `-mini` y `-movil`; `portada` de la ficha con `alt` es/gl/en       | Los Pilares Rotos (arte del juego) | Los dos colmillos de marfil atados con cordón y cuenta en el acento (los de la q1438), a la deriva en el mar grabado |
 | 54  | **Portada de toVeriAI**  | Igual que la 53; acento `#2F7A55`                                               | `public/proyectos/toveriai/portada.webp`, `-mini` y `-movil`; `portada` y `cabecera: "ilustracion"`     | La captura de su web               | La boya de medida con esfera y aguja en el acento (la de la q935), con aros en el agua                              |
 
-### J. Monogramas de los proyectos (2026-12-06)
+#### J. Monogramas de los proyectos (2026-12-06)
 
 Todos empiezan por **GV** (Galivelop), salvo Workflow, que es **GW** a secas (la persona, 2026-12-06). Misma forma que el
 logo: cuadrado de 128 con chaflán de 28 arriba a la derecha, acento del proyecto de fondo y trazo blanco redondeado.
@@ -586,11 +598,12 @@ Con más de dos letras, `GV` arriba y el resto debajo, más pequeño. Los dibuja
 (letras trazadas en el script, sin fuentes) en `public/marca/monogramas/<slug>.svg`, con la hoja `hoja.svg`.
 Códigos: GVIG Image Generator, GVVG Voice Generator, GVMA Model Atlas, GVF Forge, GVR Runtime, GVWD Worlds, GVWH Watch,
 GVT Terminal, GVA Artifacts, GVADE ADE, GVTK Tarkor, GVAI toVeriAI, y los privados GVD Developer, GVE Evaluator,
-GVCC Client Catcher, GVCE Client Center y GVSD Shared Dealer. **Pendiente de confirmar:** el acento de Client Center y
-de Shared Dealer (puesto el celeste de la casa) y el blanco sobre el lima de Evaluator (contraste bajo). No sustituyen
+GVCC Client Catcher, GVCE Client Center, GVSD Share Dealer y GVSM GVSocial (`galivelop-social-manage`). El acento
+de GVSocial es `#0ca387` (turquesa, OKLCH 174), de la marca de su repo (petición P-82warv, 2026-12-22). El acento
+de Share Dealer es `#4391d7`, de su repo; queda por confirmar el de Client Center y el blanco sobre el lima de Evaluator (contraste bajo). No sustituyen
 a los iconos de línea de las tarjetas: son la marca de cada repo.
 
-## Pasos para aplicarlo
+### Pasos para aplicarlo
 
 1. Elegir la tipografía (persona). Instalar los tres paquetes `@fontsource` y quitar Inter y Sora.
 2. Reescribir `:root` de `base.css` con los tokens de arriba y el claro por defecto; sustituir `border-radius` por

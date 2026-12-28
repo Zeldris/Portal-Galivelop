@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 """Hand-off log rules. The branch-row rules need `"logRows": true` in .claude/gw.json (a no-op otherwise); the
 size and "Done" rules of `check`, and the `done` subcommand, work on any log.
 
@@ -895,9 +895,22 @@ def commit_ids(ctx, refs):
     return found
 
 
+def task_file_ids(ctx):
+    """E173: ids named by the task files (`taskRecord.path`/<id>.md), for a project with no `plan`."""
+    path = ctx.root / gwconfig.task_record(ctx.config)["path"]
+    if not path.is_dir():
+        return set()
+    stems = (f.stem for f in path.iterdir() if f.suffix == ".md")
+    return {s for s in stems if ctx.id.fullmatch(s)}
+
+
 def cmd_next_id(ctx, args):
-    if not ctx.plans:
-        raise Usage("no plan to read task ids from; set `plan` in .claude/gw.json or pass --plan PATH")
+    tasks = task_file_ids(ctx) if not ctx.plans else set()  # E173: no `plan`: the ids come from docs/tasks/<id>.md
+    if not ctx.plans and not tasks:
+        record = gwconfig.task_record(ctx.config)["path"]
+        task_py = Path(__file__).resolve().parent / "task.py"
+        raise Usage("no plan to read task ids from and no task file in the task record path; set `plan` in "
+                    f".claude/gw.json, pass --plan PATH, or create {record}/<id>.md (python3 {task_py} new <id>)")
     if args.fetch:
         r = ctx.git("fetch", "-q", "--all", "--prune")
         if r.returncode:
@@ -911,7 +924,7 @@ def cmd_next_id(ctx, args):
     sep = "-" if prefix.endswith("-") or (ctx.id.fullmatch(f"{prefix}-1") and not ctx.id.fullmatch(f"{prefix}1")) else ""
     if not prefix.endswith(".") and ctx.id.fullmatch(f"{prefix}1.1") and not ctx.id.fullmatch(f"{prefix}1"):
         sep = "1."  # E143: a taskId ending in \.\d+: `next-id R` with no id yet gives R1.1
-    used = worktree_ids(ctx) | pending_ids(ctx) | commit_ids(ctx, refs)
+    used = worktree_ids(ctx) | pending_ids(ctx) | commit_ids(ctx, refs) | tasks
     nxt = free_id(ctx, revs, prefix, used, sep, any_cell=True)
     if not ctx.id.fullmatch(nxt):
         known = {id_prefix(i) for i in used | {i for rev in revs for i in ctx.titles(rev, True)}}

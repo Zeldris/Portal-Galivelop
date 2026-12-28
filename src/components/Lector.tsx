@@ -15,6 +15,7 @@ import {
 } from '../utils/guion';
 import { tomarAudio, type PropsLector } from './LectorCarga';
 import { crearAlmacenAudio, type AlmacenAudio } from '../utils/audioEntero';
+import { callarMedios, SUENA_MEDIO } from '../utils/medios';
 import { Icono } from './Icono';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 
@@ -275,14 +276,25 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
     [],
   );
 
+  /** Pausa sin cerrar: una descarga pendiente ya no arranca y el contorno se queda. */
+  const pausar = useCallback(() => {
+    turno.current++;
+    audio.current?.pause();
+    setSonando(false);
+  }, []);
+
+  // Solo suena una cosa a la vez: al leer se paran los vídeos y audios de la página, y uno de ellos pausa la lectura.
+  useEffect(() => {
+    if (sonando) callarMedios();
+  }, [sonando]);
+  useEffect(() => {
+    window.addEventListener(SUENA_MEDIO, pausar);
+    return () => window.removeEventListener(SUENA_MEDIO, pausar);
+  }, [pausar]);
+
   // Un gesto de scroll de la persona pausa la lectura (el scroll del propio lector no cuenta: no es un gesto).
   useEffect(() => {
     if (!abierto || !sonando) return;
-    const pausar = () => {
-      turno.current++;
-      audio.current?.pause();
-      setSonando(false);
-    };
     const gesto = (e: Event) => {
       if (gestoPausa(e.target as Element | null)) pausar();
     };
@@ -297,7 +309,7 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
       window.removeEventListener('touchmove', gesto);
       window.removeEventListener('keydown', tecla);
     };
-  }, [abierto, sonando]);
+  }, [abierto, sonando, pausar]);
 
   const abrir = useCallback(() => {
     setAbierto(true);
@@ -317,9 +329,7 @@ export function Lector({ pedido, atendido, alCambiarAbierto, alFallar }: PropsLe
   if (!guion || !abierto) return null;
   const alternar = () => {
     if (sonando) {
-      turno.current++;
-      audio.current?.pause();
-      setSonando(false);
+      pausar();
     } else if (audio.current?.src && !audio.current.ended) {
       // Al reanudar se vuelve al enfoque (o a la sección) que toca en este instante.
       const trozo = trozos[indice];

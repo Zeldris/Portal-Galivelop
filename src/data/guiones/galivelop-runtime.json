@@ -1,7 +1,7 @@
 {
   "pagina": "/proyectos/galivelop-runtime",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 152, "gl": 150, "en": 151 },
+  "duracion": { "es": 159, "gl": 157, "en": 157 },
   "secciones": 7,
   "narra": "2026-12-06",
   "notas": [
@@ -18,9 +18,9 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. Hay tres versiones etiquetadas, hasta la cero punto tres. En el código principal hay ya más: reservar la GPU para cualquier programa y ver el estado de la máquina, aún sin versión etiquetada. Lo siguiente es la política de Ollama. Y falta algo importante, y lo contamos igual: probar de verdad, en una Steam Deck, una imagen, una voz y un texto a la vez. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. Hai tres versións etiquetadas, ata a cero punto tres. No código principal hai xa máis: reservar a GPU para calquera programa e ver o estado da máquina, aínda sen versión etiquetada. O seguinte é a política de Ollama. E falta algo importante, e contámolo igual: probar de verdade, nunha Steam Deck, unha imaxe, unha voz e un texto á vez. O último que cambiou tenso nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with the code open. There are three tagged versions, up to zero point three. The main code already has more: reserving the GPU for any program and seeing the state of the machine, not yet in a tagged version. Next comes the Ollama policy. And something important is missing, and we say so: really testing, on a Steam Deck, an image, a voice and a text at once. The latest changes are in the news, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. Hay tres versiones etiquetadas, hasta la cero punto tres. En el código principal hay ya más, aún sin versión etiquetada: reservar la tarjeta gráfica para cualquier programa, ver el estado de la máquina y avisar de los modelos que Ollama tiene cargados sin haber pedido turno. La política de Ollama ya está escrita. Y falta algo importante, y lo contamos igual: probar de verdad, en una Steam Deck, una imagen, una voz y un texto a la vez. Eso es lo próximo. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. Hai tres versións etiquetadas, ata a cero punto tres. No código principal hai xa máis, aínda sen versión etiquetada: reservar a tarxeta gráfica para calquera programa, ver o estado da máquina e avisar dos modelos que Ollama ten cargados sen pedir quenda. A política de Ollama xa está escrita. E falta algo importante, e contámolo igual: probar de verdade, nunha Steam Deck, unha imaxe, unha voz e un texto á vez. Iso é o próximo. O último que cambiou tenso nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with the code open. There are three tagged versions, up to zero point three. The main code already has more, not yet in a tagged version: reserving the graphics card for any program, seeing the state of the machine, and warning about models that Ollama has loaded without asking for a turn. The Ollama policy is now written. And something important is missing, and we say so: really testing, on a Steam Deck, an image, a voice and a text at once. That comes next. The latest changes are in the news, further down."
     },
     {
       "seccion": "resumen",
@@ -132,9 +132,9 @@
     },
     {
       "seccion": "avance",
-      "es": "¿Y lo que viene? El diseño y las tres primeras versiones están hechas. El turno de Ollama y la coordinación de la máquina están en curso: falta la política de Ollama y su prueba en la Steam Deck, además de la lectura de los resúmenes por Evaluator. La última es la versión uno punto cero, cuando la interfaz ya no necesite cambiar.",
-      "gl": "E o que vén? O deseño e as tres primeiras versións están feitas. A quenda de Ollama e a coordinación da máquina están en curso: falta a política de Ollama e a súa proba na Steam Deck, ademais da lectura dos resumos por Evaluator. A última é a versión un punto cero, cando a interface xa non precise cambiar.",
-      "en": "And what comes next? The design and the first three versions are done. The Ollama turn and the coordination of the machine are under way: still to come are the Ollama policy and its test on the Steam Deck, plus Evaluator reading the summaries. The last is version one point zero, when the interface no longer needs to change.",
+      "es": "¿Y lo que viene? El diseño y las tres primeras versiones están hechas. El turno de Ollama y la coordinación de la máquina están en curso: la política de Ollama ya está escrita, y lo próximo es la prueba en la Steam Deck. Queda además la lectura de los resúmenes por Evaluator. La última llegará cuando la interfaz ya no necesite cambiar.",
+      "gl": "E o que vén? O deseño e as tres primeiras versións están feitas. A quenda de Ollama e a coordinación da máquina están en curso: a política de Ollama xa está escrita, e o próximo é a proba na Steam Deck. Queda ademais a lectura dos resumos por Evaluator. A última chegará cando a interface xa non precise cambiar.",
+      "en": "And what comes next? The design and the first three versions are done. The Ollama turn and the coordination of the machine are under way: the Ollama policy is now written, and next comes its test on the Steam Deck. Evaluator reading the summaries is also still to come. The last one will arrive when the interface no longer needs to change.",
       "enfoques": [
         {
           "frase": "las tres primeras versiones están hechas",
@@ -155,9 +155,9 @@
           "ver": "hito-0-5-evaluator"
         },
         {
-          "frase": "la versión uno punto cero",
-          "gl": "a versión un punto cero",
-          "en": "version one point zero",
+          "frase": "La última llegará",
+          "gl": "A última chegará",
+          "en": "The last one will arrive",
           "ver": "hito-1-0-interfaz-estable"
         }
       ]

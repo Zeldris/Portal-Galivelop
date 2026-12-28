@@ -1,11 +1,12 @@
 import { createElement, use, type ComponentType } from 'react';
 import { cargarFicha } from './data/proyectos';
-import { paginaDeSegmentos } from './rutas';
+import { paginaDeSegmentos, rutaInterna } from './rutas';
 import { leerAncla } from './utils/ancla';
 
 // Todas las páginas (la portada incluida) van en su propio chunk. Los import() viven aquí, en un mapa compartido, para que
 // el punto de entrada pueda esperarlos antes del primer render (src/main.tsx) y la página reutilice la misma carga.
 const CARGADORES = {
+  Atlas: () => import('./pages/Atlas').then((m) => m.Atlas),
   Inicio: () => import('./pages/Inicio').then((m) => m.Inicio),
   Descargas: () => import('./pages/Descargas').then((m) => m.Descargas),
   Diario: () => import('./pages/Diario').then((m) => m.Diario),
@@ -16,8 +17,6 @@ const CARGADORES = {
   Muro: () => import('./pages/Muro').then((m) => m.Muro),
   NoEncontrado: () => import('./pages/NoEncontrado').then((m) => m.NoEncontrado),
   Novedades: () => import('./pages/Novedades').then((m) => m.Novedades),
-  Producto: () => import('./pages/Producto').then((m) => m.Producto),
-  Productos: () => import('./pages/Productos').then((m) => m.Productos),
   Proponer: () => import('./pages/Proponer').then((m) => m.Proponer),
   Proyecto: () => import('./pages/Proyecto').then((m) => m.Proyecto),
   Proyectos: () => import('./pages/Proyectos').then((m) => m.Proyectos),
@@ -80,6 +79,7 @@ function perezosa<N extends NombrePagina>(nombre: N) {
 }
 
 export const Inicio = perezosa('Inicio');
+export const Atlas = perezosa('Atlas');
 export const Descargas = perezosa('Descargas');
 export const Diario = perezosa('Diario');
 export const EntradaDiario = perezosa('EntradaDiario');
@@ -89,20 +89,19 @@ export const Miembro = perezosa('Miembro');
 export const Muro = perezosa('Muro');
 export const NoEncontrado = perezosa('NoEncontrado');
 export const Novedades = perezosa('Novedades');
-export const Producto = perezosa('Producto');
-export const Productos = perezosa('Productos');
 export const Proponer = perezosa('Proponer');
 export const Proyecto = perezosa('Proyecto');
 export const Proyectos = perezosa('Proyectos');
 export const Unirse = perezosa('Unirse');
 
-/** Partes de la ruta sin la base de Vite ni el prefijo de idioma (`/gl`, `/en`). */
+/** Partes de la ruta interna (castellana) de una dirección, sin la base de Vite ni el prefijo de idioma (`/gl`, `/en`). */
 function partesDeRuta(pathname: string): string[] {
   const base = import.meta.env.BASE_URL;
   const resto = pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
   const partes = resto.split('/').filter(Boolean);
-  if (partes[0] === 'gl' || partes[0] === 'en') partes.shift();
-  return partes;
+  const [prefijo] = partes;
+  if (prefijo !== 'gl' && prefijo !== 'en') return partes;
+  return rutaInterna(prefijo, partes.slice(1).join('/')).split('/').filter(Boolean);
 }
 
 function slugDeRuta(pathname: string): string | undefined {

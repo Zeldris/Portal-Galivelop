@@ -829,3 +829,181 @@ file (format: header of scripts/questions.py). Answer by number: `questions.py a
 - Recommendation: a, cerrar: los 48 MP3 están en final-mp3
 - Answer: a
 - Answered: 2026-12-10
+
+## Q-93
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: Iconos 67, 70 y 71 de P-v6t8a8 (Client Center, Client Catcher, Shared Dealer): ¿los integro en la rama claude/productos-clientes, donde viven esas páginas, y cierro P-v6t8a8? Recomiendo: sí.
+- Answer: sí
+- Answered: 2026-12-11
+
+## Q-94
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: Repo nuevo galivelop-marketplace (vacío, sin README): ¿lo pongo a ignorar en fuentes.json con motivo «repo vacío, sin README ni plan»? Recomiendo: sí, hasta que tenga contenido.
+- Answer: revisar otra vez el repo
+- Answered: 2026-12-11
+
+## Q-95
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: galivelop-marketplace ya tiene contenido (0.1.0 beta del 2026-12-11: catálogo de instaladores de los productos, web en zeldris.github.io/galivelop-marketplace con el catálogo aún vacío). ¿Destino? a) próximamente b) ficha c) ignorar por ahora
+- Recommendation: a: tiene README, página publicada y hoja de ruta hasta la 1.0, pero aún sin etiqueta, sin productos en el catálogo y sin 3 novedades; no da para ficha
+- Answer: a
+- Answered: 2026-12-11
+
+## Q-96
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: P-37qzyb (el marketplace pide un enlace visible desde el portal, marcado beta; espera a su etiqueta 0.1.0): a) aceptar, y enlazar desde /descargas cuando exista la etiqueta y el catálogo tenga al menos un producto b) aceptar y enlazar ya, en el menú c) rechazar
+- Recommendation: a: enlazar a un catálogo vacío queda mal, y /descargas ya enseña las descargas de cada producto
+- Answer: a
+- Answered: 2026-12-11
+
+## Q-97
+- Refs:
+- Status: answered
+- Asked: 2026-12-11
+- Question: Acento de Galivelop Marketplace en próximamente y en su pedido de imágenes (filas 75-76, sin enviar): a) celeste #1a85c8 b) otro (dime cuál)
+- Recommendation: a: lo eligió el portal porque el marketplace no declara acento; no se repite y pasa el contraste, pero es vecino del azul de Share Dealer (#4391d7)
+- Answer: a
+- Answered: 2026-12-11
+
+## Q-98
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-22
+- Question: ¿Cómo se publica la página del Model Atlas: (a) página del portal a partir de atlas.json o (b) el index.html de gmod tal cual?
+- Recommendation: a: página propia del portal hecha con atlas.json (diseño del portal, es/gl/en, buscadores); b: copiar el index.html de gmod tal cual (solo es/en, sin estilo del portal)
+- Answer: a
+- Answered: 2026-12-22
+
+## Q-99
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-22
+- Question: ¿Qué dirección lleva? Queda fija en cuanto se indexe.
+- Recommendation: /proyectos/galivelop-models/atlas (y /gl, /en), enlazada desde la ficha
+- Answer: ok
+- Answered: 2026-12-22
+
+## Q-100
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-24
+- Question: ¿Subo claude/model-atlas-pagina a main tras la retro? a) Sin esperar a P-shas8r: la voz de Image Generator dirá 0.14 y su ficha 0.15 hasta que llegue. b) Esperar a que llegue el audio.
+- Recommendation: a
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-101
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-24
+- Question: La ficha de Terminal anuncia dos «siguientes»: la fase dice «más datos en el instalador» (1.7) y los hitos, la 1.5 «Ecosistema Galivelop», en curso. a) Que la fase nombre el ecosistema. b) Dar la 1.5 por hecha, si ya lo está.
+- Recommendation: a
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-102
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-24
+- Question: ¿Borro el worktree agent-a3f5fd7b24fd825d0 y su rama agent/P-qt0yf6-fichas-1.6-0.15? Sus fichas ya están integradas; solo difiere en las descargas de Terminal, que siguen en la 1.4.2. a) Sí. b) No.
+- Recommendation: a
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-103
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-24
+- Question: Retro P1: la descripción de /descargas (buscadores y vistas previas) dice «Pronto, Galivelop Marketplace…» en es/gl/en, y esta subida lo publica en beta. a) Corregirla antes de main. b) Dejarla.
+- Recommendation: a
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-104
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-24
+- Question: Retro P2: cada revisión lee el diff dos veces (gw-reviewer y el agente de /code-review). a) Que el gw-reviewer solo compruebe los hallazgos, salvo riesgo alto. b) Seguir igual.
+- Recommendation: a
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-105
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-24
+- Question: Retro P3: fijar TMPDIR en el disco (~/.cache/portal-push-tmp) en .claude/settings.local.json, porque /tmp llegó a su cuota y paró una subida. a) Sí. b) No.
+- Recommendation: a
+- Answer: con gvrun (checkWrapper) en vez de TMPDIR
+- Answered: 2026-12-24
+
+## Q-106
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-24
+- Question: Retro P4: prueba que avisa cuando un test nuevo depende del contenido publicado. a) Sí. b) No, basta con la revisión.
+- Recommendation: a
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-107
+- Refs: P-xkyb5b
+- Status: answered
+- Asked: 2026-12-24
+- Question: Retro P5: barrido de los leves de scripts/paginas-estaticas.mjs. a) Junto a las URLs traducidas, después de main. b) Aplazarlo.
+- Recommendation: a
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-108
+- Refs: urls-traducidas
+- Status: answered
+- Asked: 2026-12-24
+- Question: URLs traducidas: cambian 54 direcciones ya indexadas (18 en gallego, 36 en inglés) y el dominio propio (Q-30: sí, pero sin fecha) las volverá a cambiar todas. ¿Cuándo? a) Ahora. b) Junto con el dominio, en una sola mudanza.
+- Recommendation: a: el dominio no tiene fecha y cada semana hay más direcciones que mudar
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-109
+- Refs: urls-traducidas
+- Status: answered
+- Asked: 2026-12-24
+- Question: URLs traducidas: ¿vale la tabla de palabras de docs/tasks/urls-traducidas.md (gl: proxectos, novidades, participa/propor, privacidade, termos; en: projects, news, team, downloads, journal, get-involved/propose y /join, legal-notice, privacy, terms)? a) Sí. b) Con cambios.
+- Recommendation: a: son las palabras que ya usan el menú y los títulos
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-110
+- Refs: urls-traducidas
+- Status: answered
+- Asked: 2026-12-24
+- Question: URLs traducidas: ¿cuánto tiempo siguen funcionando las direcciones antiguas? a) Siempre. b) Un año, el mínimo que recomienda Google.
+- Recommendation: a: son páginas mínimas que genera el script y así no se rompe ningún enlace compartido
+- Answer: a
+- Answered: 2026-12-24
+
+## Q-111
+- Refs:
+- Status: answered
+- Asked: 2026-12-28
+- Question: ¿Aceptas P-88v63n (corregir «cada página tiene dos textos» en el diario, publicada antes del 2027-01-12)? a) sí b) no
+- Recommendation: a
+- Answer: a
+- Answered: 2026-12-28
+
+## Q-112
+- Refs:
+- Status: answered
+- Asked: 2026-12-28
+- Question: ¿Integro ya en una rama de contenido desde main las voces de P-shas8r y los iconos de P-fg9jnk (candidatas a recomendadas por el generador)? a) sí, con los iconos a b) elijo yo los iconos c) más tarde
+- Recommendation: a
+- Answer: a
+- Answered: 2026-12-28

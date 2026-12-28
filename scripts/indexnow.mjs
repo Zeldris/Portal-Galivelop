@@ -4,7 +4,7 @@
 //                                        publicado y escribe `urls=<JSON>` (páginas nuevas o con otro lastmod)
 //   node scripts/indexnow.mjs avisar    tras desplegar: manda la lista de $URLS (la salida del paso anterior)
 // En local, `node scripts/indexnow.mjs cambios` solo enseña la lista.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { INDEXNOW_CLAVE, SITIO } from './sitio.mjs';
 
 const lastmods = (xml) =>
@@ -18,7 +18,10 @@ if (paso === 'cambios') {
   const ahora = lastmods(readFileSync('dist/sitemap.xml', 'utf8'));
   // Una página sin lastmod no se manda: no se sabe si cambió.
   const urls = [...ahora].filter(([loc, lm]) => lm && antes.get(loc) !== lm).map(([loc]) => loc);
-  console.log(`urls=${JSON.stringify(urls)}`);
+  // Las que salen del sitemap pero dist/ aún sirve (las páginas de paso de una dirección que cambia) se avisan también,
+  // para que el buscador vea a dónde han ido. Solo la vez en que salen: después ya no están en el publicado.
+  const movidas = [...antes.keys()].filter((loc) => !ahora.has(loc) && loc.startsWith(`${SITIO}/`) && existsSync(`dist/${loc.slice(SITIO.length + 1)}index.html`));
+  console.log(`urls=${JSON.stringify([...urls, ...movidas])}`);
 } else if (paso === 'avisar') {
   const urls = JSON.parse(process.env.URLS || '[]');
   if (urls.length === 0) {

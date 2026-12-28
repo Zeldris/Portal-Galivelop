@@ -1,5 +1,5 @@
 {
-  "$comment": "galivelop-workflow v0.10.2",
+  "$comment": "galivelop-workflow v0.11.0",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/zeldris/Galivelop-workflow/main/schema/gw.schema.json",
   "title": "Galivelop-workflow project config (.claude/gw.json)",
@@ -481,6 +481,9 @@
         "prepushClashBranches",
         "reviewBeforeMainListFiles",
         "checkTailLines",
+        "checkFailNames",
+        "testLogKeep",
+        "testLogMinAge",
         "releaseCheckBranches",
         "retro",
         "redWithoutFix",
@@ -1484,10 +1487,27 @@
       "default": 40,
       "description": "Lines of the failing log that check.sh, merge-branch.sh, red-without-fix.sh, session-start.sh and pre-push show when a command fails (they showed 20, 5, 10 and 30 before E30; every one shows this many now, 40 by default); the environment variable GW_CHECK_TAIL, when set, wins for check.sh."
     },
+    "checkFailNames": {
+      "type": "string",
+      "default": "^(FAIL|ERROR): ",
+      "description": "E175: regex (grep -E) of the lines of a failed check log that name the failing tests (unittest prints `FAIL: test_x (m.C)` and `ERROR: ...`); the pre-push prints them after the checkTailLines tail, so the names are the last lines on screen. \"\" turns it off."
+    },
+    "testLogKeep": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 10,
+      "description": "E175: how many logs of failed test runs of the pre-push and related-tests.sh are kept in <git common dir>/gw/test-logs (the newest; the rest are pruned when a new one is made). A run that passes deletes its log; if that folder cannot be used they fall back to a temp file."
+    },
+    "testLogMinAge": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 10,
+      "description": "E175: minutes a log in <git common dir>/gw/test-logs must be untouched before the pruning of testLogKeep may delete it, so a push or related-tests.sh still running never loses its log to a newer one; the log the check lock names is never pruned. 0 prunes by count alone."
+    },
     "releaseCheckBranches": {
       "type": "array",
       "items": {"type": "string", "minLength": 1},
-      "default": ["version/*"],
+      "default": ["version/*", "v/*"],
       "description": "E44: shell glob patterns (* crosses /) of the branches where check.sh runs the check with GW_PUSH_PROTECTED=true, as the push to the protected branch does, so what only goes before it (version.py --release in the workflow repo) fails on the version branch first. A detached HEAD matches nothing; [] keeps every branch at false."
     },
     "retro": {
@@ -1511,10 +1531,11 @@
       "properties": {
         "compileRegex": {"type": "string", "minLength": 1, "default": "SyntaxError|IndentationError|ModuleNotFoundError|ImportError|ERROR collecting|error: could not compile|error\\[E[0-9]+\\]|error TS[0-9]+|Cannot find module|cannot find symbol|undefined reference|build failed|Failed to compile"},
         "testRegex": {"type": "string", "minLength": 1, "default": "^[+@ [:space:]-]*(async[[:space:]]+)?(def|fn|func|function)[[:space:]]+_?[Tt]est|^[+@ [:space:]-]*(it|test|describe)[[:space:]]*\\(|#\\[test\\]|@Test|unittest\\.TestCase|^[+@ [:space:]-]*test_[A-Za-z0-9_]*[[:space:]]*\\(\\)"},
-        "testPathRegex": {"type": "string", "minLength": 1, "default": "(^|/)(tests?|__tests__|specs?)/|(^|/)test_[^/]*$|_tests?\\.[A-Za-z0-9]+$|\\.(test|spec)\\.[A-Za-z0-9]+$|(^|/)[^/]*Tests?\\.(java|kt|cs|swift)$"}
+        "testPathRegex": {"type": "string", "minLength": 1, "default": "(^|/)(tests?|__tests__|specs?)/|(^|/)test_[^/]*$|_tests?\\.[A-Za-z0-9]+$|\\.(test|spec)\\.[A-Za-z0-9]+$|(^|/)[^/]*Tests?\\.(java|kt|cs|swift)$"},
+        "inlineTestNote": {"type": "string", "default": "If the test is inline in the fix file (a #[cfg(test)] module, a doctest), commit the test first, then remove the fix by hand (the line, not the file) and run the test command yourself."}
       },
-      "default": {"compileRegex": "SyntaxError|IndentationError|ModuleNotFoundError|ImportError|ERROR collecting|error: could not compile|error\\[E[0-9]+\\]|error TS[0-9]+|Cannot find module|cannot find symbol|undefined reference|build failed|Failed to compile", "testRegex": "^[+@ [:space:]-]*(async[[:space:]]+)?(def|fn|func|function)[[:space:]]+_?[Tt]est|^[+@ [:space:]-]*(it|test|describe)[[:space:]]*\\(|#\\[test\\]|@Test|unittest\\.TestCase|^[+@ [:space:]-]*test_[A-Za-z0-9_]*[[:space:]]*\\(\\)", "testPathRegex": "(^|/)(tests?|__tests__|specs?)/|(^|/)test_[^/]*$|_tests?\\.[A-Za-z0-9]+$|\\.(test|spec)\\.[A-Za-z0-9]+$|(^|/)[^/]*Tests?\\.(java|kt|cs|swift)$"},
-      "description": "red-without-fix.sh, regexes for grep -E (POSIX classes allowed): compileRegex is what a load/compile red prints (--compile-re on the command line wins); testPathRegex matches the path of a test file (a fix file whose path matches is refused, exit 2, without reading it); testRegex finds anchored test markers in the other fix files (a match refuses the file, exit 2). An invalid regex makes the script exit 2."
+      "default": {"compileRegex": "SyntaxError|IndentationError|ModuleNotFoundError|ImportError|ERROR collecting|error: could not compile|error\\[E[0-9]+\\]|error TS[0-9]+|Cannot find module|cannot find symbol|undefined reference|build failed|Failed to compile", "testRegex": "^[+@ [:space:]-]*(async[[:space:]]+)?(def|fn|func|function)[[:space:]]+_?[Tt]est|^[+@ [:space:]-]*(it|test|describe)[[:space:]]*\\(|#\\[test\\]|@Test|unittest\\.TestCase|^[+@ [:space:]-]*test_[A-Za-z0-9_]*[[:space:]]*\\(\\)", "testPathRegex": "(^|/)(tests?|__tests__|specs?)/|(^|/)test_[^/]*$|_tests?\\.[A-Za-z0-9]+$|\\.(test|spec)\\.[A-Za-z0-9]+$|(^|/)[^/]*Tests?\\.(java|kt|cs|swift)$", "inlineTestNote": "If the test is inline in the fix file (a #[cfg(test)] module, a doctest), commit the test first, then remove the fix by hand (the line, not the file) and run the test command yourself."},
+      "description": "red-without-fix.sh, regexes for grep -E (POSIX classes allowed): compileRegex is what a load/compile red prints (--compile-re on the command line wins); testPathRegex matches the path of a test file (a fix file whose path matches is refused, exit 2, without reading it); testRegex finds anchored test markers in the other fix files (a match refuses the file, exit 2). An invalid regex makes the script exit 2. inlineTestNote (E175) is the note printed when a fix file is refused because test code is inline in it (\"\" = no note)."
     },
     "branchPrefixes": {
       "type": "object",

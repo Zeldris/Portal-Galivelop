@@ -53,8 +53,8 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 
 - git fetch origin --tags. Versión publicada = la etiqueta vX.Y.Z más alta. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md (git show vX.Y.Z:CHANGELOG.md) y actualiza la versión donde la ficha la nombre (fase, descripcion, intro del apartado «catalogo», hitos) y, si ninguna novedad la cuenta ya, añade una con lo que gana quien usa el atlas.
 - Commits para NOVEDADES: los de la rama por defecto (origin/HEAD) y la cabecera de su bitácora, docs/handoff.md (filas «Fase / tarea» y «Siguiente paso»), para "fase". HITOS: uno por versión de docs/roadmap.md («0.0» a «0.4»; "version" es ese número); una versión es «hecho» cuando todas sus tareas lo están, «curso» si alguna lo está y «pendiente» si ninguna (también las que esperan a otro repo). Las novedades, en lenguaje de quien usará el catálogo (modelo, variante, máquina, encaje, medida, recomendación), sin identificadores internos (H2, D-9, S1…), sin nombres de paquetes de otros repos (gart, gimg, gvoice, gvc) ni jerga de flujo (PR, CI, tests).
-- CIFRAS: «modelos en el catálogo» = git ls-tree --name-only origin/HEAD catalog/models/ | wc -l; «máquinas de referencia», lo mismo con catalog/machines/; «fases hechas» es «<hitos en hecho> / <hitos>», en el mismo cambio que los hitos. Si cambian los modelos o las máquinas, corrige también donde la ficha y el guion dicen el número con letra (descripcion, hito 0.1, apartado «catalogo», novedades no).
-- Lo que aún no existe (el encaje, la recomendación, la exportación, la línea de órdenes, las medidas) se cuenta como «en camino» hasta que su versión esté publicada; entonces se reescriben su característica, su paso y su trozo de guion. La página del atlas hecha a partir del catálogo (versión 0.3 del repo) pide código del portal: no se hace aquí.
+- CIFRAS: «modelos en el catálogo» y «máquinas de referencia» son los elementos de `models` y de `machines` en `src/data/model-atlas.json`, no lo que haya en origin/HEAD (`src/data/atlas.test.ts` exige que coincidan); «fases hechas» es «<hitos en hecho> / <hitos>», en el mismo cambio que los hitos. Si cambian los modelos o las máquinas, corrige también donde la ficha y el guion dicen el número con letra (descripcion, hito 0.1, apartado «catalogo», novedades no).
+- Lo que aún no existe (el encaje, la recomendación, la exportación, la línea de órdenes, las medidas) se cuenta como «en camino» hasta que su versión esté publicada; entonces se reescriben su característica, su paso y su trozo de guion. La página del atlas (`/proyectos/galivelop-models/atlas`) ya existe: con etiqueta nueva, en el mismo cambio que la versión de la ficha, regenera `src/data/model-atlas.json` con `gmod page` (órdenes en docs/desarrollo.md, «Catálogo de Model Atlas»). `src/data/atlas.test.ts` exige que los dos digan lo mismo; si no se puede regenerar, o llega un identificador sin nombre en `src/data/atlas.ts` (código), la ficha se queda en la versión anterior y se avisa.
 - Galivelop Evaluator se puede nombrar (tiene página de producto), sin enlazar ni contar su código; galivelop-developer no se nombra. El repo es público: su enlace está en `enlaces`.
 - Sin imágenes nuevas salvo que el usuario las pida.
 
@@ -87,17 +87,33 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 
 ## GALIVELOP-ARTIFACTS (galivelop-artifacts.json; repo Zeldris/galivelop-artifacts)
 
-- Lee en su rama por defecto (origin/HEAD) la «Escalera de hitos» (§7) de docs/records/ddd-galivelop-artifacts.md, gart-H1 a H12 (12); hechas = hitos fusionados en main (hoy H1, H2 y H9), y las filas «Fase / tarea» y «Siguiente paso» de docs/handoff.md. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md.
+- Lee en su rama por defecto (origin/HEAD) la «Escalera de hitos» (§7) de docs/records/ddd-galivelop-artifacts.md, gart-H1 a H15 (15); hechas = hitos fusionados en main, y las filas «Fase / tarea» y «Siguiente paso» de docs/handoff.md. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md.
 - Actualiza "fase", hitos y «fases hechas» en el mismo cambio, y una novedad si ninguna cuenta ya lo nuevo.
 - Sin imágenes nuevas salvo que el usuario las pida.
 
-## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-forge, Zeldris/galivelop-watch y Zeldris/galivelop-ade; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
+## GALIVELOP-SHARED-DEALER (galivelop-shared-dealer.json; repo Zeldris/galivelop-shared-dealer)
+
+- git fetch origin --tags. Versión publicada = la etiqueta vX.Y.Z más alta. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md (git show vX.Y.Z:CHANGELOG.md) y actualiza la versión donde la ficha la nombre (fase, enlaces, "descargas" con su SHA256SUMS) y añade una novedad si ninguna la cuenta ya.
+- HITOS: uno por versión de docs/design/roadmap-1.0.md, 0.1 a 0.9 y 1.0 (10); hecho = publicada. «fases hechas» es «<hitos en hecho> / <hitos>», en el mismo cambio que "fase" y los hitos.
+- El nombre visible es «Galivelop Share Dealer» (el repo es shared-dealer); la orden es `gvsd`. Lo que falta por probar de verdad se dice.
+- Sin imágenes nuevas salvo que el usuario las pida.
+
+## GALIVELOP-MARKETPLACE (galivelop-marketplace.json; repo Zeldris/galivelop-marketplace)
+
+- git fetch origin --tags. Versión publicada = la etiqueta vX.Y.Z más alta. Con etiqueta nueva, lee SOLO su entrada de CHANGELOG.md y actualiza la versión donde la ficha la nombre; añade una novedad si ninguna la cuenta ya.
+- HITOS: las versiones de docs/roadmap.md, 0.1, 0.2, 0.3, 0.4, 0.5, 0.9 y 1.0 (7); hecho = fusionada en main. «fases hechas», en el mismo cambio que "fase" y los hitos.
+- El número de productos de "cifras" es el de su catálogo publicado. El cliente (`gvmarket`) no tiene descarga hasta que publique ejecutable: entonces, "descargas".
+- Sin imágenes nuevas salvo que el usuario las pida.
+
+## PRÓXIMAMENTE (src/data/proximamente.json; repos Zeldris/galivelop-forge, Zeldris/galivelop-watch, Zeldris/galivelop-ade, Zeldris/galivelop-music-generator y Zeldris/galivelop-video-generator; el slug de la entrada es el nombre de su repo; Zeldris/galivelop-developer es un producto privado, ADR 0005, y se ignora: se mantiene a mano)
 
 - Son los proyectos sin ficha que salen atenuados al final del inicio. De cada uno lee SOLO, en su rama por defecto (origin/HEAD), la tabla de fases de docs/plan.md y las filas «Fase / tarea» y «Siguiente paso» de su bitácora, docs/handoff.md o docs/traspaso.md (git show origin/HEAD:<ruta>). Actualiza "fases" (hechas = fases cerradas en main; total = fases del plan) y "siguiente" (el paso que viene, en pocas palabras, sin identificadores internos, en es/gl/en). No toques nombre, lema, icono ni acento, y no escribas novedades: no tienen ficha.
-- Dónde está la tabla de cada uno (el informe la trae en «roadmap» si `fuentes.json` la declara) y cómo se cuentan sus fases; la bitácora de los tres nuevos es docs/handoff.md:
+- Dónde está la tabla de cada uno (el informe la trae en «roadmap» si `fuentes.json` la declara) y cómo se cuentan sus fases; la bitácora de todos es docs/handoff.md:
   · galivelop-forge: la tabla «Versión | Hito | … | Estado» de docs/roadmap.md, de 0.0.1 a 1.0.0 (8); hechas = filas con «hecho». Sus etiquetas pueden ser de prelanzamiento (v0.1.0-pre.1): no cierran una fase.
-  · galivelop-watch: la tabla de hitos (§7) de docs/ddd.md, gvwatch-H1 a H7 (7); hechas = hitos fusionados en main (hoy ninguno, solo diseño).
-  · galivelop-ade: las versiones de docs/roadmap.md, 0.0 a 0.5 (6); hecha = fusionada en main (la 0.0, diseño y spike, está cerrada en su rama p0-close y espera su PR a main). Repo privado: no se enlaza.
+  · galivelop-watch: la tabla de hitos (§7) de docs/ddd.md, gvwatch-H1 a H7 (7); hechas = hitos fusionados en main (hoy H1).
+  · galivelop-ade: las versiones de docs/roadmap.md, 0.0 a 0.5 (6); hecha = fusionada en main (la 0.0, diseño y spike, está hecha). Repo público.
+  · galivelop-music-generator: las versiones de docs/roadmap.md, de 0.0.0 a 0.13.0 y 1.0.0 (15); hecha = cerrada y fusionada en main (hoy 0.0.0 y 0.1.0). Repo público; acento provisional.
+  · galivelop-video-generator: las versiones de docs/roadmap.md, de 0.0.0 a 0.7.0 y 1.0.0 (9); hecha = fusionada en main (hoy la 0.0.0). El roadmap aún no está en main: se lee en origin/v/0.1.0 (`git show origin/v/0.1.0:docs/roadmap.md`) hasta que se fusione; entonces, declara `roadmap` en `fuentes.json`. Repo público; acento provisional.
 - Si un repo tiene ya ficha en src/data/proyectos/, quita su entrada de proximamente.json. Un proyecto nuevo no se añade aquí: lo añade a mano una sesión de trabajo.
 
 ## Proyecto nuevo: lo que necesita
@@ -105,8 +121,20 @@ Difusión y muro (solo si existe src/data/muro.ts en la rama; si no, sáltalo). 
 Lista por destino, la misma que en `SKILL.md` («Lo que necesita cada destino»). Imágenes: filas de la sección de proyectos nuevos de `docs/marca.md` (la H en 2026-11-27) y pedido en `docs/records/pedido-generador-<fecha>.md`; voz: `docs/records/pedido-voces-<fecha>.md`. Un pedido nace sin «entregado»: se anota en `marca.md` cuando llegue.
 
 - **ficha**: `src/data/proyectos/<slug>.json` (es, gl, en), `acento` con contraste 4,5:1 (`estiloAcento`), portada, `-mini`, OG e icono, guion de lectura, `fuentes.json`, esta sección, enlace al código si el repo es público, README e inicio si lo enumeran.
-- **proximamente**: entrada en `proximamente.json` con acento, `iconoPropio`, `imagen` (`proxima.webp` 720×405), `fases` y `siguiente`.
+- **proximamente**: entrada en `proximamente.json` con acento, `iconoPropio`, `fases` y `siguiente`. Sin imagen: la tarjeta no la pinta, no se pide.
 - **ignorar**: `fuentes.json` con su motivo.
+
+## Vídeos y sonidos (campos `videos` y `sonidos` de una ficha)
+
+El informe lista en «vídeos y audios que no están en el portal» las piezas de los repos con `medios` en `fuentes.json`: las que ninguna ficha ni `src/data/canal.ts` cita en `origen` (`<repo>:<carpeta>`). Lo que un repo deja fuera de git (la presentación del canal, «It drew a coin») no sale: se pregunta a la persona. Una pieza entra solo si se cumple todo:
+
+- **La persona la aprobó** (su hoja, `docs/questions.md` o `docs/records/escuchas.jsonl` de su repo lo dicen, con la pregunta o la fecha). «Sin publicar» o «propuesta» no es un sí.
+- **No está descartada.** La persona descartó el 2026-12-26, por viejas, «demo de barras» (`galivelop-terminal/2026-12-22/02-demo-barras`) y el vídeo comercial de Workflow (`galivelop-workflow/2026-12-22/01-video-comercial`), de `galivelop-video-generator`: no se vuelven a proponer.
+- **Su fecha ha llegado**: si acompaña a una publicación programada, o la adelanta, espera a ese día. Hoy esperan los dibujos del icono de Reputación (2027-01-04), «It drew a coin» (2027-01-12) y, por «Grito mi nombre» (2027-01-14), los gritos de los orcos y la pieza de música P-ghffwg.
+- **Lleva su crédito** en `creditos`, tal como lo pide la licencia de cada muestra, y no enseña a clientes ni nada privado.
+- **Cabe**: vídeo de 60 s y 10 MB como mucho (H.264, AAC, `faststart`), audio MP3 de 3 MB; lo mayor va a YouTube y aquí su portada con enlace. Nunca el reproductor incrustado (política de privacidad).
+
+Los archivos .mp4 y .mp3 **no son contenido** para `.claude/gw.json`: van con revisión. En semanal solo se listan en «Para la próxima publicación».
 
 ## Escaparate (todas las fichas y próximamente)
 
@@ -123,5 +151,7 @@ Lee solo lo necesario para decidir (la línea que lo nombra, la imagen que podr�
 Cada página con guion (inicio.json para /, <slug>.json para cada ficha) tiene un texto para el oído que la voz lectora-es lee por trozos; su audio está en public/audio/<idioma>/<página>/<nn>-<seccion>.mp3 y lo graba la persona aparte. Formato y reglas de escritura: «Guiones de lectura» de docs/desarrollo.md (léelo antes de tocar uno). Cuando cambies una ficha, o lo que cuenta el inicio (proyectos con ficha, próximamente), lee el guion de esa página y comprueba que cada trozo sigue siendo verdad: una fase, un hito, una cifra del mundo, un proyecto que entra o sale, una característica que ya no es así. Las novedades de la semana no cuentan: el guion no las narra. Si un trozo ya no es verdad, reescribe solo ese trozo en castellano ("es"), gallego ("gl") e inglés ("en"), con las mismas reglas (frases cortas, sin siglas ni símbolos, números con letra, el tono del resto del guion; en gallego, sin «¿» ni «¡» iniciales), y pon "narra" a la fecha de la ficha ("actualizado"; en el inicio, hoy); si un nombre nuevo se pronuncia raro, añádelo a "notas". Revisa también los "enfoques" de ese guion: cada frase (es, gl y en) tiene que seguir en el texto de su trozo, y "ver" tiene que apuntar al mismo elemento que antes (los de hitos y características salen de su nombre en castellano, "hito-<versión>-<nombre>" y "caracteristica-<título>": si renombras uno, cambia también su "ver"; el test avisa si no existe). No toques los trozos que siguen siendo verdad, ni el orden, ni "seccion", ni los .mp3. Cada trozo reescrito necesita audio nuevo: apúntalo en «Para la próxima publicación» de docs/handoff.md como «audio pendiente: <página>/<nn>-<seccion>» y dilo en la respuesta. Una página nueva o una sección nueva de la página no se añade aquí: la añade una sesión de trabajo.
 
 ## Reglas para todas las fichas
+
+ESTADO (la persona, 2026-12-22): lo decide la versión. Al cerrar un hito 1.0 o posterior, `estado` pasa a `publicado` («Estable», verde) y la `fase` empieza por «Estable · vX.Y.Z · …» (gl «Estable», en «Stable»); de la 0.0 a la 0.x, `desarrollo`. Lo exige `src/data/estado.test.ts`. El guion (`vistazo`) tampoco dice «en desarrollo» de una versión estable: eso no lo comprueba ninguna prueba, se mira a mano.
 
 SOLO cambias los .json de src/data/, public/ (solo imágenes webp, png, jpg, svg o ico; los .mp3 de public/audio/, nunca) y docs/; si hiciera falta tocar cualquier otra ruta (los .ts de src/data/ o cualquier otro de src/, .claude/, .githooks/, scripts, package.json…), no la toques ni publiques ese cambio: apúntalo en «Para la próxima publicación» de docs/handoff.md y dilo en la respuesta (el pre-push rechaza en main el código sin revisar). "valor" siempre es texto igual en los 3 idiomas (nunca un objeto); todo texto visible, pies de foto incluidos, en castellano, gallego e inglés; nunca enlaces a código ni identificadores internos (QA-27, P164, CR-69, F24…); no cambies "orden" (el último añadido sale primero).

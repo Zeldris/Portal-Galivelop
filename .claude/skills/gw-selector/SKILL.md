@@ -4,13 +4,16 @@ description: Pick the skill and models for the task that is starting. Use at the
 license: MIT
 compatibility: Claude Code or any Agent Skills agent; reads keys of .claude/gw.json through config.py when present
 metadata:
-  version: "0.10.2"
+  version: "0.11.0"
   source: "Galivelop workshop; generalised from the Tarkor, installer and portal selectors"
 ---
 
 # Selector
 
 If `.claude/gw/gw-selector.md` exists in the project, read it first: it holds what is specific to the project.
+
+The `PreToolUse:Agent` hook also tells you to read the project's `.claude/gw/<skill>.md` notes (`gw-selector.md`,
+`gw-orchestrate-dealer.md`) before an Agent call: read them in this first step, before launching any subagent.
 
 Classify the task with the table, then act on its row. Reply in the project's docs language (`languages.docs.primary` in `.claude/gw.json`).
 
@@ -108,7 +111,18 @@ do the case without it and say so.
 - Decisions reached in a design session go to the project's plan or log (`log` in the config); glossary terms to
   `GLOSSARY.md`; decisions hard to reverse to `docs/adr/`.
 
+## Before the protected branch
+
+In this order; each step ends on what it checks:
+1. `python3 .claude/gw/scripts/merge-main.py` ends with the merge done and the ledger committed.
+2. Phase 1: `/code-review` of the diff since the last `Findings:` commit (`review-scope.py --trivial` exits 0: review it in the session).
+3. Phase 2: `python3 <gw-opt-tokens>/scripts/measure.py --since <merge-base with origin/main>`, then `/retro`; the retro is written with its `**Status:**` pending until the user decides.
+4. Workflow repo only: the harvest record of the version exists and `docs/records/` holds the retro.
+5. Close the version (next section; workflow repo only), then the check green on the merge, then `bash .claude/gw/scripts/reviewed.sh`.
+
 ## Closing a version
+
+Workflow repo only.
 
 In this order, committing before the last step (`version.py --release` reads `HEAD`, not the tree):
 1. `python3 scripts/version.py X.Y.Z`, then `python3 scripts/apply.py .` and the CHANGELOG entry.

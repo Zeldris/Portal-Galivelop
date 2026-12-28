@@ -59,6 +59,8 @@ Se elige por lo que diga la persona o el prompt; sin indicación, **informe**.
      ya no sean verdad se reescriben en los tres idiomas, sus `enfoques` se revisan y su audio queda pendiente («Guiones de lectura» de [`proyectos.md`](proyectos.md)).
    - `enlace`: un repo que pasó a público sin enlace en la ficha (ADR 0003) se enlaza (`enlaces`, tipo `otro`); uno
      privado enlazado, se desenlaza. Es contenido.
+   - **Vídeos y sonidos** (la lista «vídeos y audios que no están en el portal» del informe): cuáles pueden entrar en la
+     galería de su ficha, con las condiciones de «Vídeos y sonidos» de [`proyectos.md`](proyectos.md). En semanal solo se apuntan.
    - `descargas`: de cada ficha con `descargas` (o repo con instaladores), `gh release view -R Zeldris/<repo> --json tagName,assets`
      da la última release; si es posterior, se actualizan `version`, `sumas` y las `url` de `archivos` (enlace fijo a
      `releases/download/v<version>/…`, nunca `latest`) y el hito `hecho` que la acompaña. Solo releases no preliminares con etiqueta `vX.Y.Z`; `descargas` se actualiza solo si el hito de ese mayor.menor ya está `hecho` en la ficha (si no, se deja y se apunta en el informe); solo archivos de los formatos de `FORMATOS` en `src/data/descargas.ts` (los demás se saltan y se apuntan); `sumas` apunta al `SHA256SUMS` de la misma release. Formato en «Descargas» de `docs/desarrollo.md`. Es contenido.
@@ -76,8 +78,8 @@ Se elige por lo que diga la persona o el prompt; sin indicación, **informe**.
      `guion.json`, como `pendiente-models/`) y la de «pasa a ficha» lleva además sus pedidos (5b); se publica cuando
      llegan portada, `-mini` y OG y la persona lo confirma. Una ficha adelantada se relee en cada pasada. En semanal,
      solo se apunta el veredicto en «Para la próxima publicación».
-   - **Faltas de lo existente**: de cada ficha y cada «próximamente», comprueba qué piezas de la lista le faltan (imagen
-     de tarjeta ausente, icono propio, guion sin audio, acento sin confirmar o sin contraste, enlace al código) y
+   - **Faltas de lo existente**: de cada ficha y cada «próximamente», comprueba qué piezas de la lista le faltan (icono
+     propio, guion sin audio, acento sin confirmar o sin contraste, enlace al código) y
      lístalas en «Pedidos pendientes».
    - lo que pediría tocar código del portal (un campo o una sección nueva, un `.ts`, un componente): no se hace aquí.
    - Para cambiar un campo entero de una ficha (hitos, fase, cifras, novedades…), `python3
@@ -126,7 +128,7 @@ Para no dejar nada sin pedir (detalle de cada punto en [`proyectos.md`](proyecto
 - **ficha**: JSON en es/gl/en; `acento` con contraste 4,5:1; portada, `-mini`, OG e icono (filas de `docs/marca.md`);
   guion de lectura y su pedido de voz; entrada en `fuentes.json` y sección en `proyectos.md`; enlace al código si el
   repo es público; apartado en README e inicio si lo enumeran; páginas estáticas y sitemap (`npm run build`).
-- **próximamente**: entrada con acento, icono propio, imagen de tarjeta (`proxima.webp`), `fases` y `siguiente`.
+- **próximamente**: entrada con acento, icono propio, `fases` y `siguiente`. Sin imagen: la tarjeta no la pinta, no se pide.
 - **ignorar**: motivo en `fuentes.json`.
 
 ## Fuera de las fichas
@@ -141,8 +143,8 @@ El portal enseña más que las fichas; lo que sigue también se revisa (informe 
 - **Diario** (`src/data/diario/`). Cada entrada con `proyecto` se relee contra su ficha: cifras, fases, qué existe
   ya. Una versión publicada o un hito cerrado de un proyecto es motivo para **proponer** (no escribir) una entrada
   nueva. El diario es código con revisión: ni semanal ni este flujo lo editan; se apunta en «Para la próxima publicación».
-- **Guiones de otras páginas** (`productos`, `equipo`, `novedades`, `proponer`, `unirse`, además del inicio y las
-  fichas): si cambia lo que cuentan (un producto, un miembro, un proyecto que entra o sale), se revisan igual.
+- **Guiones de otras páginas** (`equipo`, `novedades`, `proponer`, `unirse`, además del inicio y las
+  fichas): si cambia lo que cuentan (un miembro, un proyecto que entra o sale), se revisan igual.
 - **Productos privados, equipo y legal** se mantienen a mano: se leen para avisar de lo que ya no sea verdad, no se editan.
 - **Etiquetas:** `"etiquetas": true` en `fuentes.json` para todo repo cuya ficha nombre una versión (hoy solo el
   flujo; el generador de imágenes, con la 0.6.0 publicada, también debería).

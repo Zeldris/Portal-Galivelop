@@ -1,13 +1,13 @@
 {
   "pagina": "/proyectos/galivelop-image-generator",
   "audio": ["es", "gl", "en"],
-  "duracion": { "es": 231, "gl": 245, "en": 236 },
+  "duracion": { "es": 251, "gl": 264, "en": 257 },
   "secciones": 8,
-  "narra": "2026-12-08",
+  "narra": "2026-12-23",
   "notas": [
     "Pronunciación: «Galivelop» como ga-li-ve-LOP; «IG» letra a letra, «i-ge»; «Steam Deck» a la inglesa (estim dek); «FLUX» a la inglesa (flacs); «Vulkan» a la inglesa (vál-kan); «World-Maker-Fantasy» a la inglesa (uérld méiker fántasi); «Python» a la inglesa (páizon); «MIT» no se lee: se dice «licencia abierta».",
     "«narra» es el «actualizado» de la ficha. El trozo «vistazo» cuenta la versión y lo que falta, no la última novedad (cambia cada semana); las novedades se invitan a leer, no se narran.",
-    "Envejece con cada versión (hoy la cero punto nueve publicada, con la nota y el descarte; lo siguiente, el taller con los recursos y la entrega, la cero punto diez) y con lo que falta comprobar a mano. Sin número de tests ni de rondas."
+    "Envejece con cada versión (hoy la cero punto quince publicada; lo siguiente, el instalador con ventanas) y con lo que falta comprobar a mano. Sin número de tests ni de rondas."
   ],
   "trozos": [
     {
@@ -18,15 +18,15 @@
     },
     {
       "seccion": "vistazo",
-      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto nueve, con la nota y el descarte: cada intento recibe una nota, y los peores se pueden apartar y recuperar después. Lo siguiente es el taller, con los recursos y la entrega, la versión cero punto diez. Y faltan cosas importantes, y lo contamos igual: comprobar a mano en la Steam Deck el recorrido completo de la interfaz, y probar el servicio con el juego World-Maker-Fantasy. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
-      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto nove, coa nota e o descarte: cada intento recibe unha nota, e os peores pódense apartar e recuperar despois. O seguinte é o obradoiro, cos recursos e a entrega, a versión cero punto dez. E faltan cousas importantes, e contámolo igual: comprobar a man na Steam Deck o percorrido completo da interface, e probar o servizo co xogo World-Maker-Fantasy. O último que cambiou tenolo nas novidades, máis abaixo.",
-      "en": "Where does it stand? It is in development, with open code. The latest published version is zero point nine, with score and discard: each attempt gets a score, and the worst ones can be set aside and brought back later. Next comes the workshop, with assets and delivery, version zero point ten. Important things are still missing, and we tell you anyway: checking by hand on the Steam Deck the full path through the interface, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's new section, further down."
+      "es": "¿En qué punto está? Está en desarrollo, con el código abierto. La última versión publicada es la cero punto quince: la orden para la terminal cambia de nombre, y el antiguo sigue funcionando por ahora. Antes llegaron que las demás aplicaciones del taller puedan preguntarle si está en marcha y en qué trabaja, instalar la aplicación sin clonar el repositorio y compartir la tarjeta gráfica por turnos. Lo siguiente es un instalador gráfico. Y faltan cosas importantes, y lo contamos igual: probar a mano el recorrido completo de la interfaz y la bandeja, y probar el servicio con el juego World-Maker-Fantasy. Lo último que ha cambiado lo tienes en las novedades, más abajo.",
+      "gl": "En que punto está? Está en desenvolvemento, co código aberto. A última versión publicada é a cero punto quince: a orde para o terminal cambia de nome, e o antigo segue a funcionar por agora. Antes chegaron que as demais aplicacións do obradoiro poidan preguntarlle se está en marcha e en que traballa, instalar a aplicación sen clonar o repositorio e compartir a tarxeta gráfica por quendas. O seguinte é un instalador gráfico. E faltan cousas importantes, e contámolo igual: probar á man o percorrido completo da interface e a bandexa, e probar o servizo co xogo World-Maker-Fantasy. O último que cambiou telo nas novidades, máis abaixo.",
+      "en": "Where does it stand? It is in development, with open code. The latest published version is zero point fifteen: the command for the terminal gets a new name, and the old one still works for now. Before that, the workshop's other applications became able to ask it whether it is running and what it is working on, and it became possible to install the application without cloning the repository and to share the graphics card in turns. Next comes a graphical installer. Important things are still missing, and we tell you anyway: trying by hand the full path through the interface and the tray, and testing the service with the game World-Maker-Fantasy. What changed most recently is in the What's new section, further down."
     },
     {
       "seccion": "resumen",
-      "es": "Cada proyecto del taller necesita imágenes de marca: fondos para redes, piezas por formato, avatares. No queremos que esas imágenes ni sus pedidos salgan del equipo. Tampoco repetir en cada repositorio el mismo montaje de modelos, colas y carpetas. El servicio recibe un pedido, genera varios intentos y te deja marcar uno como elegido. Lo entrega como imagen, junto a un manifiesto que dice con qué modelo y qué parámetros se hizo, para poder reproducirla. Se usa desde la línea de órdenes, desde una interfaz local o desde una pequeña interfaz en el navegador, con tres pantallas. Se trabaja así. Registras un proyecto y haces un pedido. El servicio genera los intentos. Eliges uno, y puedes deshacerlo. Y se entrega. Además, las imágenes e iconos de esta misma web salen de este generador: portadas, iconos, ilustraciones y más.",
-      "gl": "Cada proxecto do obradoiro necesita imaxes de marca: fondos para redes, pezas por formato, avatares. Non queremos que esas imaxes nin os seus pedidos saian do equipo. Tampouco repetir en cada repositorio a mesma montaxe de modelos, colas e cartafoles. O servizo recibe un pedido, xera varios intentos e déixache marcar un como elixido. Entrégao como imaxe, xunto cun manifesto que di con que modelo e que parámetros se fixo, para poder reproducila. Úsase desde a liña de ordes, desde unha interface local ou desde unha pequena interface no navegador, con tres pantallas. Tráballase así. Rexistras un proxecto e fas un pedido. O servizo xera os intentos. Elixes un, e podes desfacelo. E entrégase. Ademais, as imaxes e iconas desta mesma web saen deste xerador: portadas, iconas, ilustracións e máis.",
-      "en": "Every workshop project needs brand images: backgrounds for social networks, pieces for each format, avatars. We do not want those images or their requests to leave the computer. Nor do we want to repeat the same setup of models, queues and folders in every repository. The service receives a request, generates several attempts and lets you mark one as chosen. It delivers it as an image, together with a manifest that says which model and which parameters were used, so it can be reproduced. You use it from the command line, from a local interface, or from a small interface in the browser, with three screens. This is how it works. You register a project and make a request. The service generates the attempts. You choose one, and you can undo it. And it gets delivered. On top of that, the images and icons on this very website come from this generator: covers, icons, illustrations and more.",
+      "es": "Cada proyecto del taller necesita imágenes de marca: fondos para redes, piezas por formato, avatares. No queremos que esas imágenes ni sus pedidos salgan del equipo. Tampoco repetir en cada repositorio el mismo montaje de modelos, colas y carpetas. El servicio recibe un pedido, genera varios intentos y te deja marcar uno como elegido. Lo entrega como imagen, junto a un manifiesto que dice con qué modelo y qué parámetros se hizo, para poder reproducirla. Se usa desde la línea de órdenes, desde una interfaz local o desde una pequeña interfaz en el navegador, con varias pantallas. Se trabaja así. Registras un proyecto y haces un pedido. El servicio genera los intentos. Eliges uno, y puedes deshacerlo. Y se entrega. Además, las imágenes e iconos de esta misma web salen de este generador: portadas, iconos, ilustraciones y más.",
+      "gl": "Cada proxecto do obradoiro necesita imaxes de marca: fondos para redes, pezas por formato, avatares. Non queremos que esas imaxes nin os seus pedidos saian do equipo. Tampouco repetir en cada repositorio a mesma montaxe de modelos, colas e cartafoles. O servizo recibe un pedido, xera varios intentos e déixache marcar un como elixido. Entrégao como imaxe, xunto cun manifesto que di con que modelo e que parámetros se fixo, para poder reproducila. Úsase desde a liña de ordes, desde unha interface local ou desde unha pequena interface no navegador, con varias pantallas. Tráballase así. Rexistras un proxecto e fas un pedido. O servizo xera os intentos. Elixes un, e podes desfacelo. E entrégase. Ademais, as imaxes e iconas desta mesma web saen deste xerador: portadas, iconas, ilustracións e máis.",
+      "en": "Every workshop project needs brand images: backgrounds for social networks, pieces for each format, avatars. We do not want those images or their requests to leave the computer. Nor do we want to repeat the same setup of models, queues and folders in every repository. The service receives a request, generates several attempts and lets you mark one as chosen. It delivers it as an image, together with a manifest that says which model and which parameters were used, so it can be reproduced. You use it from the command line, from a local interface, or from a small interface in the browser, with several screens. This is how it works. You register a project and make a request. The service generates the attempts. You choose one, and you can undo it. And it gets delivered. On top of that, the images and icons on this very website come from this generator: covers, icons, illustrations and more.",
       "enfoques": [
         {
           "frase": "No queremos que esas imágenes",
@@ -64,7 +64,12 @@
           "en": "The service generates the attempts",
           "ver": "paso-2"
         },
-        { "frase": "Eliges uno", "gl": "Elixes un", "en": "You choose one", "ver": "paso-3" },
+        {
+          "frase": "Eliges uno",
+          "gl": "Elixes un",
+          "en": "You choose one",
+          "ver": "paso-3"
+        },
         {
           "frase": "Y se entrega",
           "gl": "E entrégase",
@@ -157,9 +162,9 @@
     },
     {
       "seccion": "avance",
-      "es": "En el avance ves el camino. Ya funcionan el núcleo, el motor real, la interfaz y las funciones de borrar y editar texto. Ya está terminado el proceso de marca: se puede recortar un intento, la hoja de marca es un dato, la pieza de marca está hecha y cada intento recibe su nota, con un descarte que se puede deshacer. Falta el taller con la entrega por carpetas, la bandeja de juicios, el piloto con el juego, y un director local con un modelo de lenguaje que ayude a redactar pedidos. Y que funcione en cualquier equipo, no solo en el nuestro. Debajo están las novedades, semana a semana.",
-      "gl": "No avance ves o camiño. Xa funcionan o núcleo, o motor real, a interface e as funcións de borrar e editar texto. Xa está rematado o proceso de marca: pódese recortar un intento, a folla de marca é un dato, a peza de marca está feita e cada intento recibe a súa nota, cun descarte que se pode desfacer. Falta o obradoiro coa entrega por cartafoles, a bandexa de xuízos, o piloto co xogo, e un director local cun modelo de linguaxe que axude a redactar pedidos. E que funcione en calquera equipo, non só no noso. Debaixo están as novidades, semana a semana.",
-      "en": "In the progress section you see the road. The core, the real engine, the interface and the delete and edit text functions already work. The brand process is finished: an attempt can be cropped, the brand sheet is data, the brand piece is done and each attempt gets its score, with a discard that can be undone. Still missing are the workshop with delivery by folders, the judgment inbox, the pilot with the game, and a local director with a language model that helps write requests. And making it work on any computer, not just ours. Below is the news, week by week.",
+      "es": "En el avance ves el camino. Ya funcionan el núcleo, el motor real, la interfaz y las funciones de borrar y editar texto. El proceso de marca va muy avanzado: se puede recortar un intento, la hoja de marca es un dato, la pieza de marca está hecha y cada intento recibe su nota, con un descarte que se puede deshacer. También están hechos el taller, la entrega por carpetas y la bandeja de juicios. Y también el instalador, para tener la aplicación sin clonar el repositorio, la tarjeta gráfica compartida y el estado del servicio, que las demás aplicaciones del taller pueden consultar. Lo que viene ahora es un instalador con ventanas. Después, el piloto con el juego y un director local con un modelo de lenguaje que ayude a redactar pedidos. Y que funcione en cualquier equipo, no solo en el nuestro. Debajo están las novedades, semana a semana.",
+      "gl": "No avance ves o camiño. Xa funcionan o núcleo, o motor real, a interface e as funcións de borrar e editar texto. O proceso de marca vai moi avanzado: pódese recortar un intento, a folla de marca é un dato, a peza de marca está feita e cada intento recibe a súa nota, cun descarte que se pode desfacer. Tamén están feitos o obradoiro, a entrega por cartafoles e a bandexa de xuízos. E tamén o instalador, para ter a aplicación sen clonar o repositorio, a tarxeta gráfica compartida e o estado do servizo, que as demais aplicacións do obradoiro poden consultar. O que vén agora é un instalador con xanelas. Despois, o piloto co xogo e un director local cun modelo de linguaxe que axude a redactar pedidos. E que funcione en calquera equipo, non só no noso. Debaixo están as novidades, semana a semana.",
+      "en": "In the progress section you see the road. The core, the real engine, the interface and the delete and edit text functions already work. The brand process is well advanced: an attempt can be cropped, the brand sheet is data, the brand piece is done and each attempt gets its score, with a discard that can be undone. The workshop, delivery by folders and the judgement tray are also done. So are the installer, to have the application without cloning the repository, the shared graphics card and the service status, which the workshop's other applications can check. What comes now is an installer with windows. After that, the pilot with the game and a local director with a language model that helps write requests. And making it work on any computer, not just ours. Below is the news, week by week.",
       "enfoques": [
         {
           "frase": "Ya funcionan el núcleo",
@@ -180,9 +185,9 @@
           "ver": "hito-0-5-borrar-texto-y-renombrar"
         },
         {
-          "frase": "Ya está terminado el proceso de marca",
-          "gl": "Xa está rematado o proceso de marca",
-          "en": "The brand process is finished",
+          "frase": "El proceso de marca va muy avanzado",
+          "gl": "O proceso de marca vai moi avanzado",
+          "en": "The brand process is well advanced",
           "ver": "hito-0-7-hoja-de-marca-como-datos"
         },
         {
@@ -204,16 +209,34 @@
           "ver": "hito-0-9-nota-y-descarte"
         },
         {
-          "frase": "Falta el taller con la entrega por carpetas",
-          "gl": "Falta o obradoiro coa entrega por cartafoles",
-          "en": "Still missing are the workshop with delivery by folders",
+          "frase": "el taller, la entrega por carpetas",
+          "gl": "o obradoiro, a entrega por cartafoles",
+          "en": "The workshop, delivery by folders",
           "ver": "hito-0-10-taller-recursos-y-entrega"
         },
         {
           "frase": "la bandeja de juicios",
           "gl": "a bandexa de xuízos",
-          "en": "the judgment inbox",
+          "en": "the judgement tray",
           "ver": "hito-0-11-bandeja"
+        },
+        {
+          "frase": "Y también el instalador",
+          "gl": "E tamén o instalador",
+          "en": "So are the installer",
+          "ver": "hito-0-12-instalador"
+        },
+        {
+          "frase": "la tarjeta gráfica compartida",
+          "gl": "a tarxeta gráfica compartida",
+          "en": "the shared graphics card",
+          "ver": "hito-0-13-gpu-compartida"
+        },
+        {
+          "frase": "el estado del servicio",
+          "gl": "o estado do servizo",
+          "en": "the service status",
+          "ver": "hito-0-14-estado-del-servicio"
         },
         {
           "frase": "el piloto con el juego",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 """PreToolUse hook on `Read`, `Grep`, `Glob` and `Bash` (E74): warn when the MAIN session reads a path that is outside
 the project and inside another git repository. The rule is that another repo is read through a subagent that returns
 a summary with paths (skill gw-orchestrate-dealer), not in the main context; this hook makes it a mechanical notice.
@@ -11,7 +11,8 @@ command (split like a shell, operators apart) that resolves to an existing path,
 and of `cd`. A relative path resolves against the event's `cwd`. A path is "another repo" when its real path is not
 under the project root and one of its ancestors (or itself) has a `.git`, folder or file (worktrees, submodules).
 `python3 <path>/scripts/apply.py` is exempt (the workflow's updater, which gw-update requires): only that script word,
-so a read in the same command still warns. The value of `--workflow` in `review-scope.py` (E140), when it is the workflow, too. One warning per call, with every path and the root of its repo, the rule and how to turn it off: `otherRepoReadWarn`
+so a read in the same command still warns. The value of `--workflow` in `review-scope.py` (E140), when it is the workflow, too; and any path inside the workflow clone
+of the project (`workflowClone`, `workflowCloneAlso`; E174). One warning per call, with every path and the root of its repo, the rule and how to turn it off: `otherRepoReadWarn`
 (boolean, default true) in .claude/gw.json; false = no warning.
 
 Output format (https://code.claude.com/docs/en/hooks.md, PreToolUse): a JSON object on stdout, exit 0,
@@ -185,9 +186,33 @@ def same_project(repo, root):
     return mine is not None and theirs is not None and os.path.realpath(str(mine)) == os.path.realpath(str(theirs))
 
 
+def clone_roots(root):
+    """E174: the real paths of the workflow clone folders of this project (`workflowClone`, `workflowCloneAlso`) that
+    are the workflow repo (config.is_workflow); gw-update orders commands on them. Empty when the config cannot be read."""
+    try:
+        cands = config.workflow_clone_candidates(root, config.load(root))
+        return [os.path.realpath(str(c)) for c in cands if config.is_workflow(c)]
+    except Exception:  # advice only: no exemption
+        return []
+
+
+def of_clone(repo, clone_commons):
+    """True when `repo` is a checkout (a detached worktree, as gw-update makes for a tag) of a workflow clone."""
+    if not clone_commons:
+        return False
+    theirs = config.git_common_dir(repo)
+    return theirs is not None and os.path.realpath(str(theirs)) in clone_commons
+
+
 def other_repos(event, root, cwd):
     """[(real path, repo root)] of the paths outside `root` and inside another repo, without repeats."""
     found = []
+    clones = clone_roots(root)
+    clone_commons = set()
+    for c in clones:
+        common = config.git_common_dir(c)
+        if common is not None:
+            clone_commons.add(os.path.realpath(str(common)))
     for path, must_exist in candidates(event, cwd):
         for text in (path, path.split("=", 1)[1] if path.startswith("--") and "=" in path else None):
             if not text:
@@ -196,7 +221,8 @@ def other_repos(event, root, cwd):
             if inside(real, root) or (must_exist and not os.path.exists(real)):
                 continue
             repo = repo_root(real)
-            if repo and same_project(repo, root):
+            if repo and (same_project(repo, root) or any(inside(real, c) for c in clones)
+                         or of_clone(repo, clone_commons)):
                 continue
             if repo and not any(real == r for r, _ in found):
                 found.append((real, repo))

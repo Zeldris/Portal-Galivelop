@@ -23,9 +23,9 @@
     "ancho": 1600,
     "alto": 900,
     "alt": {
-      "es": "Siete proyectos dibujados como tarjetas con un pictograma, unidos por flechas, y una franja debajo de todos. La única flecha continua une la voz con Runtime y la de Tarkor con Forge; las de puntos son planes",
-      "gl": "Sete proxectos debuxados como tarxetas cun pictograma, unidos por frechas, e unha franxa debaixo de todos. A única frecha continua une a voz con Runtime e a de Tarkor con Forge; as de puntos son plans",
-      "en": "Seven projects drawn as cards with a pictogram, joined by arrows, and a strip beneath them all. The only solid arrows join the voice with Runtime and Tarkor with Forge; the dotted ones are plans"
+      "es": "Siete proyectos dibujados como tarjetas con un pictograma, unidos por flechas, y una franja debajo de todos. Las flechas continuas unen la voz con Runtime y Tarkor con Forge; las de puntos son planes",
+      "gl": "Sete proxectos debuxados como tarxetas cun pictograma, unidos por frechas, e unha franxa debaixo de todos. As frechas continuas unen a voz con Runtime e Tarkor con Forge; as de puntos son plans",
+      "en": "Seven projects drawn as cards with a pictogram, joined by arrows, and a strip beneath them all. The solid arrows join the voice with Runtime and Tarkor with Forge; the dotted ones are plans"
     }
   },
   "secciones": [
@@ -222,9 +222,9 @@
               "en": "A new project sometimes has to wait for another: part of Forge's work is waiting for the shared piece."
             },
             {
-              "es": "Hoy solo una de estas uniones funciona de verdad, la de voces con Runtime. Las demás están en camino.",
-              "gl": "Hoxe só unha destas unións funciona de verdade, a de voces con Runtime. As demais están en camiño.",
-              "en": "Today only one of these links really works, voices with Runtime. The rest are on the way."
+              "es": "Hoy solo dos de estas uniones funcionan de verdad: la de voces con Runtime y la de Tarkor con Forge. Las demás están en camino.",
+              "gl": "Hoxe só dúas destas unións funcionan de verdade: a de voces con Runtime e a de Tarkor con Forge. As demais están en camiño.",
+              "en": "Today only two of these links really work: voices with Runtime and Tarkor with Forge. The rest are on the way."
             }
           ]
         }

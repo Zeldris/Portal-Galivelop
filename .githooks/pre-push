@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 # Git pre-push hook (copied into projects as .githooks/pre-push; enable with: git config core.hooksPath .githooks).
 #   - While it runs, keeps a marker `gw-push-in-progress.<pid>` in this worktree's own git dir (one per linked worktree, one per push) with its pid
 #     and, per pushed ref, the LOCAL sha and local branch, so the Stop hook (before-stop.py) does not tell an agent to
@@ -35,7 +35,9 @@
 #     under ${TMPDIR:-/tmp} (or under `worktreeDir`), never inside .git/ (jest and others ignore any /.git/ path),
 #     gets the `worktreeLinks` paths symlinked from the main checkout, and is removed on every exit (also on
 #     Ctrl-C or kill; one left by a hard kill is removed by a later push once it is over 24 h old and its pid is
-#     gone). Each command logs to its own mktemp file, kept only when it fails.
+#     gone). Each command logs to its own file, kept only when it fails: in <git common dir>/gw/test-logs (the newest
+#     `testLogKeep`; a temp file if that cannot be made) so a failure leaves a record (E175). After the checkTailLines tail it prints
+#     the lines of the log that match `checkFailNames` (FAIL:/ERROR: by default), the failing test names,.
 #   - Skips that `check` when the same tree already passed it with the same commands and wrapper less than 24 h ago
 #     (a push that is not to the protected branch only; scripts/check-green.sh keeps the record in the git common dir,
 #     scripts/check.sh writes it, and a green push records it). Protected pushes never read nor write it; if the helper
@@ -135,6 +137,9 @@ fail() {  # fail <message lines...>: the last line is the command that fixes it
   for line in "$@"; do echo "pre-push: $line" >&2; done
   echo "pre-push: (only a WIP: commit may skip this hook: git push --no-verify)" >&2
   exit 1
+}
+new_log() {  # E175: the log of a check command: <git common dir>/gw/test-logs (kept if it fails), else a temp file
+  bash "$scripts/check-green.sh" test-log pre-push-check 2>/dev/null || mktemp "${TMPDIR:-/tmp}/gw-pre-push-check.XXXXXX"
 }
 cfg_at() {  # cfg_at <sha> <key> [<paths-sha>]: the key as commit <sha>'s .claude/gw.json has it (the pushed one or the
   # remote tip); an absent path key falls back to the old name if that exists in <paths-sha> (the commit pushed)
@@ -290,7 +295,7 @@ run_checks() {  # run_checks <sha>: every check command on that commit, in $chec
   wrapper="$(cfg_at "$sha" checkWrapper)" || exit 1
   checkout_at "$sha"
   dir="$checkdir"
-  local tail_lines cmd n=0 lrc kept key="" tree age parent ptree pkey pepoch inputs="" input_paths="" ignore_paths="" usecache="" lock_wait
+  local fail_re names tail_lines cmd n=0 lrc kept key="" tree age parent ptree pkey pepoch inputs="" input_paths="" ignore_paths="" usecache="" lock_wait
   if [ "$is_protected" != "true" ] && [ "${GW_CHECK_CACHE:-}" != "0" ] && [ -f "$scripts/check-green.sh" ]; then
     # Any failure of the helper just means the check runs, as it always did.
     tree="$(git rev-parse "$sha^{tree}" 2>/dev/null)" || tree=""
@@ -308,7 +313,7 @@ run_checks() {  # run_checks <sha>: every check command on that commit, in $chec
   if [ -f "$scripts/check-green.sh" ]; then  # one check at a time per repository: check.sh and merge-branch.sh take the same lock
     lock_wait="$(cfg_at "$sha" checkLockWait 2>/dev/null)" || lock_wait=0
     case "$lock_wait" in ''|*[!0-9]*) lock_wait=0 ;; esac
-    log="$(mktemp "${TMPDIR:-/tmp}/gw-pre-push-check.XXXXXX")" || fail "cannot create a log file in ${TMPDIR:-/tmp}; free space and retry: git push"
+    log="$(new_log)" || fail "cannot create a log file in ${TMPDIR:-/tmp}; free space and retry: git push"
     lrc=0
     bash "$scripts/check-green.sh" lock-acquire "$$" "$sha" "$lock_wait" "$log" < /dev/null || lrc=$?
     if [ "$lrc" -eq 3 ]; then
@@ -331,13 +336,18 @@ run_checks() {  # run_checks <sha>: every check command on that commit, in $chec
     [ -n "$cmd" ] || continue
     n=$((n + 1))
     [ -z "$wrapper" ] || cmd="$wrapper bash -c '$(printf '%s' "$cmd" | sed "s/'/'\\\\''/g")'"
-    [ -n "$log" ] || log="$(mktemp "${TMPDIR:-/tmp}/gw-pre-push-check.XXXXXX")" || fail "cannot create a log file in ${TMPDIR:-/tmp}; free space and retry: git push"
+    [ -n "$log" ] || log="$(new_log)" || fail "cannot create a log file in ${TMPDIR:-/tmp}; free space and retry: git push"
     echo "pre-push: check '$cmd' on ${sha:0:7}…"
     if ! (cd "$dir" && GW_PUSH_PROTECTED="$is_protected" bash -c "$cmd") > "$log" 2>&1 < /dev/null; then
+      kept="$log"; log=""  # a failed run keeps its log for the user, whatever the config reads below do
       tail_lines="$(cfg_at "$sha" checkTailLines)" || exit 1
       case "$tail_lines" in ''|*[!0-9]*|0) fail "checkTailLines in .claude/gw.json is not a whole number above 0 ('$tail_lines'); fix it and push again: python3 $config --root $root validate" ;; esac
-      tail -n "$tail_lines" "$log" >&2
-      kept="$log"; log=""  # a failed run keeps its log for the user
+      tail -n "$tail_lines" "$kept" >&2
+      fail_re="$(cfg_at "$sha" checkFailNames)" || fail_re=""  # the names only orient: no names beats no failure message
+      if [ -n "$fail_re" ]; then
+        names="$(grep -E -- "$fail_re" "$kept" 2>/dev/null | tail -n "$tail_lines")"
+        [ -z "$names" ] || { echo "pre-push: failing tests (checkFailNames):" >&2; printf '%s\n' "$names" >&2; }
+      fi
       fail "check failed on ${sha:0:7}: '$cmd' (full log: $kept)" "fix it, commit and push again; reproduce with: $cmd"
     fi
     : > "$log"  # the lock names this log: it stays until the last command has passed

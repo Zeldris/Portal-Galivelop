@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# galivelop-workflow v0.10.2
+# galivelop-workflow v0.11.0
 # The tests of what changes, in the push. Called by .githooks/pre-push as:
 #   related-tests.sh <changed-files-file> [<checkout-dir>]
 # (one repo-relative path per line; git's ref lines on stdin are ignored). <checkout-dir> is where the pushed commit
@@ -16,6 +16,8 @@
 # an existing changed file it behaves as always; if it matches none but matches a deleted file, an entry whose command
 # uses {files} is skipped (a note on stdout) and one without {files} runs. Fast ones go first; the first failure stops
 # the run (exit 1). A command that carries 2+ changed files is printed as "N files; the full command is in <temp file>". A no-op when relatedTests is absent or empty. Fails closed on an invalid config.
+# E175: each command's output is also written to a log in <git common dir>/gw/test-logs (the newest `testLogKeep`; a temp
+# file if that cannot be made), deleted when the command passes and named in the failure message when it does not.
 # Bash 3.2 compatible. Root from this script's path, never from $CLAUDE_PROJECT_DIR or the current directory.
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -51,7 +53,7 @@ run() {  # run <kind>: every command config.py says applies, one NUL-terminated 
   while IFS= read -r -d $'\001' full; do
     # A command that carries the changed files (2 or more) is not echoed whole: it says how many files and where the
     # full command is (a temp file, kept if the command fails), so a big push does not flood the output (D74).
-    local shown="$full" again="$full" n=0 f cmdfile=""
+    local shown="$full" again="$full" n=0 f cmdfile="" rc
     while IFS= read -r f; do
       [ -n "$f" ] || continue
       case "$full" in *"$f"*) n=$((n + 1));; esac
@@ -63,8 +65,15 @@ run() {  # run <kind>: every command config.py says applies, one NUL-terminated 
       again="bash $cmdfile"
     fi
     echo "pre-push: related tests ($kind): $shown"
-    bash -c "$full" < /dev/null || {
-      echo "related-tests: failed ($kind): $shown; fix it and run it again: $again" >&2; exit 1; }
+    local log
+    log="$(bash "$here/check-green.sh" test-log related-tests 2>/dev/null)" || log="$(mktemp "${TMPDIR:-/tmp}/gw-related-tests.XXXXXX")" || log=""
+    # No pipe, and fd 4 (config.py notes) closed for the command: a background process the command leaves behind would keep a `tee` (and so this hook) waiting for ever.
+    rc=0
+    if [ -n "$log" ]; then bash -c "$full" < /dev/null > "$log" 2>&1 4>&- || rc=$?; cat "$log"; else bash -c "$full" < /dev/null 4>&- || rc=$?; fi
+    if [ "$rc" -ne 0 ]; then
+      echo "related-tests: failed ($kind): $shown${log:+ (output kept in $log)}; fix it and run it again: $again" >&2; exit 1
+    fi
+    [ -z "$log" ] || rm -f "$log"
     [ -z "$cmdfile" ] || rm -f "$cmdfile"
   done <<<"$cmds"
 }

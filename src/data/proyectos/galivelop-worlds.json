@@ -6,7 +6,7 @@
   "estado": "desarrollo",
   "tipo": "juego",
   "acento": "#5aa832",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-12-10",
   "categoria": {
     "es": "Kit de mundos de ficción",
     "gl": "Kit de mundos de ficción",
@@ -30,9 +30,9 @@
     }
   },
   "fase": {
-    "es": "En desarrollo · v0.2.0 · próxima: publicar la 0.4",
-    "gl": "En desenvolvemento · v0.2.0 · próxima: publicar a 0.4",
-    "en": "In development · v0.2.0 · next: releasing 0.4"
+    "es": "En desarrollo · v0.4.0 · próxima: el comprobador",
+    "gl": "En desenvolvemento · v0.4.0 · próxima: o comprobador",
+    "en": "In development · v0.4.0 · next: the checker"
   },
   "etiquetas": [
     "IA local",
@@ -66,11 +66,11 @@
     },
     {
       "tipo": "otro",
-      "url": "https://github.com/Zeldris/galivelop-worlds/releases/tag/v0.2.0",
+      "url": "https://github.com/Zeldris/galivelop-worlds/releases/tag/v0.4.0",
       "etiqueta": {
-        "es": "Ver la versión 0.2.0",
-        "gl": "Ver a versión 0.2.0",
-        "en": "View version 0.2.0"
+        "es": "Ver la versión 0.4.0",
+        "gl": "Ver a versión 0.4.0",
+        "en": "View version 0.4.0"
       }
     }
   ],
@@ -93,9 +93,9 @@
       "en": "The liveliest parts are still missing: the canon checker, the turn-based simulation of the world and the narrator. All of that is design today, and we say so."
     },
     {
-      "es": "Está en desarrollo, con el código abierto. Hay dos versiones etiquetadas, la cero punto uno y la cero punto dos; la cero punto cuatro, la de recuperar hechos del canon, ya está en el código principal, pero aún sin etiqueta ni versión publicada.",
-      "gl": "Está en desenvolvemento, co código aberto. Hai dúas versións etiquetadas, a cero punto un e a cero punto dous; a cero punto catro, a de recuperar feitos do canon, xa está no código principal, pero aínda sen etiqueta nin versión publicada.",
-      "en": "It is in development, with the code open. There are two tagged versions, zero point one and zero point two; zero point four, which retrieves facts from the canon, is already in the main code but has no tag or published release yet."
+      "es": "Está en desarrollo, con el código abierto. Hay tres versiones etiquetadas: la cero punto uno, la cero punto dos y la cero punto cuatro, la de recuperar hechos del canon. La cero punto tres, la del comprobador, sigue pendiente.",
+      "gl": "Está en desenvolvemento, co código aberto. Hai tres versións etiquetadas: a cero punto un, a cero punto dous e a cero punto catro, a de recuperar feitos do canon. A cero punto tres, a do comprobador, segue pendente.",
+      "en": "It is in development, with open source code. There are three tagged versions: zero point one, zero point two and zero point four, the one that retrieves canon facts. Zero point three, the checker, is still pending."
     }
   ],
   "lineas": [
@@ -167,9 +167,9 @@
         "en": "Retrieving facts from the canon"
       },
       "texto": {
-        "es": "Indexa el canon en una base SQLite con un modelo de embeddings de Ollama y devuelve los hechos que responden a una consulta. Está en el código principal, aún sin versión etiquetada.",
-        "gl": "Indexa o canon nunha base SQLite cun modelo de embeddings de Ollama e devolve os feitos que responden a unha consulta. Está no código principal, aínda sen versión etiquetada.",
-        "en": "It indexes the canon in a SQLite database with an Ollama embeddings model and returns the facts that answer a query. It is in the main code, not yet in a tagged version."
+        "es": "Indexa el canon en una base SQLite con un modelo de embeddings de Ollama y devuelve los hechos que responden a una consulta.",
+        "gl": "Indexa o canon nunha base SQLite cun modelo de embeddings de Ollama e devolve os feitos que responden a unha consulta.",
+        "en": "It indexes the canon in a SQLite database with an Ollama embeddings model and returns the facts that answer a query."
       }
     },
     {
@@ -231,9 +231,9 @@
         "en": "Retrieve the facts"
       },
       "texto": {
-        "es": "Dada una consulta, se devuelven los hechos del canon que mejor la responden. Está en el código principal.",
-        "gl": "Dada unha consulta, devólvense os feitos do canon que mellor a responden. Está no código principal.",
-        "en": "Given a query, the canon facts that best answer it are returned. It is in the main code."
+        "es": "Dada una consulta, se devuelven los hechos del canon que mejor la responden. Ya funciona.",
+        "gl": "Dada unha consulta, devólvense os feitos do canon que mellor a responden. Xa funciona.",
+        "en": "Given a query, the canon facts that best answer it are returned. It already works."
       }
     },
     {
@@ -269,11 +269,11 @@
             "gl": "Versións etiquetadas",
             "en": "Tagged versions"
           },
-          "valor": "2",
+          "valor": "3",
           "texto": {
-            "es": "La cero punto uno, del 27 de noviembre de 2026, y la cero punto dos, del 28 de noviembre.",
-            "gl": "A cero punto un, do 27 de novembro de 2026, e a cero punto dous, do 28 de novembro.",
-            "en": "Zero point one, from 27 November 2026, and zero point two, from 28 November."
+            "es": "La cero punto uno, del 27 de noviembre de 2026; la cero punto dos, del 28 de noviembre, y la cero punto cuatro, del 10 de diciembre.",
+            "gl": "A cero punto un, do 27 de novembro de 2026; a cero punto dous, do 28 de novembro, e a cero punto catro, do 10 de decembro.",
+            "en": "Zero point one, on 27 November 2026; zero point two, on 28 November; and zero point four, on 10 December."
           }
         },
         {
@@ -558,11 +558,11 @@
         "gl": "Recuperación do canon",
         "en": "Canon retrieval"
       },
-      "estado": "curso",
+      "estado": "hecho",
       "detalle": {
-        "es": "Fusionada en el código principal el 4 de diciembre de 2026: trocear, indexar y recuperar hechos. Sin etiqueta ni versión publicada todavía, y falta explicar la diferencia de acierto con la medida de Tarkor.",
-        "gl": "Fusionada no código principal o 4 de decembro de 2026: trocear, indexar e recuperar feitos. Sen etiqueta nin versión publicada aínda, e falta explicar a diferenza de acerto coa medida de Tarkor.",
-        "en": "Merged into the main code on 4 December 2026: splitting, indexing and retrieving facts. No tag or published release yet, and the difference in hit rate with Tarkor's own measurement is still to be explained."
+        "es": "Publicada el 10 de diciembre de 2026: trocear, indexar y recuperar hechos del canon. Queda por explicar la diferencia de acierto con la medida de Tarkor.",
+        "gl": "Publicada o 10 de decembro de 2026: trocear, indexar e recuperar feitos do canon. Queda por explicar a diferenza de acerto coa medida de Tarkor.",
+        "en": "Released on 10 December 2026: chunking, indexing and retrieving canon facts. The gap in hit rate against Tarkor's measurement still needs explaining."
       }
     },
     {
@@ -595,6 +595,14 @@
     }
   ],
   "novedades": [
+    {
+      "fecha": "2026-12-10",
+      "texto": {
+        "es": "Publicada la versión cero punto cuatro, la de recuperar hechos del canon, antes que la cero punto tres, que sigue pendiente. El README y las notas de las versiones están ahora en inglés.",
+        "gl": "Publicada a versión cero punto catro, a de recuperar feitos do canon, antes que a cero punto tres, que segue pendente. O README e as notas das versións están agora en inglés.",
+        "en": "Version zero point four, the one that retrieves canon facts, is out ahead of zero point three, which is still pending. The README and the release notes are now in English."
+      }
+    },
     {
       "fecha": "2026-12-04",
       "texto": {
@@ -630,7 +638,7 @@
   ],
   "cifras": [
     {
-      "valor": "2",
+      "valor": "3",
       "etiqueta": {
         "es": "versiones etiquetadas",
         "gl": "versións etiquetadas",
@@ -654,7 +662,7 @@
       }
     },
     {
-      "valor": "3 / 7",
+      "valor": "4 / 7",
       "etiqueta": {
         "es": "fases hechas",
         "gl": "fases feitas",

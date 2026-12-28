@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { LICENCIA_DATOS } from './atlas';
 import { documentosLegales } from './legal';
 import { MARCA } from './marca';
 import { textosIncompletos } from './textosIncompletos';
@@ -48,6 +49,7 @@ describe('textos legales', () => {
         }
       });
 
+      // La otra licencia admitida es la de los datos del catálogo de Model Atlas (atlas.ts).
       it('titular, correo y licencia del contenido son los de marca.ts', () => {
         const datos = d.secciones.flatMap((s) => s.datos ?? []);
         const valores = (es: string[]) =>
@@ -57,7 +59,7 @@ describe('textos legales', () => {
         const json = JSON.stringify(d);
         for (const c of json.match(/mailto:[^"]+/g) ?? []) expect(c).toBe(`mailto:${MARCA.correo}`);
         for (const u of json.match(/https:\/\/creativecommons\.org[^"]*/g) ?? [])
-          expect(u).toBe(MARCA.licenciaContenido);
+          expect([MARCA.licenciaContenido, LICENCIA_DATOS.url]).toContain(u);
       });
     });
   }
@@ -103,9 +105,21 @@ describe('la política de privacidad y el código', () => {
     }
   });
 
-  it('no se carga nada de otro dominio: scripts, hojas, imágenes, marcos ni @import', () => {
-    const externo =
-      /<(script|link|iframe|img)\b[^>]*\b(src|href)\s*=\s*["'{]?\s*["'`]?(https?:)?\/\/|(@import|url\()\s*["']?(https?:)?\/\//gi;
+  const externo =
+    /<(script|link|iframe|img|video|audio|source)\b[^>]*\b(src|srcset|href|poster)\s*=\s*["'{]?\s*["'`]?(https?:)?\/\/|(@import|url\()\s*["']?(https?:)?\/\//gi;
+
+  it('el patrón caza un vídeo, un audio y una fuente de otro dominio', () => {
+    for (const malo of [
+      '<video src="https://ejemplo.com/a.mp4">',
+      '<video controls poster="//ejemplo.com/a.webp">',
+      '<audio controls src={`https://ejemplo.com/a.mp3`}>',
+      "<source type='audio/mpeg' src='https://ejemplo.com/a.mp3'>",
+    ])
+      expect(malo.match(externo), malo).not.toBeNull();
+    expect('<video src={ruta(v.src)} poster={ruta(v.portada.src)}>'.match(externo)).toBeNull();
+  });
+
+  it('no se carga nada de otro dominio: scripts, hojas, imágenes, marcos, vídeos, audios ni @import', () => {
     const hallados = fuentes().flatMap(([ruta, codigo]) =>
       [...codigo.matchAll(externo)].map((m) => `${ruta}: ${m[0]}`),
     );
