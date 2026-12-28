@@ -2,7 +2,7 @@
 
 Rama `claude/urls-traducidas`. Incluye la medida de `gw-opt-tokens`.
 
-**Estado:** pendiente
+**Estado:** aprobada y aplicada (P1, P2 y P3; la persona, 2026-12-28: «seguimos tus recomendaciones»).
 
 ## Medida (gw-opt-tokens)
 

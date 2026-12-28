@@ -21,3 +21,5 @@ Rules: «Rutas y SEO» de REVIEW.md; «SEO» de docs/desarrollo.md; fuentes en d
   `og-image-size-missing` heredados de él: son redirecciones con la canónica en el destino, sin
   `noindex` a propósito para que el buscador las siga.
 - Pendiente de la persona: la política de rastreadores de IA en `robots.txt` (hoy `Allow: /` para todos).
+- Avisos aceptados (2026-12-28): `canonical-other-site` y `description-missing` en las páginas de paso `productos/`
+  (es, gl, en): redirigen a galivelop.com. `npm run seo` sigue saliendo en rojo por ellos (18 errores).
